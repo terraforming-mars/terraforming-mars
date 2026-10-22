@@ -5,7 +5,7 @@ import {testGame} from '../TestGame';
 import {DELTA_TRACK_TAGS, DeltaProjectExpansion, VP2_POSITION, VP5_POSITION} from '../../src/server/delta/DeltaProjectExpansion';
 import {DeltaProject} from '../../src/server/cards/delta/DeltaProject';
 import {Tag} from '../../src/common/cards/Tag';
-import {fakeCard, runAllActions} from '../TestingUtils';
+import {doWait, fakeCard, runAllActions} from '../TestingUtils';
 import {OrOptions} from '../../src/server/inputs/OrOptions';
 import {DeltaProjectInput} from '../../src/server/delta/DeltaProjectInput';
 import {SelectCard} from '../../src/server/inputs/SelectCard';
@@ -489,6 +489,43 @@ describe('DeltaProjectExpansion', () => {
     it('is not present when expansion is disabled', () => {
       const [/* game */, p] = testGame(1);
       expect(p.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.false;
+    });
+
+    it('is given to every player and can be played without Prelude', () => {
+      const [g, p1, p2] = testGame(2, {deltaProjectExpansion: true, preludeExtension: false});
+
+      expect(p1.preludeCardsInHand.map((c) => c.name)).deep.eq([CardName.DELTA_PROJECT]);
+      expect(p2.preludeCardsInHand.map((c) => c.name)).deep.eq([CardName.DELTA_PROJECT]);
+      expect(p1.dealtPreludeCards).is.empty;
+      expect(p2.dealtPreludeCards).is.empty;
+
+      p1.takeAction();
+      doWait(p1, SelectCard, (selectCard) => {
+        selectCard.cb([selectCard.cards[0]]);
+      });
+      runAllActions(g);
+
+      expect(p1.playedCards.get(CardName.DELTA_PROJECT)).is.not.undefined;
+      expect(p1.preludeCardsInHand).is.empty;
+    });
+
+    it('is given to every player and can be played with Prelude', () => {
+      const [g, p1, p2] = testGame(2, {deltaProjectExpansion: true, preludeExtension: true});
+
+      expect(p1.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.true;
+      expect(p2.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.true;
+      expect(p1.dealtPreludeCards).is.not.empty;
+      expect(p2.dealtPreludeCards).is.not.empty;
+
+      const deltaProject = p1.preludeCardsInHand.find((c) => c.name === CardName.DELTA_PROJECT)!;
+      p1.takeAction();
+      doWait(p1, SelectCard, (selectCard) => {
+        selectCard.cb([deltaProject]);
+      });
+      runAllActions(g);
+
+      expect(p1.playedCards.get(CardName.DELTA_PROJECT)).is.not.undefined;
+      expect(p1.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.false;
     });
 
     it('canAct returns false with no energy', () => {

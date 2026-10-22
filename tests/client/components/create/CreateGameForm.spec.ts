@@ -206,6 +206,34 @@ describe('CreateGameForm', () => {
     expect(wrapper.find('.create-game-custom-preludes-warning').exists()).is.true;
   });
 
+  it('does not automatically enable Prelude when Delta Project is enabled', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    const model = wrapper.vm as unknown as CreateGameModel;
+    expect(model.expansions.prelude).eq(false);
+
+    model.expansions.deltaProject = true;
+    await wrapper.vm.$nextTick();
+
+    expect(model.expansions.deltaProject).eq(true);
+    expect(model.expansions.prelude).eq(false);
+  });
+
+  it('still automatically enables Prelude when Prelude 2 is enabled', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    const model = wrapper.vm as unknown as CreateGameModel;
+    expect(model.expansions.prelude).eq(false);
+
+    model.expansions.prelude2 = true;
+    await wrapper.vm.$nextTick();
+
+    expect(model.expansions.prelude2).eq(true);
+    expect(model.expansions.prelude).eq(true);
+  });
+
   it('replaces a cleared escape velocity field with its default', async () => {
     const wrapper = shallowMount(CreateGameForm, {
       ...globalConfig,

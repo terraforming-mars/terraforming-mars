@@ -26,7 +26,6 @@ export type ValidationErrors = {
   infiniteEnergyBug: boolean;
   altVenusBoardOnAmazonis: boolean;
   prelude2WithoutPrelude: boolean;
-  deltaProjectWithoutPrelude: boolean;
   notEnoughCorporations: number;
 };
 
@@ -90,10 +89,6 @@ export const validationDetails: Record<keyof ValidationErrors, {blocking: boolea
     blocking: false,
     message: 'Prelude 2 without Prelude will only include its project cards, not its preludes.',
   },
-  deltaProjectWithoutPrelude: {
-    blocking: true,
-    message: 'Delta Project requires the Prelude expansion.',
-  },
   notEnoughCorporations: {
     blocking: true,
     message: (errors) => mustSelectAtLeast('Must select at least ${0} corporations', errors.notEnoughCorporations),
@@ -121,7 +116,6 @@ export function validateNewGameConfig(config: NewGameConfig, helpers: Helpers): 
     infiniteEnergyBug: false,
     altVenusBoardOnAmazonis: false,
     prelude2WithoutPrelude: false,
-    deltaProjectWithoutPrelude: false,
     notEnoughCorporations: 0,
   };
 
@@ -162,10 +156,6 @@ export function validateNewGameConfig(config: NewGameConfig, helpers: Helpers): 
 
   if (config.expansions.prelude2 && !config.expansions.prelude) {
     errors.prelude2WithoutPrelude = true;
-  }
-
-  if (config.expansions.deltaProject && !config.expansions.prelude) {
-    errors.deltaProjectWithoutPrelude = true;
   }
 
   function isMissingExpansion(name: CardName): boolean {

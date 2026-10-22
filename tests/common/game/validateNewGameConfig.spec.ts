@@ -94,7 +94,6 @@ const NO_ERRORS: ValidationErrors = {
   infiniteEnergyBug: false,
   altVenusBoardOnAmazonis: false,
   prelude2WithoutPrelude: false,
-  deltaProjectWithoutPrelude: false,
   notEnoughCorporations: 0,
 };
 
@@ -195,9 +194,8 @@ describe('validateNewGameConfig', () => {
 
   it('delta project without prelude', () => {
     const expansions = newGameConfig().expansions;
-    expect(validate({expansions: {...expansions, deltaProject: true}}).deltaProjectWithoutPrelude).is.true;
-    expect(validate({expansions: {...expansions, deltaProject: true, prelude: true}}).deltaProjectWithoutPrelude).is.false;
-    expect(validate({expansions: {...expansions, prelude: true}}).deltaProjectWithoutPrelude).is.false;
+    expect(validate({expansions: {...expansions, deltaProject: true}})).deep.eq(NO_ERRORS);
+    expect(validate({expansions: {...expansions, deltaProject: true, prelude: true}})).deep.eq(NO_ERRORS);
   });
 
   it('not enough corporations', () => {

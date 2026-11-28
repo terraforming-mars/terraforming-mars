@@ -794,5 +794,33 @@ describeDatabaseSuite({
       expect(db.getStatistics().saveErrorCount).eq(1);
       expect(await db.getSaveIds('game-id-transaction')).is.empty;
     });
+
+    it('writes overlapping saves of one game in the order they were taken', async () => {
+      const db = dbFactory();
+      const player = TestPlayer.BLACK.newPlayer();
+      const game = Game.newInstance('game-id-in-order', [player], player.id, 'spectatorid');
+      await db.awaitAllSaves();
+
+      // Holds the first connection back until the second save is written, or 200ms pass.
+      let secondWritten = () => {};
+      const secondDone = new Promise<void>((resolve) => {
+        secondWritten = resolve;
+      });
+      const pool = db.getPool();
+      const connect = pool.connect.bind(pool);
+      pool.connect = async () => {
+        pool.connect = connect;
+        await Promise.race([secondDone, new Promise((resolve) => setTimeout(resolve, 200))]);
+        return connect();
+      };
+
+      const first = db.saveGame(game);
+      game.log('one more');
+      const second = db.saveGame(game).then(secondWritten);
+      await Promise.all([first, second]);
+
+      const row = await pool.query('SELECT log FROM game WHERE game_id = $1', [game.id]);
+      expect(JSON.parse(row.rows[0].log)).has.length(game.gameLog.length);
+    });
   },
 });

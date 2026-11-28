@@ -1,5 +1,5 @@
 <template>
-  <span>{{ player === undefined ? "" : player.name }}</span>
+  <span v-if="player !== undefined" class="log-player" :class="'player-bg-color-' + player.color">{{ player.name }}</span>
 </template>
 
 <script lang="ts">

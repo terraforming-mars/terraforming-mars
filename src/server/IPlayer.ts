@@ -384,6 +384,7 @@ export interface IPlayer {
   takeAction(): void;
   /**
    * Return possible mid-game actions like play a card and fund an award, but not play prelude card.
+   *
    * With `headStartInEffect`, only the ones a Head Start action can take.
    */
   getActions(headStartInEffect?: boolean): OrOptions;

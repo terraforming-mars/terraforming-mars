@@ -13,6 +13,7 @@ import {Loan} from '../../../src/server/cards/prelude/Loan';
 import {Donation} from '../../../src/server/cards/prelude/Donation';
 import {DoubleDown} from '../../../src/server/cards/promo/DoubleDown';
 import {Inventrix} from '../../../src/server/cards/corporation/Inventrix';
+import {Vitor} from '../../../src/server/cards/prelude/Vitor';
 import {BeginnerCorporation} from '../../../src/server/cards/corporation/BeginnerCorporation';
 import {cast} from '../../../src/common/utils/utils';
 import {IPreludeCard} from '../../../src/server/cards/prelude/IPreludeCard';
@@ -164,6 +165,19 @@ describe('HeadStart', () => {
     expectPlayer2ToPlayPreludes();
   });
 
+  it('Take the M€ before the corporation first action', () => {
+    player.cardsInHand.push(fakeCard());
+    player.heat = 8;
+    player.pendingInitialActions = [new Inventrix()];
+    start();
+    playPrelude(headStart);
+
+    choose('Gain 2 M€ (2 per project card in hand)');
+    expect(player.megaCredits).eq(2);
+    expect(HeadStart.actionsRemaining(player)).eq(2);
+    expect(titles()).deep.eq(['Take first action of Inventrix corporation']);
+  });
+
   it('Fizzles when the player has nothing to do', () => {
     start();
     expect(headStart.canPlay(player)).is.false;
@@ -186,6 +200,21 @@ describe('HeadStart', () => {
 
     expect(player.megaCredits).eq(33);
     expectPlayer2ToPlayPreludes();
+  });
+
+  it('Leaves out the M€ that Board of Directors pays for it', () => {
+    // Enough for the power plant standard project, but not after paying 12 M€.
+    player.megaCredits = 12;
+    expect(headStart.canPlay(player)).is.true;
+    expect(headStart.canPlay(player, {cost: 12})).is.false;
+    expect(player.megaCredits).eq(12);
+  });
+
+  it('Does not count a Vitor first action once all awards are funded', () => {
+    player.pendingInitialActions = [new Vitor()];
+    expect(headStart.canPlay(player)).is.true;
+    game.fundedAwards.push(...game.awards.slice(0, 3).map((award) => ({award, player: player2})));
+    expect(headStart.canPlay(player)).is.false;
   });
 
   it('Counts its own steel when checking for something to do', () => {

@@ -1545,12 +1545,14 @@ export class Player implements IPlayer {
         if (!headStartIsInEffect) {
           orOptions.options.push(this.passOption());
         }
-        const payout = this.addHeadStartPayout(orOptions, headStartIsInEffect);
+        const payout = this.maybeAddHeadStartPayout(orOptions, headStartIsInEffect);
 
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
-          this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
+          if (!payout.taken) {
+            this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
+          }
           // All of the corporations' first actions together make one action.
-          if (this.pendingInitialActions.length > 0 || payout.taken) {
+          if (this.pendingInitialActions.length > 0) {
             this.takeAction();
           } else {
             this.finishAction(headStartIsInEffect);
@@ -1560,7 +1562,7 @@ export class Player implements IPlayer {
       }
 
       const actions = this.getActions();
-      const payout = this.addHeadStartPayout(actions, headStartIsInEffect);
+      const payout = this.maybeAddHeadStartPayout(actions, headStartIsInEffect);
       // Head Start can't be played with nothing to do, but an action can still run out of options afterwards.
       if (headStartIsInEffect && actions.options.length === 0) {
         game.log('${0} had no action to take for Head Start', (b) => b.player(this));
@@ -1578,8 +1580,12 @@ export class Player implements IPlayer {
     });
   }
 
-  /** Offers Head Start's M€ in `options`. Taking it isn't an action. */
-  private addHeadStartPayout(options: OrOptions, headStartIsInEffect: boolean): {taken: boolean} {
+  /**
+   * Offers Head Start's M€ in `options` while its actions are being taken.
+   *
+   * Taking it isn't an action.
+   */
+  private maybeAddHeadStartPayout(options: OrOptions, headStartIsInEffect: boolean): {taken: boolean} {
     const payout = {taken: false};
     const option = headStartIsInEffect ? HeadStart.payoutOption(this, () => payout.taken = true) : undefined;
     if (option !== undefined) {

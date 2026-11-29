@@ -1,5 +1,5 @@
 import {PreludeCard} from '../prelude/PreludeCard';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {Resource} from '../../../common/Resource';
 import {CardRenderer} from '../render/CardRenderer';
@@ -37,8 +37,9 @@ export class HeadStart extends PreludeCard {
   private static PROJECT_CARD_TYPES = [CardType.ACTIVE, CardType.AUTOMATED, CardType.EVENT];
 
   /**
-   * `payouts` counts the 2 M€ per card gains not taken yet. The player picks when to take one
-   * during the actions. Saves from before it existed have it undefined, and paid on play.
+   * `payouts` counts the 2 M€ per card gains not taken yet.
+   *
+   * The player picks when to take one during the actions. `undefined` means the M€ was paid on play.
    */
   public data: {actionsRemaining: number, payouts?: number} = {actionsRemaining: 0};
 
@@ -48,17 +49,21 @@ export class HeadStart extends PreludeCard {
 
   // The actions can't be skipped, so a player with nothing to do after the steel and M€ can't play this.
   // https://boardgamegeek.com/thread/2993276/article/41555074#41555074
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    if (player.pendingInitialActions.length > 0) {
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
+    // A project card in hand can always be sold, and the M€ only comes with those.
+    if (HeadStart.megacredits(player) > 0) {
       return true;
     }
-    const megacredits = HeadStart.megacredits(player);
-    player.megaCredits += megacredits;
+    const vitorIsDone = player.game.allAwardsFunded();
+    if (player.pendingInitialActions.some((corp) => corp.name !== CardName.VITOR || !vitorIsDone)) {
+      return true;
+    }
+    player.megaCredits -= canAffordOptions.cost;
     player.steel += 2;
     try {
       return player.getActions(true).options.length > 0;
     } finally {
-      player.megaCredits -= megacredits;
+      player.megaCredits += canAffordOptions.cost;
       player.steel -= 2;
     }
   }
@@ -80,7 +85,11 @@ export class HeadStart extends PreludeCard {
     return HeadStart.card(player)?.data.actionsRemaining ?? 0;
   }
 
-  /** Uses up one of `player`'s remaining Head Start actions. The M€ not taken yet is paid after the last one. */
+  /**
+   * Uses up one of `player`'s remaining Head Start actions.
+   *
+   * The M€ not taken yet is paid after the last one.
+   */
   public static useAction(player: IPlayer): void {
     const card = HeadStart.card(player);
     if (card !== undefined && card.data.actionsRemaining > 0) {

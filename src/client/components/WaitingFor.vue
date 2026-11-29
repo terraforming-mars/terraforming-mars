@@ -45,6 +45,7 @@ import {INVALID_REQUEST_ID, AppErrorResponse} from '@/common/app/AppErrorId';
 import {Color} from '@/common/Color';
 import {gameDocumentTitle} from '../utils/documentTitle';
 import {setFaviconStatus, setFaviconTurnFrame} from '@/client/utils/favicon';
+import {getPlayerName} from '@/client/utils/modelUtils';
 
 let ui_update_timeout_id: number | undefined;
 let otherPlayersTimer: number | undefined;
@@ -128,8 +129,7 @@ export default defineComponent({
       documentTitleTimer = undefined;
     },
     getPlayerName(color: Color): string {
-      const player = this.playerView.players.find((p) => p.color === color);
-      return player ? player.name : color;
+      return getPlayerName(this.playerView, color) ?? color;
     },
     animateTitle() {
       if (!getPreferences().animated_title) {
@@ -315,10 +315,6 @@ export default defineComponent({
           });
         }
       }
-    },
-    playerName(color: Color) {
-      const player = this.playerView.players.find((p) => p.color === color);
-      return player?.name ?? '';
     },
   },
   mounted() {

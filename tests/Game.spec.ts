@@ -229,6 +229,13 @@ describe('Game', () => {
     expect(game.getGeneration()).to.eq(2);
   });
 
+  it('Solo games have no milestones or awards', () => {
+    const [game] = testGame(1);
+
+    expect(game.allMilestonesClaimed()).is.true;
+    expect(game.allAwardsFunded()).is.true;
+  });
+
   it('Should not finish game before Venus is terraformed, if chosen', () => {
     const player = TestPlayer.BLUE.newPlayer();
     const player2 = TestPlayer.RED.newPlayer();

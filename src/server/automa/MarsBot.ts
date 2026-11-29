@@ -3,6 +3,7 @@ import {FAILED_ACTION_MC, TrackDefinition} from '@/common/automa/AutomaTypes';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {SpaceId} from '@/common/Types';
 import {TileType} from '@/common/TileType';
+import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {definedOrThrow, inplaceRemove} from '@/common/utils/utils';
 import {Random} from '@/common/utils/Random';
@@ -13,6 +14,7 @@ import {IAward} from '@/server/awards/IAward';
 import {Space} from '@/server/boards/Space';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 import {IMarsBot} from '@/server/automa/IMarsBot';
+import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
@@ -20,7 +22,7 @@ import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 
 /**
- * The MarsBot opponent: its board, its M€ and floaters, and its bonus deck.
+ * The MarsBot opponent: its board, its M€ and floaters, and its bonus and action decks.
  *
  * It is not a `Player`. It drives the `Player` that owns its tiles and holds its TR from outside.
  * Nothing creates it yet: the turn loop, the game's hooks into it, save and restore, and the
@@ -31,6 +33,7 @@ export class MarsBot implements IMarsBot {
   public readonly humanPlayer: IPlayer;
   public readonly marsBotBoard: MarsBotBoard;
   public readonly bonusDeck: MarsBotBonusDeck;
+  public readonly actionDeck: MarsBotActionDeck;
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
@@ -42,17 +45,18 @@ export class MarsBot implements IMarsBot {
   public floaters: number = 0;
   public playedProjectCards: Array<IProjectCard> = [];
   public temperatureRaises: number = 0;
-  public destroyedBonusCards: number = 0;
   /** The space holding the bot's Neural Instance tile. Undefined until it places one. */
   public neuralInstanceSpace: Space | undefined = undefined;
   /** Spaces holding one of the bot's player markers and no tile yet. */
   public markerSpaceIds: Array<SpaceId> = [];
   public corpSpecificState: Map<string, number> = new Map();
+  /** Whether the bot has unlocked the 2nd Trade Fleet (Colonies, rulebook C, p.6). */
+  public hasSecondTradeFleet: boolean = false;
 
   constructor(
     public readonly game: IGame,
     boardData: ReadonlyArray<TrackDefinition>,
-    private readonly random: Random,
+    random: Random,
   ) {
     this.player = definedOrThrow(game.marsBotPlayer);
     this.humanPlayer = game.players[0];
@@ -63,6 +67,21 @@ export class MarsBot implements IMarsBot {
       boardName: game.gameOptions.boardName,
       modularMA: game.gameOptions.modularMA,
     });
+    this.actionDeck = new MarsBotActionDeck(this, random);
+  }
+
+  public get destroyedBonusCards(): number {
+    return this.actionDeck.destroyedBonusCards;
+  }
+
+  /** Returns undefined: the bot has no corp yet. */
+  public get actionDeckBonusCard(): BonusCardName | undefined {
+    return undefined;
+  }
+
+  /** Returns false: the bot has no corp yet. */
+  public get replacesPartyPolitics(): boolean {
+    return false;
   }
 
   public gainMc(amount: number): void {
@@ -180,14 +199,7 @@ export class MarsBot implements IMarsBot {
     if (card === undefined) {
       return;
     }
-    const destroyed = card.resolve(this);
-    // Only a destroyed card counts for the Land Specialist milestone, not one shuffled back into the deck.
-    if (destroyed && !this.bonusDeck.drawPile.includes(card)) {
-      this.destroyedBonusCards++;
-    }
-    if (!destroyed) {
-      this.bonusDeck.discard(card);
-    }
+    this.actionDeck.playBonusCard(card);
   }
 
   public resolveBonusCard(bonusCardName: BonusCardName): void {
@@ -197,41 +209,42 @@ export class MarsBot implements IMarsBot {
   }
 
   public addBonusCardToBonusDeck(bonusCardName: BonusCardName): void {
-    const drawPile = this.bonusDeck.drawPile;
-    drawPile.splice(this.random.nextInt(drawPile.length + 1), 0, createBonusCard(bonusCardName));
+    this.actionDeck.addBonusCardToBonusDeck(bonusCardName);
   }
 
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {
-    // The deck draws from the end of the draw pile.
-    this.bonusDeck.drawPile.unshift(createBonusCard(bonusCardName));
+    this.actionDeck.addBonusCardToBottomOfBonusDeck(bonusCardName);
   }
 
-  public addProjectCardsToBonusDeck(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+  public addProjectCardsToBonusDeck(tag: Tag, count: number): void {
+    this.actionDeck.addProjectCardsToBonusDeck(tag, count);
   }
 
   public maybeMoveBonusCardToActionDeck(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+    this.actionDeck.maybeMoveBonusCardToActionDeck();
   }
 
   public returnSetupBonusCardToBonusDeck(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+    this.actionDeck.returnSetupBonusCardToBonusDeck();
   }
 
-  public drawProjectCardsToActionDeck(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+  public drawProjectCardsToActionDeck(count: number): void {
+    this.actionDeck.drawProjectCards(count);
   }
 
-  public addBonusCardToActionDeck(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+  public addBonusCardToActionDeck(bonusCardName: BonusCardName): void {
+    const card = this.actionDeck.addBonusCard(bonusCardName);
+    if (card !== undefined) {
+      this.game.log('MarsBot: ${0} added to action deck', (b) => b.bonusCardName(card.name));
+    }
   }
 
-  public removeBonusCard(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+  public removeBonusCard(bonusCardName: BonusCardName): void {
+    this.actionDeck.removeBonusCard(bonusCardName);
   }
 
   public maybeDiscardProjectCardWithFewestTags(): void {
-    throw new Error('TODO(ignac8): the action deck, in #8765');
+    this.actionDeck.maybeDiscardProjectCardWithFewestTags();
   }
 
   public maybeClaimMilestone(): boolean {

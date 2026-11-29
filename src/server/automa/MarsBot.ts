@@ -18,6 +18,7 @@ import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
+import {maybeTrade} from '@/server/automa/colonies/MarsBotTrader';
 
 /**
  * The MarsBot opponent: its board, its M€ and floaters, and its bonus deck.
@@ -354,8 +355,8 @@ export class MarsBot implements IMarsBot {
     throw new Error('TODO(ignac8): find a colony tile with room, in #8752');
   }
 
-  public maybeTrade(): void {
-    throw new Error('TODO(ignac8): trade with a colony, in #8753');
+  public maybeTrade(bonusCardName: BonusCardName): void {
+    maybeTrade(this, bonusCardName);
   }
 
   public getCorpState(key: string): number {

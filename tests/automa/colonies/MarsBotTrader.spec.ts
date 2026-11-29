@@ -11,7 +11,7 @@ import {fakeMarsBot} from '../FakeMarsBot';
 import {recordingMarsBot} from '../corps/RecordingMarsBot';
 
 function setup(options: {megacredits?: number} = {}) {
-  const [game, human, botPlayer] = testGame(2, {coloniesExtension: true});
+  const [game, human, botPlayer] = testGame(2, {expansions: {colonies: true}});
   const {marsBot, calls} = recordingMarsBot({
     game,
     player: botPlayer,

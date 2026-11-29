@@ -1,6 +1,7 @@
 import {CardModel} from '@/common/models/CardModel';
 import {partition} from '@/common/utils/utils';
 import {LocalStorageStore} from '@/client/utils/LocalStorageStore';
+import {PlayerId} from '@/common/Types';
 
 // Stored as cardName: position
 type CardOrder = {[cardName: string]: number};
@@ -14,7 +15,7 @@ const store = new LocalStorageStore<CardOrder>({
 });
 
 // Player ids whose expiry was already extended during this page load.
-const refreshed = new Set<string>();
+const refreshed = new Set<PlayerId>();
 
 export class CardOrderStorage {
   /*
@@ -22,7 +23,7 @@ export class CardOrderStorage {
    *
    * The first read per page load extends the order's expiry.
    */
-  public static getCardOrder(playerId: string): CardOrder {
+  public static getCardOrder(playerId: PlayerId): CardOrder {
     const order = store.get(playerId);
     if (order === undefined) {
       return {};

@@ -53,5 +53,16 @@
   "${0} turned ${1} face down to gain 3 TR": "${0} snudde ${1} for å få 3 TR",
   "${0} gained ${1} TR": "${0} fikk ${1} TR",
   "${0} lost ${1} TR": "${0} mistet ${1} TR",
-  "${0} had no events": "${0} hadde ingen hendelseskort"
+  "${0} had no events": "${0} hadde ingen hendelseskort",
+  "${0} acted as World Government and increased Venus scale": "${0} handlet på vegne av Verdensregjeringen og økte Venus-skalaen",
+  "${0} acted as World Government and placed an ocean": "${0} handlet på vegne av Verdensregjeringen og plasserte en havbrikke",
+  "${0} acted as World Government and increased oxygen level": "${0} handlet på vegne av Verdensregjeringen og økte oksygennivået",
+  "${0} acted as World Government and increased temperature": "${0} handlet på vegne av Verdensregjeringen og økte temperaturen",
+  "${0} acted as World Government and raised the mining rate ${1} step(s)": "${0} handlet på vegne av Verdensregjeringen og økte gruvedriftsnivået ${1} trinn",
+  "${0} raised the mining rate ${1} step(s)": "${0} økte gruvedriftsnivået ${1} trinn",
+  "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} handlet på vegne av Verdensregjeringen og økte habitatnivået ${1} trinn",
+  "${0} raised the habitat rate ${1} step(s)": "${0} økte habitatnivået ${1} trinn",
+  "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} handlet på vegne av Verdensregjeringen og økte logistikknivået ${1} trinn",
+  "${0} raised the logistic rate ${1} step(s)": "${0} økte logistikknivået ${1} trinn",
+  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} fikk ${1}:r:mc: fra ${2} hav"
 }

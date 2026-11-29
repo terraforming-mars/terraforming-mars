@@ -9,5 +9,9 @@
   "${0} spent 1 floater to trade with ${1}": "${0} поторговал с колонией на ${1}",
   "${0} removed ${1} microbes from ${2} to gain ${3} M€": "${0} снял ${1} бактерий с ${2} и получил ${3} M€",
   "${0} gained ${1} TR": "${0} получил ${1} очков РТ",
-  "Tradesman": "Торговец"
+  "Tradesman": "Торговец",
+  "${0} acted as World Government and increased Venus scale": "${0} повысил с помощью правительства уровень Венеры",
+  "${0} acted as World Government and placed an ocean": "${0} залил с помощью правительства океан",
+  "${0} acted as World Government and increased oxygen level": "${0} повысил с помощью правительства уровень кислорода",
+  "${0} acted as World Government and increased temperature": "${0} повысил с помощью правительства температуру"
 }

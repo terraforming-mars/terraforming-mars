@@ -78,5 +78,16 @@
   "${0} gained ${1} TR from ${2}": "${0} отримав(ла) ${1} РТ від ${2}",
   "${0} had no events": "${0} не мав подій",
   "Terran5": "Землянин-5",
-  "Tradesman": "Торговець"
+  "Tradesman": "Торговець",
+  "${0} acted as World Government and increased Venus scale": "${0} діяв(ла) як Всесвітній уряд і збільшив(ла) шкалу Венери",
+  "${0} acted as World Government and placed an ocean": "${0} діяв(ла) як Всесвітній уряд і розмістив(ла) океан",
+  "${0} acted as World Government and increased oxygen level": "${0} діяв(ла) як Всесвітній уряд і збільшив(ла) рівень кисню",
+  "${0} acted as World Government and increased temperature": "${0} діяв(ла) як Всесвітній уряд і збільшив(ла) температуру",
+  "${0} acted as World Government and raised the mining rate ${1} step(s)": "${0} виступив як Всесвітній уряд і підвищив швидкість видобутку ${1} крок(ів)",
+  "${0} raised the mining rate ${1} step(s)": "${0} підвищив швидкість видобутку ${1} крок(ів)",
+  "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} виступив як Всесвітній уряд і підвищив швидкість житлових зон ${1} крок(ів)",
+  "${0} raised the habitat rate ${1} step(s)": "${0} підвищив швидкість житлових зон ${1} крок(ів)",
+  "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} виступив як Всесвітній уряд і підвищив швидкість логістики ${1} крок(ів)",
+  "${0} raised the logistic rate ${1} step(s)": "${0} підвищив швидкість логістики ${1} крок(ів)",
+  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} отримав(ла) ${1}:r:mc: від ${2} океану(ів)"
 }

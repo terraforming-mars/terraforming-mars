@@ -91,4 +91,10 @@ describe('markdown', () => {
       '<p><span class="markdown-resource resource-icon--megacredits"></span> ' +
       '<span class="markdown-production"><span class="markdown-resource resource-icon--megacredits"></span></span></p>\n');
   });
+
+  it('renders global parameters', () => {
+    expect(renderMarkdown(':g:temp: :g:venus:', {inline: true})).eq(
+      '<span class="markdown-global markdown-global-temp"></span> ' +
+      '<span class="markdown-global markdown-global-venus"></span>');
+  });
 });

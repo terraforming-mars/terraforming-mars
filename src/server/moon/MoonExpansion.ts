@@ -140,12 +140,12 @@ export class MoonExpansion {
     const available = MAXIMUM_MOON_RATE - moonData[rateData.field];
     const increment = Math.min(count, available);
     if (increment > 0) {
-      const parameterName = parameter.replace('moon-', '').replace('-', ' ');
+      const icon = ':g:' + parameter.replace('moon-', '') + ':';
       if (player.game.phase === Phase.SOLAR) {
-        player.game.log('${0} acted as World Government and raised the ' + parameterName + ' rate ${1} step(s)', (b) => b.player(player).number(increment));
+        player.game.log('${0} (as World Government) +${1} ' + icon, (b) => b.player(player).number(increment));
         this.activateLunaFirst(undefined, player.game, increment);
       } else {
-        player.game.log('${0} raised the ' + parameterName + ' rate ${1} step(s)', (b) => b.player(player).number(increment));
+        player.game.log('${0} +${1} ' + icon, (b) => b.player(player).number(increment));
         player.onGlobalParameterIncrease(parameter, increment);
         player.increaseTerraformRating(increment);
         if (this.maybeBonus(moonData[rateData.field], increment, 3)) {

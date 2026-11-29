@@ -22,6 +22,7 @@ const MARKDOWN_ICON_KINDS: Record<string, (name: string) => ReadonlyArray<string
   r: (name) => [`markdown-resource resource-icon--${resourceName(name)}`],
   p: (name) => ['markdown-production', `markdown-resource resource-icon--${resourceName(name)}`],
   cr: (name) => [`markdown-resource card-resource-${name}`],
+  g: (name) => [`markdown-global markdown-global-${name}`],
 };
 
 const COLON = ':'.charCodeAt(0);
@@ -98,6 +99,8 @@ export type MarkdownOptions = {
  * `:r:<name>:` e.g. :r:steel:, :r:mc: (short for :r:megacredits:)
  * `:p:<name>:` e.g. :p:steel:, :p:plants:, :p:mc:
  * `:cr:<name>:` e.g. :cr:ware:, :cr:syndicate-fleet:
+ * `:g:<name>:` global parameters: :g:temp:, :g:oxygen:, :g:ocean:, :g:venus:,
+ *   and the Moon rates :g:habitat:, :g:mining:, :g:logistic:
  * Other special icons:
  *  :i:tr:
  */

@@ -62,5 +62,15 @@
   "${0} for ${1} is blocking 1 TR": "${0} kapott ${1}-t, mert blokkolt 1 TR-t.",
   "${0} gained ${1} TR": "${0} szerzett ${1} TR-t.",
   "${0} lost ${1} TR": "${0} elveszített ${1} TR-t.",
-  "${0} had no events": "${0} nem volt esemény."
+  "${0} had no events": "${0} nem volt esemény.",
+  "${0} acted as World Government and increased Venus scale": "${0} a Világkormányzat nyomására növelte a Vénusz szintet.",
+  "${0} acted as World Government and placed an ocean": "${0} a Világkormányzat nyomására lehelyezett egy Óceánlapkát.",
+  "${0} acted as World Government and increased oxygen level": "${0} a Világkormányzat nyomására növelte az oxigén szintet.",
+  "${0} acted as World Government and increased temperature": "${0} a Világkormányzat nyomására növelte a hőmérsékletet.",
+  "${0} acted as World Government and raised the mining rate ${1} step(s)": "${0} a Világkormányzat nyomására növelte a Hold bányászati rátát ${1} értékkel.",
+  "${0} raised the mining rate ${1} step(s)": "${0} növelte a Hold bányászati rátát ${1} értékkel.",
+  "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} a Világkormányzat nyomására növelte a Hold élőhely rátát ${1} értékkel.",
+  "${0} raised the habitat rate ${1} step(s)": "${0} növelte a Hold élőhely rátát ${1} értékkel.",
+  "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} a Világkormányzat nyomására növelte a Hold logisztikai rátát ${1} értékkel.",
+  "${0} raised the logistic rate ${1} step(s)": "${0} növelte a Hold logisztikai rátát ${1} értékkel."
 }

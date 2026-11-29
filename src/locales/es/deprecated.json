@@ -1,5 +1,9 @@
 {
   "${0} added ${1} ${2} to ${3}":"${0} ha añadido ${1} ${2} a ${3}",
   "${0} received ${1} M€ from ${2} owner (${3})":"${0} ha recibido ${1} М€ de ${2} (${3})",
-  "${0} is the new chairman and gains ${1} TR":"${0} es el nuevo president y ha ganado (${1}) VT"
+  "${0} is the new chairman and gains ${1} TR":"${0} es el nuevo president y ha ganado (${1}) VT",
+  "${0} acted as World Government and increased Venus scale": "${0} ha actuado como gobierno mundial y ha incrementado el valor de terraformación de Venus",
+  "${0} acted as World Government and placed an ocean": "${0} ha actuado como gobierno mundial y ha colocado una loseta de océano",
+  "${0} acted as World Government and increased oxygen level": "${0} ha actuado como gobierno mundial y ha incrementado el nivel de oxígeno",
+  "${0} acted as World Government and increased temperature": "${0} ha actuado como gobierno mundial y ha incrementado la temperatura"
 }

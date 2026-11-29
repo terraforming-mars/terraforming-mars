@@ -2,6 +2,7 @@
 .markdown-tag,
 .markdown-resource,
 .markdown-icon,
+.markdown-global,
 .markdown-production {
   display: inline-block;
   vertical-align: middle;
@@ -10,7 +11,8 @@
 
 .markdown-tag,
 .markdown-resource,
-.markdown-icon {
+.markdown-icon,
+.markdown-global {
   height: 24px;
   background-repeat: no-repeat;
   background-size: contain;
@@ -40,4 +42,44 @@
 .markdown-icon-tr {
   width: 32px;
   background-image: url(./assets/resources/tr.png);
+}
+
+.markdown-global-temp {
+  width: 8px;
+  background-image: url(./assets/global-parameters/temperature.png);
+}
+
+.markdown-global-oxygen {
+  width: 24px;
+  background-image: url(./assets/global-parameters/oxygen.png);
+}
+
+.markdown-global-ocean {
+  width: 21px;
+  background-image: url(./assets/tiles/ocean.png);
+}
+
+.markdown-global-habitat,
+.markdown-global-mining,
+.markdown-global-logistic {
+  width: 24px;
+}
+
+.markdown-global-habitat {
+  background-image: url(./assets/moon/card-habitat-rate.png);
+}
+
+.markdown-global-mining {
+  background-image: url(./assets/moon/card-mining-rate.png);
+}
+
+.markdown-global-logistic {
+  background-image: url(./assets/moon/card-logistic-rate.png);
+}
+
+// Wide image, so shorter than the other icons.
+.markdown-global-venus {
+  width: 36px;
+  height: 20px;
+  background-image: url(./assets/global-parameters/venus.png);
 }

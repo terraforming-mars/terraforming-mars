@@ -25,16 +25,30 @@ export class LogHelper {
   }
 
   static logTilePlacement(player: IPlayer, space: Space, tileType: TileType) {
+    if (tileType === TileType.OCEAN) {
+      if (this.shouldLogBoardTile(player, space)) {
+        player.game.log('${0} placed :g:ocean: at ${1}', (b) =>
+          b.player(player).space(space));
+      }
+      return;
+    }
     this.logBoardTileAction(player, space, tileTypeToString[tileType] + ' tile');
   }
 
-  static logBoardTileAction(player: IPlayer, space: Space, description: string, action: string = 'placed') {
+  private static shouldLogBoardTile(player: IPlayer, space: Space): boolean {
     // Skip off-grid tiles
     if (space.spaceType === SpaceType.COLONY) {
-      return;
+      return false;
     }
     // Skip solo play random tiles
     if (player.name === 'neutral') {
+      return false;
+    }
+    return true;
+  }
+
+  static logBoardTileAction(player: IPlayer, space: Space, description: string, action: string = 'placed') {
+    if (!this.shouldLogBoardTile(player, space)) {
       return;
     }
 

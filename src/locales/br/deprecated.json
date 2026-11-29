@@ -14,5 +14,9 @@
   "${0} is the new chairman and gains ${1} TR": "${0} é o novo presidente e ganhou (${1}) IT",
   "${0} removed a:cr:disease: from ${1} to gain 1 TR": "${0} removeu 1:cr:disease: de ${1} para ganhar 1 IT",
   "${0} turned ${1} face down to gain 3 TR": "${0} virou ${1} face para baixo para ganhar 3 IT",
-  "${0} gained ${1} TR": "${0} ganhou ${1} IT"
+  "${0} gained ${1} TR": "${0} ganhou ${1} IT",
+  "${0} acted as World Government and increased Venus scale": "${0} atuou como governo mundial e aumentou o valor de terraformação de Vênus",
+  "${0} acted as World Government and placed an ocean": "${0} atuou como governo mundial e colocou um tile de oceano",
+  "${0} acted as World Government and increased oxygen level": "${0} atuou como governo mundial e aumentou o nível de oxigênio",
+  "${0} acted as World Government and increased temperature": "${0} atuou como governo mundial e aumentou a temperatura"
 }

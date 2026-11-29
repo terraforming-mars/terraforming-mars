@@ -1450,7 +1450,7 @@ export class Player implements IPlayer {
       });
   }
 
-  private headStartIsInEffect(): boolean {
+  private headStartIsInEffect() {
     return HeadStart.actionsRemaining(this) > 0;
   }
 
@@ -1545,12 +1545,9 @@ export class Player implements IPlayer {
         if (!headStartIsInEffect) {
           orOptions.options.push(this.passOption());
         }
-        const payout = this.maybeAddHeadStartPayout(orOptions, headStartIsInEffect);
 
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
-          if (!payout.taken) {
-            this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
-          }
+          this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
           // All of the corporations' first actions together make one action.
           if (this.pendingInitialActions.length > 0) {
             this.takeAction();
@@ -1562,36 +1559,15 @@ export class Player implements IPlayer {
       }
 
       const actions = this.getActions();
-      const payout = this.maybeAddHeadStartPayout(actions, headStartIsInEffect);
-      // Head Start can't be played with nothing to do, but an action can still run out of options afterwards.
+      // Head Start's actions are not optional, so one is only lost when there is nothing to do.
       if (headStartIsInEffect && actions.options.length === 0) {
         game.log('${0} had no action to take for Head Start', (b) => b.player(this));
         this.finishHeadStartAction();
         return;
       }
 
-      this.setWaitingFor(actions, () => game.drainQueue(() => {
-        if (payout.taken) {
-          this.takeAction();
-        } else {
-          this.finishAction(headStartIsInEffect);
-        }
-      }));
+      this.setWaitingFor(actions, () => game.drainQueue(() => this.finishAction(headStartIsInEffect)));
     });
-  }
-
-  /**
-   * Offers Head Start's M€ in `options` while its actions are being taken.
-   *
-   * Taking it isn't an action.
-   */
-  private maybeAddHeadStartPayout(options: OrOptions, headStartIsInEffect: boolean): {taken: boolean} {
-    const payout = {taken: false};
-    const option = headStartIsInEffect ? HeadStart.payoutOption(this, () => payout.taken = true) : undefined;
-    if (option !== undefined) {
-      options.options.push(option);
-    }
-    return payout;
   }
 
   /** Counts the action the player just took and moves on to their next one. */
@@ -1621,7 +1597,8 @@ export class Player implements IPlayer {
     this.actionsTakenThisGame++;
   }
 
-  public getActions(headStartInEffect: boolean = this.headStartIsInEffect()): OrOptions {
+  public /* for testing */ getActions() {
+    const headStartInEffect = this.headStartIsInEffect();
     const firstAction = headStartInEffect ? HeadStart.actionsRemaining(this) >= 2 : this.actionsTakenThisRound === 0;
     const action = new OrOptions()
       .setTitle(firstAction ? 'Take your first action' : 'Take your next action')

@@ -5,9 +5,7 @@ import {LocalStorageStore} from '@/client/utils/LocalStorageStore';
 // Stored as cardName: position
 type CardOrder = {[cardName: string]: number};
 
-// Delete card orderings after 90 days. It's possible some locally hosted games
-// will last longer, and that's unfortunate.
-// TODO(kberg): Refresh upon load?
+// Delete card orderings after 90 days without use.
 const TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 
 const store = new LocalStorageStore<CardOrder>({
@@ -15,9 +13,25 @@ const store = new LocalStorageStore<CardOrder>({
   ttlMs: TTL_MS,
 });
 
+// Player ids whose expiry was already extended during this page load.
+const refreshed = new Set<string>();
+
 export class CardOrderStorage {
+  /*
+   * Returns the stored order for `playerId`, or an empty order.
+   *
+   * The first read per page load extends the order's expiry.
+   */
   public static getCardOrder(playerId: string): CardOrder {
-    return store.get(playerId) ?? {};
+    const order = store.get(playerId);
+    if (order === undefined) {
+      return {};
+    }
+    if (!refreshed.has(playerId)) {
+      refreshed.add(playerId);
+      store.set(playerId, order);
+    }
+    return order;
   }
 
   public static getOrdered(order: CardOrder, cards: ReadonlyArray<CardModel>): ReadonlyArray<CardModel> {

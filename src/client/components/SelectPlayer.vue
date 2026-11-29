@@ -20,6 +20,7 @@ import SelectPlayerRow from '@/client/components/SelectPlayerRow.vue';
 import {SelectPlayerResponse} from '@/common/inputs/InputResponse';
 import {Color, ColorWithNeutral} from '@/common/Color';
 import {getPlayer} from '@/client/utils/modelUtils';
+import { definedOrThrow } from '@/common/utils/utils';
 
 type DataModel = {
   selectedPlayer: ColorWithNeutral | undefined;
@@ -58,7 +59,7 @@ export default defineComponent({
   },
   methods: {
     getPlayer(color: Color) {
-      return getPlayer(this.playerView, color);
+      return definedOrThrow(getPlayer(this.playerView, color));
     },
     saveData() {
       if (this.selectedPlayer === undefined) {

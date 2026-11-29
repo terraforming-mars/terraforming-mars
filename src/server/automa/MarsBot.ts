@@ -17,6 +17,7 @@ import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {placeColony, selectRandomColony} from '@/server/automa/colonies/MarsBotColonyPlacer';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 
 /**
@@ -347,11 +348,20 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybePlaceRandomColony(): boolean {
-    throw new Error('TODO(ignac8): build a colony, in #8752');
+    const colony = selectRandomColony(this);
+    if (colony === undefined) {
+      return false;
+    }
+    placeColony(colony, this);
+    return true;
   }
 
   public canPlaceColony(): boolean {
-    throw new Error('TODO(ignac8): find a colony tile with room, in #8752');
+    return this.player.colonies.getPlayableColonies().length > 0;
+  }
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyColonyPlaced(): void {
   }
 
   public maybeTrade(): void {

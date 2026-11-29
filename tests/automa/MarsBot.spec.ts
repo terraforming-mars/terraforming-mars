@@ -182,6 +182,42 @@ describe('MarsBot', () => {
     expect(track.position).eq(end);
   });
 
+  function botColonyCount(marsBot: MarsBot): number {
+    return marsBot.game.colonies.filter((colony) => colony.colonies.includes(marsBot.player.id)).length;
+  }
+
+  function fillColonyTiles(marsBot: MarsBot): void {
+    for (const colony of marsBot.game.colonies) {
+      colony.colonies.push(marsBot.player.id);
+    }
+  }
+
+  for (const run of [
+    {tilesFull: false, canPlace: true},
+    {tilesFull: true, canPlace: false},
+  ]) {
+    it(`knows whether a colony tile has room, ${JSON.stringify(run)}`, () => {
+      const marsBot = newMarsBot({expansions: {colonies: true}});
+      if (run.tilesFull) {
+        fillColonyTiles(marsBot);
+      }
+
+      expect(marsBot.canPlaceColony()).eq(run.canPlace);
+    });
+
+    it(`builds a colony only when a tile has room, ${JSON.stringify(run)}`, () => {
+      const marsBot = newMarsBot({expansions: {colonies: true}});
+      if (run.tilesFull) {
+        fillColonyTiles(marsBot);
+      }
+      const before = botColonyCount(marsBot);
+
+      expect(marsBot.maybePlaceRandomColony()).eq(run.canPlace);
+
+      expect(botColonyCount(marsBot)).eq(before + (run.canPlace ? 1 : 0));
+    });
+  }
+
   it('throws for a member whose logic is still in review', () => {
     const marsBot = newMarsBot();
 

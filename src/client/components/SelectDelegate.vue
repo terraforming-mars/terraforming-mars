@@ -20,6 +20,7 @@ import {PlayerViewModel} from '@/common/models/PlayerModel';
 import SelectPlayerRow from '@/client/components/SelectPlayerRow.vue';
 import {SelectDelegateResponse} from '@/common/inputs/InputResponse';
 import {getPlayer} from '@/client/utils/modelUtils';
+import { definedOrThrow } from '@/common/utils/utils';
 
 interface DataModel {
   selectedPlayer: ColorWithNeutral | undefined;
@@ -63,7 +64,7 @@ export default defineComponent({
       }
     },
     getPlayer(color: Color) {
-      return getPlayer(this.playerView, color);
+      return definedOrThrow(getPlayer(this.playerView, color));
     },
   },
 });

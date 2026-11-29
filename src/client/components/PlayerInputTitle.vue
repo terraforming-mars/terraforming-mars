@@ -2,7 +2,7 @@
   <span>
     <template v-for="(part, idx) in parts" :key="idx">
       <template v-if="typeof part === 'string'">{{ part }}</template>
-      <SelectPlayerRow v-else-if="part?.type === LogMessageDataType.PLAYER" :player="findPlayer(part.value)" />
+      <SelectPlayerRow v-else-if="part?.type === LogMessageDataType.PLAYER" :player="definedOrThrow(getPlayer(props.playerView, part.value))" />
       <template v-else>{{ $t({message: '${0}', data: [part]}) }}</template>
     </template>
   </span>
@@ -10,13 +10,14 @@
 
 <script setup lang="ts">
 import {computed} from 'vue';
-import {Color} from '@/common/Color';
 import {Message} from '@/common/logs/Message';
 import {Log} from '@/common/logs/Log';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
-import {PlayerViewModel, PublicPlayerModel} from '@/common/models/PlayerModel';
+import {PlayerViewModel} from '@/common/models/PlayerModel';
 import {$t} from '@/client/directives/i18n';
 import SelectPlayerRow from '@/client/components/SelectPlayerRow.vue';
+import {getPlayer} from '@/client/utils/modelUtils';
+import { definedOrThrow } from '@/common/utils/utils';
 
 const props = defineProps<{
   title: string | Message;
@@ -29,8 +30,4 @@ const parts = computed(() => {
   }
   return Log.parse({message: $t(props.title.message), data: props.title.data});
 });
-
-function findPlayer(color: Color): PublicPlayerModel | undefined {
-  return props.playerView.players.find((player) => player.color === color);
-}
 </script>

@@ -59,5 +59,15 @@
   "${0} has no :cr:science: cards and gained 1 TR.": "",
   "${0} gained ${1} TR": "${0} 플레이어가 테라포밍 등급 ${1} TR 획득.",
   "${0} lost ${1} TR": "${0} 플레이어가 테라포밍 등급 ${1} TR 잃음.",
-  "${0} had no events": ""
+  "${0} had no events": "",
+  "${0} acted as World Government and increased Venus scale": "${0} 플레이어는 세계정부 테라포밍 사업으로 금성개척률을 1단계 상승시킴",
+  "${0} acted as World Government and placed an ocean": "${0} 플레이어는 세계정부 테라포밍 사업으로 해양 타일을 하나 배치함",
+  "${0} acted as World Government and increased oxygen level": "${0} 플레이어는 세계정부 테라포밍 사업으로 산소 농도를 1단계 상승시킴",
+  "${0} acted as World Government and increased temperature": "${0} 플레이어는 세계정부 테라포밍 사업으로 기온을 1단계 상승시킴",
+  "${0} acted as World Government and raised the mining rate ${1} step(s)": "",
+  "${0} raised the mining rate ${1} step(s)": "",
+  "${0} acted as World Government and raised the habitat rate ${1} step(s)": "",
+  "${0} raised the habitat rate ${1} step(s)": "",
+  "${0} acted as World Government and raised the logistic rate ${1} step(s)": "",
+  "${0} raised the logistic rate ${1} step(s)": ""
 }

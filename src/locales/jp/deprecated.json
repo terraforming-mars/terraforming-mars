@@ -56,5 +56,15 @@
   "${0} has no :cr:science: cards and gained 1 TR.": "${0}は:cr:science:を配置できるカードがないため、TR+1段階.",
   "${0} gained ${1} TR": "${0}のTR+${1}段階",
   "${0} lost ${1} TR": "${0}のTR-${1}段階",
-  "${0} had no events": "${0}はイベント未所持"
+  "${0} had no events": "${0}はイベント未所持",
+  "${0} acted as World Government and increased Venus scale": "${0}が世界政府として金星+1段階",
+  "${0} acted as World Government and placed an ocean": "${0}が世界政府として海洋配置",
+  "${0} acted as World Government and increased oxygen level": "${0}が世界政府として酸素+1段階",
+  "${0} acted as World Government and increased temperature": "${0}が世界政府として温度+1段階",
+  "${0} acted as World Government and raised the mining rate ${1} step(s)": "${0}が世界政府として採掘レート+1段階",
+  "${0} raised the mining rate ${1} step(s)": "${0}が採掘レート+1段階",
+  "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0}が世界政府として居住地レート+1段階",
+  "${0} raised the habitat rate ${1} step(s)": "${0}が居住地レート+1段階",
+  "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0}が世界政府として物流レート+1段階",
+  "${0} raised the logistic rate ${1} step(s)": "${0}が物流レート+1段階"
 }

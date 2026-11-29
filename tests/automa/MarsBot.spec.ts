@@ -232,6 +232,6 @@ describe('MarsBot', () => {
   it('throws for a member whose logic is still in review', () => {
     const marsBot = newMarsBot();
 
-    expect(() => marsBot.maybeTrade()).to.throw(/TODO\(ignac8\)/);
+    expect(() => marsBot.maybeMoveBonusCardToActionDeck()).to.throw(/TODO\(ignac8\)/);
   });
 });

@@ -1,6 +1,8 @@
 import {expect} from 'chai';
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
+import {Phase} from '@/common/Phase';
 import {SeededRandom} from '@/common/utils/Random';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
@@ -8,7 +10,7 @@ import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {Banker} from '@/server/awards/Banker';
 import {Landlord} from '@/server/awards/Landlord';
 import {TestGameOptions, testGame} from '../TestGame';
-import {setTemperature} from '../TestingUtils';
+import {fakeCard, setTemperature} from '../TestingUtils';
 
 describe('MarsBot', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
@@ -182,9 +184,54 @@ describe('MarsBot', () => {
     expect(track.position).eq(end);
   });
 
+  // Space 1 of the Building and Plant tracks carries no icon, so only the tracks move.
+  it('plays a project card, advancing the track of each tag', () => {
+    const marsBot = newMarsBot();
+    const card = fakeCard({tags: [Tag.BUILDING, Tag.PLANT]});
+
+    marsBot.resolveProjectCard(card);
+
+    expect(marsBot.playedProjectCards).deep.eq([card]);
+    expect(marsBot.marsBotBoard.trackPosition(Tag.BUILDING)).eq(1);
+    expect(marsBot.marsBotBoard.trackPosition(Tag.PLANT)).eq(1);
+  });
+
+  for (const run of [
+    {firstTagOnly: false, expected: {building: 1, plant: 1}},
+    {firstTagOnly: true, expected: {building: 1, plant: 0}},
+  ]) {
+    it(`draws the top project card and plays it, ${JSON.stringify(run)}`, () => {
+      const marsBot = newMarsBot();
+      const top = fakeCard({tags: [Tag.BUILDING, Tag.PLANT]});
+      marsBot.game.projectDeck.drawPile = [fakeCard({tags: [Tag.SCIENCE]}), top];
+
+      if (run.firstTagOnly) {
+        marsBot.maybeDrawAndResolveProjectCardFirstTagOnly();
+      } else {
+        marsBot.maybeDrawAndResolveProjectCard();
+      }
+
+      expect(marsBot.playedProjectCards).deep.eq([top]);
+      expect(marsBot.marsBotBoard.trackPosition(Tag.BUILDING)).eq(run.expected.building);
+      expect(marsBot.marsBotBoard.trackPosition(Tag.PLANT)).eq(run.expected.plant);
+    });
+  }
+
+  it('draws no project card once the game has ended', () => {
+    const marsBot = newMarsBot();
+    const top = fakeCard({tags: [Tag.BUILDING]});
+    marsBot.game.projectDeck.drawPile = [top];
+    marsBot.game.phase = Phase.END;
+
+    marsBot.maybeDrawAndResolveProjectCard();
+
+    expect(marsBot.playedProjectCards).is.empty;
+    expect(marsBot.game.projectDeck.drawPile).deep.eq([top]);
+  });
+
   it('throws for a member whose logic is still in review', () => {
     const marsBot = newMarsBot();
 
-    expect(() => marsBot.maybeAdvanceTrack(0)).to.throw(/TODO\(ignac8\)/);
+    expect(() => marsBot.maybeTrade()).to.throw(/TODO\(ignac8\)/);
   });
 });

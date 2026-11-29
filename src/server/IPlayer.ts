@@ -382,8 +382,11 @@ export interface IPlayer {
   canAfford(options: number | CanAffordOptions): boolean;
   getStandardProjectOption(): SelectStandardProjectToPlay;
   takeAction(): void;
-  /** Return possible mid-game actions like play a card and fund an award, but not play prelude card. */
-  getActions(): OrOptions;
+  /**
+   * Return possible mid-game actions like play a card and fund an award, but not play prelude card.
+   * With `headStartInEffect`, only the ones a Head Start action can take.
+   */
+  getActions(headStartInEffect?: boolean): OrOptions;
   process(input: InputResponse): void;
   getWaitingFor(): PlayerInput | undefined;
   setWaitingFor(input: PlayerInput, cb?: () => void): void;

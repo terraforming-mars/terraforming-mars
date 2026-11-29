@@ -19,6 +19,7 @@ import {IPreludeCard} from '../../../src/server/cards/prelude/IPreludeCard';
 import {BoardOfDirectors} from '@/server/cards/prelude2/BoardOfDirectors';
 import {Asimov} from '@/server/cards/ceos/Asimov';
 import {CardName} from '@/common/cards/CardName';
+import {SpaceElevator} from '@/server/cards/base/SpaceElevator';
 
 describe('HeadStart', () => {
   let headStart: HeadStart;
@@ -71,8 +72,44 @@ describe('HeadStart', () => {
 
   it('Gain resources', () => {
     player.cardsInHand.push(fakeCard(), fakeCard(), fakeCard());
-    headStart.play(player);
+    player.heat = 16;
+    start();
+    playPrelude(headStart);
+    expect(player.stock.asUnits()).deep.eq(Units.of({steel: 2, heat: 16}));
+
+    choose('Convert 8 heat into temperature');
+    choose('Convert 8 heat into temperature');
     expect(player.stock.asUnits()).deep.eq(Units.of({megacredits: 6, steel: 2}));
+  });
+
+  it('Take the M€ between the actions', () => {
+    player.heat = 8;
+    player.pendingInitialActions = [new Inventrix()];
+    start();
+    playPrelude(headStart);
+    choose('Take first action of Inventrix corporation');
+    expect(player.cardsInHand).has.length(3);
+
+    choose('Gain 6 M€ (2 per project card in hand)');
+    expect(player.megaCredits).eq(6);
+    expect(HeadStart.actionsRemaining(player)).eq(1);
+    expect(titles()).does.not.include('Gain 6 M€ (2 per project card in hand)');
+    choose('Convert 8 heat into temperature');
+
+    playPrelude(loan);
+    expect(player.megaCredits).eq(6 + 30);
+  });
+
+  it('Take the M€ before the actions', () => {
+    player.cardsInHand.push(fakeCard());
+    player.heat = 16;
+    start();
+    playPrelude(headStart);
+    choose('Gain 2 M€ (2 per project card in hand)');
+    expect(player.megaCredits).eq(2);
+    choose('Convert 8 heat into temperature');
+    choose('Convert 8 heat into temperature');
+    expect(player.megaCredits).eq(2);
   });
 
   for (const run of [
@@ -127,12 +164,56 @@ describe('HeadStart', () => {
     expectPlayer2ToPlayPreludes();
   });
 
-  it('A player who cannot do anything loses the Head Start actions', () => {
+  it('Fizzles when the player has nothing to do', () => {
+    start();
+    expect(headStart.canPlay(player)).is.false;
+    playPrelude(headStart);
+    runAllActions(game);
+
+    expect(player.megaCredits).eq(15);
+    expect(player.playedCards.get(CardName.HEAD_START)).is.undefined;
+    playPrelude(loan);
+    expectPlayer2ToPlayPreludes();
+  });
+
+  it('Double Down fizzles too when Head Start fizzled', () => {
+    player.megaCredits = 3;
+    const doubleDown = new DoubleDown();
+    start([headStart, doubleDown]);
+    playPrelude(headStart);
+    playPrelude(doubleDown);
+    runAllActions(game);
+
+    expect(player.megaCredits).eq(33);
+    expectPlayer2ToPlayPreludes();
+  });
+
+  it('Counts its own steel when checking for something to do', () => {
+    player.playedCards.push(new SpaceElevator());
+    expect(headStart.canPlay(player)).is.true;
+    expect(player.steel).eq(0);
+  });
+
+  it('A game saved before the M€ choice existed has its M€ paid already', () => {
+    player.playedCards.push(new BeginnerCorporation());
+    player2.playedCards.push(new BeginnerCorporation());
+    player.cardsInHand.push(new SpaceElevator());
+    player.heat = 16;
     start();
     playPrelude(headStart);
 
-    playPrelude(loan);
-    expectPlayer2ToPlayPreludes();
+    const serialized = game.serialize();
+    const serializedHeadStart = serialized.players[0].playedCards.find((card) => card.name === CardName.HEAD_START);
+    // Those saves paid the M€ on play and have no payouts.
+    serializedHeadStart!.data = {actionsRemaining: 2};
+    game = Game.deserialize(serialized);
+    player = game.getPlayerById(player.id) as TestPlayer;
+    player.megaCredits = 2;
+
+    expect(titles()).does.not.include('Gain 2 M€ (2 per project card in hand)');
+    choose('Convert 8 heat into temperature');
+    choose('Convert 8 heat into temperature');
+    expect(player.megaCredits).eq(2);
   });
 
   it('Reloading the game keeps the remaining actions', () => {

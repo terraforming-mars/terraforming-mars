@@ -204,8 +204,10 @@ export class PostgreSQL implements IDatabase {
 
     const gameLog: Array<LogMessage> = parseInterned(log);
     // If this is part of an undo operation, delete the end
-    // of the array so the log matches the length.
-    gameLog.length = logLength;
+    // of the array so the log matches the length. Never lengthen it: that fills the log with holes.
+    if (gameLog.length > logLength) {
+      gameLog.length = logLength;
+    }
     const gameOptions: GameOptions = parseInterned(options);
     return {...remainder, gameOptions, gameLog};
   }
@@ -439,11 +441,16 @@ export class PostgreSQL implements IDatabase {
       databaseMetrics.operationErrors.inc({operation: 'saveGame'});
       console.error('PostgreSQL:saveGame', err);
     }
-    this.trim(game);
+    try {
+      // awaited so a trim never overlaps a following markFinished
+      await this.trim(game);
+    } catch (err) {
+      databaseMetrics.operationErrors.inc({operation: 'trim'});
+      console.error('PostgreSQL:trim', err);
+    }
   }
 
-  // Not part of IDatabase, invisible to MetricsDelegate, and invoked fire-and-forget (not awaited) by
-  // saveGame above. Instrumented directly here instead.
+  // Not part of IDatabase, so invisible to MetricsDelegate. saveGame counts its errors.
   private async trim(game: IGame) {
     if (this.trimCount <= 0) {
       return;

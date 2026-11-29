@@ -4,7 +4,7 @@
     <label v-for="player in (playerinput.players || [])" :key="player" class="form-radio form-inline">
       <input type="radio" v-model="selectedPlayer" :value="player">
       <i class="form-icon"></i>
-      <SelectPlayerRow :player="playerView.players.find((otherPlayer) => otherPlayer.color === player)" />
+      <SelectPlayerRow :player="getPlayer(player)" />
     </label>
     <AppButton v-if="showsave === true" size="big" @click="saveData" :title="$t(playerinput.buttonLabel)" />
   </div>
@@ -18,7 +18,9 @@ import {SelectPlayerModel} from '@/common/models/PlayerInputModel';
 import {PlayerViewModel} from '@/common/models/PlayerModel';
 import SelectPlayerRow from '@/client/components/SelectPlayerRow.vue';
 import {SelectPlayerResponse} from '@/common/inputs/InputResponse';
-import {ColorWithNeutral} from '@/common/Color';
+import {Color, ColorWithNeutral} from '@/common/Color';
+import {getPlayer} from '@/client/utils/modelUtils';
+import { definedOrThrow } from '@/common/utils/utils';
 
 type DataModel = {
   selectedPlayer: ColorWithNeutral | undefined;
@@ -56,6 +58,9 @@ export default defineComponent({
     AppButton,
   },
   methods: {
+    getPlayer(color: Color) {
+      return definedOrThrow(getPlayer(this.playerView, color));
+    },
     saveData() {
       if (this.selectedPlayer === undefined) {
         return;

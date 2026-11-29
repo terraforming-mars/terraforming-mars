@@ -4,7 +4,7 @@ import {GlobalParameter} from '@/common/GlobalParameter';
 import {SpaceId} from '@/common/Types';
 import {TileType} from '@/common/TileType';
 import {ColonyName} from '@/common/colonies/ColonyName';
-import {inplaceRemove} from '@/common/utils/utils';
+import {definedOrThrow, inplaceRemove} from '@/common/utils/utils';
 import {Random} from '@/common/utils/Random';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
@@ -27,6 +27,8 @@ import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoar
  * client model come later. Members whose logic is still in review throw.
  */
 export class MarsBot implements IMarsBot {
+  public readonly player: IPlayer;
+  public readonly humanPlayer: IPlayer;
   public readonly marsBotBoard: MarsBotBoard;
   public readonly bonusDeck: MarsBotBonusDeck;
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
@@ -49,11 +51,11 @@ export class MarsBot implements IMarsBot {
 
   constructor(
     public readonly game: IGame,
-    public readonly player: IPlayer,
-    public readonly humanPlayer: IPlayer,
     boardData: ReadonlyArray<TrackDefinition>,
     private readonly random: Random,
   ) {
+    this.player = definedOrThrow(game.marsBotPlayer);
+    this.humanPlayer = game.players[0];
     this.marsBotBoard = new MarsBotBoard(boardData);
     this.bonusDeck = MarsBotBonusDeck.create(random, {
       venus: game.gameOptions.expansions.venus,

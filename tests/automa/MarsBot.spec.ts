@@ -12,8 +12,8 @@ import {setTemperature} from '../TestingUtils';
 
 describe('MarsBot', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
-    const [game, human] = testGame(1, {automa: true, ...options});
-    return new MarsBot(game, game.marsBotPlayer!, human, THARSIS_MARSBOT_BOARD, new SeededRandom(0));
+    const [game] = testGame(1, {automa: true, ...options});
+    return new MarsBot(game, THARSIS_MARSBOT_BOARD, new SeededRandom(0));
   }
 
   it('gains M€, and loses no more than it has', () => {
@@ -39,9 +39,9 @@ describe('MarsBot', () => {
   });
 
   for (const run of [
-    {options: {venusNextExtension: true}, floaters: 2, titan: 0},
-    {options: {coloniesExtension: true}, floaters: 0, titan: 2},
-    {options: {venusNextExtension: true, coloniesExtension: true}, floaters: 2, titan: 0},
+    {options: {expansions: {venus: true}}, floaters: 2, titan: 0},
+    {options: {expansions: {colonies: true}}, floaters: 0, titan: 2},
+    {options: {expansions: {venus: true, colonies: true}}, floaters: 2, titan: 0},
   ]) {
     it(`keeps floaters where the expansions put them, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBot(run.options);

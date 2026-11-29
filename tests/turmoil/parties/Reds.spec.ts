@@ -119,7 +119,7 @@ describe('Reds', () => {
   });
 
   it('Ruling policy 1: MarsBot raises its TR without paying', () => {
-    const [game] = testGame(1, {automa: true, turmoilExtension: true});
+    const [game] = testGame(1, {automa: true, expansions: {turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
     setRulingParty(game, PartyName.REDS, 'rp01');
 

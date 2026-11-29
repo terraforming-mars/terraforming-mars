@@ -9,6 +9,10 @@ import {SelectOption} from '@/server/inputs/SelectOption';
 import {SelectPayment} from '@/server/inputs/SelectPayment';
 import {Payment} from '@/common/inputs/Payment';
 import {cast} from '@/common/utils/utils';
+import {Tag} from '@/common/cards/Tag';
+import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
+import {VENUS_MARSBOT_TRACK} from '@/server/automa/boards/VenusMarsBot';
+import {fakeMarsBot, setAllTracks, setTrack} from '@tests/automa/FakeMarsBot';
 
 describe('Merchant3', () => {
   let game: IGame;
@@ -24,17 +28,17 @@ describe('Merchant3', () => {
     {
       name: 'claimable with 3 of every standard resource (plus the claim cost)',
       stock: {megacredits: 100, steel: 3, titanium: 3, plants: 3, energy: 3, heat: 3},
-      expected: [1, true],
+      expected: [6, true],
     },
     {
       name: '2 of each is not enough (the standard Merchant threshold)',
       stock: {megacredits: 100, steel: 2, titanium: 2, plants: 2, energy: 2, heat: 2},
-      expected: [0, false],
+      expected: [1, false],
     },
     {
       name: 'one resource short of 3 is not enough',
       stock: {megacredits: 100, steel: 3, titanium: 3, plants: 3, energy: 3, heat: 2},
-      expected: [0, false],
+      expected: [5, false],
     },
   ] as const) {
     it('canClaim ' + run.name, () => {
@@ -47,7 +51,7 @@ describe('Merchant3', () => {
   it('must keep 3 of each reserved after paying the claim cost', () => {
     // 3 of each reserved (including 3 M€), but nothing left to pay the claim cost.
     player.stock.override({megacredits: 3, steel: 3, titanium: 3, plants: 3, energy: 3, heat: 3});
-    expect(merchant3.getScore(player)).eq(0);
+    expect(merchant3.getScore(player)).eq(6);
     expect(merchant3.canClaim(player)).is.false;
   });
 
@@ -70,4 +74,18 @@ describe('Merchant3', () => {
     expect(player.heat).eq(3);
     expect(game.milestoneClaimed(merchant3)).is.true;
   });
+
+  for (const run of [
+    {plant: 2, expected: false},
+    {plant: 3, expected: true},
+  ] as const) {
+    it('MarsBot needs space 3 on every track except Venus: ' + JSON.stringify(run), () => {
+      const marsBot = fakeMarsBot({tracks: [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK]});
+      setAllTracks(marsBot, 3);
+      setTrack(marsBot, Tag.VENUS, 0);
+      setTrack(marsBot, Tag.PLANT, run.plant);
+
+      expect(merchant3.marsBotCanClaim(marsBot)).eq(run.expected);
+    });
+  }
 });

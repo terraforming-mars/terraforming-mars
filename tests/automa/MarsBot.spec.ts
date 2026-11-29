@@ -7,6 +7,8 @@ import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {Banker} from '@/server/awards/Banker';
 import {Landlord} from '@/server/awards/Landlord';
+import {Ganymede} from '@/server/colonies/Ganymede';
+import {Luna} from '@/server/colonies/Luna';
 import {TestGameOptions, testGame} from '../TestGame';
 import {setTemperature} from '../TestingUtils';
 
@@ -182,34 +184,35 @@ describe('MarsBot', () => {
     expect(track.position).eq(end);
   });
 
+  /** Returns a bot in a game with only the Luna and Ganymede tiles, since a colony on Europa places an ocean, which is still in review. */
+  function newMarsBotWithColonyTiles(botOnBothTiles: boolean): MarsBot {
+    const marsBot = newMarsBot();
+    const tiles = [new Luna(), new Ganymede()];
+    if (botOnBothTiles) {
+      for (const tile of tiles) {
+        tile.colonies.push(marsBot.player.id);
+      }
+    }
+    marsBot.game.colonies = tiles;
+    return marsBot;
+  }
+
   function botColonyCount(marsBot: MarsBot): number {
     return marsBot.game.colonies.filter((colony) => colony.colonies.includes(marsBot.player.id)).length;
   }
 
-  function fillColonyTiles(marsBot: MarsBot): void {
-    for (const colony of marsBot.game.colonies) {
-      colony.colonies.push(marsBot.player.id);
-    }
-  }
-
   for (const run of [
-    {tilesFull: false, canPlace: true},
-    {tilesFull: true, canPlace: false},
+    {botOnBothTiles: false, canPlace: true},
+    {botOnBothTiles: true, canPlace: false},
   ]) {
     it(`knows whether a colony tile has room, ${JSON.stringify(run)}`, () => {
-      const marsBot = newMarsBot({expansions: {colonies: true}});
-      if (run.tilesFull) {
-        fillColonyTiles(marsBot);
-      }
+      const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
 
       expect(marsBot.canPlaceColony()).eq(run.canPlace);
     });
 
     it(`builds a colony only when a tile has room, ${JSON.stringify(run)}`, () => {
-      const marsBot = newMarsBot({expansions: {colonies: true}});
-      if (run.tilesFull) {
-        fillColonyTiles(marsBot);
-      }
+      const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
       const before = botColonyCount(marsBot);
 
       expect(marsBot.maybePlaceRandomColony()).eq(run.canPlace);

@@ -3,6 +3,7 @@ import {BASE_BONUS_CARDS, MarsBotBonusDeck} from '../../src/server/automa/MarsBo
 import {SeededRandom} from '../../src/common/utils/Random';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {BoardName} from '@/common/boards/BoardName';
 import {toName} from '@/common/utils/utils';
 
 describe('MarsBotBonusDeck', () => {
@@ -50,15 +51,78 @@ describe('MarsBotBonusDeck', () => {
         ],
       },
     },
+    {
+      expansions: 'Hellas',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.HELLAS,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_HELLAS],
+      },
+    },
+    {
+      expansions: 'Elysium',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.ELYSIUM,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_ELYSIUM],
+      },
+    },
+    {
+      expansions: 'Utopia Planitia',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.UTOPIA_PLANITIA,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_UTOPIA],
+      },
+    },
+    {
+      expansions: 'Terra Cimmeria',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.TERRA_CIMMERIA_NOVA,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_CIMMERIA],
+      },
+    },
+    {
+      expansions: 'Vastitas Borealis',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.VASTITAS_BOREALIS_NOVA,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_BOREALIS],
+      },
+    },
+    {
+      expansions: 'Milestones & Awards on Hellas',
+      venus: false,
+      colonies: false,
+      boardName: BoardName.HELLAS,
+      modularMA: true,
+      expected: {
+        removed: [BonusCardName.CORPORATE_COMPETITION],
+        added: [BonusCardName.CORPORATE_COMPETITION_MA],
+      },
+    },
   ]) {
     it('swaps cards in the ' + run.expansions + ' deck', () => {
       const expected = BASE_BONUS_CARDS
         .filter((name) => !run.expected.removed.some((removed) => removed === name))
         .concat(run.expected.added);
 
-      const expansionDeck = MarsBotBonusDeck.create(new SeededRandom(42), {venus: run.venus, colonies: run.colonies});
+      const expansionDeck = MarsBotBonusDeck.create(
+        new SeededRandom(42), {venus: run.venus, colonies: run.colonies, boardName: run.boardName, modularMA: run.modularMA});
 
-      expect(expansionDeck.drawPile.map(toName)).to.have.members(expected);
+      const drawnNames = expansionDeck.drawPile.map(toName);
+      expect(drawnNames).to.have.members(expected);
       expect(expansionDeck.discardPile).to.be.empty;
     });
   }
@@ -98,6 +162,7 @@ describe('MarsBotBonusDeck', () => {
 
     expect(restored.drawPile).to.deep.eq(expansionDeck.drawPile);
     expect(restored.discardPile).to.deep.eq(expansionDeck.discardPile);
-    expect([...restored.drawPile, ...restored.discardPile].map(toName)).to.have.members(names);
+    const restoredNames = [...restored.drawPile, ...restored.discardPile].map(toName);
+    expect(restoredNames).to.have.members(names);
   });
 });

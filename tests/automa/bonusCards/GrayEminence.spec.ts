@@ -11,7 +11,7 @@ describe('GrayEminence', () => {
     {reserve: 0, expected: {placed: 0, calls: ['gainMc(2)', 'gainMc(2)']}},
   ] as const) {
     it('places 2 delegates, gaining 2 M€ for each it cannot place: ' + JSON.stringify(run), () => {
-      const [game, human] = testGame(1, {automa: true, turmoilExtension: true});
+      const [game, human] = testGame(1, {automa: true, expansions: {turmoil: true}});
       const botPlayer = game.marsBotPlayer!;
       const {marsBot, calls} = recordingMarsBot({game, player: botPlayer, humanPlayer: human});
       const turmoil = Turmoil.getTurmoil(game);
@@ -19,13 +19,14 @@ describe('GrayEminence', () => {
 
       new GrayEminence().resolve(marsBot);
 
-      expect(run.reserve - turmoil.delegateReserve.get(botPlayer)).eq(run.expected.placed);
+      const placed = run.reserve - turmoil.delegateReserve.get(botPlayer);
+      expect(placed).eq(run.expected.placed);
       expect(calls).deep.eq(run.expected.calls);
     });
   }
 
   it('sends each delegate to a party with the fewest MarsBot delegates', () => {
-    const [game, human] = testGame(1, {automa: true, turmoilExtension: true});
+    const [game, human] = testGame(1, {automa: true, expansions: {turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
     const {marsBot} = recordingMarsBot({game, player: botPlayer, humanPlayer: human});
     const turmoil = Turmoil.getTurmoil(game);
@@ -35,6 +36,7 @@ describe('GrayEminence', () => {
 
     new GrayEminence().resolve(marsBot);
 
-    expect(turmoil.parties.map((party) => party.delegates.get(botPlayer))).deep.eq([1, 1, 1, 1, 1, 1]);
+    const delegates = turmoil.parties.map((party) => party.delegates.get(botPlayer));
+    expect(delegates).deep.eq([1, 1, 1, 1, 1, 1]);
   });
 });

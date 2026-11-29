@@ -267,6 +267,11 @@ export class MarsBot implements IMarsBot {
     return false;
   }
 
+  /** Returns 0: the bot has no corp yet. */
+  public corpVictoryPoints(): number {
+    return 0;
+  }
+
   public advanceFurthestParameter(bonusCardName: BonusCardName, allowCorpIntercept: boolean = true): boolean {
     const game = this.game;
     const intercepts = (parameter: GlobalParameter) => allowCorpIntercept && this.interceptsParameterRaise(parameter);

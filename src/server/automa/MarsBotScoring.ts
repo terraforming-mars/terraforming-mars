@@ -113,7 +113,7 @@ export class MarsBotScoring {
 
   /** Scores 1 VP for each Party Leader or Chairman position MarsBot holds (rulebook C, p.7). */
   private calculateTurmoilVP(): number {
-    if (!this.marsBot.game.gameOptions.turmoilExtension || this.marsBot.game.turmoil === undefined) {
+    if (!this.marsBot.game.gameOptions.expansions.turmoil || this.marsBot.game.turmoil === undefined) {
       return 0;
     }
     return Turmoil.getTurmoil(this.marsBot.game).getVictoryPoints(this.marsBot.player);
@@ -137,5 +137,5 @@ function getMcPerVP(generation: number, preludeExtension: boolean): number | und
 
 /** M€ per VP for the generation the game is in, or undefined once the generation limit is reached. */
 export function currentMcPerVP(game: IGame): number | undefined {
-  return getMcPerVP(game.generation, game.gameOptions.preludeExtension);
+  return getMcPerVP(game.generation, game.gameOptions.expansions.prelude);
 }

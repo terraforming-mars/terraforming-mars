@@ -14,7 +14,7 @@ import {fakeMarsBot} from './FakeMarsBot';
 
 /** Builds a fake MarsBot on a 2-player game, scoring each award from `awardValues`. */
 function setup(fields: Partial<IMarsBot> = {}, awardValues: Record<string, number> = {}) {
-  const [game, human, botPlayer] = testGame(2, {turmoilExtension: true});
+  const [game, human, botPlayer] = testGame(2, {expansions: {turmoil: true}});
   const marsBot = fakeMarsBot({
     game,
     player: botPlayer,
@@ -130,17 +130,17 @@ describe('MarsBotScoring', () => {
   }
 
   for (const run of [
-    {generation: 12, preludeExtension: false, expected: 8},
-    {generation: 13, preludeExtension: false, expected: 7},
-    {generation: 19, preludeExtension: false, expected: 1},
-    {generation: 20, preludeExtension: false, expected: undefined},
-    {generation: 10, preludeExtension: true, expected: 8},
-    {generation: 11, preludeExtension: true, expected: 7},
-    {generation: 17, preludeExtension: true, expected: 1},
-    {generation: 18, preludeExtension: true, expected: undefined},
+    {generation: 12, prelude: false, expected: 8},
+    {generation: 13, prelude: false, expected: 7},
+    {generation: 19, prelude: false, expected: 1},
+    {generation: 20, prelude: false, expected: undefined},
+    {generation: 10, prelude: true, expected: 8},
+    {generation: 11, prelude: true, expected: 7},
+    {generation: 17, prelude: true, expected: 1},
+    {generation: 18, prelude: true, expected: undefined},
   ]) {
     it('reads the M€ per VP table: ' + JSON.stringify(run), () => {
-      const [game] = testGame(2, {preludeExtension: run.preludeExtension});
+      const [game] = testGame(2, {expansions: {prelude: run.prelude}});
       game.generation = run.generation;
 
       expect(currentMcPerVP(game)).eq(run.expected);

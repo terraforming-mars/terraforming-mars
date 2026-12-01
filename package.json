@@ -59,7 +59,7 @@
     "vue-tsc": "^3.3.11"
   },
   "optionalDependencies": {
-    "better-sqlite3": "^12.10.0",
+    "better-sqlite3": "^13.2.0",
     "pg": "^8.19.0"
   },
   "scripts": {

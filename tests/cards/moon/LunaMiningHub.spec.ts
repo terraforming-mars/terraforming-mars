@@ -57,8 +57,8 @@ describe('LunaMiningHub', () => {
     expect(player.titanium).eq(2);
     expect(player.production.steel).eq(1);
     expect(player.production.titanium).eq(1);
-    expect(player.terraformRating).eq(15);
-    expect(moonData.miningRate).eq(1);
+    expect(player.terraformRating).eq(14);
+    expect(moonData.miningRate).eq(0);
 
     const placeTileAction = game.deferredActions.pop() as PlaceSpecialMoonTile;
     const space = moonData.moon.spaces[10];

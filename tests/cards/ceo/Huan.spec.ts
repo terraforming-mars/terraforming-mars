@@ -24,8 +24,8 @@ describe('Huan', () => {
 
     expect(player.colonies.usedTradeFleets).eq(1);
     expect(player2.colonies.usedTradeFleets).eq(1);
-    expect(game.colonies[0].visitor).eq(player.id);
-    expect(game.colonies[1].visitor).eq(player2.id);
+    expect(game.colonies[0].visitors).deep.eq([player.id]);
+    expect(game.colonies[1].visitors).deep.eq([player2.id]);
 
     // Blocks opponents from trading, but clears all colony visitors
     const initialFleetSize = player.colonies.getFleetSize();
@@ -34,8 +34,8 @@ describe('Huan', () => {
 
     expect(player.colonies.usedTradeFleets).eq(0);
     expect(player2.colonies.usedTradeFleets).eq(50);
-    expect(game.colonies[0].visitor).is.undefined;
-    expect(game.colonies[1].visitor).is.undefined;
+    expect(game.colonies[0].visitors).is.empty;
+    expect(game.colonies[1].visitors).is.empty;
 
     // Player gains an extra trade fleet
     expect(player.colonies.getFleetSize()).to.eq(initialFleetSize + 1);

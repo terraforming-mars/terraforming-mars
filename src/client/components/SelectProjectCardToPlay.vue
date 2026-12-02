@@ -2,7 +2,7 @@
   <div class="payments-cont">
     <div v-if="showtitle === true">{{ $t(playerinput.title) }}</div>
     <template v-for="c in cards" :key="c.name">
-      <label v-if="experimentalUI || !c.isDisabled" class="payments_cards">
+      <label v-if="isVisible(c)" class="payments_cards">
         <input v-if="!c.isDisabled" class="hidden" type="radio" v-model="cardName" :value="c.name">
         <Card class="cardbox" :card="c" />
       </label>
@@ -162,6 +162,10 @@ export default defineComponent({
     this.updateAvailableUnits();
   },
   methods: {
+    /* Disabled hand cards are shown only in the experimental UI. Standard projects are always shown. */
+    isVisible(card: CardModel): boolean {
+      return this.experimentalUI || !card.isDisabled || card.standardProjectCanPayWith !== undefined;
+    },
     getCard() {
       const card = this.cards.find((c) => c.name === this.cardName);
       if (card === undefined) {

@@ -13,6 +13,7 @@ import {Odyssey} from '../../../src/server/cards/pathfinders/Odyssey';
 import {runAllActions, testGame} from '../../TestingUtils';
 import {Payment} from '../../../src/common/inputs/Payment';
 import {cast} from '../../../src/common/utils/utils';
+import {CeresTechMarket} from '../../../src/server/cards/prelude2/CeresTechMarket';
 
 describe('ProjectInspection', () => {
   let card: ProjectInspection;
@@ -46,6 +47,32 @@ describe('ProjectInspection', () => {
 
     // returns SelectCard.
     cast(card.play(player), SelectCard);
+  });
+
+  it('Can not play when the only action left needs this card in hand', () => {
+    const ceresTechMarket = new CeresTechMarket();
+    player.playedCards.push(ceresTechMarket);
+    player.actionsThisGeneration.add(ceresTechMarket.name);
+    player.cardsInHand.push(card);
+
+    expect(card.canPlay(player)).is.false;
+    expect(player.cardsInHand).deep.eq([card]);
+  });
+
+  it('Uses an action on the cards left in hand', () => {
+    const ceresTechMarket = new CeresTechMarket();
+    player.playedCards.push(ceresTechMarket);
+    player.actionsThisGeneration.add(ceresTechMarket.name);
+    player.cardsInHand.push(card, restrictedArea);
+    expect(card.canPlay(player)).is.true;
+
+    player.playCard(card);
+    runAllActions(player.game);
+    const actions = cast(player.popWaitingFor(), SelectCard<ICard>);
+    expect(actions.cards).deep.eq([ceresTechMarket]);
+    const discard = cast(actions.cb([ceresTechMarket]), SelectCard<ICard>);
+
+    expect(discard.cards).deep.eq([restrictedArea]);
   });
 
   it('Can not play with Playwrights if there is no other card to chain', () => {

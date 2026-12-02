@@ -25,8 +25,27 @@ export class ProjectInspection extends Card implements IProjectCard {
     });
   }
 
-  // This matches Viron.getActionCards.
+  /*
+   * Lists the actions used this generation that can act again once this card has left the hand.
+   *
+   * The engine plays a card before taking it from the hand, so an action that needs cards in hand
+   * (Ceres Tech Market) must not count this one.
+   */
   private getActionCards(player: IPlayer): Array<IActionCard & ICard> {
+    const index = player.cardsInHand.indexOf(this);
+    if (index === -1) {
+      return this.getActionCardsNow(player);
+    }
+    player.cardsInHand.splice(index, 1);
+    try {
+      return this.getActionCardsNow(player);
+    } finally {
+      player.cardsInHand.splice(index, 0, this);
+    }
+  }
+
+  // This matches Viron.getActionCards.
+  private getActionCardsNow(player: IPlayer): Array<IActionCard & ICard> {
     const result = [];
 
     for (const playedCard of player.tableau) {

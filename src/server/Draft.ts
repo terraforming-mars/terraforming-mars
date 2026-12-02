@@ -1,4 +1,4 @@
-import {inplaceRemove, copyAndClear as copyAndEmpty, zip} from '../common/utils/utils';
+import {inplaceRemove, copyAndClear as copyAndEmpty, sum, zip} from '../common/utils/utils';
 import {CardName} from '../common/cards/CardName';
 import {IGame} from './IGame';
 import {IPlayer} from './IPlayer';
@@ -206,13 +206,34 @@ export abstract class Draft {
 }
 
 class StandardDraft extends Draft {
+  /** How many fewer cards than usual each player is dealt, when the deck is short. */
+  private shortBy = 0;
+
   constructor(game: IGame) {
     super('standard', game);
   }
 
+  /**
+   * Starts the draft. When the deck is too short for every player's full hand, every hand is smaller by
+   * the same number of cards, so the hands stay the same size as they are passed around.
+   *
+   * With too few cards to deal everyone a hand, nobody drafts or gets cards this generation.
+   */
+  override startDraft(save: boolean = true) {
+    if (this.game.draftRound === 1) {
+      const players = this.game.players;
+      const missing = sum(players.map((player) => this.cardsToDraw(player))) - this.game.projectDeck.size();
+      this.shortBy = Math.max(0, Math.ceil(missing / players.length));
+      if (players.some((player) => this.cardsToDraw(player) - this.shortBy < this.cardsToKeep(player))) {
+        this.endRound();
+        return;
+      }
+    }
+    super.startDraft(save);
+  }
+
   override draw(player: IPlayer) {
-    const cardsToDraw = this.cardsToDraw(player);
-    return this.game.projectDeck.drawN(this.game, cardsToDraw, 'bottom');
+    return this.game.projectDeck.drawN(this.game, this.cardsToDraw(player) - this.shortBy, 'bottom');
   }
 
   private cardsToDraw(player: IPlayer): number {

@@ -659,21 +659,25 @@ export class Executor implements BehaviorExecutor {
           MoonExpansion.raiseLogisticRate(player);
         }
       }
-      if (moon.tile !== undefined) {
-        if (moon.tile.space !== undefined) {
-          MoonExpansion.addTile(player, moon.tile.space, {tileType: moon.tile.type, card: card?.name});
-        } else {
-          player.game.defer(new PlaceSpecialMoonTile(player, {tileType: moon.tile.type, card: card?.name}));
+      const raiseRates = () => {
+        if (moon.habitatRate !== undefined) {
+          MoonExpansion.raiseHabitatRate(player, moon.habitatRate);
         }
-      }
-      if (moon.habitatRate !== undefined) {
-        MoonExpansion.raiseHabitatRate(player, moon.habitatRate);
-      }
-      if (moon.miningRate !== undefined) {
-        MoonExpansion.raiseMiningRate(player, moon.miningRate);
-      }
-      if (moon.logisticRate !== undefined) {
-        MoonExpansion.raiseLogisticRate(player, moon.logisticRate);
+        if (moon.miningRate !== undefined) {
+          MoonExpansion.raiseMiningRate(player, moon.miningRate);
+        }
+        if (moon.logisticRate !== undefined) {
+          MoonExpansion.raiseLogisticRate(player, moon.logisticRate);
+        }
+      };
+      if (moon.tile === undefined) {
+        raiseRates();
+      } else if (moon.tile.space === undefined) {
+        player.game.defer(new PlaceSpecialMoonTile(player, {tileType: moon.tile.type, card: card?.name}))
+          .andThen(raiseRates);
+      } else {
+        MoonExpansion.addTile(player, moon.tile.space, {tileType: moon.tile.type, card: card?.name});
+        raiseRates();
       }
     }
 

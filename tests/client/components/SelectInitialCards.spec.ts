@@ -132,6 +132,21 @@ describe('SelectInitialCards', () => {
     expect(confirmationDialog.$data.shown).is.true;
   });
 
+  it('Counts Head Start in the M€ after preludes', async () => {
+    const component = createComponent(
+      [CardName.ECOLINE],
+      [CardName.ANTS, CardName.TARDIGRADES, CardName.BIRDS],
+      [CardName.HEAD_START, CardName.LOAN]);
+
+    const selectCards = component.findAllComponents({name: 'select-card'});
+    selectCards[0].vm.$emit('cardschanged', [CardName.ECOLINE]);
+    selectCards[1].vm.$emit('cardschanged', [CardName.HEAD_START, CardName.LOAN]);
+    selectCards[2].vm.$emit('cardschanged', [CardName.ANTS, CardName.TARDIGRADES, CardName.BIRDS]);
+    await component.vm.$nextTick();
+
+    expect(component.vm.getAfterPreludes()).eq(6 + 30);
+  });
+
   it('Cannot select two ceos', async () => {
     const component = createComponent([CardName.ECOLINE], [CardName.ANTS], undefined, [CardName.FLOYD, CardName.HAL9000, CardName.ENDER]);
     expect(component).not.is.undefined;

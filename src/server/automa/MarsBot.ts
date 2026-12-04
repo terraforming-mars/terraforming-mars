@@ -3,6 +3,7 @@ import {FAILED_ACTION_MC, TrackDefinition} from '@/common/automa/AutomaTypes';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {SpaceId} from '@/common/Types';
 import {TileType} from '@/common/TileType';
+import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {definedOrThrow, inplaceRemove} from '@/common/utils/utils';
 import {Random} from '@/common/utils/Random';
@@ -16,6 +17,7 @@ import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
+import {MarsBotTurnResolver} from '@/server/automa/MarsBotTurnResolver';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 
@@ -34,6 +36,7 @@ export class MarsBot implements IMarsBot {
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
+  private readonly turnResolver: MarsBotTurnResolver = new MarsBotTurnResolver(this, this.tilePlacer);
 
   public megacredits: number = 0;
   public readonly failedActionMc: number = FAILED_ACTION_MC;
@@ -112,8 +115,8 @@ export class MarsBot implements IMarsBot {
     return expansions.colonies && !expansions.venus;
   }
 
-  public advanceTrack(_trackIndex: number): void {
-    throw new Error('TODO(ignac8): advance a track and resolve its icon, in #8754');
+  public advanceTrack(trackIndex: number): void {
+    this.turnResolver.advanceTrack(trackIndex);
   }
 
   public maybeAdvanceTrack(trackIndex: number): void {
@@ -124,24 +127,59 @@ export class MarsBot implements IMarsBot {
     this.advanceTrack(trackIndex);
   }
 
-  public advanceTrackOfTag(): boolean {
-    throw new Error('TODO(ignac8): advance the track that carries a tag, in #8754');
+  public advanceTrackOfTag(tag: Tag): boolean {
+    return this.turnResolver.advanceTrackOfTag(tag);
   }
 
-  public onTagAdvance(): void {
-    throw new Error('TODO(ignac8): tell the cards of the player about a tag advance, in #8754');
+  public onTagAdvance(tag: Tag): void {
+    this.turnResolver.notifyTagAdvance(tag);
   }
 
-  public resolveProjectCard(): void {
-    throw new Error('TODO(ignac8): resolve a project card, in #8754');
+  public resolveProjectCard(card: IProjectCard): void {
+    this.playProjectCard(card, false);
   }
 
   public maybeDrawAndResolveProjectCard(): void {
-    throw new Error('TODO(ignac8): resolve a project card, in #8754');
+    this.maybeDrawAndPlayProjectCard(false);
   }
 
   public maybeDrawAndResolveProjectCardFirstTagOnly(): void {
-    throw new Error('TODO(ignac8): resolve a project card, in #8754');
+    this.maybeDrawAndPlayProjectCard(true);
+  }
+
+  private maybeDrawAndPlayProjectCard(firstTagOnly: boolean): void {
+    if (this.gameHasEnded()) {
+      return;
+    }
+    const card = this.game.projectDeck.draw(this.game);
+    if (card === undefined) {
+      return;
+    }
+    this.playProjectCard(card, firstTagOnly);
+  }
+
+  /**
+   * Puts `card` on the bot's played pile and resolves it, only its first tag with `firstTagOnly`.
+   *
+   * A resolved project card goes to the played pile (rulebook A, p.5), not the project discard pile,
+   * so it can't be drawn again.
+   */
+  private playProjectCard(card: IProjectCard, firstTagOnly: boolean): void {
+    this.playedProjectCards.push(card);
+    this.turnResolver.resolveProjectCard(card, firstTagOnly);
+  }
+
+  /**
+   * Returns true once the game has ended, and logs it.
+   *
+   * The bot then draws and resolves no more cards, like its tracks advance no more (`MarsBotTurnResolver.advanceTrack`).
+   */
+  private gameHasEnded(): boolean {
+    if (!this.game.isDoneWithFinalProduction()) {
+      return false;
+    }
+    this.game.log('MarsBot: the game has ended, it draws no card');
+    return true;
   }
 
   public removePlayedProjectCard(card: IProjectCard): void {
@@ -149,15 +187,15 @@ export class MarsBot implements IMarsBot {
   }
 
   public placeOcean(): void {
-    throw new Error('TODO(ignac8): place an ocean for a track icon, in #8754');
+    this.turnResolver.placeOcean();
   }
 
   public placeCity(): void {
-    throw new Error('TODO(ignac8): place a city for a track icon, in #8754');
+    this.turnResolver.placeCity();
   }
 
   public placeGreenery(): void {
-    throw new Error('TODO(ignac8): place a greenery for a track icon, in #8754');
+    this.turnResolver.placeGreenery();
   }
 
   public placeNeuralInstance(space: Space): void {
@@ -177,8 +215,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybeDrawAndResolveBonusCard(): void {
-    if (this.game.isDoneWithFinalProduction()) {
-      this.game.log('MarsBot: the game has ended, it draws no card');
+    if (this.gameHasEnded()) {
       return;
     }
     const card = this.bonusDeck.draw(this.game);
@@ -271,6 +308,23 @@ export class MarsBot implements IMarsBot {
   public interceptsParameterRaise(_parameter: GlobalParameter): boolean {
     return false;
   }
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyTagResolved(_tag: Tag): void {}
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyProjectCardResolved(_card: IProjectCard): void {}
+
+  /** Returns false: no cubes sit on the bot's tracks yet. */
+  public triggerTrackCube(_trackIndex: number, _position: number): boolean {
+    return false;
+  }
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyTrackSpaceResolved(_trackIndex: number, _position: number): void {}
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyFailedAction(): void {}
 
   public advanceFurthestParameter(bonusCardName: BonusCardName, allowCorpIntercept: boolean = true): boolean {
     const game = this.game;

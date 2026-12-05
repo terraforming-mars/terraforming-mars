@@ -1,6 +1,8 @@
 import {expect} from 'chai';
 import {CardName} from '@/common/cards/CardName';
+import {ConstRandom} from '@/common/utils/Random';
 import {Deck} from '@/server/cards/Deck';
+import {ProjectDeck} from '@/server/cards/Decks';
 import {IGame} from '../../src/server/IGame';
 import {IProjectCard} from '../../src/server/cards/IProjectCard';
 import {testGame} from '../TestGame';
@@ -183,4 +185,21 @@ describe('draw()', () => {
     expect(deck.drawPile).has.length(drawn);
     expect(deck.drawPile[0]).eq(card);
   });
+
+  for (const run of [
+    {random: 0, expected: 0},
+    {random: 0.5, expected: 2},
+    {random: 0.99, expected: 3},
+  ]) {
+    it('insertAtRandom, ' + JSON.stringify(run), () => {
+      const cards = [fakeCard(), fakeCard(), fakeCard()];
+      const deck = new ProjectDeck([...cards], [], new ConstRandom(run.random));
+      const card = fakeCard();
+
+      deck.insertAtRandom(card);
+
+      expect(deck.drawPile.indexOf(card)).eq(run.expected);
+      expect(deck.drawPile.filter((c) => c !== card)).deep.eq(cards);
+    });
+  }
 });

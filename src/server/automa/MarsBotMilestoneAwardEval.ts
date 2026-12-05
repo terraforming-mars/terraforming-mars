@@ -71,8 +71,7 @@ export class MarsBotMilestoneAwardEval {
       return false;
     }
 
-    marsBot.game.claimedMilestones.push({player: marsBot.player, milestone: best});
-    marsBot.game.log('MarsBot claims milestone ${0}', (b) => b.rawString(best.name));
+    marsBot.game.claimMilestone(marsBot.player, best);
 
     if (best.name === 'Briber') {
       marsBot.loseMc(12);

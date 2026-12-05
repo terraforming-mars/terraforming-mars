@@ -569,6 +569,21 @@ export class Game implements IGame, Logger {
     );
   }
 
+  /**
+   * Records that `player` claimed `milestone` and pays Van Allen's owner.
+   *
+   * The caller has already checked that `milestone` is unclaimed and charged `player`.
+   */
+  public claimMilestone(player: IPlayer, milestone: IMilestone): void {
+    this.log('${0} claimed ${1} milestone', (b) => b.player(player).milestone(milestone));
+    this.claimedMilestones.push({player, milestone});
+    // VanAllen CEO Hook for Milestones
+    const vanAllen = this.getCardPlayerOrUndefined(CardName.VANALLEN);
+    if (vanAllen !== undefined) {
+      vanAllen.stock.add(Resource.MEGACREDITS, 3, {log: true, from: {card: CardName.VANALLEN}});
+    }
+  }
+
   public marsIsTerraformed(): boolean {
     const oxygenMaxed = this.oxygenLevel >= this.max.oxygen;
     const temperatureMaxed = this.temperature >= this.max.temperature;

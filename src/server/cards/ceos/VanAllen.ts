@@ -20,5 +20,5 @@ export class VanAllen extends CeoCard {
     });
   }
 
-  // All of the Van Allen hook is done in src/server/Player.ts : claimMilestone()
+  // All of the Van Allen hook is done in src/server/Game.ts : claimMilestone()
 }

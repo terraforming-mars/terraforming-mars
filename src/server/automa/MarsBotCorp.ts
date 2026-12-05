@@ -37,7 +37,7 @@ export abstract class MarsBotCorp {
    * Once its removal condition removes it (Vitor's Overachievement), it stays out of the game.
    */
   public readonly actionDeckBonusCard?: BonusCardName;
-  /** Cubes seeded onto the bot's board tracks during setup, read through `corpTrackCubes`. */
+  /** Cubes seeded onto the bot's board tracks during setup, read through `MarsBotCorpTrackCubes`. */
   public readonly trackCubes?: ReadonlyArray<MarsBotTrackCube | MarsBotTagTrackCube>;
   /**
    * True when the corp's cubes trigger on every advance onto their space, not only the first.

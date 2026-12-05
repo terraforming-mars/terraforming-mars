@@ -24,14 +24,14 @@ describe('Merchant', () => {
     [/* game */, player] = testGame(2);
   });
 
-  it('getScore is 1 when claimable', () => {
+  it('getScore is 6 when claimable', () => {
     player.stock.override({...Units.every(2), megacredits: 10});
-    expect(milestone.getScore(player)).eq(1);
+    expect(milestone.getScore(player)).eq(6);
   });
 
-  it('getScore is 0 when not claimable', () => {
+  it('getScore is 6 when every resource has 2 but not claimable', () => {
     player.stock.override({...Units.every(2), megacredits: 9});
-    expect(milestone.getScore(player)).eq(0);
+    expect(milestone.getScore(player)).eq(6);
   });
 
   for (const type of ALL_RESOURCES) {
@@ -155,4 +155,9 @@ describe('Merchant', () => {
       expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
     });
   }
+
+  it('getScore counts each resource with at least 2', () => {
+    player.stock.override({megacredits: 2, steel: 2, titanium: 1, plants: 3, energy: 0, heat: 2});
+    expect(milestone.getScore(player)).eq(4);
+  });
 });

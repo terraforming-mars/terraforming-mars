@@ -17,7 +17,7 @@ export class ColonyDeserializer {
       colony.colonies = serialized.colonies;
       colony.isActive = serialized.isActive;
       colony.trackPosition = serialized.trackPosition;
-      colony.visitor = serialized.visitor;
+      colony.visitors = serialized.visitors ?? (serialized.visitor ? [serialized.visitor] : []);
     }
     return colony;
   }

@@ -16,7 +16,7 @@ describe('LunaTrainStation', () => {
   let card: LunaTrainStation;
 
   beforeEach(() => {
-    [game, player] = testGame(1, {moonExpansion: true});
+    [game, player] = testGame(1, {expansions: {moon: true}});
     moonData = MoonExpansion.moonData(game);
     card = new LunaTrainStation();
   });
@@ -48,12 +48,15 @@ describe('LunaTrainStation', () => {
 
     expect(player.steel).eq(1);
     expect(player.production.megacredits).eq(4);
-    expect(player.terraformRating).eq(15);
-    expect(moonData.logisticRate).eq(1);
+    expect(player.terraformRating).eq(14);
+    expect(moonData.logisticRate).eq(0);
 
     const space = moonData.moon.spaces[2];
     const placeTileAction = cast(game.deferredActions.peek(), PlaceSpecialMoonTile);
     placeTileAction.execute()!.cb(space);
+
+    expect(player.terraformRating).eq(15);
+    expect(moonData.logisticRate).eq(1);
 
     expect(space.player).eq(player);
     expect(space.tile!.tileType).eq(TileType.LUNA_TRAIN_STATION);

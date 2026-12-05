@@ -12,7 +12,7 @@ describe('SyndicatePirateRaids', () => {
   let card: SyndicatePirateRaids;
 
   beforeEach(() => {
-    [game, player, otherPlayer] = testGame(2, {coloniesExtension: true});
+    [game, player, otherPlayer] = testGame(2, {expansions: {colonies: true}});
     card = new SyndicatePirateRaids();
   });
 
@@ -24,16 +24,16 @@ describe('SyndicatePirateRaids', () => {
     expect(player.colonies.usedTradeFleets).eq(1);
     expect(otherPlayer.colonies.usedTradeFleets).eq(1);
 
-    expect(game.colonies[0].visitor).eq(player.id);
-    expect(game.colonies[1].visitor).eq(otherPlayer.id);
+    expect(game.colonies[0].visitors).deep.eq([player.id]);
+    expect(game.colonies[1].visitors).deep.eq([otherPlayer.id]);
 
     forceGenerationEnd(game);
 
     expect(player.colonies.usedTradeFleets).eq(0);
     expect(otherPlayer.colonies.usedTradeFleets).eq(0);
 
-    expect(game.colonies[0].visitor).is.undefined;
-    expect(game.colonies[1].visitor).is.undefined;
+    expect(game.colonies[0].visitors).is.empty;
+    expect(game.colonies[1].visitors).is.empty;
   });
 
   it('Pirate raider brings fleets home, but not other player', () => {
@@ -43,8 +43,8 @@ describe('SyndicatePirateRaids', () => {
     expect(player.colonies.usedTradeFleets).eq(1);
     expect(otherPlayer.colonies.usedTradeFleets).eq(1);
 
-    expect(game.colonies[0].visitor).eq(player.id);
-    expect(game.colonies[1].visitor).eq(otherPlayer.id);
+    expect(game.colonies[0].visitors).deep.eq([player.id]);
+    expect(game.colonies[1].visitors).deep.eq([otherPlayer.id]);
 
     card.play(player);
 
@@ -53,8 +53,8 @@ describe('SyndicatePirateRaids', () => {
     expect(player.colonies.usedTradeFleets).eq(0);
     expect(otherPlayer.colonies.usedTradeFleets).eq(1);
 
-    expect(game.colonies[0].visitor).is.undefined;
-    expect(game.colonies[1].visitor).eq(otherPlayer.id);
+    expect(game.colonies[0].visitors).is.empty;
+    expect(game.colonies[1].visitors).deep.eq([otherPlayer.id]);
   });
 
   it('But next generation, fleets go home', () => {
@@ -64,8 +64,8 @@ describe('SyndicatePirateRaids', () => {
     expect(player.colonies.usedTradeFleets).eq(1);
     expect(otherPlayer.colonies.usedTradeFleets).eq(1);
 
-    expect(game.colonies[0].visitor).eq(player.id);
-    expect(game.colonies[1].visitor).eq(otherPlayer.id);
+    expect(game.colonies[0].visitors).deep.eq([player.id]);
+    expect(game.colonies[1].visitors).deep.eq([otherPlayer.id]);
 
     card.play(player);
 
@@ -74,16 +74,27 @@ describe('SyndicatePirateRaids', () => {
     expect(player.colonies.usedTradeFleets).eq(0);
     expect(otherPlayer.colonies.usedTradeFleets).eq(1);
 
-    expect(game.colonies[0].visitor).is.undefined;
-    expect(game.colonies[1].visitor).eq(otherPlayer.id);
+    expect(game.colonies[0].visitors).is.empty;
+    expect(game.colonies[1].visitors).deep.eq([otherPlayer.id]);
 
     forceGenerationEnd(game);
 
     expect(player.colonies.usedTradeFleets).eq(0);
     expect(otherPlayer.colonies.usedTradeFleets).eq(0);
 
-    expect(game.colonies[0].visitor).is.undefined;
-    expect(game.colonies[1].visitor).is.undefined;
+    expect(game.colonies[0].visitors).is.empty;
+    expect(game.colonies[1].visitors).is.empty;
+  });
+
+  it('Only the pirate raider leaves a shared colony tile', () => {
+    game.colonies[0].trade(otherPlayer);
+    game.colonies[0].trade(player, {selfishTrade: true});
+    expect(game.colonies[0].visitors).deep.eq([otherPlayer.id, player.id]);
+
+    card.play(player);
+    forceGenerationEnd(game);
+
+    expect(game.colonies[0].visitors).deep.eq([otherPlayer.id]);
   });
 });
 

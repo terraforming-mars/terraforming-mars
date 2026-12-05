@@ -2,7 +2,7 @@ import {expect} from 'chai';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {PartyName} from '@/common/turmoil/PartyName';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
-import {placeColony, selectRandomColony} from '@/server/automa/colonies/MarsBotColonyPlacer';
+import {MarsBotColonyPlacer} from '@/server/automa/colonies/MarsBotColonyPlacer';
 import {Poseidon} from '@/server/cards/colonies/Poseidon';
 import {ColonyDeserializer} from '@/server/colonies/ColonyDeserializer';
 import {Europa} from '@/server/colonies/Europa';
@@ -22,7 +22,7 @@ function setup() {
     shippingBoard: new MarsBotShippingBoard(fakeMarsBot({game})),
     notifyColonyPlaced: () => notices.push('notifyColonyPlaced()'),
   });
-  return {game, human, botPlayer, marsBot, calls, notices};
+  return {game, human, botPlayer, marsBot, calls, notices, placer: new MarsBotColonyPlacer(marsBot)};
 }
 
 describe('MarsBotColonyPlacer', () => {
@@ -36,7 +36,7 @@ describe('MarsBotColonyPlacer', () => {
     game.colonies = [luna, europa];
     setRulingParty(game, PartyName.REDS);
 
-    expect(selectRandomColony(marsBot)).eq(europa);
+    expect(new MarsBotColonyPlacer(marsBot).selectColony()).eq(europa);
   });
 
   for (const run of [
@@ -45,10 +45,10 @@ describe('MarsBotColonyPlacer', () => {
     {colonyName: ColonyName.TITAN, expected: {stored: 0, calls: ['addFloaters(2)']}},
   ] as const) {
     it("builds a colony and takes MarsBot's reward instead of the tile's: " + JSON.stringify(run), () => {
-      const {game, botPlayer, marsBot, calls} = setup();
+      const {game, botPlayer, marsBot, calls, placer} = setup();
       const colony = ColonyDeserializer.deserialize(run.colonyName)!;
 
-      placeColony(colony, marsBot);
+      placer.place(colony);
 
       expect(colony.colonies).deep.eq([botPlayer.id]);
       expect(botPlayer.production.megacredits).eq(0);
@@ -59,12 +59,12 @@ describe('MarsBotColonyPlacer', () => {
   }
 
   it("moves the colony track up and tells MarsBot's corp and the player's cards", () => {
-    const {human, marsBot, notices} = setup();
+    const {human, notices, placer} = setup();
     human.playedCards.push(new Poseidon());
     const luna = new Luna();
     luna.colonies = [human.id];
 
-    placeColony(luna, marsBot);
+    placer.place(luna);
 
     expect(luna.trackPosition).eq(2);
     expect(notices).deep.eq(['notifyColonyPlaced()']);

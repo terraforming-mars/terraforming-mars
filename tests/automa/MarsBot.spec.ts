@@ -211,22 +211,27 @@ describe('MarsBot', () => {
   }
 
   for (const run of [
-    {botOnBothTiles: false, canPlace: true},
-    {botOnBothTiles: true, canPlace: false},
+    {botOnBothTiles: false, expected: true},
+    {botOnBothTiles: true, expected: false},
   ]) {
     it(`knows whether a colony tile has room, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
 
-      expect(marsBot.canPlaceColony()).eq(run.canPlace);
+      expect(marsBot.canPlaceColony()).eq(run.expected);
     });
+  }
 
+  for (const run of [
+    {botOnBothTiles: false, expected: {placed: true, coloniesAdded: 1}},
+    {botOnBothTiles: true, expected: {placed: false, coloniesAdded: 0}},
+  ]) {
     it(`builds a colony only when a tile has room, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
       const before = botColonyCount(marsBot);
 
-      expect(marsBot.maybePlaceRandomColony()).eq(run.canPlace);
+      expect(marsBot.maybePlaceRandomColony()).eq(run.expected.placed);
 
-      expect(botColonyCount(marsBot)).eq(before + (run.canPlace ? 1 : 0));
+      expect(botColonyCount(marsBot)).eq(before + run.expected.coloniesAdded);
     });
   }
 

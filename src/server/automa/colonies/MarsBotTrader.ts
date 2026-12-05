@@ -1,15 +1,9 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
-import {IGame} from '@/server/IGame';
 import {IColony} from '@/server/colonies/IColony';
 import {ColoniesHandler} from '@/server/colonies/ColoniesHandler';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {pickByFlippedCard} from '@/server/automa/MarsBotCardFlip';
-
-/** Breaks a tie among candidate tiles by revealing a project card (rulebook C, p.5). */
-function selectTiedColony(game: IGame, candidates: Array<IColony>): IColony {
-  return pickByFlippedCard(game, candidates) ?? candidates[0];
-}
 
 /**
  * Picks the colony tile MarsBot trades with (rulebook C, p.5).
@@ -43,8 +37,8 @@ export function selectTradeColony(marsBot: IMarsBot): IColony | undefined {
     candidates = withMarsBotColony;
   }
 
-  // Random among remaining tied candidates
-  return selectTiedColony(game, candidates);
+  // A revealed project card picks among the tied tiles
+  return pickByFlippedCard(game, candidates) ?? candidates[0];
 }
 
 /**

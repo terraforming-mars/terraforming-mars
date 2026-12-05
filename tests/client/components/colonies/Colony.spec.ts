@@ -14,7 +14,7 @@ describe('Colony', () => {
           isActive: false,
           name: ColonyName.GANYMEDE,
           trackPosition: 1,
-          visitor: undefined,
+          visitors: [],
         },
       },
     });

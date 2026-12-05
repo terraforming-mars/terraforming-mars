@@ -38,20 +38,20 @@ describe('CollegiumCopernicus', () => {
 
   it('canAct', () => {
     card.resourceCount = 2;
-    game.colonies.forEach((colony) => colony.visitor = player.id);
+    game.colonies.forEach((colony) => colony.visitors = [player.id]);
     expect(card.canAct(player)).is.false;
     // xcolonies (5) ['Callisto', 'Enceladus', 'Europa', 'Io', 'Titan']
 
     card.resourceCount = 2;
-    game.colonies[0].visitor = undefined;
+    game.colonies[0].visitors = [];
     expect(card.canAct(player)).is.false;
 
     card.resourceCount = 3;
-    game.colonies[0].visitor = player.id;
+    game.colonies[0].visitors = [player.id];
     expect(card.canAct(player)).is.false;
 
     card.resourceCount = 3;
-    game.colonies[0].visitor = undefined;
+    game.colonies[0].visitors = [];
     expect(card.canAct(player)).is.true;
   });
 

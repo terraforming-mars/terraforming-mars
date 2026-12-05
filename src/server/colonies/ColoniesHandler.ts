@@ -25,7 +25,7 @@ export class ColoniesHandler {
   }
 
   public static tradeableColonies(game: IGame) {
-    return game.colonies.filter((colony) => colony.isActive && colony.visitor === undefined);
+    return game.colonies.filter((colony) => colony.isActive && colony.visitors.length === 0);
   }
 
   public static maybeActivateColonies(game: IGame, card: ICard) {

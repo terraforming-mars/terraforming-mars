@@ -54,6 +54,15 @@ describe('MarsBot', () => {
     });
   }
 
+  for (const options of [{expansions: {venus: true}}, {expansions: {colonies: true}}]) {
+    it(`cannot spend more floaters than it has, ${JSON.stringify(options)}`, () => {
+      const marsBot = newMarsBot(options);
+      marsBot.addFloaters(1);
+
+      expect(() => marsBot.spendFloaters(2)).to.throw(/spends 2 floaters but has 1/);
+    });
+  }
+
   for (const run of [
     {temperature: -30, steps: 2, raises: 2},
     {temperature: 6, steps: 2, raises: 1},

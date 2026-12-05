@@ -3,6 +3,7 @@
   "plugins": ["@stylistic/stylelint-plugin"],
   "rules": {
     "@stylistic/indentation": 2,
+    "@stylistic/less/indentation": 2,
     "no-descending-specificity": null,
     "declaration-block-no-redundant-longhand-properties": true
   },

@@ -1,3 +1,4 @@
 *.ts text eol=lf
 *.js text eol=lf
 *.vue text eol=lf
+*.less text eol=lf

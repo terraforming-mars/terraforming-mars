@@ -1,9 +1,8 @@
 import {IGame} from '../../IGame';
+import {ColoniesHandler} from '../../colonies/ColoniesHandler';
 import {IColony} from '../../colonies/IColony';
 import {ColonyName} from '../../../common/colonies/ColonyName';
 import {IMarsBot} from '../IMarsBot';
-import {comparing} from '../../../common/utils/Ordering';
-import {inplaceRemove, toName} from '../../../common/utils/utils';
 import {pickByFlippedCard} from '../MarsBotCardFlip';
 
 /** Builds MarsBot's colonies and adds colony tiles to the game (rulebook C, p.4-5). */
@@ -30,9 +29,7 @@ export class MarsBotColonyPlacer {
     if (colony === undefined) {
       return undefined;
     }
-    game.colonies.push(colony);
-    game.colonies.sort(comparing(toName));
-    inplaceRemove(game.discardedColonies, colony);
+    ColoniesHandler.addTileToGame(game, colony);
     // Every colony tile in a MarsBot game starts active, Titan, Enceladus and Miranda included (rulebook C, p.4)
     colony.isActive = true;
     game.log('MarsBot added a new Colony tile: ${0}', (b) => b.colony(colony));

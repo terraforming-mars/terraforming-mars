@@ -123,10 +123,12 @@ describe('Reds', () => {
     const botPlayer = game.marsBotPlayer!;
     setRulingParty(game, PartyName.REDS, 'rp01');
 
+    botPlayer.stock.megacredits = 3;
     botPlayer.setTerraformRating(20);
     botPlayer.increaseTerraformRating();
     runAllActions(game);
     expect(botPlayer.terraformRating).to.eq(21);
+    expect(botPlayer.megaCredits).to.eq(3);
   });
 
   it('Ruling policy 2: When you place a tile, pay 3 M€ or as much as possible', () => {

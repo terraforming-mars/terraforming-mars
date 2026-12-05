@@ -59,7 +59,7 @@ export function tradeWithColony(marsBot: IMarsBot, colony: IColony): void {
   const game = marsBot.game;
 
   marsBot.loseMc(1);
-  colony.visitor = marsBot.player.id;
+  colony.visitors.push(marsBot.player.id);
 
   if (colony.name === ColonyName.EUROPA) {
     game.log('MarsBot pays 1:r:mc: to trade with ${0}, raises its TR 1 step', (b) => b.colony(colony));

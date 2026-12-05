@@ -73,7 +73,7 @@ describe('MarsBotTrader', () => {
       expect(marsBot.shippingBoard.get(run.colonyName)).eq(run.expected.stored);
       expect(botPlayer.terraformRating - tr).eq(run.expected.tr);
       expect(calls).deep.eq(run.expected.calls);
-      expect(colony.visitor).eq(botPlayer.id);
+      expect(colony.visitors).deep.eq([botPlayer.id]);
     });
   }
 
@@ -98,7 +98,7 @@ describe('MarsBotTrader', () => {
     it('trades only with a tile to trade with and 1 M€ to pay: ' + JSON.stringify(run), () => {
       const {game, human, marsBot, calls} = setup({megacredits: run.megacredits});
       const luna = new Luna();
-      luna.visitor = run.visited ? human.id : undefined;
+      luna.visitors = run.visited ? [human.id] : [];
       game.colonies = [luna];
 
       maybeTrade(marsBot, BonusCardName.SHIPPING_LINES);

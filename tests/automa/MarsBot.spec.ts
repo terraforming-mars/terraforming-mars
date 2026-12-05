@@ -1,7 +1,9 @@
 import {expect} from 'chai';
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {SeededRandom} from '@/common/utils/Random';
+import {definedOrThrow} from '@/common/utils/utils';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
@@ -117,6 +119,25 @@ describe('MarsBot', () => {
 
     expect(marsBot.awardValue(new Banker())).eq(3);
     expect(marsBot.awardValue(new Landlord())).eq(1);
+  });
+
+  it('claims a milestone it meets', () => {
+    const marsBot = newMarsBot();
+    marsBot.raiseTR(35 - marsBot.player.terraformRating);
+
+    expect(marsBot.maybeClaimMilestone()).is.true;
+
+    expect(marsBot.game.claimedMilestones.map((claimed) => claimed.milestone.name)).deep.eq(['Terraformer']);
+  });
+
+  it('funds the award it leads by the most', () => {
+    const marsBot = newMarsBot();
+    // Miner and Thermalist both start 5 ahead, and a tie goes to Thermalist, so move the space track on.
+    marsBot.marsBotBoard.tracks[definedOrThrow(marsBot.marsBotBoard.tagToTrack[Tag.SPACE])].position = 3;
+
+    expect(marsBot.maybeFundAward()).is.true;
+
+    expect(marsBot.game.fundedAwards.map((funded) => funded.award.name)).deep.eq(['Miner']);
   });
 
   it('gives back TR and M€ gained under Government Intervention, keeping what it may keep', () => {

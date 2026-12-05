@@ -15,6 +15,7 @@ import {IProjectCard} from '@/server/cards/IProjectCard';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
+import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEval';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
@@ -34,6 +35,7 @@ export class MarsBot implements IMarsBot {
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
+  private readonly milestoneAwardEval: MarsBotMilestoneAwardEval = new MarsBotMilestoneAwardEval(this);
 
   public megacredits: number = 0;
   public readonly failedActionMc: number = FAILED_ACTION_MC;
@@ -240,11 +242,11 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybeClaimMilestone(): boolean {
-    throw new Error('TODO(ignac8): choose a milestone to claim, in #8755');
+    return this.milestoneAwardEval.maybeClaimMilestone();
   }
 
   public maybeFundAward(): boolean {
-    throw new Error('TODO(ignac8): choose an award to fund, in #8755');
+    return this.milestoneAwardEval.maybeFundAward();
   }
 
   public awardValue(award: IAward): number {

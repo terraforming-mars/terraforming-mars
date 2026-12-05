@@ -6,7 +6,8 @@ export type ColonyModel = {
   isActive: boolean;
   name: ColonyName;
   trackPosition: number;
-  visitor: Color | undefined;
+  /** Colors of the trade fleets on this tile, one entry per fleet. */
+  visitors: Array<Color>;
 }
 
 export function simpleColonyModel(name: ColonyName): ColonyModel {
@@ -15,6 +16,6 @@ export function simpleColonyModel(name: ColonyName): ColonyModel {
     isActive: false,
     name: name,
     trackPosition: 0,
-    visitor: undefined,
+    visitors: [],
   };
 }

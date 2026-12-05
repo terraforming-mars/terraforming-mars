@@ -1,5 +1,5 @@
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {createBonusCard, isBonusCardName} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {BoardName} from '@/common/boards/BoardName';
 import {CardName} from '@/common/cards/CardName';
@@ -31,8 +31,8 @@ export type MarsBotBonusDeckCard = MarsBotBonusCard | IProjectCard;
 
 /** Creates a bonus deck card from its saved name: a bonus card, or else a project card. */
 function deserializeCard(name: BonusCardName | CardName): MarsBotBonusDeckCard {
-  if (isBonusCardName(name)) {
-    return createBonusCard(name);
+  if (MarsBotBonusCards.isName(name)) {
+    return MarsBotBonusCards.create(name);
   }
   const card = newProjectCard(name);
   if (card === undefined) {
@@ -69,9 +69,9 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusDeckCard, BonusCardName |
   public static create(
     random: Random,
     expansions: {venus?: boolean, colonies?: boolean, boardName?: BoardName, modularMA?: boolean} = {}): MarsBotBonusDeck {
-    const cards = BASE_BONUS_CARDS.map(createBonusCard);
+    const cards = BASE_BONUS_CARDS.map(MarsBotBonusCards.create);
     const replace = (name: BonusCardName, withName: BonusCardName) => {
-      cards[cards.findIndex((c) => c.name === name)] = createBonusCard(withName);
+      cards[cards.findIndex((c) => c.name === name)] = MarsBotBonusCards.create(withName);
     };
     const corporateCompetition = expansions.modularMA ?
       BonusCardName.CORPORATE_COMPETITION_MA :
@@ -84,7 +84,7 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusDeckCard, BonusCardName |
     }
     if (expansions.colonies) {
       replace(BonusCardName.EXPEDITED_CONSTRUCTION, BonusCardName.EXPEDITED_CONSTRUCTION_COLONIES);
-      cards.push(createBonusCard(BonusCardName.OUTER_SYSTEM_FOOTHOLD));
+      cards.push(MarsBotBonusCards.create(BonusCardName.OUTER_SYSTEM_FOOTHOLD));
     }
     const deck = new MarsBotBonusDeck(cards, [], random);
     deck.shuffle();

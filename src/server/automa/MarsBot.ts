@@ -18,7 +18,7 @@ import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
-import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 
 /**
@@ -208,7 +208,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public resolveBonusCard(bonusCardName: BonusCardName): void {
-    const card = createBonusCard(bonusCardName);
+    const card = MarsBotBonusCards.create(bonusCardName);
     this.game.log('MarsBot resolves bonus card: ${0}', (b) => b.bonusCardName(card.name));
     card.resolve(this);
   }

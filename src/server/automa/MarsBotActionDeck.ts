@@ -8,7 +8,7 @@ import {newProjectCard} from '../createCard';
 import {inplaceShuffle} from '../utils/shuffle';
 import {IMarsBot} from './IMarsBot';
 import {MarsBotBonusCard} from './bonusCards/MarsBotBonusCard';
-import {createBonusCard, isBonusCardName} from './bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards} from './bonusCards/MarsBotBonusCards';
 import {MarsBotBonusDeckCard} from './MarsBotBonusDeck';
 import {cardTagsIncludingEvent} from './MarsBotTags';
 import {ACTION_DECK_BONUS_CARD_REMOVED} from './corps/corpHelpers';
@@ -70,7 +70,7 @@ export class MarsBotActionDeck {
   /** Adds Government Intervention (B16) to `deck` when Venus Next is in play. */
   private addGovernmentIntervention(deck: Array<IProjectCard | MarsBotBonusCard>): void {
     if (this.marsBot.game.gameOptions.expansions.venus) {
-      deck.push(createBonusCard(BonusCardName.GOVERNMENT_INTERVENTION));
+      deck.push(MarsBotBonusCards.create(BonusCardName.GOVERNMENT_INTERVENTION));
     }
   }
 
@@ -82,7 +82,7 @@ export class MarsBotActionDeck {
     if (this.marsBot.replacesPartyPolitics) {
       return;
     }
-    deck.push(createBonusCard(BonusCardName.PARTY_POLITICS));
+    deck.push(MarsBotBonusCards.create(BonusCardName.PARTY_POLITICS));
   }
 
   /**
@@ -97,9 +97,9 @@ export class MarsBotActionDeck {
     if (this.marsBot.game.generation <= 1) {
       return;
     }
-    deck.push(createBonusCard(BonusCardName.SHIPPING_LINES));
+    deck.push(MarsBotBonusCards.create(BonusCardName.SHIPPING_LINES));
     if (this.marsBot.hasSecondTradeFleet) {
-      deck.push(createBonusCard(BonusCardName.EXTENDED_SHIPPING_LINES));
+      deck.push(MarsBotBonusCards.create(BonusCardName.EXTENDED_SHIPPING_LINES));
     }
   }
 
@@ -249,7 +249,7 @@ export class MarsBotActionDeck {
     if (bonusCardName === this.marsBot.actionDeckBonusCard && this.marsBot.getCorpState(ACTION_DECK_BONUS_CARD_REMOVED) > 0) {
       return undefined;
     }
-    const card = this.marsBot.bonusDeck.findAndRemove(bonusCardName) ?? createBonusCard(bonusCardName);
+    const card = this.marsBot.bonusDeck.findAndRemove(bonusCardName) ?? MarsBotBonusCards.create(bonusCardName);
     this.shuffleIntoActionDeck(card);
     return card;
   }
@@ -303,7 +303,7 @@ export class MarsBotActionDeck {
 
   /** Shuffles a bonus card into the bonus deck's draw pile. */
   public addBonusCardToBonusDeck(bonusCardName: BonusCardName): void {
-    this.shuffleIntoBonusDeck(createBonusCard(bonusCardName));
+    this.shuffleIntoBonusDeck(MarsBotBonusCards.create(bonusCardName));
   }
 
   /** Puts a card into the bonus deck's draw pile at a random position. */
@@ -315,7 +315,7 @@ export class MarsBotActionDeck {
   /** Puts a bonus card at the bottom of the bonus deck's draw pile. */
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {
     // The deck draws from the end of the draw pile
-    this.marsBot.bonusDeck.drawPile.unshift(createBonusCard(bonusCardName));
+    this.marsBot.bonusDeck.drawPile.unshift(MarsBotBonusCards.create(bonusCardName));
   }
 
   /**
@@ -361,8 +361,8 @@ export class MarsBotActionDeck {
     if (state.actionDeckCardNames !== undefined) {
       this.cards = [];
       for (const name of state.actionDeckCardNames) {
-        if (isBonusCardName(name)) {
-          this.cards.push(createBonusCard(name));
+        if (MarsBotBonusCards.isName(name)) {
+          this.cards.push(MarsBotBonusCards.create(name));
         } else {
           const card = newProjectCard(name);
           if (card !== undefined) {

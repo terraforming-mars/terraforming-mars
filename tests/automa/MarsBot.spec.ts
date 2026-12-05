@@ -5,7 +5,7 @@ import {SeededRandom} from '@/common/utils/Random';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {Banker} from '@/server/awards/Banker';
 import {Landlord} from '@/server/awards/Landlord';
 import {TestGameOptions, testGame} from '../TestGame';
@@ -154,7 +154,7 @@ describe('MarsBot', () => {
   ]) {
     it(`discards the bonus card it draws, or counts it destroyed, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBot();
-      marsBot.bonusDeck.drawPile = [createBonusCard(run.card)];
+      marsBot.bonusDeck.drawPile = [MarsBotBonusCards.create(run.card)];
       marsBot.humanPlayer.plants = run.plants;
 
       marsBot.maybeDrawAndResolveBonusCard();
@@ -166,7 +166,7 @@ describe('MarsBot', () => {
 
   it('puts a bonus card at the bottom of the bonus deck', () => {
     const marsBot = newMarsBot();
-    marsBot.bonusDeck.drawPile = [createBonusCard(BonusCardName.METEOR_SHOWER)];
+    marsBot.bonusDeck.drawPile = [MarsBotBonusCards.create(BonusCardName.METEOR_SHOWER)];
 
     marsBot.addBonusCardToBottomOfBonusDeck(BonusCardName.INVESTORS);
 
@@ -185,7 +185,7 @@ describe('MarsBot', () => {
       marsBot.actionDeck.buildResearch();
 
       const bonusCards = marsBot.actionDeck.cards.filter((card) => card instanceof MarsBotBonusCard);
-      expect(bonusCards).deep.eq([createBonusCard(run.expected)]);
+      expect(bonusCards).deep.eq([MarsBotBonusCards.create(run.expected)]);
     });
   }
 

@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {BASE_BONUS_CARDS, MarsBotBonusDeck} from '../../src/server/automa/MarsBotBonusDeck';
 import {SeededRandom} from '../../src/common/utils/Random';
-import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {BoardName} from '@/common/boards/BoardName';
 import {Asteroid} from '@/server/cards/base/Asteroid';
@@ -156,7 +156,7 @@ describe('MarsBotBonusDeck', () => {
       BonusCardName.GOVERNMENT_SUBSIDY,
       BonusCardName.INVESTORS,
     ];
-    const expansionDeck = new MarsBotBonusDeck(names.map(createBonusCard), [], new SeededRandom(42));
+    const expansionDeck = new MarsBotBonusDeck(names.map(MarsBotBonusCards.create), [], new SeededRandom(42));
     expansionDeck.discard(expansionDeck.draw(logger)!, expansionDeck.draw(logger)!);
 
     const restored = MarsBotBonusDeck.deserialize(expansionDeck.serialize(), new SeededRandom(42));
@@ -169,7 +169,7 @@ describe('MarsBotBonusDeck', () => {
 
   it('serialization round trip with project cards', () => {
     const expansionDeck = MarsBotBonusDeck.create(new SeededRandom(42), {venus: true, colonies: true});
-    expansionDeck.drawPile.unshift(createBonusCard(BonusCardName.INTERFACE_HYPERLINK));
+    expansionDeck.drawPile.unshift(MarsBotBonusCards.create(BonusCardName.INTERFACE_HYPERLINK));
     expansionDeck.drawPile.push(new Asteroid());
     expansionDeck.discard(expansionDeck.draw(logger)!, expansionDeck.draw(logger)!, new Tardigrades());
 

@@ -5,7 +5,7 @@ import {CardResource} from '@/common/CardResource';
 import {CardName} from '@/common/cards/CardName';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {pickByRevealedCard} from '@/server/automa/MarsBotCardReveal';
+import {MarsBotCardReveal} from '@/server/automa/MarsBotCardReveal';
 import {ICard} from '@/server/cards/ICard';
 
 /**
@@ -27,7 +27,7 @@ export function maybeRemoveAnimalOrMicrobe(marsBot: IMarsBot, bonusCardName: Bon
   if (candidates.length > 0) {
     const best = Math.max(...candidates.map(vpPerResource));
     const tied = candidates.filter((played) => vpPerResource(played) === best);
-    const card = tied.length > 1 ? pickByRevealedCard(game, tied) ?? tied[0] : tied[0];
+    const card = tied.length > 1 ? MarsBotCardReveal.pick(game, tied) ?? tied[0] : tied[0];
     humanPlayer.removeResourceFrom(card, 1, {removingPlayer: marsBot.player, log: false});
     game.log('MarsBot (${0}): removed 1 ${1} from ${2}',
       (b) => b.bonusCardName(bonusCardName).rawString(card.resourceType ?? '').card(card));

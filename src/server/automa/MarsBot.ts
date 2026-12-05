@@ -18,7 +18,7 @@ import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
-import {maybeTrade} from '@/server/automa/colonies/MarsBotTrader';
+import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
 
 /**
  * The MarsBot opponent: its board, its M€ and floaters, and its bonus deck.
@@ -35,6 +35,7 @@ export class MarsBot implements IMarsBot {
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
+  private readonly trader: MarsBotTrader = new MarsBotTrader(this);
 
   public megacredits: number = 0;
   public readonly failedActionMc: number = FAILED_ACTION_MC;
@@ -361,7 +362,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybeTrade(bonusCardName: BonusCardName): void {
-    maybeTrade(this, bonusCardName);
+    this.trader.maybeTrade(bonusCardName);
   }
 
   public getCorpState(key: string): number {

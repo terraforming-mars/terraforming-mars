@@ -2,7 +2,7 @@ import {expect} from 'chai';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
-import {maybeTrade, selectTradeColony, tradeWithColony} from '@/server/automa/colonies/MarsBotTrader';
+import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
 import {ColonyDeserializer} from '@/server/colonies/ColonyDeserializer';
 import {Luna} from '@/server/colonies/Luna';
 import {fakeCard, runAllActions} from '../../TestingUtils';
@@ -19,7 +19,7 @@ function setup(options: {megacredits?: number} = {}) {
     megacredits: options.megacredits ?? 5,
     shippingBoard: new MarsBotShippingBoard(fakeMarsBot({game})),
   });
-  return {game, human, botPlayer, marsBot, calls};
+  return {game, human, botPlayer, marsBot, calls, trader: new MarsBotTrader(marsBot)};
 }
 
 describe('MarsBotTrader', () => {
@@ -39,7 +39,7 @@ describe('MarsBotTrader', () => {
     },
   ] as const) {
     it('trades with the tile furthest along its track, then with its colony, then by a flipped card: ' + JSON.stringify(run), () => {
-      const {game, botPlayer, marsBot} = setup();
+      const {game, botPlayer, trader} = setup();
       game.colonies = run.tiles.map((tile) => {
         const colony = ColonyDeserializer.deserialize(tile.colonyName)!;
         colony.trackPosition = tile.track;
@@ -48,7 +48,7 @@ describe('MarsBotTrader', () => {
       });
       game.projectDeck.drawPile.push(fakeCard({cost: 2}));
 
-      expect(selectTradeColony(marsBot)?.name).eq(run.expected);
+      expect(trader.selectColony()?.name).eq(run.expected);
     });
   }
 
@@ -63,12 +63,12 @@ describe('MarsBotTrader', () => {
     },
   ] as const) {
     it("pays 1 M€ and takes MarsBot's reward instead of the track's income: " + JSON.stringify(run), () => {
-      const {botPlayer, marsBot, calls} = setup();
+      const {botPlayer, marsBot, calls, trader} = setup();
       const colony = ColonyDeserializer.deserialize(run.colonyName)!;
       colony.colonies = run.botColony ? [botPlayer.id] : [];
       const tr = botPlayer.terraformRating;
 
-      tradeWithColony(marsBot, colony);
+      trader.trade(colony);
 
       expect(marsBot.shippingBoard.get(run.colonyName)).eq(run.expected.stored);
       expect(botPlayer.terraformRating - tr).eq(run.expected.tr);
@@ -78,12 +78,12 @@ describe('MarsBotTrader', () => {
   }
 
   it("pays the player's colony bonus and moves the track back", () => {
-    const {game, human, marsBot} = setup();
+    const {game, human, trader} = setup();
     const luna = new Luna();
     luna.colonies = [human.id];
     luna.trackPosition = 5;
 
-    tradeWithColony(marsBot, luna);
+    trader.trade(luna);
     runAllActions(game);
 
     expect(human.megaCredits).eq(2);
@@ -96,12 +96,12 @@ describe('MarsBotTrader', () => {
     {megacredits: 1, visited: true, expected: false},
   ] as const) {
     it('trades only with a tile to trade with and 1 M€ to pay: ' + JSON.stringify(run), () => {
-      const {game, human, marsBot, calls} = setup({megacredits: run.megacredits});
+      const {game, human, calls, trader} = setup({megacredits: run.megacredits});
       const luna = new Luna();
       luna.visitors = run.visited ? [human.id] : [];
       game.colonies = [luna];
 
-      maybeTrade(marsBot, BonusCardName.SHIPPING_LINES);
+      trader.maybeTrade(BonusCardName.SHIPPING_LINES);
 
       expect(calls.includes('loseMc(1)')).eq(run.expected);
     });

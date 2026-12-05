@@ -5,7 +5,7 @@ import {CardType} from '@/common/cards/CardType';
 import {Tag} from '@/common/cards/Tag';
 import {AwardName} from '@/common/ma/AwardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {marsBotUsesBoardGoals} from '@/server/automa/MarsBotMilestoneAwardEval';
+import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEval';
 import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
@@ -227,6 +227,6 @@ function isHighlanderSpace(marsBot: IMarsBot, space: Space): boolean {
   if (isNextToOcean(board, space)) {
     return false;
   }
-  return !marsBotUsesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS_NOVA) ||
+  return !MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS_NOVA) ||
     !board.getAdjacentSpaces(space).some((adjacent) => adjacent.spaceType === SpaceType.OCEAN);
 }

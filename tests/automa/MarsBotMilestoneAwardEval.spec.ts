@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {Phase} from '@/common/Phase';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import * as MarsBotMilestoneAwardEval from '@/server/automa/MarsBotMilestoneAwardEval';
+import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEval';
 import {Banker} from '@/server/awards/Banker';
 import {Miner} from '@/server/awards/Miner';
 import {Thermalist} from '@/server/awards/Thermalist';
@@ -32,7 +32,7 @@ function setup(fields: Partial<IMarsBot> = {}, awardValues: Record<string, numbe
     awardValue: (award) => awardValues[award.name] ?? 0,
     ...fields,
   });
-  return {game, human, botPlayer, marsBot, calls};
+  return {game, human, botPlayer, calls, milestoneAwardEval: new MarsBotMilestoneAwardEval(marsBot)};
 }
 
 describe('MarsBotMilestoneAwardEval', () => {
@@ -41,10 +41,10 @@ describe('MarsBotMilestoneAwardEval', () => {
     {megacredits: 20, expected: true},
   ]) {
     it("uses the milestone's MarsBot rule when it has one: " + JSON.stringify(run), () => {
-      const {botPlayer, marsBot} = setup({megacredits: run.megacredits});
+      const {botPlayer, milestoneAwardEval} = setup({megacredits: run.megacredits});
       botPlayer.megaCredits = 100;
 
-      expect(MarsBotMilestoneAwardEval.marsBotCanClaimMilestone(new Briber(), marsBot)).eq(run.expected);
+      expect(milestoneAwardEval.canClaimMilestone(new Briber())).eq(run.expected);
     });
   }
 
@@ -53,10 +53,10 @@ describe('MarsBotMilestoneAwardEval', () => {
     {terraformRating: 35, expected: true},
   ]) {
     it("runs the milestone against MarsBot's player otherwise: " + JSON.stringify(run), () => {
-      const {botPlayer, marsBot} = setup();
+      const {botPlayer, milestoneAwardEval} = setup();
       botPlayer.terraformRating = run.terraformRating;
 
-      expect(MarsBotMilestoneAwardEval.marsBotCanClaimMilestone(new Terraformer(), marsBot)).eq(run.expected);
+      expect(milestoneAwardEval.canClaimMilestone(new Terraformer())).eq(run.expected);
     });
   }
 
@@ -81,7 +81,7 @@ describe('MarsBotMilestoneAwardEval', () => {
   }
 
   it('lists the unclaimed milestones MarsBot meets', () => {
-    const {game, human, botPlayer, marsBot} = setup({floaters: 7});
+    const {game, human, botPlayer, milestoneAwardEval} = setup({floaters: 7});
     const [terraformer, mayor, hoverlord] = [new Terraformer(), new Mayor(), new Hoverlord()];
     game.milestones = [terraformer, mayor, hoverlord, new Gardener()];
     botPlayer.terraformRating = 35;
@@ -90,82 +90,82 @@ describe('MarsBotMilestoneAwardEval', () => {
     addCity(botPlayer);
     game.claimedMilestones.push({player: human, milestone: mayor});
 
-    expect(MarsBotMilestoneAwardEval.getClaimableMilestones(marsBot)).deep.eq([terraformer, hoverlord]);
+    expect(milestoneAwardEval.getClaimableMilestones()).deep.eq([terraformer, hoverlord]);
   });
 
   it('lists no milestone once all are claimed', () => {
-    const {game, human, botPlayer, marsBot} = setup();
+    const {game, human, botPlayer, milestoneAwardEval} = setup();
     game.milestones = [new Terraformer(), new Mayor(), new Gardener(), new Hoverlord()];
     botPlayer.terraformRating = 35;
     for (const milestone of game.milestones.slice(1)) {
       game.claimedMilestones.push({player: human, milestone});
     }
 
-    expect(MarsBotMilestoneAwardEval.getClaimableMilestones(marsBot)).is.empty;
+    expect(milestoneAwardEval.getClaimableMilestones()).is.empty;
   });
 
   it('picks a milestone the player also meets first', () => {
-    const {human, marsBot} = setup();
+    const {human, milestoneAwardEval} = setup();
     human.terraformRating = 35;
     const terraformer = new Terraformer();
 
-    expect(MarsBotMilestoneAwardEval.selectMilestone(marsBot, [new Mayor(), terraformer])).eq(terraformer);
+    expect(milestoneAwardEval.selectMilestone([new Mayor(), terraformer])).eq(terraformer);
   });
 
   it('picks the milestone the player is fewest steps from next', () => {
-    const {human, marsBot} = setup();
+    const {human, milestoneAwardEval} = setup();
     addCity(human);
     const mayor = new Mayor();
 
-    expect(MarsBotMilestoneAwardEval.selectMilestone(marsBot, [new Gardener(), mayor])).eq(mayor);
+    expect(milestoneAwardEval.selectMilestone([new Gardener(), mayor])).eq(mayor);
   });
 
   it('picks the leftmost milestone on a tie', () => {
-    const {marsBot} = setup();
+    const {milestoneAwardEval} = setup();
     const gardener = new Gardener();
 
-    expect(MarsBotMilestoneAwardEval.selectMilestone(marsBot, [gardener, new Mayor()])).eq(gardener);
+    expect(milestoneAwardEval.selectMilestone([gardener, new Mayor()])).eq(gardener);
   });
 
   it('counts Hoverlord as rightmost', () => {
-    const {human, marsBot} = setup();
+    const {human, milestoneAwardEval} = setup();
     human.terraformRating = 35;
     const hoverlord = new Hoverlord();
     hoverlord.canClaim = () => true;
     const terraformer = new Terraformer();
 
-    expect(MarsBotMilestoneAwardEval.selectMilestone(marsBot, [hoverlord, terraformer])).eq(terraformer);
+    expect(milestoneAwardEval.selectMilestone([hoverlord, terraformer])).eq(terraformer);
   });
 
   it('picks nothing from no milestones', () => {
-    const {marsBot} = setup();
+    const {milestoneAwardEval} = setup();
 
-    expect(MarsBotMilestoneAwardEval.selectMilestone(marsBot, [])).is.undefined;
+    expect(milestoneAwardEval.selectMilestone([])).is.undefined;
   });
 
   it('claims the milestone it picks for MarsBot', () => {
-    const {game, botPlayer, marsBot} = setup();
+    const {game, botPlayer, milestoneAwardEval} = setup();
     const terraformer = new Terraformer();
     game.milestones = [terraformer, new Mayor()];
     botPlayer.terraformRating = 35;
 
-    expect(MarsBotMilestoneAwardEval.maybeClaimMilestone(marsBot)).is.true;
+    expect(milestoneAwardEval.maybeClaimMilestone()).is.true;
     expect(game.claimedMilestones).deep.eq([{player: botPlayer, milestone: terraformer}]);
   });
 
   it('claims nothing when MarsBot meets no milestone', () => {
-    const {game, marsBot} = setup();
+    const {game, milestoneAwardEval} = setup();
     game.milestones = [new Terraformer(), new Mayor()];
 
-    expect(MarsBotMilestoneAwardEval.maybeClaimMilestone(marsBot)).is.false;
+    expect(milestoneAwardEval.maybeClaimMilestone()).is.false;
     expect(game.claimedMilestones).is.empty;
   });
 
   it('pays 12 M€ for Briber', () => {
-    const {game, marsBot, calls} = setup({megacredits: 20});
+    const {game, milestoneAwardEval, calls} = setup({megacredits: 20});
     game.milestones = [new Briber()];
 
-    MarsBotMilestoneAwardEval.maybeClaimMilestone(marsBot);
+    milestoneAwardEval.maybeClaimMilestone();
 
     expect(calls).deep.eq(['loseMc(12)']);
   });
@@ -196,52 +196,52 @@ describe('MarsBotMilestoneAwardEval', () => {
   });
 
   it('funds the award MarsBot leads the player by the most', () => {
-    const {game, human, botPlayer, marsBot} = setup({}, {Banker: 4, Thermalist: 6});
+    const {game, human, botPlayer, milestoneAwardEval} = setup({}, {Banker: 4, Thermalist: 6});
     const banker = new Banker();
     game.awards = [banker, new Thermalist()];
     human.heat = 3;
 
-    expect(MarsBotMilestoneAwardEval.maybeFundAward(marsBot)).is.true;
+    expect(milestoneAwardEval.maybeFundAward()).is.true;
     expect(game.fundedAwards).deep.eq([{player: botPlayer, award: banker}]);
   });
 
   it('funds nothing when MarsBot leads no award', () => {
-    const {game, human, marsBot} = setup({}, {Banker: 2});
+    const {game, human, milestoneAwardEval} = setup({}, {Banker: 2});
     game.awards = [new Banker()];
     human.production.override({megacredits: 2});
 
-    expect(MarsBotMilestoneAwardEval.maybeFundAward(marsBot)).is.false;
+    expect(milestoneAwardEval.maybeFundAward()).is.false;
     expect(game.fundedAwards).is.empty;
   });
 
   it('skips a funded award', () => {
-    const {game, human, botPlayer, marsBot} = setup({}, {Banker: 6, Thermalist: 1});
+    const {game, human, botPlayer, milestoneAwardEval} = setup({}, {Banker: 6, Thermalist: 1});
     const [banker, thermalist] = [new Banker(), new Thermalist()];
     game.awards = [banker, thermalist];
     game.fundedAwards.push({player: human, award: banker});
 
-    MarsBotMilestoneAwardEval.maybeFundAward(marsBot);
+    milestoneAwardEval.maybeFundAward();
 
     expect(game.fundedAwards).deep.eq([{player: human, award: banker}, {player: botPlayer, award: thermalist}]);
   });
 
   it('funds nothing once all awards are funded', () => {
-    const {game, human, marsBot} = setup({}, {Venuphile: 6});
+    const {game, human, milestoneAwardEval} = setup({}, {Venuphile: 6});
     const awards = [new Banker(), new Thermalist(), new Miner()];
     game.awards = [...awards, new Venuphile()];
     for (const award of awards) {
       game.fundedAwards.push({player: human, award});
     }
 
-    expect(MarsBotMilestoneAwardEval.maybeFundAward(marsBot)).is.false;
+    expect(milestoneAwardEval.maybeFundAward()).is.false;
   });
 
   it('funds Venuphile only when no other award is tied with it', () => {
-    const {game, botPlayer, marsBot} = setup({}, {Venuphile: 3, Banker: 3});
+    const {game, botPlayer, milestoneAwardEval} = setup({}, {Venuphile: 3, Banker: 3});
     const banker = new Banker();
     game.awards = [new Venuphile(), banker];
 
-    MarsBotMilestoneAwardEval.maybeFundAward(marsBot);
+    milestoneAwardEval.maybeFundAward();
 
     expect(game.fundedAwards).deep.eq([{player: botPlayer, award: banker}]);
   });

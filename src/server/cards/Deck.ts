@@ -103,6 +103,16 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
     this.drawPile.splice(this.random.nextInt(this.drawPile.length + 1), 0, card);
   }
 
+  /**
+   * Adds a card to the draw pile and shuffles the draw pile.
+   *
+   * The discard pile stays as it is.
+   */
+  public shuffleIn(card: T): void {
+    this.drawPile.push(card);
+    Deck.shuffle(this.drawPile, this.random);
+  }
+
   // For Junk Ventures
   public shuffleDiscardPile(): void {
     Deck.shuffle(this.discardPile, this.random);

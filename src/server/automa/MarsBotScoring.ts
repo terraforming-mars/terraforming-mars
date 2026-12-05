@@ -96,7 +96,7 @@ export class MarsBotScoring {
   }
 
   private calculateMCtoVP(): number {
-    const mcPerVP = currentMcPerVP(this.marsBot.game);
+    const mcPerVP = MarsBotScoring.currentMcPerVP(this.marsBot.game);
     if (mcPerVP === undefined) {
       return 0;
     }
@@ -118,24 +118,19 @@ export class MarsBotScoring {
     }
     return Turmoil.getTurmoil(this.marsBot.game).getVictoryPoints(this.marsBot.player);
   }
-}
 
-function buildMcToVpTable(maxGen: number): ReadonlyArray<{maxGeneration: number, mcPerVP: number}> {
-  const table: Array<{maxGeneration: number, mcPerVP: number}> = [];
-  for (let mcPerVP = 8; mcPerVP >= 1; mcPerVP--) {
-    table.push({maxGeneration: maxGen - mcPerVP, mcPerVP});
+  private static buildMcToVpTable(maxGen: number): ReadonlyArray<{maxGeneration: number, mcPerVP: number}> {
+    const table: Array<{maxGeneration: number, mcPerVP: number}> = [];
+    for (let mcPerVP = 8; mcPerVP >= 1; mcPerVP--) {
+      table.push({maxGeneration: maxGen - mcPerVP, mcPerVP});
+    }
+    return table;
   }
-  return table;
-}
 
-/** M€ per VP in `generation`, or undefined from the generation limit on. */
-function getMcPerVP(generation: number, preludeExtension: boolean): number | undefined {
-  const table = buildMcToVpTable(getAutomaMaxGeneration(preludeExtension));
-  const entry = table.find((e) => generation <= e.maxGeneration);
-  return entry?.mcPerVP;
-}
-
-/** M€ per VP for the generation the game is in, or undefined once the generation limit is reached. */
-export function currentMcPerVP(game: IGame): number | undefined {
-  return getMcPerVP(game.generation, game.gameOptions.expansions.prelude);
+  /** M€ per VP for the generation the game is in, or undefined once the generation limit is reached. */
+  public static currentMcPerVP(game: IGame): number | undefined {
+    const table = MarsBotScoring.buildMcToVpTable(getAutomaMaxGeneration(game.gameOptions.expansions.prelude));
+    const entry = table.find((e) => game.generation <= e.maxGeneration);
+    return entry?.mcPerVP;
+  }
 }

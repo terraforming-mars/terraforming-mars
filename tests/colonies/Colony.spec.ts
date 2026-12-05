@@ -17,6 +17,7 @@ import {CardName} from '../../src/common/cards/CardName';
 import {Pallas} from '../../src/server/cards/community/Pallas';
 import {Io} from '../../src/server/colonies/Io';
 import {Europa} from '../../src/server/colonies/Europa';
+import {Luna} from '../../src/server/colonies/Luna';
 import {ColonyName} from '../../src/common/colonies/ColonyName';
 import {ColonyDeserializer} from '../../src/server/colonies/ColonyDeserializer';
 import {testGame} from '../TestGame';
@@ -91,11 +92,15 @@ describe('Colony', () => {
     expect(player3.production.megacredits).to.eq(2);
   });
 
-  it('Should build without the placement bonus when told to skip it', () => {
-    luna.addColony(player, {skipBonus: true});
+  it('MarsBot builds without the placement bonus', () => {
+    const [botGame] = testGame(1, {automa: true, expansions: {colonies: true}});
+    const botPlayer = botGame.marsBotPlayer!;
+    const botLuna = new Luna();
 
-    expect(luna.colonies).deep.eq([player.id]);
-    expect(player.production.megacredits).to.eq(0);
+    botLuna.addColony(botPlayer);
+
+    expect(botLuna.colonies).deep.eq([botPlayer.id]);
+    expect(botPlayer.production.megacredits).to.eq(0);
   });
 
   it('Should start with a trackPosition at 1', () => {

@@ -51,7 +51,7 @@ export class MarsBotColonyPlacer {
     const game = marsBot.game;
     const colonyName = colony.name;
 
-    colony.addColony(marsBot.player, {skipBonus: true});
+    colony.addColony(marsBot.player);
     marsBot.notifyColonyPlaced();
 
     // Europa places an ocean instead of storing 2 resources

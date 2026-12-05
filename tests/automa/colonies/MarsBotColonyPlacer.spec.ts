@@ -13,7 +13,8 @@ import {fakeMarsBot} from '../FakeMarsBot';
 import {recordingMarsBot} from '../corps/RecordingMarsBot';
 
 function setup() {
-  const [game, human, botPlayer] = testGame(2, {expansions: {colonies: true}});
+  const [game, human] = testGame(1, {automa: true, expansions: {colonies: true}});
+  const botPlayer = game.marsBotPlayer!;
   const notices: Array<string> = [];
   const {marsBot, calls} = recordingMarsBot({
     game,
@@ -47,12 +48,13 @@ describe('MarsBotColonyPlacer', () => {
     it("builds a colony and takes MarsBot's reward instead of the tile's: " + JSON.stringify(run), () => {
       const {game, botPlayer, marsBot, calls, placer} = setup();
       const colony = ColonyDeserializer.deserialize(run.colonyName)!;
+      const queued = game.deferredActions.length;
 
       placer.place(colony);
 
       expect(colony.colonies).deep.eq([botPlayer.id]);
       expect(botPlayer.production.megacredits).eq(0);
-      expect(game.deferredActions.length).eq(0);
+      expect(game.deferredActions.length).eq(queued);
       expect(marsBot.shippingBoard.get(run.colonyName)).eq(run.expected.stored);
       expect(calls).deep.eq(run.expected.calls);
     });
@@ -63,11 +65,12 @@ describe('MarsBotColonyPlacer', () => {
     human.playedCards.push(new Poseidon());
     const luna = new Luna();
     luna.colonies = [human.id];
+    const production = human.production.megacredits;
 
     placer.place(luna);
 
     expect(luna.trackPosition).eq(2);
     expect(notices).deep.eq(['notifyColonyPlaced()']);
-    expect(human.production.megacredits).eq(1);
+    expect(human.production.megacredits - production).eq(1);
   });
 });

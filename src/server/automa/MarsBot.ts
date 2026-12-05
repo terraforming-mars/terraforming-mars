@@ -17,6 +17,7 @@ import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotColonyPlacer} from '@/server/automa/colonies/MarsBotColonyPlacer';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 
 /**
@@ -34,6 +35,7 @@ export class MarsBot implements IMarsBot {
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
+  private readonly colonyPlacer: MarsBotColonyPlacer = new MarsBotColonyPlacer(this);
 
   public megacredits: number = 0;
   public readonly failedActionMc: number = FAILED_ACTION_MC;
@@ -352,11 +354,20 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybePlaceRandomColony(): boolean {
-    throw new Error('TODO(ignac8): build a colony, in #8752');
+    const colony = this.colonyPlacer.selectColony();
+    if (colony === undefined) {
+      return false;
+    }
+    this.colonyPlacer.place(colony);
+    return true;
   }
 
   public canPlaceColony(): boolean {
-    throw new Error('TODO(ignac8): find a colony tile with room, in #8752');
+    return this.player.colonies.getPlayableColonies().length > 0;
+  }
+
+  /** Does nothing: the bot has no corp yet. */
+  public notifyColonyPlaced(): void {
   }
 
   public maybeTrade(): void {

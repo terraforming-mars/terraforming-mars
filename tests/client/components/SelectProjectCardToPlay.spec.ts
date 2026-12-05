@@ -767,6 +767,21 @@ describe('SelectProjectCardToPlay', () => {
     tester.expectValue('megacredits', 3);
   });
 
+  it('shows disabled standard projects but hides disabled hand cards', async () => {
+    const wrapper = setupCardForPurchase(
+      CardName.POWER_PLANT_STANDARD_PROJECT, 11,
+      {megacredits: 2},
+      {
+        cards: [
+          {name: CardName.POWER_PLANT_STANDARD_PROJECT, calculatedCost: 11, isDisabled: true, standardProjectCanPayWith: {}},
+          {name: CardName.BIRDS, calculatedCost: 10, isDisabled: true},
+        ],
+      });
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.findAll('.payments_cards')).has.length(1);
+  });
+
   const setupCardForPurchase = function(
     cardName: CardName,
     cardCost: number,

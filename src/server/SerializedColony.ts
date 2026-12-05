@@ -7,6 +7,9 @@ export type SerializedColony = {
     colonies: Array<PlayerId>;
     isActive: boolean;
     trackPosition: number;
-    visitor: undefined | PlayerId;
+    /** @deprecated superseded by `visitors`; kept to load saves written before `visitors` existed. */
+    visitor?: PlayerId;
+    // Optional only because older saves lack it.
+    visitors?: Array<PlayerId>;
 }
 

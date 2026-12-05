@@ -33,8 +33,8 @@
     "@types/node": "26.6.6",
     "@types/pg": "^8.23.1",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.60.1",
-    "@vitejs/plugin-vue": "^6.0.8",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@vue/test-utils": "^2.0.0",
     "chai": "^6.2.2",
     "chai-as-promised": "^8.0.2",
@@ -46,7 +46,7 @@
     "less": "^4.8.1",
     "less-loader": "^13.1.0",
     "mocha": "^12.0.2",
-    "postcss-html": "^2.0.0",
+    "postcss-html": "^2.0.1",
     "rimraf": "^6.1.3",
     "spectre.css": "^0.5.8",
     "stylelint": "^17.14.0",
@@ -55,11 +55,12 @@
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "vite": "8.3.8",
+    "vite-plugin-checker": "^1.0.0",
     "vitest": "^5.0.5",
     "vue-tsc": "^3.3.11"
   },
   "optionalDependencies": {
-    "better-sqlite3": "^12.10.0",
+    "better-sqlite3": "^13.2.0",
     "pg": "^8.19.0"
   },
   "scripts": {

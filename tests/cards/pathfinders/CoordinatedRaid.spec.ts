@@ -89,4 +89,30 @@ describe('CoordinatedRaid', () => {
 
     expect(player.stock.asUnits()).deep.eq(Units.of({titanium: 0, steel: 7, megacredits: 5}));
   });
+
+  it('Can raid a colony tile that was already visited', () => {
+    const colony = game.colonies[1];
+    colony.trade(player2);
+    runAllActions(game);
+
+    const selectColony = cast(card.play(player), SelectColony);
+    expect(selectColony.colonies).includes(colony);
+    selectColony.cb(colony);
+    runAllActions(game);
+
+    expect(colony.visitors).deep.eq([player2.id, player.id]);
+  });
+
+  it('Raiding the same colony tile twice', () => {
+    player.colonies.increaseFleetSize();
+    const colony = game.colonies[1];
+
+    cast(card.play(player), SelectColony).cb(colony);
+    runAllActions(game);
+    cast(card.play(player), SelectColony).cb(colony);
+    runAllActions(game);
+
+    expect(colony.visitors).deep.eq([player.id, player.id]);
+    expect(player.colonies.usedTradeFleets).eq(2);
+  });
 });

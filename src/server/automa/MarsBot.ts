@@ -95,10 +95,15 @@ export class MarsBot implements IMarsBot {
   }
 
   public spendFloaters(count: number): void {
-    if (this.usesTitanStorageForFloaters()) {
-      this.shippingBoard.storage.set(ColonyName.TITAN, Math.max(0, this.shippingBoard.get(ColonyName.TITAN) - count));
+    const titan = this.usesTitanStorageForFloaters();
+    const stored = titan ? this.shippingBoard.get(ColonyName.TITAN) : this.floaters;
+    if (count > stored) {
+      throw new Error(`MarsBot spends ${count} floaters but has ${stored}`);
+    }
+    if (titan) {
+      this.shippingBoard.storage.set(ColonyName.TITAN, stored - count);
     } else {
-      this.floaters = Math.max(0, this.floaters - count);
+      this.floaters -= count;
     }
   }
 

@@ -93,10 +93,7 @@ export function coloniesToModel(game: IGame, colonies: Array<IColony>, showTileO
       isActive: isActive && colony.isActive && showTileOnly === false,
       name: colony.name,
       trackPosition: colony.trackPosition,
-      visitor:
-        colony.visitor === undefined ?
-          undefined :
-          game.getPlayerById(colony.visitor).color,
+      visitors: colony.visitors.map((visitor) => game.getPlayerById(visitor).color),
     }),
   );
 }

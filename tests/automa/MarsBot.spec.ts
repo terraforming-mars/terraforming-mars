@@ -4,7 +4,8 @@ import {ColonyName} from '@/common/colonies/ColonyName';
 import {SeededRandom} from '@/common/utils/Random';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
-import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {Banker} from '@/server/awards/Banker';
 import {Landlord} from '@/server/awards/Landlord';
 import {TestGameOptions, testGame} from '../TestGame';
@@ -153,7 +154,7 @@ describe('MarsBot', () => {
   ]) {
     it(`discards the bonus card it draws, or counts it destroyed, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBot();
-      marsBot.bonusDeck.drawPile = [createBonusCard(run.card)];
+      marsBot.bonusDeck.drawPile = [MarsBotBonusCards.create(run.card)];
       marsBot.humanPlayer.plants = run.plants;
 
       marsBot.maybeDrawAndResolveBonusCard();
@@ -165,12 +166,28 @@ describe('MarsBot', () => {
 
   it('puts a bonus card at the bottom of the bonus deck', () => {
     const marsBot = newMarsBot();
-    marsBot.bonusDeck.drawPile = [createBonusCard(BonusCardName.METEOR_SHOWER)];
+    marsBot.bonusDeck.drawPile = [MarsBotBonusCards.create(BonusCardName.METEOR_SHOWER)];
 
     marsBot.addBonusCardToBottomOfBonusDeck(BonusCardName.INVESTORS);
 
     expect(marsBot.bonusDeck.serialize().drawPile).deep.eq([BonusCardName.INVESTORS, BonusCardName.METEOR_SHOWER]);
   });
+
+  for (const run of [
+    {expansions: {turmoil: true}, expected: BonusCardName.PARTY_POLITICS},
+    {expansions: {colonies: true}, expected: BonusCardName.SHIPPING_LINES},
+  ]) {
+    it(`builds an action deck with no corp's cards, ${JSON.stringify(run)}`, () => {
+      const marsBot = newMarsBot({expansions: run.expansions});
+      marsBot.game.generation = 2;
+      marsBot.bonusDeck.drawPile = [];
+
+      marsBot.actionDeck.buildResearch();
+
+      const bonusCards = marsBot.actionDeck.cards.filter((card) => card instanceof MarsBotBonusCard);
+      expect(bonusCards).deep.eq([MarsBotBonusCards.create(run.expected)]);
+    });
+  }
 
   it('keeps corp state, 0 until set', () => {
     const marsBot = newMarsBot();

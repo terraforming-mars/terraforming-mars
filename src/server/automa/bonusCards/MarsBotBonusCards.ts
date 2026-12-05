@@ -73,15 +73,24 @@ const CARD_CLASSES: Record<BonusCardName, new () => MarsBotBonusCard> = {
   [BonusCardName.INVESTORS]: Investors,
 };
 
-/**
- * Create a single bonus card by name, from any set.
- *
- * Throws for a name with no card, such as one read from a corrupt saved game.
- */
-export function createBonusCard(name: BonusCardName): MarsBotBonusCard {
-  const Klass = CARD_CLASSES[name];
-  if (Klass === undefined) {
-    throw new Error(`No MarsBot bonus card ${name}`);
+export class MarsBotBonusCards {
+  private constructor() {}
+
+  /**
+   * Create a single bonus card by name, from any set.
+   *
+   * Throws for a name with no card, such as one read from a corrupt saved game.
+   */
+  public static create(name: BonusCardName): MarsBotBonusCard {
+    const Klass = CARD_CLASSES[name];
+    if (Klass === undefined) {
+      throw new Error(`No MarsBot bonus card ${name}`);
+    }
+    return new Klass();
   }
-  return new Klass();
+
+  /** Checks whether `name` is a bonus card's name, rather than a project card's. */
+  public static isName(name: string): name is BonusCardName {
+    return Object.hasOwn(CARD_CLASSES, name);
+  }
 }

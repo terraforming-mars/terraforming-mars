@@ -6,7 +6,7 @@ import {Tag} from '@/common/cards/Tag';
 import {AwardName} from '@/common/ma/AwardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {marsBotUsesBoardGoals} from '@/server/automa/MarsBotMilestoneAwardEval';
-import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {maybeRemoveAnimalOrMicrobe} from '@/server/automa/bonusCards/bonusCardHelpers';
@@ -110,7 +110,7 @@ export abstract class CorporateCompetitionBase extends MarsBotBonusCard {
     case 'Promoter': return tryAdvanceTrackOfTag(marsBot, Tag.EVENT);
     case 'Blacksmith': return tryAdvanceEitherTrack(marsBot, [Tag.BUILDING, Tag.SPACE], 'more');
     // Milestones and awards (B14)
-    case 'Administrator': return tryRevealAndResolveCard(marsBot, this.name, (card) => cardTagsIncludingEvent(card).length === 0, 5);
+    case 'Administrator': return tryRevealAndResolveCard(marsBot, this.name, (card) => MarsBotTags.cardTagsIncludingEvent(card).length === 0, 5);
     case 'Biologist': return tryAdvanceTrackOfTag(marsBot, Tag.MICROBE);
     case 'Collector': return tryAdvanceTrack(marsBot, marsBotBoard.getLeastAdvancedTrackIndex());
     case 'Innovator': return tryRevealAndResolveCard(marsBot, this.name, () => true);

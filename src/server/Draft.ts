@@ -35,6 +35,15 @@ export abstract class Draft {
   protected abstract endRound(): void;
 
   /**
+   * Deals each player's hand at the start of the iteration.
+   *
+   * Returns undefined when there are so few cards, there's not even enough for a bare minimum deal.
+   */
+  protected dealHands(): Array<Array<IProjectCard>> | undefined {
+    return this.game.players.map((player) => this.draw(player));
+  }
+
+  /**
    * Start an entire draft iteration (or draft round). Saves the game, sets all the cards up, and asks players to make their first choice.
    *
    * When save is true or unspecified, the game is saved after set-up. It is not appropriate to save when restoring a game.
@@ -43,9 +52,13 @@ export abstract class Draft {
   public startDraft(save: boolean = true) {
     const arrays: Array<Array<IProjectCard>> = [];
     if (this.game.draftRound === 1) {
-      for (const player of this.game.players) {
-        arrays.push(this.draw(player));
+      const hands = this.dealHands();
+      if (hands === undefined) {
+        this.game.log('There are not enough cards left to draft. Skipping the draft.');
+        this.endRound();
+        return;
       }
+      arrays.push(...hands);
     } else {
       arrays.push(...this.game.players.map((player) => player.draftHand));
       if (this.passDirection() === 'after') {
@@ -206,34 +219,32 @@ export abstract class Draft {
 }
 
 class StandardDraft extends Draft {
-  /** How many fewer cards than usual each player is dealt, when the deck is short. */
-  private shortBy = 0;
-
   constructor(game: IGame) {
     super('standard', game);
   }
 
   /**
-   * Starts the draft. When the deck is too short for every player's full hand, every hand is smaller by
-   * the same number of cards, so the hands stay the same size as they are passed around.
+   * Deals each player's hand at the start of the iteration.
    *
-   * With too few cards to deal everyone a hand, nobody drafts or gets cards this generation.
+   * When the deck is too short for every player's full hand, every hand is smaller by
+   * the same number of cards, so the hands stay the same size as they are passed around.
+   * Returns undefined when there are too few cards to deal everyone a hand.
    */
-  override startDraft(save: boolean = true) {
-    if (this.game.draftRound === 1) {
-      const players = this.game.players;
-      const missing = sum(players.map((player) => this.cardsToDraw(player))) - this.game.projectDeck.size();
-      this.shortBy = Math.max(0, Math.ceil(missing / players.length));
-      if (players.some((player) => this.cardsToDraw(player) - this.shortBy < this.cardsToKeep(player))) {
-        this.endRound();
-        return;
-      }
+  override dealHands(): Array<Array<IProjectCard>> | undefined {
+    const players = this.game.players;
+    const missing = sum(players.map((player) => this.cardsToDraw(player))) - this.game.projectDeck.size();
+    const shortBy = Math.max(0, Math.ceil(missing / players.length));
+    if (players.some((player) => this.cardsToDraw(player) - shortBy < this.cardsToKeep(player))) {
+      return undefined;
     }
-    super.startDraft(save);
+    if (shortBy > 0) {
+      this.game.log('There are not enough cards left for a complete draft. Dealing ${0} fewer card(s) to each player.', (b) => b.number(shortBy));
+    }
+    return players.map((player) => this.draw(player, shortBy));
   }
 
-  override draw(player: IPlayer) {
-    return this.game.projectDeck.drawN(this.game, this.cardsToDraw(player) - this.shortBy, 'bottom');
+  override draw(player: IPlayer, shortBy: number = 0) {
+    return this.game.projectDeck.drawN(this.game, this.cardsToDraw(player) - shortBy, 'bottom');
   }
 
   private cardsToDraw(player: IPlayer): number {

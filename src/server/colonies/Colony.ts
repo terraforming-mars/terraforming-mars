@@ -37,7 +37,7 @@ export abstract class Colony implements IColony {
   // isActive is the gateway for that action and any other card with that type of constraint
   // also isActive represents when the colony is part of the game, or "back in the box", as it were.
   public isActive: boolean = true;
-  public visitor: undefined | PlayerId = undefined;
+  public visitors: Array<PlayerId> = [];
   public colonies: Array<PlayerId> = [];
   public trackPosition: number = 1;
 
@@ -59,16 +59,16 @@ export abstract class Colony implements IColony {
     // retrieve their fleets.
     // See Player.ts for the other half of this effect, and Game.ts which disables it.
     if (game.syndicatePirateRaider) {
-      if (game.syndicatePirateRaider === this.visitor) {
-        this.visitor = undefined;
+      if (this.visitors.includes(game.syndicatePirateRaider)) {
+        this.visitors = this.visitors.filter((visitor) => visitor !== game.syndicatePirateRaider);
       } else {
         const raider = game.getPlayerById(game.syndicatePirateRaider);
         if (raider.tableau.has(CardName.HUAN)) {
-          this.visitor = undefined;
+          this.visitors = [];
         }
       }
     } else {
-      this.visitor = undefined;
+      this.visitors = [];
     }
   }
 
@@ -158,7 +158,7 @@ export abstract class Colony implements IColony {
 
     // !== false because default is true.
     if (options.usesTradeFleet !== false) {
-      this.visitor = player.id;
+      this.visitors.push(player.id);
       player.colonies.usedTradeFleets++;
     }
 
@@ -415,7 +415,7 @@ export abstract class Colony implements IColony {
       colonies: this.colonies,
       isActive: this.isActive,
       trackPosition: this.trackPosition,
-      visitor: this.visitor,
+      visitors: this.visitors,
     };
   }
 }

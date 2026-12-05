@@ -11,6 +11,7 @@ import {SelectOption} from '../../inputs/SelectOption';
 import {SelectColony} from '../../inputs/SelectColony';
 import {IColony} from '../../colonies/IColony';
 import {ColoniesHandler} from '../../colonies/ColoniesHandler';
+import {inplaceRemove} from '@/common/utils/utils';
 
 export class HuygensObservatory extends Card implements IProjectCard {
   constructor() {
@@ -55,8 +56,9 @@ export class HuygensObservatory extends Card implements IProjectCard {
 
     const orOptions = new OrOptions().setTitle('Select a trade fleet');
 
-    const visitedColonies = game.colonies.filter((colony) => colony.visitor === player.id);
-    const hasFreeTradeFleet = visitedColonies.length < player.colonies.getFleetSize();
+    const visitedColonies = game.colonies.filter((colony) => colony.visitors.includes(player.id));
+    const fleetsOnTiles = game.colonies.flatMap((colony) => colony.visitors).filter((visitor) => visitor === player.id).length;
+    const hasFreeTradeFleet = fleetsOnTiles < player.colonies.getFleetSize();
     const tradeInput = this.trade(player, tradeableColonies);
     if (visitedColonies.length > 0) {
       orOptions.options.push(
@@ -68,7 +70,7 @@ export class HuygensObservatory extends Card implements IProjectCard {
             game.log(
               '${0} is reusing a trade fleet from ${1}',
               (b) => b.player(player).colony(colony));
-            colony.visitor = undefined;
+            inplaceRemove(colony.visitors, player.id);
             player.colonies.usedTradeFleets--;
             player.defer(() => tradeInput);
             return undefined;

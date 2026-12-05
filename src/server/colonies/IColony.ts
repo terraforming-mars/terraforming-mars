@@ -20,7 +20,12 @@ export interface IColony {
   isActive: boolean;
   colonies: Array<PlayerId>;
   trackPosition: number;
-  visitor: PlayerId | undefined;
+  /**
+   * Players whose trade fleets are on this tile, one entry per fleet.
+   *
+   * Multiple visitors is a special case for Coordinated Raid.
+   */
+  visitors: Array<PlayerId>;
 
   endGeneration(game: IGame): void;
   increaseTrack(steps?: number): void;

@@ -46,16 +46,16 @@ export function placeColony(colony: IColony, marsBot: IMarsBot): void {
   const game = marsBot.game;
   const colonyName = colony.name;
 
+  colony.addColony(marsBot.player, {skipBonus: true});
+  marsBot.notifyColonyPlaced();
+
   // Europa places an ocean instead of storing 2 resources
   if (colonyName === ColonyName.EUROPA) {
     // The colony is placed either way (no build bonus, the ocean is the reward). Only the ocean
     // gives way to a Failed Action when none fits (rulebook C, p.5).
-    addColony(colony, marsBot);
     marsBot.placeOcean();
     return;
   }
-
-  addColony(colony, marsBot);
 
   if (colonyName === ColonyName.TITAN) {
     if (game.gameOptions.expansions.venus) {
@@ -69,10 +69,4 @@ export function placeColony(colony: IColony, marsBot: IMarsBot): void {
 
   game.log('MarsBot gains 2 resources in storage for its colony on ${0}', (b) => b.colony(colony));
   marsBot.shippingBoard.add(colonyName, 2);
-}
-
-/** Adds MarsBot's colony to `colony` without the printed build bonus, and tells MarsBot's corp. */
-function addColony(colony: IColony, marsBot: IMarsBot): void {
-  colony.addColony(marsBot.player, {skipBonus: true});
-  marsBot.notifyColonyPlaced();
 }

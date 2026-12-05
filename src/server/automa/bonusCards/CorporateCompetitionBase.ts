@@ -9,7 +9,6 @@ import {marsBotUsesBoardGoals} from '@/server/automa/MarsBotMilestoneAwardEval';
 import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {maybeRemoveAnimalOrMicrobe} from '@/server/automa/bonusCards/bonusCardHelpers';
 import {Board, isSpecialTileSpace} from '@/server/boards/Board';
 import {Space} from '@/server/boards/Space';
 import {IProjectCard} from '@/server/cards/IProjectCard';
@@ -82,7 +81,7 @@ export abstract class CorporateCompetitionBase extends MarsBotBonusCard {
     case 'Cultivator': return marsBot.maybePlaceGreenery();
     case 'Magnate': return tryRevealAndResolveCard(marsBot, this.name, (card) => card.type === CardType.AUTOMATED);
     case 'Space Baron': return tryAdvanceTrackOfTag(marsBot, Tag.SPACE);
-    case 'Excentric': return maybeRemoveAnimalOrMicrobe(marsBot, this.name);
+    case 'Excentric': return this.maybeRemoveAnimalOrMicrobe(marsBot);
     case 'Contractor': return tryAdvanceTrackOfTag(marsBot, Tag.BUILDING);
     // Elysium (B10)
     case 'Celebrity': return tryRevealAndResolveCard(marsBot, this.name, (card) => card.cost >= 20);

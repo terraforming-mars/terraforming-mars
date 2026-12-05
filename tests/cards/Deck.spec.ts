@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {CardName} from '@/common/cards/CardName';
 import {Deck} from '@/server/cards/Deck';
 import {IGame} from '../../src/server/IGame';
 import {IProjectCard} from '../../src/server/cards/IProjectCard';
@@ -157,5 +158,29 @@ describe('draw()', () => {
     expect(game.projectDeck.canDraw(3)).is.false;
     game.projectDeck.discardPile.push(fakeCard());
     expect(game.projectDeck.canDraw(3)).is.true;
+  });
+
+  it('removeFromDiscardPile removes the first card with the name', () => {
+    const [game] = testGame(2);
+    const first = fakeCard({name: CardName.ANTS});
+    const other = fakeCard();
+    const second = fakeCard({name: CardName.ANTS});
+    game.projectDeck.discardPile.push(first, other, second);
+
+    expect(game.projectDeck.removeFromDiscardPile(CardName.ANTS)).eq(first);
+
+    expect(game.projectDeck.discardPile).deep.eq([other, second]);
+  });
+
+  it('removeFromDiscardPile leaves the draw pile alone', () => {
+    const [game] = testGame(2);
+    const deck = game.projectDeck;
+    const card = deck.drawPile[0];
+    const drawn = deck.drawPile.length;
+
+    expect(deck.removeFromDiscardPile(card.name)).is.undefined;
+
+    expect(deck.drawPile).has.length(drawn);
+    expect(deck.drawPile[0]).eq(card);
   });
 });

@@ -3,7 +3,7 @@ import {CardName} from '@/common/cards/CardName';
 import {Random} from '@/common/utils/Random';
 import {inplaceShuffle} from '@/server/utils/shuffle';
 import {Logger} from '@/server/logs/Logger';
-import {toName} from '@/common/utils/utils';
+import {inplaceRemoveIf, toName} from '@/common/utils/utils';
 import {Named} from '@/common/Types';
 
 /**
@@ -87,6 +87,15 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
 
   public discard(...cards: Array<T>): void {
     this.discardPile.push(...cards);
+  }
+
+  /**
+   * Removes the first card with this name from the discard pile.
+   *
+   * Returns undefined when the discard pile has no such card.
+   */
+  public removeFromDiscardPile(name: N): T | undefined {
+    return inplaceRemoveIf(this.discardPile, (card) => card.name === name);
   }
 
   // For Junk Ventures

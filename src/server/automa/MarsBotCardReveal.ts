@@ -25,7 +25,7 @@ export class MarsBotCardReveal {
     // Use positive modulo: cost=0 cards (e.g. IndenturedWorkers) would give -1 % N in JS
     const n = options.length;
     const index = ((card.cost - 1) % n + n) % n;
-    game.projectDeck.discardPile.push(card);
+    game.projectDeck.discard(card);
     game.log('MarsBot reveals ${0} to break a tie', (b) => b.card(card, {cost: true}));
 
     return options[index];

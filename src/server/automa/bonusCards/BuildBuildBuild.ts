@@ -4,7 +4,6 @@ import {CardName} from '@/common/cards/CardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
-import {inplaceShuffle} from '@/server/utils/shuffle';
 
 /**
  * The special tile each project card MarsBot can play shows.
@@ -62,8 +61,7 @@ export class BuildBuildBuild extends MarsBotBonusCard {
     }
 
     marsBot.gainMc(3);
-    marsBot.bonusDeck.drawPile.push(this);
-    inplaceShuffle(marsBot.bonusDeck.drawPile, marsBot.game.rng);
+    marsBot.bonusDeck.shuffleIn(this);
     marsBot.game.log('MarsBot (${0}): +3:r:mc:, card shuffled back into the bonus deck', (b) => b.bonusCardName(this.name));
     return true;
   }

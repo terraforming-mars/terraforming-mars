@@ -73,6 +73,7 @@ describe('MarsBotTrader', () => {
       expect(marsBot.shippingBoard.get(run.colonyName)).eq(run.expected.stored);
       expect(botPlayer.terraformRating - tr).eq(run.expected.tr);
       expect(calls).deep.eq(run.expected.calls);
+      expect(botPlayer.megaCredits).eq(0);
       expect(colony.visitors).deep.eq([botPlayer.id]);
     });
   }

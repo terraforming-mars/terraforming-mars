@@ -414,6 +414,19 @@ describe('Colony', () => {
     expect(player.colonies.usedTradeFleets).eq(3);
   });
 
+  for (const run of [
+    {options: {}, expected: 2},
+    {options: {giveTradeIncome: false}, expected: 0},
+  ]) {
+    it('giveTradeIncome, ' + JSON.stringify(run.options), () => {
+      luna.trade(player, run.options);
+      runAllActions(game);
+
+      expect(player.megaCredits).eq(run.expected);
+      expect(luna.visitors).deep.eq([player.id]);
+    });
+  }
+
   it('if player should move the track', () => {
     const l1TradeTerminal = new L1TradeTerminal();
     cast(l1TradeTerminal.play(player), undefined);

@@ -58,7 +58,6 @@ export class MarsBotTrader {
     const game = marsBot.game;
 
     marsBot.loseMc(1);
-    colony.visitors.push(marsBot.player.id);
 
     if (colony.name === ColonyName.EUROPA) {
       game.log('MarsBot pays 1:r:mc: to trade with ${0}, raises its TR 1 step', (b) => b.colony(colony));
@@ -78,6 +77,8 @@ export class MarsBotTrader {
       }
     }
 
+    colony.trade(marsBot.player, {giveTradeIncome: false, giveColonyBonuses: false});
+
     // MarsBot's own colony "bonus" is the extra resource above, not the tile's bonus
     for (const playerId of colony.colonies) {
       if (playerId === marsBot.player.id) {
@@ -88,8 +89,6 @@ export class MarsBotTrader {
         colony.giveColonyBonus(humanPlayer);
       }
     }
-
-    colony.trackPosition = colony.colonies.length;
   }
 
   /**

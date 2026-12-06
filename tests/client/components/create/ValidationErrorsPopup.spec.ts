@@ -21,6 +21,9 @@ const NO_ERRORS: ValidationErrors = {
   altVenusBoardOnAmazonis: false,
   prelude2WithoutPrelude: false,
   notEnoughCorporations: 0,
+  invalidCustomMA: '',
+  milestonesMissingExpansions: false,
+  awardsMissingExpansions: false,
 };
 
 describe('ValidationErrorsPopup', () => {

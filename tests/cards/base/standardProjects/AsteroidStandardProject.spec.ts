@@ -55,9 +55,19 @@ describe('AsteroidStandardProject', () => {
   });
 
   it('Test reds', () => {
-    [game, player] = testGame(1, {turmoilExtension: true});
+    [game, player] = testGame(1, {expansions: {turmoil: true}});
     testRedsCosts(() => card.canAct(player), player, card.cost, 3);
     setTemperature(game, 8);
     testRedsCosts(() => card.canAct(player), player, card.cost, 0);
+  });
+
+  it('maxtemp warning is recomputed on each canAct', () => {
+    setTemperature(game, MAX_TEMPERATURE);
+    card.canAct(player);
+    expect(card.warnings).includes('maxtemp');
+
+    setTemperature(game, MAX_TEMPERATURE - 2);
+    card.canAct(player);
+    expect(card.warnings).is.empty;
   });
 });

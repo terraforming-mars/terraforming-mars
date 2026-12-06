@@ -1,11 +1,12 @@
 import {CardName} from '@/common/cards/CardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
-import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {GameId} from '@/common/Types';
 import {AgendaStyle} from '@/common/turmoil/Types';
 import {NewPlayerModel} from '@/common/game/NewGameConfig';
-import {Expansion} from '@/common/cards/GameModule';
+import {GoalSettings} from './goals/types';
+import {Expansions} from '@/common/cards/GameModule';
 import {BoardName} from '@/common/boards/BoardName';
+import {ShowVP} from '@/common/game/ShowVP';
 
 export type CreateGameModel = {
   /* A checkbox when selected selects all official expansions */
@@ -26,13 +27,13 @@ export type CreateGameModel = {
   escapeVelocityPenalty: number;
   escapeVelocityPeriod: number;
   escapeVelocityThreshold: number;
-  expansions: Record<Expansion, boolean>,
+  expansions: Expansions,
   fastModeOption: boolean;
+  /** The milestones and awards settings. The form converts them to the game options. */
+  goals: GoalSettings;
   firstIndex: number;
   includedCards: Array<CardName>;
-  includeFanMA: boolean;
   initialDraft: boolean;
-  modularMA: boolean;
   moonStandardProjectVariant: boolean;
   moonStandardProjectVariant1: boolean;
   players: Array<NewPlayerModel>;
@@ -40,7 +41,6 @@ export type CreateGameModel = {
   politicalAgendasExtension: AgendaStyle;
   preludeDraftVariant: boolean | undefined;
   randomFirstPlayer: boolean;
-  randomMA: RandomMAOptionType;
   removeNegativeGlobalEventsOption: boolean;
   requiresMoonTrackCompletion: boolean;
   requiresVenusTrackCompletion: boolean;
@@ -51,7 +51,7 @@ export type CreateGameModel = {
   showColoniesList: boolean;
   showCorporationList: boolean;
   showIncludedCards: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
   showPreludesList: boolean;
   showTimers: boolean;
   shuffleMapOption: boolean;

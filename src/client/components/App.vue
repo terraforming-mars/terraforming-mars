@@ -12,11 +12,11 @@
       </dialog>
     </section>
     <div class="main-container">
-      <StartScreen v-if="screen === 'start-screen'"/>
+      <StartScreen v-if="screen === 'start-screen'" />
       <CreateGameForm
         v-else-if="screen === 'create-game-form'"
       />
-      <LoadGameForm v-else-if="screen === 'load'"/>
+      <LoadGameForm v-else-if="screen === 'load'" />
       <GameHome
         v-else-if="screen === 'game-home' && game !== undefined"
         :game="game"
@@ -36,10 +36,10 @@
       <GamesOverview
         v-else-if="screen === 'games-overview'"
       />
-      <CardList v-else-if="screen === 'cards'"/>
-      <AdminHome v-else-if="screen === 'admin'"/>
-      <LoginHome v-else-if="screen === 'login-home'"/>
-      <Help v-else-if="screen === 'help'"/>
+      <CardList v-else-if="screen === 'cards'" />
+      <AdminHome v-else-if="screen === 'admin'" />
+      <LoginHome v-else-if="screen === 'login-home'" />
+      <Help v-else-if="screen === 'help'" />
     </div>
     <div class="notice" v-i18n>
       Not affiliated with FryxGames, Asmodee Digital or Steam in any way.
@@ -51,18 +51,18 @@
 import {defineAsyncComponent, defineComponent} from 'vue';
 import * as constants from '@/common/constants';
 
-const AdminHome = defineAsyncComponent(() => import(/* webpackChunkName: "admin" */ '@/client/components/admin/AdminHome.vue'));
-const CardList = defineAsyncComponent(() => import(/* webpackChunkName: "card-list" */ '@/client/components/cardlist/CardList.vue'));
-const CreateGameForm = defineAsyncComponent(() => import(/* webpackChunkName: "create-game" */ '@/client/components/create/CreateGameForm.vue'));
-const GameEnd = defineAsyncComponent(() => import(/* webpackChunkName: "game-end" */ '@/client/components/GameEnd.vue'));
-const GameHome = defineAsyncComponent(() => import(/* webpackChunkName: "game-home" */ '@/client/components/GameHome.vue'));
-const GamesOverview = defineAsyncComponent(() => import(/* webpackChunkName: "games-overview" */ '@/client/components/GamesOverview.vue'));
-const Help = defineAsyncComponent(() => import(/* webpackChunkName: "help" */ '@/client/components/help/Help.vue'));
-const LoginHome = defineAsyncComponent(() => import(/* webpackChunkName: "login" */ '@/client/components/auth/LoginHome.vue'));
-const LoadGameForm = defineAsyncComponent(() => import(/* webpackChunkName: "load-game" */ '@/client/components/LoadGameForm.vue'));
-const PlayerHome = defineAsyncComponent(() => import(/* webpackChunkName: "player-home" */ '@/client/components/PlayerHome.vue'));
-const SpectatorHome = defineAsyncComponent(() => import(/* webpackChunkName: "spectator-home" */ '@/client/components/SpectatorHome.vue'));
-const StartScreen = defineAsyncComponent(() => import(/* webpackChunkName: "start-screen" */ '@/client/components/StartScreen.vue'));
+const AdminHome = defineAsyncComponent(() => import('@/client/components/admin/AdminHome.vue'));
+const CardList = defineAsyncComponent(() => import('@/client/components/cardlist/CardList.vue'));
+const CreateGameForm = defineAsyncComponent(() => import('@/client/components/create/CreateGameForm.vue'));
+const GameEnd = defineAsyncComponent(() => import('@/client/components/GameEnd.vue'));
+const GameHome = defineAsyncComponent(() => import('@/client/components/GameHome.vue'));
+const GamesOverview = defineAsyncComponent(() => import('@/client/components/GamesOverview.vue'));
+const Help = defineAsyncComponent(() => import('@/client/components/help/Help.vue'));
+const LoginHome = defineAsyncComponent(() => import('@/client/components/auth/LoginHome.vue'));
+const LoadGameForm = defineAsyncComponent(() => import('@/client/components/LoadGameForm.vue'));
+const PlayerHome = defineAsyncComponent(() => import('@/client/components/PlayerHome.vue'));
+const SpectatorHome = defineAsyncComponent(() => import('@/client/components/SpectatorHome.vue'));
+const StartScreen = defineAsyncComponent(() => import('@/client/components/StartScreen.vue'));
 import {$t, setTranslationContext} from '@/client/directives/i18n';
 import {paths} from '@/common/app/paths';
 import {PlayerViewModel, ViewModel} from '@/common/models/PlayerModel';
@@ -181,13 +181,18 @@ export default defineComponent({
     getVisibilityState(targetVar: string): boolean {
       return (this as unknown as MainAppData).componentsVisibility[targetVar] ? true : false;
     },
-    update(path: typeof paths.PLAYER | typeof paths.SPECTATOR): void {
+    /**
+     * Fetches and shows the latest player or spectator view.
+     *
+     * Resolves to false when the fetch fails.
+     */
+    update(path: typeof paths.PLAYER | typeof paths.SPECTATOR): Promise<boolean> {
       const currentPathname = getLastPathSegment();
       const app = this as unknown as MainAppData;
 
       const url = 'api/' + path + window.location.search.replace('&noredirect', '');
 
-      fetch(url)
+      return fetch(url)
         .then((resp) => {
           if (!resp.ok) {
             throw new Error(`Error getting game data: ${resp.statusText}`);
@@ -227,17 +232,19 @@ export default defineComponent({
               );
             }
           }
+          return true;
         })
         .catch((err) => {
           alert('Error getting game data');
           console.error(err);
+          return false;
         });
     },
-    updatePlayer() {
-      this.update(paths.PLAYER);
+    updatePlayer(): Promise<boolean> {
+      return this.update(paths.PLAYER);
     },
-    updateSpectator() {
-      this.update(paths.SPECTATOR);
+    updateSpectator(): Promise<boolean> {
+      return this.update(paths.SPECTATOR);
     },
   },
   mounted() {

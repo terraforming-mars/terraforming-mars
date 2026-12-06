@@ -1,18 +1,20 @@
 import {Game} from '../Game';
 import {IGame} from '../IGame';
-import {GameId, isPlayerId} from '../../common/Types';
+import {GameId, isPlayerId, SpectatorId} from '../../common/Types';
 import {GameSetup} from '../GameSetup';
 import {IPlayer} from '../IPlayer';
 import {PlayerId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {SerializedPlayer} from '../SerializedPlayer';
-import {toID} from '../../common/utils/utils';
+import {isObject, toID} from '../../common/utils/utils';
+import {AutomaGameSetup} from '../automa/AutomaGameSetup';
 
 export class Cloner {
   public static clone(
     newGameId: GameId,
+    newSpectatorId: SpectatorId,
     players: Array<IPlayer>,
-    firstPlayerIndex: number,
+    firstPlayerId: PlayerId,
     serialized: SerializedGame): IGame {
     const serializedGameId: GameId = serialized.id;
     const serializedPlayerIds: Array<PlayerId> = serialized.players.map(toID);
@@ -27,34 +29,39 @@ export class Cloner {
         serialized,
         [GameSetup.neutralPlayerFor(serializedGameId).id],
         [GameSetup.neutralPlayerFor(newGameId).id]);
+      // MarsBot's ID is also derived from the game ID, and it isn't serialized either.
+      Cloner.replacePlayerIds(
+        serialized,
+        [AutomaGameSetup.createMarsBotPlayer(serializedGameId).id],
+        [AutomaGameSetup.createMarsBotPlayer(newGameId).id]);
     }
     serialized.id = newGameId;
+    serialized.spectatorId = newSpectatorId;
 
     for (let idx = 0; idx < players.length; idx++) {
       this.updatePlayer(players[idx], serialized.players[idx]);
     }
-    serialized.first = serialized.players[firstPlayerIndex].id;
+    serialized.first = firstPlayerId;
     serialized.clonedGamedId = '#' + serializedGameId;
     serialized.createdTimeMs = new Date().getTime();
     const game = Game.deserialize(serialized);
     return game;
   }
 
-  private static replacePlayerIds(obj: any, oldPlayerIds:Array<PlayerId>, newPlayerIds: Array<PlayerId>) {
-    if (obj === undefined || obj === null) {
+  private static replacePlayerIds(obj: unknown, oldPlayerIds:Array<PlayerId>, newPlayerIds: Array<PlayerId>) {
+    if (!isObject(obj)) {
       return;
     }
-    const keys = Object.entries(obj);
-    keys.forEach(([key, val]) => {
+    for (const [key, val] of Object.entries(obj)) {
       if (isPlayerId(val)) {
         const idx = oldPlayerIds.indexOf(val);
         if (idx > -1) {
-          obj[key] = newPlayerIds[idx];
+          Reflect.set(obj, key, newPlayerIds[idx]);
         }
       } else if (typeof val === 'object') {
         Cloner.replacePlayerIds(val, oldPlayerIds, newPlayerIds);
       }
-    });
+    }
   }
 
   private static updatePlayer(from: IPlayer, to: SerializedPlayer) {

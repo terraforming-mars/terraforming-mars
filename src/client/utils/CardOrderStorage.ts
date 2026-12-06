@@ -1,33 +1,38 @@
 import {CardModel} from '@/common/models/CardModel';
 import {partition} from '@/common/utils/utils';
 import {LocalStorageStore} from '@/client/utils/LocalStorageStore';
+import {PlayerId} from '@/common/Types';
 
 // Stored as cardName: position
 type CardOrder = {[cardName: string]: number};
 
-// Delete card orderings after 90 days. It's possible some locally hosted games
-// will last longer, and that's unfortunate.
-// TODO(kberg): Refresh upon load?
+// Delete card orderings after 90 days without use.
 const TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 days
 
-// TODO(2026-12-01): drop migrate (and the rewrite-forward support in LocalStorageStore)
 const store = new LocalStorageStore<CardOrder>({
   prefix: 'cardOrder',
   ttlMs: TTL_MS,
-  migrate: (raw) => {
-    try {
-      const parsed = JSON.parse(raw);
-      // null check is necessary because typeof null is object.
-      return (parsed !== null && typeof parsed === 'object') ? parsed as CardOrder : undefined;
-    } catch {
-      return undefined;
-    }
-  },
 });
 
+// Player ids whose expiry was already extended during this page load.
+const refreshed = new Set<PlayerId>();
+
 export class CardOrderStorage {
-  public static getCardOrder(playerId: string): CardOrder {
-    return store.get(playerId) ?? {};
+  /*
+   * Returns the stored order for `playerId`, or an empty order.
+   *
+   * The first read per page load extends the order's expiry.
+   */
+  public static getCardOrder(playerId: PlayerId): CardOrder {
+    const order = store.get(playerId);
+    if (order === undefined) {
+      return {};
+    }
+    if (!refreshed.has(playerId)) {
+      refreshed.add(playerId);
+      store.set(playerId, order);
+    }
+    return order;
   }
 
   public static getOrdered(order: CardOrder, cards: ReadonlyArray<CardModel>): ReadonlyArray<CardModel> {

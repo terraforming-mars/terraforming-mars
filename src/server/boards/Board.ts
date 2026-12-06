@@ -2,7 +2,6 @@ import {Space} from './Space';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
 import {PlayerId, SpaceId} from '../../common/Types';
 import {SpaceType} from '../../common/boards/SpaceType';
-import {SpaceBonus} from '../../common/boards/SpaceBonus';
 import {BASE_OCEAN_TILES, CITY_TILES, GREENERY_TILES, HAZARD_TILES, OCEAN_TILES, TileType} from '../../common/TileType';
 import {SerializedBoard, SerializedSpace} from './SerializedBoard';
 import {CardName} from '../../common/cards/CardName';
@@ -152,6 +151,11 @@ export abstract class Board {
 
   private computeAdditionalCosts(player: IPlayer, space: Space, multiplier: number | undefined, subjectToHazardAdjacency: boolean): SpaceCosts {
     const costs: SpaceCosts = this.spaceCosts(space);
+    if (player.isMarsBot) {
+      // MarsBot never collects placement bonuses, so it never pays what they cost either.
+      costs.megacredits = 0;
+      costs.tr = {};
+    }
     if (multiplier !== undefined) {
       costs.megacredits *= multiplier;
       for (const key of TR_SOURCES) {
@@ -162,7 +166,7 @@ export abstract class Board {
       }
     }
 
-    if (player.game.gameOptions.aresExtension === false) {
+    if (player.game.gameOptions.expansions.ares === false) {
       return costs;
     }
 
@@ -373,9 +377,7 @@ export abstract class Board {
     const space: Space = {
       id: serialized.id,
       spaceType: serialized.spaceType,
-      // TODO(kberg): Remove after 2026-12-01
-      // _TEMPERATURE_3MC was merged into TEMPERATURE_4MC.
-      bonus: serialized.bonus.map((b) => b === SpaceBonus._TEMPERATURE_3MC ? SpaceBonus.TEMPERATURE_4MC : b),
+      bonus: serialized.bonus,
       edge: serialized.edge ?? false,
       x: serialized.x,
       y: serialized.y,

@@ -6,6 +6,9 @@ import {AntiGravityTechnology} from '../../src/server/cards/base/AntiGravityTech
 import {testGame} from '../TestGame';
 import {fakeCard} from '../TestingUtils';
 import {Tag} from '../../src/common/cards/Tag';
+import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
+import {VENUS_MARSBOT_TRACK} from '@/server/automa/boards/VenusMarsBot';
+import {fakeMarsBot, setAllTracks, setTrack} from '../automa/FakeMarsBot';
 
 describe('Diversifier', () => {
   let milestone: Diversifier;
@@ -25,7 +28,7 @@ describe('Diversifier', () => {
   });
 
   it('Counts Leavitt science tag placement bonus', () => {
-    const [game, player] = testGame(1, {coloniesExtension: true});
+    const [game, player] = testGame(1, {expansions: {colonies: true}});
     const leavitt = new Leavitt();
     game.colonies = [leavitt];
 
@@ -44,4 +47,18 @@ describe('Diversifier', () => {
     expect(milestone.getScore(player)).eq(8);
     expect(milestone.canClaim(player)).is.true;
   });
+
+  for (const run of [
+    {plant: 2, expected: false},
+    {plant: 3, expected: true},
+  ] as const) {
+    it('MarsBot needs space 3 on 7 tracks, so Venus can stand in for one other track: ' + JSON.stringify(run), () => {
+      const marsBot = fakeMarsBot({tracks: [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK]});
+      setAllTracks(marsBot, 3);
+      setTrack(marsBot, Tag.VENUS, 2);
+      setTrack(marsBot, Tag.PLANT, run.plant);
+
+      expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
+    });
+  }
 });

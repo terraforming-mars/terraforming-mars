@@ -25,7 +25,7 @@ describe('Atmoscoop', () => {
 
   beforeEach(() => {
     card = new Atmoscoop();
-    [game, player] = testGame(2, {venusNextExtension: true});
+    [game, player] = testGame(2, {expansions: {venus: true}});
     dirigibles = new Dirigibles();
     floatingHabs = new FloatingHabs();
   });
@@ -140,12 +140,15 @@ describe('Atmoscoop', () => {
 
     {megacredits: 27, titanium: 0, reds: true, expected: false},
     {megacredits: 28, titanium: 0, reds: true, expected: true},
+    // Titanium can pay for the card, but not the reds cost.
+    {megacredits: 5, titanium: 8, reds: true, expected: false},
+    {megacredits: 6, titanium: 8, reds: true, expected: true},
 
     {megacredits: 30, titanium: 0, reds: true, temperature: -2, venus: 14, expected: false},
     {megacredits: 31, titanium: 0, reds: true, temperature: -2, venus: 14, expected: true},
   ] as const) {
     it('Can play ' + JSON.stringify(run), () => {
-      [game, player] = testGame(2, {venusNextExtension: true, turmoilExtension: true});
+      [game, player] = testGame(2, {expansions: {venus: true, turmoil: true}});
       player.tagsForTest = {science: 3};
       if (run.reds) {
         setRulingParty(game, PartyName.REDS, 'rp01');

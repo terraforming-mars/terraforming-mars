@@ -37,7 +37,9 @@ class RedsBonus01 implements IBonus {
       }
       return;
     }
-    const min = Math.min(...game.players.map((p) => p.terraformRating));
+    // MarsBot's TR counts towards the lowest. MarsBot itself never gains the TR, so when it alone
+    // has the lowest, nobody does.
+    const min = Math.min(...game.playersPlusMarsBot.map((p) => p.terraformRating));
 
     game.players.forEach((player) => {
       if (player.terraformRating === min) {
@@ -63,7 +65,9 @@ class RedsBonus02 implements IBonus {
       }
       return;
     }
-    const max = Math.max(...game.players.map((p) => p.terraformRating));
+    // MarsBot's TR counts towards the highest. MarsBot itself never loses the TR, so when it alone
+    // has the highest, nobody does.
+    const max = Math.max(...game.playersPlusMarsBot.map((p) => p.terraformRating));
 
     game.players.forEach((player) => {
       if (player.terraformRating === max) {
@@ -111,7 +115,7 @@ class RedsPolicy03 implements IPolicy {
       return oxygenLevel > MIN_OXYGEN_LEVEL && oxygenLevel !== game.max.oxygen;
     case GlobalParameter.VENUS:
       const venusScaleLevel = game.getVenusScaleLevel();
-      return game.gameOptions.venusNextExtension === true && venusScaleLevel > MIN_VENUS_SCALE && venusScaleLevel !== game.max.venus;
+      return game.gameOptions.expansions.venus === true && venusScaleLevel > MIN_VENUS_SCALE && venusScaleLevel !== game.max.venus;
     case GlobalParameter.MOON_HABITAT_RATE:
       if (game.moonData) {
         const rate = game.moonData.habitatRate;

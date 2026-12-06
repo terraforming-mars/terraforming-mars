@@ -46,7 +46,7 @@ function newGameConfig(overrides: Partial<NewGameConfig> = {}): NewGameConfig {
     undoOption: false,
     showTimers: false,
     fastModeOption: false,
-    showOtherPlayersVP: false,
+    showVP: 'yours',
     aresExtremeVariant: false,
     politicalAgendasExtension: 'Standard',
     solarPhaseOption: false,
@@ -95,6 +95,9 @@ const NO_ERRORS: ValidationErrors = {
   altVenusBoardOnAmazonis: false,
   prelude2WithoutPrelude: false,
   notEnoughCorporations: 0,
+  invalidCustomMA: '',
+  milestonesMissingExpansions: false,
+  awardsMissingExpansions: false,
 };
 
 function helpers(
@@ -103,6 +106,8 @@ function helpers(
   return {
     getCardCompatibility: (name) => cards[name] ?? [],
     getColonyExpansion: (name) => colonies[name],
+    getMilestoneExpansion: (name) => name === 'Terraformer' ? 'moon' : undefined,
+    getAwardExpansion: (name) => name === 'Politician' ? 'turmoil' : undefined,
   };
 }
 
@@ -179,7 +184,7 @@ describe('validateNewGameConfig', () => {
     const expansions = {...newGameConfig().expansions, venus: true};
     expect(validate({expansions, altVenusBoard: true, boards: [BoardName.AMAZONIS_PLANITIA]}).altVenusBoardOnAmazonis).is.true;
     expect(validate({expansions, altVenusBoard: true, boards: boardOptions(RandomBoardOption.ALL)}).altVenusBoardOnAmazonis).is.true;
-    expect(validate({expansions, altVenusBoard: true, boards: boardOptions(RandomBoardOption.OFFICIAL)}).altVenusBoardOnAmazonis).is.true;
+    expect(validate({expansions, altVenusBoard: true, boards: boardOptions(RandomBoardOption.OFFICIAL)}).altVenusBoardOnAmazonis).is.false;
     expect(validate({expansions, altVenusBoard: true, boards: [BoardName.THARSIS]}).altVenusBoardOnAmazonis).is.false;
     expect(validate({expansions, altVenusBoard: false, boards: [BoardName.AMAZONIS_PLANITIA]}).altVenusBoardOnAmazonis).is.false;
     expect(validate({altVenusBoard: true, boards: [BoardName.AMAZONIS_PLANITIA]}).altVenusBoardOnAmazonis).is.false;
@@ -271,6 +276,46 @@ describe('validateNewGameConfig', () => {
     expect(validate({customCeos: [CardName.KAREN], startingCeos: 0}).notEnoughCeos).eq(2 * CEO_CARDS_DEALT_PER_PLAYER);
     expect(validate({customCeos: [CardName.KAREN], startingCeos: 1}).notEnoughCeos).eq(2 * CEO_CARDS_DEALT_PER_PLAYER);
     expect(validate({customCeos: [CardName.KAREN], startingCeos: 4}).notEnoughCeos).eq(2 * 4);
+  });
+
+  it('invalid custom milestones and awards', () => {
+    const customMA = {
+      milestones: ['Terraformer', 'Gardener', 'Builder', 'Mayor', 'Planner'],
+      awards: ['Banker', 'Scientist', 'Thermalist', 'Miner', 'Celebrity'],
+    } as const;
+    expect(validate({randomMA: RandomMAOptionType.MANUAL, customMA}).invalidCustomMA).eq('');
+    expect(validate({randomMA: RandomMAOptionType.MANUAL}).invalidCustomMA).eq('randomMA Manual requires customMA');
+    expect(validate({randomMA: RandomMAOptionType.LIMITED, customMA}).invalidCustomMA).eq('customMA requires randomMA to be Manual');
+    expect(validate({randomMA: RandomMAOptionType.MANUAL, customMA: {...customMA, awards: ['Banker']}}).invalidCustomMA).eq('You must have between 3 and 8 custom awards');
+  });
+
+  it('milestones and awards missing expansions', () => {
+    const customMA = {
+      milestones: ['Terraformer', 'Gardener', 'Builder', 'Mayor', 'Planner'],
+      awards: ['Politician', 'Scientist', 'Thermalist', 'Miner', 'Celebrity'],
+    } as const;
+    const errors = validate({randomMA: RandomMAOptionType.MANUAL, customMA});
+    expect(errors.milestonesMissingExpansions).is.true;
+    expect(errors.awardsMissingExpansions).is.true;
+
+    const expansions = {...newGameConfig().expansions, moon: true, turmoil: true};
+    const enabled = validate({randomMA: RandomMAOptionType.MANUAL, customMA, expansions});
+    expect(enabled.milestonesMissingExpansions).is.false;
+    expect(enabled.awardsMissingExpansions).is.false;
+  });
+
+  it('malformed custom milestones and awards are invalid, not a crash', () => {
+    const malformed = [null, {milestones: ['Terraformer']}, {milestones: ['Terraformer'], awards: 'Politician'}] as unknown as Array<NewGameConfig['customMA']>;
+    for (const customMA of malformed) {
+      const errors = validate({randomMA: RandomMAOptionType.MANUAL, customMA});
+      expect(errors.invalidCustomMA).not.eq('');
+      expect(errors.milestonesMissingExpansions).is.false;
+      expect(errors.awardsMissingExpansions).is.false;
+    }
+  });
+
+  it('ignores milestones and awards in solo games', () => {
+    expect(validate({players: players(1), randomMA: RandomMAOptionType.MANUAL}).invalidCustomMA).eq('');
   });
 
   it('messages', () => {

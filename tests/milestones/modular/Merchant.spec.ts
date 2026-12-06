@@ -10,6 +10,10 @@ import {Units} from '../../../src/common/Units';
 import {ALL_RESOURCES} from '../../../src/common/Resource';
 import {NirgalEnterprises} from '../../../src/server/cards/prelude2/NirgalEnterprises';
 import {StagedProtests} from '../../../src/server/cards/underworld/StagedProtests';
+import {Tag} from '@/common/cards/Tag';
+import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
+import {VENUS_MARSBOT_TRACK} from '@/server/automa/boards/VenusMarsBot';
+import {fakeMarsBot, setAllTracks, setTrack} from '../../automa/FakeMarsBot';
 
 describe('Merchant', () => {
   let milestone: Merchant;
@@ -20,14 +24,14 @@ describe('Merchant', () => {
     [/* game */, player] = testGame(2);
   });
 
-  it('getScore is 1 when claimable', () => {
+  it('getScore is 6 when claimable', () => {
     player.stock.override({...Units.every(2), megacredits: 10});
-    expect(milestone.getScore(player)).eq(1);
+    expect(milestone.getScore(player)).eq(6);
   });
 
-  it('getScore is 0 when not claimable', () => {
+  it('getScore is 6 when every resource has 2 but not claimable', () => {
     player.stock.override({...Units.every(2), megacredits: 9});
-    expect(milestone.getScore(player)).eq(0);
+    expect(milestone.getScore(player)).eq(6);
   });
 
   for (const type of ALL_RESOURCES) {
@@ -136,5 +140,24 @@ describe('Merchant', () => {
       expect(() => selectPayment.process({type: 'payment', payment: Payment.of({megacredits: 2, titanium: 3})}, player))
         .to.throw();
     });
+  });
+
+  for (const run of [
+    {plant: 1, expected: false},
+    {plant: 2, expected: true},
+  ] as const) {
+    it('MarsBot needs space 2 on every track except Venus: ' + JSON.stringify(run), () => {
+      const marsBot = fakeMarsBot({tracks: [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK]});
+      setAllTracks(marsBot, 2);
+      setTrack(marsBot, Tag.VENUS, 0);
+      setTrack(marsBot, Tag.PLANT, run.plant);
+
+      expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
+    });
+  }
+
+  it('getScore counts each resource with at least 2', () => {
+    player.stock.override({megacredits: 2, steel: 2, titanium: 1, plants: 3, energy: 0, heat: 2});
+    expect(milestone.getScore(player)).eq(4);
   });
 });

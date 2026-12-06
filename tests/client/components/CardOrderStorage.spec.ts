@@ -1,19 +1,16 @@
 import {expect} from 'chai';
+import {afterEach, vi} from 'vitest';
 import {CardName} from '@/common/cards/CardName';
 import {CardOrderStorage} from '@/client/utils/CardOrderStorage';
-import {safeLocalStorage} from '@/client/utils/SafeLocalStorage';
-import {FakeLocalStorage} from './FakeLocalStorage';
+import {useFakeLocalStorage} from './FakeLocalStorage';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 describe('CardOrderStorage', () => {
-  let localStorage: FakeLocalStorage;
-
-  beforeEach(() => {
-    localStorage = new FakeLocalStorage();
-    FakeLocalStorage.register(localStorage);
-  });
+  useFakeLocalStorage();
 
   afterEach(() => {
-    FakeLocalStorage.deregister(localStorage);
+    vi.useRealTimers();
   });
 
   it('round-trips an order', () => {
@@ -25,12 +22,12 @@ describe('CardOrderStorage', () => {
     expect(CardOrderStorage.getCardOrder('p-none')).to.deep.eq({});
   });
 
-  it('reads a legacy bare-JSON ordering (pre-envelope format) rather than discarding it', () => {
-    // The format written before the storage layer existed: the bare order object.
-    safeLocalStorage.setItem('cardOrderp-legacy', JSON.stringify({[CardName.ANTS]: 2, [CardName.BIRDS]: 1}));
-    expect(CardOrderStorage.getCardOrder('p-legacy')).to.deep.eq({
-      [CardName.ANTS]: 2,
-      [CardName.BIRDS]: 1,
-    });
+  it('extends the expiry when an order is read', () => {
+    vi.useFakeTimers({now: 0});
+    CardOrderStorage.updateCardOrder('p-refresh', {[CardName.ANTS]: 1});
+    vi.setSystemTime(60 * DAY_MS);
+    CardOrderStorage.getCardOrder('p-refresh');
+    vi.setSystemTime(120 * DAY_MS);
+    expect(CardOrderStorage.getCardOrder('p-refresh')).to.deep.eq({[CardName.ANTS]: 1});
   });
 });

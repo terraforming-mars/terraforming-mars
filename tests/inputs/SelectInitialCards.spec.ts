@@ -69,7 +69,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('Full', () => {
-    const [/* game */, player] = testGame(1, {ceoExtension: true, preludeExtension: true});
+    const [/* game */, player] = testGame(1, {expansions: {ceo: true, prelude: true}});
     player.game.projectDeck.discardPile.length = 0; // Emptying the discard pile, which has 4 cards setting up the solo opponent.
     player.game.corporationDeck.discardPile.length = 0;
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
@@ -98,7 +98,7 @@ describe('SelectInitialCards', () => {
   });
 
   it('A failed selection leaves the hands unchanged', () => {
-    const [/* game */, player] = testGame(1, {ceoExtension: true, preludeExtension: true});
+    const [/* game */, player] = testGame(1, {expansions: {ceo: true, prelude: true}});
     player.dealtCorporationCards = corporationCardsFromJSON([CardName.INVENTRIX, CardName.HELION]);
     player.dealtProjectCards = cardsFromJSON([CardName.ANTS, CardName.BACTOVIRAL_RESEARCH, CardName.COMET_AIMING, CardName.DIRIGIBLES]);
     player.dealtPreludeCards = preludesFromJSON([CardName.LOAN, CardName.BIOLAB, CardName.DONATION, CardName.SUPPLIER]);
@@ -116,5 +116,23 @@ describe('SelectInitialCards', () => {
     expect(player.preludeCardsInHand).is.empty;
     expect(player.ceoCardsInHand.size).eq(0);
     expect(player.cardsInHand).is.empty;
+  });
+
+  it('Luna Trade Federation may use its starting titanium to keep cards', () => {
+    const projectCards = [
+      CardName.ANTS, CardName.BACTOVIRAL_RESEARCH, CardName.COMET_AIMING, CardName.DIRIGIBLES, CardName.ALGAE,
+      CardName.ARCHAEBACTERIA, CardName.ASTEROID, CardName.BIRDS, CardName.FISH, CardName.PETS,
+    ];
+    player.dealtCorporationCards = corporationCardsFromJSON([CardName.LUNA_TRADE_FEDERATION, CardName.HELION]);
+    player.dealtProjectCards = cardsFromJSON(projectCards);
+    selectInitialCards = new SelectInitialCards(player, cb);
+
+    selectInitialCards.process({type: 'initialCards', responses: [
+      {type: 'card', cards: [CardName.LUNA_TRADE_FEDERATION]},
+      {type: 'card', cards: projectCards},
+    ]}, player);
+
+    expect(corp!.name).eq(CardName.LUNA_TRADE_FEDERATION);
+    expect(player.cardsInHand.map(toName)).to.have.members(projectCards);
   });
 });

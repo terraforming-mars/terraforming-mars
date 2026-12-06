@@ -15,7 +15,7 @@ import {SelectInitialCards} from '../../../src/server/inputs/SelectInitialCards'
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {TestPlayer} from '../../TestPlayer';
 import {Virus} from '../../../src/server/cards/base/Virus';
-import {runAllActions, runNextAction, setOxygenLevel, setRulingParty} from '../../TestingUtils';
+import {runAllActions, setOxygenLevel, setRulingParty} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {Leavitt} from '../../../src/server/cards/community/Leavitt';
 import {Splice} from '../../../src/server/cards/promo/Splice';
@@ -298,7 +298,7 @@ describe('PharmacyUnion', () => {
 
   it('Compatible with GMO Contract', () => {
     const card = new PharmacyUnion();
-    const [game, player/* , player2 */] = testGame(2, {turmoilExtension: true});
+    const [game, player/* , player2 */] = testGame(2, {expansions: {turmoil: true}});
 
     player.playedCards.push(card);
     player.playedCards.push(new GMOContract());
@@ -313,7 +313,7 @@ describe('PharmacyUnion', () => {
 
   it('Compatible with Greens policy gp03', () => {
     const card = new PharmacyUnion();
-    const [game, player/* , player2 */] = testGame(2, {turmoilExtension: true});
+    const [game, player/* , player2 */] = testGame(2, {expansions: {turmoil: true}});
 
     player.playedCards.push(card);
     setRulingParty(game, PartyName.GREENS, 'gp03');
@@ -328,7 +328,7 @@ describe('PharmacyUnion', () => {
 
   it('Pharmacy Union, Splice, Reds, Microbe tag, Science tag #3126', () => {
     const pharmacyUnion = new PharmacyUnion();
-    const [game, player, player2] = testGame(2, {turmoilExtension: true});
+    const [game, player, player2] = testGame(2, {expansions: {turmoil: true}});
 
     player.playedCards.push(pharmacyUnion);
     player.megaCredits = 12;
@@ -351,28 +351,27 @@ describe('PharmacyUnion', () => {
     expect(player.megaCredits).eq(4);
 
     // Pharmacy Union science tag benefit.
-    runNextAction(game);
+    game.deferredActions.pop()?.execute();
     expect(player.megaCredits).eq(4);
     expect(player.terraformRating).eq(20);
 
     // Pay for the reds cost and gain TR benefit
-    runNextAction(game);
+    game.deferredActions.pop()?.execute();
     expect(player.megaCredits).eq(1);
     expect(player.terraformRating).eq(21);
 
     // Plays the microbe tag cost, costs 4MC, player no longer has money
-    runNextAction(game);
+    game.deferredActions.pop()?.execute();
     expect(player.megaCredits).eq(0);
 
     // Start Splice benefit
     expect(player2.megaCredits).eq(0);
     // Player can put a resource on GHG Producing Bacteria, but instead gets the money.
-    const orOptions = cast(runNextAction(game), OrOptions);
+    const orOptions = cast(game.deferredActions.pop()?.execute(), OrOptions);
     orOptions.options[1].cb();
 
     // Players gain MC from Splice
-    runNextAction(game);
-    runNextAction(game);
+    runAllActions(game);
     expect(player2.megaCredits).eq(2);
     expect(player.megaCredits).eq(2);
 
@@ -382,7 +381,7 @@ describe('PharmacyUnion', () => {
 
   it('Reds + Science, #1670', () => {
     const pharmacyUnion = new PharmacyUnion();
-    const [game, player/* , player2 */] = testGame(2, {turmoilExtension: true});
+    const [game, player/* , player2 */] = testGame(2, {expansions: {turmoil: true}});
     pharmacyUnion.resourceCount = 2;
     player.playedCards.push(pharmacyUnion);
 
@@ -407,12 +406,12 @@ describe('PharmacyUnion', () => {
     expect(player.megaCredits).eq(4);
 
     // Pharmacy Union science tag benefit lines up the TR bump.
-    runNextAction(game);
+    game.deferredActions.pop()?.execute();
     expect(player.megaCredits).eq(4);
     expect(player.terraformRating).eq(20);
 
-    // // Pay for the reds cost and gain TR benefit
-    runNextAction(game);
+    // Pay for the reds cost and gain TR benefit
+    game.deferredActions.pop()?.execute();
     expect(player.megaCredits).eq(1);
     expect(player.terraformRating).eq(21);
 
@@ -423,7 +422,7 @@ describe('PharmacyUnion', () => {
   it('Reds + Leavitt + Pharmacy Union, #1670', () => {
     const pharmacyUnion = new PharmacyUnion();
     const leavitt = new Leavitt();
-    const [game, player/* , player2 */] = testGame(2, {coloniesExtension: true, turmoilExtension: true});
+    const [game, player/* , player2 */] = testGame(2, {expansions: {colonies: true, turmoil: true}});
     pharmacyUnion.resourceCount = 2;
     player.playedCards.push(pharmacyUnion);
 

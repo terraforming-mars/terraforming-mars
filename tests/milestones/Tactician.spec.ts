@@ -9,6 +9,7 @@ import {Algae} from '../../src/server/cards/base/Algae';
 import {TestPlayer} from '../TestPlayer';
 import {fakeCard} from '../TestingUtils';
 import {CardType} from '../../src/common/cards/CardType';
+import {fakeMarsBot} from '../automa/FakeMarsBot';
 
 describe('Tactician', () => {
   let milestone: Tactician;
@@ -63,4 +64,15 @@ describe('Tactician', () => {
 
     expect(milestone.canClaim(player)).is.true;
   });
+
+  for (const run of [
+    {megacredits: 34, expected: false},
+    {megacredits: 35, expected: true},
+  ] as const) {
+    it('MarsBot needs 35 M€: ' + JSON.stringify(run), () => {
+      const marsBot = fakeMarsBot({megacredits: run.megacredits});
+
+      expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
+    });
+  }
 });

@@ -2,7 +2,7 @@
   <div class="card-item-container">
     <div class="card-res-amount" v-if="item.showDigit">{{ amountAbs }}</div>
     <div :class="componentClasses" v-for="index in itemsToShow" v-html="itemHtmlContent" :key="index"></div>
-    <div class="card-over" v-if="item.over !== undefined">over {{item.over}}</div>
+    <div class="card-over" v-if="item.over !== undefined">over {{ item.over }}</div>
   </div>
 </template>
 
@@ -299,7 +299,7 @@ export default defineComponent({
           }
 
           if (this.item.clone) {
-            result += '<div style="-webkit-filter: greyscale(100%);filter: grayscale(100%)">🪐</div>';
+            result += '<div style="filter: grayscale(100%)">🪐</div>';
           }
         }
       }

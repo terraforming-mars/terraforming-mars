@@ -175,6 +175,12 @@ export abstract class Draft {
       return;
     }
 
+    if (this.type === 'initial' && this.game.initialDraftIteration === 1 && this.game.draftRound === 1) {
+      for (const p of this.game.players) {
+        p.timer.enable();
+      }
+    }
+
     // Clear all pending Repick waitingFor.
     for (const p of this.game.players) {
       if (p.getWaitingFor() !== undefined) {
@@ -233,7 +239,7 @@ class StandardDraft extends Draft {
     return 1;
   }
 
-  /** Return whether passing this round goes to the player after (right, +1) or before (left, -1) */
+  /** Return whether passing this round goes to the player after (next player, +1) or before (previous player, -1) */
   override passDirection() {
     return this.game.generation % 2 === 0 ? 'after' : 'before';
   }
@@ -274,9 +280,9 @@ class InitialDraft extends Draft {
         player.dealtProjectCards = player.draftedCards;
         player.draftedCards = [];
       }
-      if (this.game.gameOptions.preludeExtension && this.game.gameOptions.preludeDraftVariant) {
+      if (this.game.gameOptions.expansions.prelude && this.game.gameOptions.preludeDraftVariant) {
         newPreludeDraft(this.game).startDraft();
-      } else if (this.game.gameOptions.ceoExtension && this.game.gameOptions.ceosDraftVariant) {
+      } else if (this.game.gameOptions.expansions.ceo && this.game.gameOptions.ceosDraftVariant) {
         this.game.initialDraftIteration++;
         newCEOsDraft(this.game).startDraft();
       } else {
@@ -313,7 +319,7 @@ class PreludeDraft extends Draft {
       player.dealtPreludeCards = player.draftedCards as Array<IPreludeCard>;
       player.draftedCards = [];
     }
-    if (this.game.gameOptions.ceoExtension && this.game.gameOptions.ceosDraftVariant) {
+    if (this.game.gameOptions.expansions.ceo && this.game.gameOptions.ceosDraftVariant) {
       this.game.draftRound = 1;
       newCEOsDraft(this.game).startDraft();
     } else {

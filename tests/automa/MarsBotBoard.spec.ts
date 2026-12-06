@@ -143,16 +143,34 @@ describe('MarsBotBoard', () => {
       expect(track.peek()).to.be.undefined;
     });
 
-    it('peek after regression still shows the layout action', () => {
+    it('peek skips the action on a regressed space', () => {
       const track = new MarsBotTrack(THARSIS_MARSBOT_BOARD[0]);
       track.advance(); // pos 1
       track.advance(); // pos 2 (ocean)
       track.regress(); // back to pos 1, pos 2 is regressed
 
-      // peek looks at pos 2 which has 'ocean' in layout.
-      // peek does NOT check regression markers, it shows the raw layout.
-      expect(track.peek()).to.eq('ocean');
+      expect(track.peek()).to.be.undefined;
     });
+
+    it('regress returns whether the track moved', () => {
+      const track = new MarsBotTrack(THARSIS_MARSBOT_BOARD[0]);
+      expect(track.regress()).to.be.false;
+
+      track.advance();
+      expect(track.regress()).to.be.true;
+    });
+  });
+
+  describe('Tharsis layout', () => {
+    for (const run of [
+      {track: 2, position: 6, expected: 'floater2'},
+      {track: 4, position: 2, expected: 'floater'},
+      {track: 4, position: 4, expected: 'floater2'},
+    ]) {
+      it('gains floaters on the cloud spaces of the Event and Energy tracks: ' + JSON.stringify(run), () => {
+        expect(THARSIS_MARSBOT_BOARD[run.track].layout[run.position]).to.eq(run.expected);
+      });
+    }
   });
 
   describe('with the Venus track', () => {

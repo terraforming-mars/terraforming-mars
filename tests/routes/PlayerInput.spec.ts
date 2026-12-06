@@ -13,7 +13,7 @@ import {CardName} from '../../src/common/cards/CardName';
 import {Payment} from '../../src/common/inputs/Payment';
 import {statusCode} from '@/common/http/statusCode';
 import {FakeClock} from '../common/FakeClock';
-import {RESPONDING_TOO_QUICKLY} from '@/common/app/AppErrorId';
+import {INVALID_REQUEST_ID, RESPONDING_TOO_QUICKLY} from '@/common/app/AppErrorId';
 
 describe('PlayerInput', () => {
   let scaffolding: RouteTestScaffolding;
@@ -36,10 +36,10 @@ describe('PlayerInput', () => {
   it('performs undo action', async () => {
     const player = TestPlayer.BLUE.newPlayer({beginner: true});
     scaffolding.url = '/player/input?id=' + player.id;
-    const game = Game.newInstance('gameid-foo', [player], player, 'spectatorid');
+    const game = Game.newInstance('gameid-foo', [player], player.id, 'spectatorid');
 
     const undoVersionOfPlayer = TestPlayer.BLUE.newPlayer({beginner: true});
-    const undo = Game.newInstance('gameid-old', [undoVersionOfPlayer], undoVersionOfPlayer, 'spectatorid');
+    const undo = Game.newInstance('gameid-old', [undoVersionOfPlayer], undoVersionOfPlayer.id, 'spectatorid');
 
     await scaffolding.ctx.gameLoader.add(game);
 
@@ -51,7 +51,7 @@ describe('PlayerInput', () => {
     const post = scaffolding.post(PlayerInput.INSTANCE, res);
     const emit = Promise.resolve().then(() => {
       const orOptionsResponse: OrOptionsResponse = {type: 'or', index: options.options.length - 1, response: {type: 'option'}};
-      req.emitString(JSON.stringify(orOptionsResponse));
+      req.emitString(JSON.stringify({requestId: player.requestId, ...orOptionsResponse}));
       req.emitter.emit('end');
     });
     await Promise.all(([emit, post]));
@@ -64,10 +64,10 @@ describe('PlayerInput', () => {
   it('reverts to current game instance if undo fails', async () => {
     const player = TestPlayer.BLUE.newPlayer({beginner: true});
     scaffolding.url = '/player/input?id=' + player.id;
-    const game = Game.newInstance('gameid-foo', [player], player, 'spectatorid');
+    const game = Game.newInstance('gameid-foo', [player], player.id, 'spectatorid');
 
     const undoVersionOfPlayer = TestPlayer.BLUE.newPlayer({beginner: true});
-    const undo = Game.newInstance('gameid-old', [undoVersionOfPlayer], undoVersionOfPlayer, 'spectatorid');
+    const undo = Game.newInstance('gameid-old', [undoVersionOfPlayer], undoVersionOfPlayer.id, 'spectatorid');
 
     await scaffolding.ctx.gameLoader.add(game);
 
@@ -79,7 +79,7 @@ describe('PlayerInput', () => {
     const post = scaffolding.post(PlayerInput.INSTANCE, res);
     const emit = Promise.resolve().then(() => {
       const orOptionsResponse: OrOptionsResponse = {type: 'or', index: options.options.length - 1, response: {type: 'option'}};
-      scaffolding.req.emitString(JSON.stringify(orOptionsResponse));
+      scaffolding.req.emitString(JSON.stringify({requestId: player.requestId, ...orOptionsResponse}));
       scaffolding.req.emitter.emit('end');
     });
     await Promise.all(([emit, post]));
@@ -92,7 +92,7 @@ describe('PlayerInput', () => {
   it('sends 400 when input processing throws a plain Error', async () => {
     const player = TestPlayer.BLUE.newPlayer({beginner: true});
     scaffolding.url = '/player/input?id=' + player.id;
-    const game = Game.newInstance('gameid-foo', [player], player, 'spectatorid');
+    const game = Game.newInstance('gameid-foo', [player], player.id, 'spectatorid');
     await scaffolding.ctx.gameLoader.add(game);
 
     const options = cast(player.getWaitingFor(), OrOptions);
@@ -103,7 +103,7 @@ describe('PlayerInput', () => {
     const post = scaffolding.post(PlayerInput.INSTANCE, res);
     const emit = Promise.resolve().then(() => {
       const orOptionsResponse: OrOptionsResponse = {type: 'or', index: options.options.length - 1, response: {type: 'option'}};
-      req.emitString(JSON.stringify(orOptionsResponse));
+      req.emitString(JSON.stringify({requestId: player.requestId, ...orOptionsResponse}));
       req.emitter.emit('end');
     });
     await Promise.all(([emit, post]));
@@ -115,7 +115,7 @@ describe('PlayerInput', () => {
   it('sends 400 on server error', async () => {
     const player = TestPlayer.BLUE.newPlayer();
     scaffolding.url = `/player/input?id=${player.id}`;
-    const game = Game.newInstance('gameid', [player], player, 'spectatorid');
+    const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
     await scaffolding.ctx.gameLoader.add(game);
 
     const post = scaffolding.post(PlayerInput.INSTANCE, res);
@@ -129,6 +129,46 @@ describe('PlayerInput', () => {
     expect(res.content).matches(/Unexpected token/);
   });
 
+  it('rejects a response to an earlier input', async () => {
+    const player = TestPlayer.BLUE.newPlayer({beginner: true});
+    scaffolding.url = `/player/input?id=${player.id}`;
+    const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
+    await scaffolding.ctx.gameLoader.add(game);
+    const waitingFor = player.getWaitingFor();
+    const powerPlant: OrOptionsResponse = {type: 'or', index: 1, response: {type: 'projectCard', card: CardName.POWER_PLANT_STANDARD_PROJECT, payment: Payment.of({megacredits: 11})}};
+
+    const post = scaffolding.post(PlayerInput.INSTANCE, res);
+    const emit = Promise.resolve().then(() => {
+      scaffolding.req.emitString(JSON.stringify({requestId: 'earlier', ...powerPlant}));
+      scaffolding.req.emitter.emit('end');
+    });
+    await Promise.all(([emit, post]));
+
+    expect(res.statusCode).eq(statusCode.badRequest);
+    expect(JSON.parse(res.content).id).eq(INVALID_REQUEST_ID);
+    expect(player.getWaitingFor()).eq(waitingFor);
+  });
+
+  it('rejects a response without a request id', async () => {
+    const player = TestPlayer.BLUE.newPlayer({beginner: true});
+    scaffolding.url = `/player/input?id=${player.id}`;
+    const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
+    await scaffolding.ctx.gameLoader.add(game);
+    const waitingFor = player.getWaitingFor();
+    const powerPlant: OrOptionsResponse = {type: 'or', index: 1, response: {type: 'projectCard', card: CardName.POWER_PLANT_STANDARD_PROJECT, payment: Payment.of({megacredits: 11})}};
+
+    const post = scaffolding.post(PlayerInput.INSTANCE, res);
+    const emit = Promise.resolve().then(() => {
+      scaffolding.req.emitString(JSON.stringify(powerPlant));
+      scaffolding.req.emitter.emit('end');
+    });
+    await Promise.all(([emit, post]));
+
+    expect(res.statusCode).eq(statusCode.badRequest);
+    expect(JSON.parse(res.content).id).eq(INVALID_REQUEST_ID);
+    expect(player.getWaitingFor()).eq(waitingFor);
+  });
+
   describe('response interval', () => {
     let clock: FakeClock;
     let player: TestPlayer;
@@ -137,7 +177,7 @@ describe('PlayerInput', () => {
       clock = scaffolding.ctx.clock as FakeClock;
       player = TestPlayer.BLUE.newPlayer({beginner: true});
       player.clock = clock;
-      const game = Game.newInstance('gameid', [player], player, 'spectatorid');
+      const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
       await scaffolding.ctx.gameLoader.add(game);
       playerInputMetrics.responseInterval.reset();
     });
@@ -190,7 +230,7 @@ describe('PlayerInput', () => {
       clock.millis = 6000;
 
       const response: OrOptionsResponse = {type: 'or', index: 1, response: {type: 'projectCard', card: CardName.POWER_PLANT_STANDARD_PROJECT, payment: Payment.of({megacredits: 11})}};
-      await send(handler, player.id, JSON.stringify(response));
+      await send(handler, player.id, JSON.stringify({requestId: player.requestId, ...response}));
       expect(res.statusCode).eq(statusCode.ok);
 
       clock.millis = 6999;

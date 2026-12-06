@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {awardManifest} from '../../src/server/awards/Awards';
 import {milestoneManifest} from '../../src/server/milestones/Milestones';
-import {BOARDS_WITHOUT_VOLCANIC_SPACES, chooseMilestonesAndAwards, getCandidates, LIMITED_SYNERGY, maximumSynergy, verifySynergyRules} from '../../src/server/ma/MilestoneAwardSelector';
+import {BOARDS_WITHOUT_VOLCANIC_SPACES, chooseMilestonesAndAwards, getCandidates, LIMITED_SYNERGY, maximumSynergy, validateCustomMAExpansions, verifySynergyRules} from '../../src/server/ma/MilestoneAwardSelector';
 import {RandomMAOptionType} from '../../src/common/ma/RandomMAOptionType';
 import {intersection} from '../../src/common/utils/utils';
 import {DEFAULT_GAME_OPTIONS, GameOptions} from '../../src/server/game/GameOptions';
@@ -65,12 +65,12 @@ describe('MilestoneAwardSelector', () => {
     {options: {randomMA: RandomMAOptionType.NONE}},
     {options: {randomMA: RandomMAOptionType.LIMITED}},
     {options: {randomMA: RandomMAOptionType.UNLIMITED}},
-    {options: {randomMA: RandomMAOptionType.NONE, moonExpansion: true}},
-    {options: {randomMA: RandomMAOptionType.LIMITED, moonExpansion: true}},
-    {options: {randomMA: RandomMAOptionType.UNLIMITED, moonExpansion: true}},
-    {options: {randomMA: RandomMAOptionType.NONE, aresExtension: true, moonExpansion: true}},
-    {options: {randomMA: RandomMAOptionType.LIMITED, aresExtension: true, moonExpansion: true}},
-    {options: {randomMA: RandomMAOptionType.UNLIMITED, aresExtension: true, moonExpansion: true}},
+    {options: {randomMA: RandomMAOptionType.NONE, expansions: {...DEFAULT_GAME_OPTIONS.expansions, moon: true}}},
+    {options: {randomMA: RandomMAOptionType.LIMITED, expansions: {...DEFAULT_GAME_OPTIONS.expansions, moon: true}}},
+    {options: {randomMA: RandomMAOptionType.UNLIMITED, expansions: {...DEFAULT_GAME_OPTIONS.expansions, moon: true}}},
+    {options: {randomMA: RandomMAOptionType.NONE, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ares: true, moon: true}}},
+    {options: {randomMA: RandomMAOptionType.LIMITED, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ares: true, moon: true}}},
+    {options: {randomMA: RandomMAOptionType.UNLIMITED, expansions: {...DEFAULT_GAME_OPTIONS.expansions, ares: true, moon: true}}},
   ] as const;
   sanityTestRuns.forEach((run, idx) => {
     it('sanity test run ' + idx, () => {
@@ -123,11 +123,7 @@ describe('MilestoneAwardSelector', () => {
     avoidedAwards.push('T. Politician');
     const [milestones, awards] = getCandidates({...DEFAULT_GAME_OPTIONS,
       randomMA: RandomMAOptionType.LIMITED,
-      venusNextExtension: false,
-      aresExtension: false,
-      moonExpansion: false,
-      coloniesExtension: false,
-      turmoilExtension: false,
+      expansions: {...DEFAULT_GAME_OPTIONS.expansions, venus: false, ares: false, moon: false, colonies: false, turmoil: false},
       includeFanMA: true,
     });
 
@@ -138,45 +134,50 @@ describe('MilestoneAwardSelector', () => {
   it('nova maps with no randomness render correctly', () => {
     const mas = chooseMilestonesAndAwards({
       ...DEFAULT_GAME_OPTIONS,
-      'aresExtension': true,
       'boardName': BoardName.TERRA_CIMMERIA_NOVA,
+      'expansions': {...DEFAULT_GAME_OPTIONS.expansions, ares: true, pathfinders: true, venus: true},
       'includeFanMA': false,
-      'pathfindersExpansion': true,
       'randomMA': RandomMAOptionType.NONE,
-      'venusNextExtension': true,
     });
     expect(mas.milestones).to.have.length(8);
     expect(mas.awards).to.have.length(8);
+  });
+
+  it('manual milestones and awards come from customMA', () => {
+    const customMA = {
+      milestones: ['Terraformer', 'Gardener', 'Builder', 'Mayor', 'Planner'],
+      awards: ['Banker', 'Scientist', 'Thermalist', 'Miner', 'Celebrity'],
+    } as const;
+    const mas = choose({boardName: BoardName.HELLAS, randomMA: RandomMAOptionType.MANUAL, customMA});
+    expect(mas.milestones).deep.eq(customMA.milestones);
+    expect(mas.awards).deep.eq(customMA.awards);
+  });
+
+  it('manual milestones and awards require customMA', () => {
+    expect(() => choose({randomMA: RandomMAOptionType.MANUAL})).to.throw('require customMA');
+  });
+
+  it('validateCustomMAExpansions', () => {
+    const customMA = {
+      milestones: ['Terraformer', 'Gardener', 'Builder', 'Mayor', 'Planner'],
+      awards: ['Banker', 'Scientist', 'Thermalist', 'Miner', 'Politician'],
+    } as const;
+    const expansions = {...DEFAULT_GAME_OPTIONS.expansions, turmoil: false};
+    expect(() => validateCustomMAExpansions(customMA, expansions)).to.throw('Politician needs the Turmoil expansion');
+    expect(() => validateCustomMAExpansions(customMA, {...expansions, turmoil: true})).to.not.throw();
+    expect(() => validateCustomMAExpansions(undefined, expansions)).to.not.throw();
   });
 
   it('Do not select Constructor when Colonies is not selected', () => {
     for (let idx = 0; idx < 1_000; idx++) {
       const mas = chooseMilestonesAndAwards({
         ...DEFAULT_GAME_OPTIONS,
-        coloniesExtension: false,
+        expansions: {...DEFAULT_GAME_OPTIONS.expansions, colonies: false},
         randomMA: RandomMAOptionType.LIMITED,
       });
       expect(mas.awards).does.not.contain('Constructor');
     }
   });
-
-  // it('No modular milestones and awards by default', () => {
-  //   const [milestones, awards] = getCandidates({...DEFAULT_GAME_OPTIONS,
-  //     randomMA: RandomMAOptionType.UNLIMITED,
-  //     venusNextExtension: true,
-  //     aresExtension: true,
-  //     moonExpansion: true,
-  //     coloniesExtension: true,
-  //     turmoilExtension: true,
-  //     includeFanMA: true,
-  //   });
-
-  //   // expect(intersection(milestones, milestoneManifest.modular)).deep.eq([]);
-  //   // expect(intersection(awards, awardManifest.modular)).deep.eq([]);
-
-  //   // Landlord is listed as modular, but should be included here.
-  //   expect(awards).to.contain('Landlord');
-  // });
 
   it('Do not select deprecated milestones or awards', () => {
     const [milestones, awards] = getCandidates({

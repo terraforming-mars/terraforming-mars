@@ -1,3 +1,4 @@
+import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardResource} from '../CardResource';
 import {Color} from '../Color';
 import {Resource} from '../Resource';
@@ -23,7 +24,13 @@ export type LogMessageDataAttrs = {
 }
 
 type Types = {
-  type: LogMessageDataType.STRING | LogMessageDataType.RAW_STRING,
+  type: LogMessageDataType.STRING,
+  value: string,
+} | {
+  type: LogMessageDataType.RAW_STRING,
+  value: string,
+} | {
+  type: LogMessageDataType.MARKDOWN,
   value: string,
 } | {
   type: LogMessageDataType.PLAYER,
@@ -73,6 +80,9 @@ type Types = {
 } | {
   type: LogMessageDataType.CARD_RESOURCE;
   value: CardResource;
+} | {
+  type: LogMessageDataType.BONUS_CARD;
+  value: BonusCardName;
 };
 
 export type LogMessageData = Types & {

@@ -336,6 +336,14 @@
   background: url(./assets/board_icons.png) -24px -117px no-repeat;
 }
 
+.board-cube--turquoise {
+  background: url(./assets/player_colors_extra.png) 0 -129px no-repeat;
+}
+
+.board-cube--clear {
+  background: url(./assets/player_colors_extra.png) -21px -129px no-repeat;
+}
+
 .board-cube--bronze {
   background: url(./assets/board_icons.png) -142px -91px no-repeat;
 }
@@ -345,20 +353,20 @@
   background: url(./assets/board_icons.png) -142px -91px no-repeat;
 }
 
-.overlay_base {
+.overlay-base {
   position: absolute;
   font-size: 15px;
 }
 
 .board-cube--red.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "▲";
   margin-left: 3px;
   margin-top: -2px;
 }
 
 .board-cube--blue.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "+";
   margin-left: 7px;
   margin-top: -2px;
@@ -367,14 +375,14 @@
 }
 
 .board-cube--black.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "∇";
   margin-left: 5px;
   margin-top: 1px;
 }
 
 .board-cube--yellow.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "∗";
   margin-left: 4px;
   margin-top: -1px;
@@ -382,14 +390,14 @@
 }
 
 .board-cube--green.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "◆";
   margin-left: 5px;
   margin-top: -2px;
 }
 
 .board-cube--purple.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "◉";
   margin-left: 5px;
   margin-top: 0px;
@@ -397,7 +405,7 @@
 }
 
 .board-cube--orange.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "▢";
   margin-left: 5px;
   margin-top: 0px;
@@ -405,14 +413,29 @@
 }
 
 .board-cube--pink.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "◈";
   margin-left: 5px;
   margin-top: -2px;
 }
 
+.board-cube--turquoise.overlay::after {
+  .overlay-base();
+  content: "✕";
+  margin-left: 5px;
+  margin-top: -1px;
+}
+
+.board-cube--clear.overlay::after {
+  .overlay-base();
+  content: "○";
+  margin-left: 5px;
+  margin-top: -1px;
+  color: #333;
+}
+
 .board-cube--bronze.overlay::after {
-  .overlay_base();
+  .overlay-base();
   content: "▦";
   margin-left: 5px;
   margin-top: 3px;
@@ -420,7 +443,7 @@
 }
 
 .board-cube--neutral.overlay::after {
-  .overlay_base();
+  .overlay-base();
   font-size: 13px;
   content: "★";
   margin-left: 4px;
@@ -673,4 +696,12 @@ each(@token_types, {
 
 .underground-excavator--pink {
   background-color: @player_pink;
+}
+
+.underground-excavator--turquoise {
+  background-color: @player_turquoise;
+}
+
+.underground-excavator--clear {
+  background-color: @player_clear;
 }

@@ -32,20 +32,17 @@ export class ProjectInspection extends Card implements IProjectCard {
    * (Ceres Tech Market) must not count this one.
    */
   private getActionCards(player: IPlayer): Array<IActionCard & ICard> {
-    const index = player.cardsInHand.indexOf(this);
-    if (index === -1) {
-      return this.getActionCardsNow(player);
-    }
-    player.cardsInHand.splice(index, 1);
+    const saved = player.cardsInHand;
+    player.cardsInHand = saved.filter((card) => card !== this);
     try {
-      return this.getActionCardsNow(player);
+      return this.usedActionCards(player);
     } finally {
-      player.cardsInHand.splice(index, 0, this);
+      player.cardsInHand = saved;
     }
   }
 
   // This matches Viron.getActionCards.
-  private getActionCardsNow(player: IPlayer): Array<IActionCard & ICard> {
+  private usedActionCards(player: IPlayer): Array<IActionCard & ICard> {
     const result = [];
 
     for (const playedCard of player.tableau) {

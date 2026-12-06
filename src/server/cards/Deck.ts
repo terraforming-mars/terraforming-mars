@@ -98,17 +98,12 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
     return inplaceRemoveIf(this.discardPile, (card) => card.name === name);
   }
 
-  /** Puts a card into the draw pile at a random position. */
-  public insertAtRandom(card: T): void {
-    this.drawPile.splice(this.random.nextInt(this.drawPile.length + 1), 0, card);
-  }
-
   /**
    * Adds a card to the draw pile and shuffles the draw pile.
    *
    * The discard pile stays as it is.
    */
-  public shuffleIn(card: T): void {
+  public addAndShuffle(card: T): void {
     this.drawPile.push(card);
     Deck.shuffle(this.drawPile, this.random);
   }

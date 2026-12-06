@@ -186,29 +186,12 @@ describe('draw()', () => {
     expect(deck.drawPile[0]).eq(card);
   });
 
-  for (const run of [
-    {random: 0, expected: 0},
-    {random: 0.5, expected: 2},
-    {random: 0.99, expected: 3},
-  ]) {
-    it('insertAtRandom, ' + JSON.stringify(run), () => {
-      const cards = [fakeCard(), fakeCard(), fakeCard()];
-      const deck = new ProjectDeck([...cards], [], new ConstRandom(run.random));
-      const card = fakeCard();
-
-      deck.insertAtRandom(card);
-
-      expect(deck.drawPile.indexOf(card)).eq(run.expected);
-      expect(deck.drawPile.filter((c) => c !== card)).deep.eq(cards);
-    });
-  }
-
-  it('shuffleIn shuffles the draw pile and leaves the discard pile alone', () => {
+  it('addAndShuffle shuffles the draw pile and leaves the discard pile alone', () => {
     const [a, b, c, discarded] = [fakeCard(), fakeCard(), fakeCard(), fakeCard()];
     const deck = new ProjectDeck([a, b, c], [discarded], new ConstRandom(0));
     const card = fakeCard();
 
-    deck.shuffleIn(card);
+    deck.addAndShuffle(card);
 
     // Each Fisher-Yates step with ConstRandom(0) swaps the first card with the last one not yet placed.
     expect(deck.drawPile).deep.eq([b, c, card, a]);

@@ -202,7 +202,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public addBonusCardToBonusDeck(bonusCardName: BonusCardName): void {
-    this.bonusDeck.insertAtRandom(createBonusCard(bonusCardName));
+    this.bonusDeck.addAndShuffle(createBonusCard(bonusCardName));
   }
 
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {

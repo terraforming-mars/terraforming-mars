@@ -61,7 +61,7 @@ export class BuildBuildBuild extends MarsBotBonusCard {
     }
 
     marsBot.gainMc(3);
-    marsBot.bonusDeck.shuffleIn(this);
+    marsBot.bonusDeck.addAndShuffle(this);
     marsBot.game.log('MarsBot (${0}): +3:r:mc:, card shuffled back into the bonus deck', (b) => b.bonusCardName(this.name));
     return true;
   }

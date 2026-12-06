@@ -213,8 +213,7 @@ describe('CreateGameForm', () => {
     const model = wrapper.vm as unknown as CreateGameModel;
     expect(model.expansions.prelude).eq(false);
 
-    model.expansions.deltaProject = true;
-    await wrapper.vm.$nextTick();
+    await wrapper.get('#deltaProject-checkbox').setValue(true);
 
     expect(model.expansions.deltaProject).eq(true);
     expect(model.expansions.prelude).eq(false);
@@ -227,8 +226,7 @@ describe('CreateGameForm', () => {
     const model = wrapper.vm as unknown as CreateGameModel;
     expect(model.expansions.prelude).eq(false);
 
-    model.expansions.prelude2 = true;
-    await wrapper.vm.$nextTick();
+    await wrapper.get('#prelude2-checkbox').setValue(true);
 
     expect(model.expansions.prelude2).eq(true);
     expect(model.expansions.prelude).eq(true);

@@ -330,7 +330,7 @@ export class MarsBotActionDeck {
     const discarded = fewest;
     inplaceRemove(this.cards, discarded);
     this.marsBot.game.projectDeck.discard(discarded);
-    this.marsBot.game.log('MarsBot (Polyphemos): discarded ${0}, the project card with the fewest tags, from its action deck', (b) => b.card(discarded));
+    this.marsBot.game.log('MarsBot (${0}): discarded ${1}, the project card with the fewest tags, from its action deck', (b) => b.cardName(CardName.POLYPHEMOS).card(discarded));
   }
 
   public serialize(): SerializedActionDeck {

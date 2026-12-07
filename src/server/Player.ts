@@ -1983,15 +1983,13 @@ export class Player implements IPlayer {
     player.dealtProjectCards = cardsFromJSON(d.dealtProjectCards);
     player.deltaProjectData = d.deltaProject;
     player.cardsInHand = cardsFromJSON(d.cardsInHand);
-    // I don't like "as IPreludeCard" but this is pretty safe.
-    player.preludeCardsInHand = cardsFromJSON(d.preludeCardsInHand) as Array<IPreludeCard>;
+    player.preludeCardsInHand = preludesFromJSON(d.preludeCardsInHand);
     player.ceoCardsInHand = new Set(ceosFromJSON(d.ceoCardsInHand));
     player.playedCards.deserialize(d.playedCards);
     player.draftedCards = cardsFromJSON(d.draftedCards);
     player.autopass = d.autoPass ?? false;
     player.preservationProgram = d.preservationProgram ?? false;
-    // TODO(kberg): remove ?? 0 by 2026-11-01
-    player.trThisGeneration = d.trThisGeneration ?? 0;
+    player.trThisGeneration = d.trThisGeneration;
 
     player.timer = Timer.deserialize(d.timer);
     // Older saved games only have afterFirstAction, which is false for a player who has a corporation but hasn't acted yet.

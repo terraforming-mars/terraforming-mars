@@ -55,7 +55,7 @@ export class MarsBot implements IMarsBot {
   constructor(
     public readonly game: IGame,
     boardData: ReadonlyArray<TrackDefinition>,
-    private readonly random: Random,
+    random: Random,
   ) {
     this.player = definedOrThrow(game.marsBotPlayer);
     this.humanPlayer = game.players[0];
@@ -97,10 +97,15 @@ export class MarsBot implements IMarsBot {
   }
 
   public spendFloaters(count: number): void {
-    if (this.usesTitanStorageForFloaters()) {
-      this.shippingBoard.storage.set(ColonyName.TITAN, Math.max(0, this.shippingBoard.get(ColonyName.TITAN) - count));
+    const titan = this.usesTitanStorageForFloaters();
+    const stored = titan ? this.shippingBoard.get(ColonyName.TITAN) : this.floaters;
+    if (count > stored) {
+      throw new Error(`MarsBot spends ${count} floaters but has ${stored}`);
+    }
+    if (titan) {
+      this.shippingBoard.storage.set(ColonyName.TITAN, stored - count);
     } else {
-      this.floaters = Math.max(0, this.floaters - count);
+      this.floaters -= count;
     }
   }
 
@@ -234,8 +239,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public addBonusCardToBonusDeck(bonusCardName: BonusCardName): void {
-    const drawPile = this.bonusDeck.drawPile;
-    drawPile.splice(this.random.nextInt(drawPile.length + 1), 0, createBonusCard(bonusCardName));
+    this.bonusDeck.addAndShuffle(createBonusCard(bonusCardName));
   }
 
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {

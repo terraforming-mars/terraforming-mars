@@ -28,6 +28,7 @@ import {CardOrderStorage} from '@/client/utils/CardOrderStorage';
 import {getPreferences} from '@/client/utils/PreferencesManager';
 import {comparing} from '@/common/utils/Ordering';
 import {SortOrder, sortCards} from '@/client/utils/SortOrder';
+import {PlayerId} from '@/common/Types';
 
 type DataModel = {
   /** When true use the point-and-click reorder UI */
@@ -41,7 +42,7 @@ type DataModel = {
 /**
  * Returns the stored order for `cards`, with any cards missing from storage placed at the end.
  */
-function initialCardOrder(playerId: string, cards: ReadonlyArray<CardModel>): {[x: string]: number} {
+function initialCardOrder(playerId: PlayerId, cards: ReadonlyArray<CardModel>): {[x: string]: number} {
   const cache = CardOrderStorage.getCardOrder(playerId);
   const cardOrder: {[x: string]: number} = {};
   const keys = Object.keys(cache);
@@ -72,7 +73,7 @@ export default defineComponent({
       required: true,
     },
     playerId: {
-      type: String,
+      type: String as () => PlayerId,
       required: true,
     },
     /**

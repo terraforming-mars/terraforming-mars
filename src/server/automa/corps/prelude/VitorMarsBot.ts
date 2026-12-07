@@ -2,7 +2,7 @@ import {CardName} from '@/common/cards/CardName';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {printedVictoryPoints} from '@/server/automa/MarsBotTags';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 
 export class VitorMarsBot extends MarsBotCorp {
@@ -21,7 +21,7 @@ export class VitorMarsBot extends MarsBotCorp {
 
   public override onProjectCardResolved(marsBot: IMarsBot, card: IProjectCard): void {
     // The VP printed on the card counts, not what it scores right now
-    const printedVp = printedVictoryPoints(card);
+    const printedVp = MarsBotTags.printedVictoryPoints(card);
     if (printedVp !== undefined && printedVp >= 0) {
       marsBot.gainMc(3);
       marsBot.game.log('MarsBot (${0}): non-negative VP card, +3:r:mc:', (b) => b.cardName(this.name));

@@ -4,7 +4,7 @@ import {CardName} from '../../common/cards/CardName';
 import {Tag} from '../../common/cards/Tag';
 import {GlobalParameter} from '../../common/GlobalParameter';
 import {TrackAction} from '../../common/automa/AutomaTypes';
-import {cardTagsIncludingEvent} from './MarsBotTags';
+import {MarsBotTags} from './MarsBotTags';
 import {MarsBotTilePlacer} from './MarsBotTilePlacer';
 import {IMarsBot} from './IMarsBot';
 
@@ -25,7 +25,7 @@ export class MarsBotTurnResolver {
   public resolveProjectCard(original: IProjectCard, firstTagOnly: boolean = false): void {
     this.marsBot.game.log('MarsBot plays ${0}', (b) => b.card(original));
 
-    const allTags = cardTagsIncludingEvent(original);
+    const allTags = MarsBotTags.cardTagsIncludingEvent(original);
     const tags = firstTagOnly ? allTags.slice(0, 1) : allTags;
     // Effects below see only the resolved tags. `Object.create` keeps the prototype (methods like
     // `getVictoryPoints`).

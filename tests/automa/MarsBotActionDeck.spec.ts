@@ -6,8 +6,8 @@ import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
-import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
-import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/corps/corpHelpers';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
+import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/MarsBotCorp';
 import {Algae} from '@/server/cards/base/Algae';
 import {Asteroid} from '@/server/cards/base/Asteroid';
 import {Mine} from '@/server/cards/base/Mine';
@@ -326,7 +326,7 @@ describe('MarsBotActionDeck', () => {
     deck.addProjectCardsToBonusDeck(Tag.SPACE, 2);
 
     const cards = marsBot.bonusDeck.drawPile;
-    const allSpaceProjectCards = cards.every((card) => !(card instanceof MarsBotBonusCard) && cardTagsIncludingEvent(card).includes(Tag.SPACE));
+    const allSpaceProjectCards = cards.every((card) => !(card instanceof MarsBotBonusCard) && MarsBotTags.cardTagsIncludingEvent(card).includes(Tag.SPACE));
     expect(cards).has.length(2);
     expect(allSpaceProjectCards).is.true;
   });

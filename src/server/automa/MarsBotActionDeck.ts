@@ -10,8 +10,8 @@ import {IMarsBot} from './IMarsBot';
 import {MarsBotBonusCard} from './bonusCards/MarsBotBonusCard';
 import {MarsBotBonusCards} from './bonusCards/MarsBotBonusCards';
 import {MarsBotBonusDeckCard} from './MarsBotBonusDeck';
-import {cardTagsIncludingEvent} from './MarsBotTags';
-import {ACTION_DECK_BONUS_CARD_REMOVED} from './corps/corpHelpers';
+import {MarsBotTags} from './MarsBotTags';
+import {ACTION_DECK_BONUS_CARD_REMOVED} from './MarsBotCorp';
 
 /** Expansion bonus cards set aside at setup: each generation they go back into the action deck. */
 const SET_ASIDE_BONUS_CARDS: ReadonlySet<BonusCardName> = new Set([
@@ -294,7 +294,7 @@ export class MarsBotActionDeck {
    */
   public addProjectCardsToBonusDeck(tag: Tag, count: number): void {
     const game = this.marsBot.game;
-    const cards = game.projectDeck.drawByConditionOrThrow(game, count, (card) => cardTagsIncludingEvent(card).includes(tag));
+    const cards = game.projectDeck.drawByConditionOrThrow(game, count, (card) => MarsBotTags.cardTagsIncludingEvent(card).includes(tag));
     for (const card of cards) {
       this.shuffleIntoBonusDeck(card);
       game.log('MarsBot adds ${0} to its bonus deck', (b) => b.card(card));
@@ -326,7 +326,7 @@ export class MarsBotActionDeck {
   public maybeDiscardProjectCardWithFewestTags(): void {
     let fewest: IProjectCard | undefined;
     for (const card of this.cards) {
-      if (isProjectCard(card) && (fewest === undefined || cardTagsIncludingEvent(card).length < cardTagsIncludingEvent(fewest).length)) {
+      if (isProjectCard(card) && (fewest === undefined || MarsBotTags.cardTagsIncludingEvent(card).length < MarsBotTags.cardTagsIncludingEvent(fewest).length)) {
         fewest = card;
       }
     }

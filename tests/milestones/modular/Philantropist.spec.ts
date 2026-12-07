@@ -10,6 +10,8 @@ import {LargeConvoy} from '../../../src/server/cards/base/LargeConvoy';
 import {EnergyTapping} from '../../../src/server/cards/base/EnergyTapping';
 import {SpaceStation} from '../../../src/server/cards/base/SpaceStation';
 import {fakeMarsBot} from '../../automa/FakeMarsBot';
+import {CardName} from '@/common/cards/CardName';
+import {newProjectCard} from '@/server/createCard';
 
 
 describe('Philantropist', () => {
@@ -61,16 +63,16 @@ describe('Philantropist', () => {
   });
 
   // Large Convoy is an event and Energy Tapping loses a VP, so neither counts.
-  const cards = [
-    new DustSeals(), new AntiGravityTechnology(), new Ants(), new GanymedeColony(), new LargeConvoy(), new EnergyTapping(),
+  const cardNames = [
+    CardName.DUST_SEALS, CardName.ANTI_GRAVITY_TECHNOLOGY, CardName.ANTS, CardName.GANYMEDE_COLONY, CardName.LARGE_CONVOY, CardName.ENERGY_TAPPING,
   ];
 
   for (const run of [
-    {playedProjectCards: cards, expected: false},
-    {playedProjectCards: [...cards, new SpaceStation()], expected: true},
+    {playedProjectCards: cardNames, expected: false},
+    {playedProjectCards: [...cardNames, CardName.SPACE_STATION], expected: true},
   ]) {
-    it(`MarsBot counts the cards with VP in its played pile, ${run.playedProjectCards.length} cards`, () => {
-      const marsBot = fakeMarsBot({playedProjectCards: run.playedProjectCards});
+    it('MarsBot counts the cards with VP in its played pile ' + JSON.stringify(run), () => {
+      const marsBot = fakeMarsBot({playedProjectCards: run.playedProjectCards.map((cardName) => newProjectCard(cardName)!)});
 
       expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
     });

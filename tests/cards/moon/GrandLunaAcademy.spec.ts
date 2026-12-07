@@ -12,14 +12,19 @@ describe('GrandLunaAcademy', () => {
     card = new GrandLunaAcademy();
   });
 
-  const cases = [[0, 0], [1, 1], [2, 1], [3, 2], [4, 2]];
-  cases.forEach(([tags, cards]) => {
-    it(`play: ${tags} tags, ${cards} cards`, () => {
+  for (const run of [
+    {tags: 0, expected: 0},
+    {tags: 1, expected: 1},
+    {tags: 2, expected: 1},
+    {tags: 3, expected: 2},
+    {tags: 4, expected: 2},
+  ]) {
+    it('play ' + JSON.stringify(run), () => {
       player.cardsInHand = [];
-      player.tagsForTest = {moon: tags};
+      player.tagsForTest = {moon: run.tags};
       card.play(player);
-      expect(player.cardsInHand).has.length(cards);
+      expect(player.cardsInHand).has.length(run.expected);
     });
-  });
+  }
 });
 

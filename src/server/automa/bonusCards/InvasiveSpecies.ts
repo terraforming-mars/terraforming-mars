@@ -2,7 +2,6 @@ import {ColonyName} from '@/common/colonies/ColonyName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {maybeRemoveAnimalOrMicrobe} from '@/server/automa/bonusCards/bonusCardHelpers';
 
 export class InvasiveSpecies extends MarsBotBonusCard {
   constructor() {
@@ -10,7 +9,7 @@ export class InvasiveSpecies extends MarsBotBonusCard {
   }
 
   public override resolve(marsBot: IMarsBot): boolean {
-    maybeRemoveAnimalOrMicrobe(marsBot, this.name);
+    this.maybeRemoveAnimalOrMicrobe(marsBot);
     // a. With Venus Next or Colonies, MarsBot gains 2 M€ and 1 floater; b. otherwise 5 M€
     const expansions = marsBot.game.gameOptions.expansions;
     if (expansions.venus || expansions.colonies) {

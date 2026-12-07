@@ -17,7 +17,7 @@ describe('UnitedNationsMarsInitiativeMarsBot', () => {
     {generation: 1, expected: []},
     {generation: 2, expected: ['maybeMoveBonusCardToActionDeck()']},
   ]) {
-    it(`moves a bonus card to the action deck before the action phase from generation 2, generation ${run.generation}`, () => {
+    it('moves a bonus card to the action deck before the action phase from generation 2, ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
       marsBot.game.generation = run.generation;
 

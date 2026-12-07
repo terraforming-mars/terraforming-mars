@@ -15,7 +15,7 @@ describe('TerralabsResearchMarsBot', () => {
     {generation: 8, expected: 1},
     {generation: 9, expected: 2},
   ]) {
-    it(`draws ${run.expected} card(s) to the action deck in generation ${run.generation}`, () => {
+    it('draws cards to the action deck ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
       marsBot.game.generation = run.generation;
 

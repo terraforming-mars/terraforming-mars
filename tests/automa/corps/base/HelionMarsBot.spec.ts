@@ -7,7 +7,7 @@ describe('HelionMarsBot', () => {
     {track: TRACK.building, cube: 'white', expected: ['maybeDrawAndResolveProjectCard()']},
     {track: TRACK.earth, cube: 'black', expected: ['raiseTemperature(1)']},
   ] as const) {
-    it(`draws a project card for a white cube and raises the temperature for a black one, ${run.cube} cube`, () => {
+    it('draws a project card for a white cube and raises the temperature for a black one, ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
 
       new HelionMarsBot().onTrackCubeTrigger(marsBot, run.track, 1, run.cube);

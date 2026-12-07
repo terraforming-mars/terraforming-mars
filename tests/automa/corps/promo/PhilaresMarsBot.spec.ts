@@ -52,7 +52,10 @@ describe('PhilaresMarsBot', () => {
   });
 
   // Each adjacency between the two sides' tiles, whoever just placed the tile
-  for (const byMarsBot of [true, false]) {
+  for (const byMarsBot of [
+    true,
+    false,
+  ]) {
     it(`gains a science resource for each of the other side's tiles that a tile placed by ${byMarsBot ? 'MarsBot' : 'the player'} touches`, () => {
       const bot = sides();
 

@@ -52,7 +52,7 @@ export class MarsBot implements IMarsBot {
   constructor(
     public readonly game: IGame,
     boardData: ReadonlyArray<TrackDefinition>,
-    private readonly random: Random,
+    random: Random,
   ) {
     this.player = definedOrThrow(game.marsBotPlayer);
     this.humanPlayer = game.players[0];
@@ -202,8 +202,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public addBonusCardToBonusDeck(bonusCardName: BonusCardName): void {
-    const drawPile = this.bonusDeck.drawPile;
-    drawPile.splice(this.random.nextInt(drawPile.length + 1), 0, createBonusCard(bonusCardName));
+    this.bonusDeck.addAndShuffle(createBonusCard(bonusCardName));
   }
 
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {

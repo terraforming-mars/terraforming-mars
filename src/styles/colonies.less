@@ -33,12 +33,19 @@
 }
 
 .colony-spaceship {
+  display: flex;
   position: absolute;
   margin-top: 70px;
   margin-left: 250px;
   width: 110px;
   height: 126px;
   transform: scale(1.2);
+
+  // In the rare case there are multiple trade fleets, each ship's image has
+  // transparent padding, so tighten the spacing between ships.
+  .colonies-fleet + .colonies-fleet {
+    margin-left: -20px;
+  }
 }
 
 .colony-card-title-div {

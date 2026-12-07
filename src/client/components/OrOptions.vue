@@ -1,12 +1,12 @@
 <template>
   <div class="wf-options">
-    <label v-if="showtitle"><div>{{ $t(playerinput.title) }}</div></label>
+    <label v-if="showtitle"><div><PlayerInputTitle :title="playerinput.title" :playerView="playerView" /></div></label>
     <label v-if="playerinput.warning !== undefined" class="card-warning"><div>({{ $t(playerinput.warning) }})</div></label>
     <div v-for="(option, idx) in displayedOptions" :key="idx">
       <label class="form-radio" ref="optionLabels">
         <input v-model="selectedOption" type="radio" :name="radioElementName" :value="option">
         <i class="form-icon"></i>
-        <span>{{ $t(option.title) }}</span>
+        <PlayerInputTitle :title="option.title" :playerView="playerView" />
       </label>
       <div v-if="selectedIdx === idx" style="margin-left: 30px">
         <PlayerInputFactory ref="inputfactory"
@@ -29,6 +29,7 @@
 
 import {defineComponent} from 'vue';
 import AppButton from '@/client/components/common/AppButton.vue';
+import PlayerInputTitle from '@/client/components/PlayerInputTitle.vue';
 import {isHTMLElement} from '@/client/utils/vueUtils';
 import {PlayerViewModel} from '@/common/models/PlayerModel';
 import {OrOptionsModel, PlayerInputModel} from '@/common/models/PlayerInputModel';
@@ -65,6 +66,7 @@ export default defineComponent({
   },
   components: {
     AppButton,
+    PlayerInputTitle,
   },
   data() {
     const displayedOptions = this.playerinput.options.filter(isDisplayed);

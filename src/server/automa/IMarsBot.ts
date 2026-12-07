@@ -38,7 +38,11 @@ export interface IMarsBot {
    * With Colonies and without Venus Next they go to its Titan storage area instead (rulebook C, p.4-5).
    */
   addFloaters(count: number): void;
-  /** Removes floaters from where `addFloaters` puts them, stopping at zero. */
+  /**
+   * Removes floaters from where `addFloaters` puts them.
+   *
+   * Throws when fewer than `count` are there.
+   */
   spendFloaters(count: number): void;
 
   gainMc(amount: number): void;

@@ -2,8 +2,7 @@ import {CubeType} from '@/common/automa/AutomaTypes';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {SILVER_CUBE_MC} from '@/server/automa/corps/corpHelpers';
+import {MarsBotCorp, SILVER_CUBE_MC} from '@/server/automa/MarsBotCorp';
 
 export class CheungShingMARSMarsBot extends MarsBotCorp {
   constructor() {

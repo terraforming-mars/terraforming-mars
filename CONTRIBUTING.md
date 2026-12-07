@@ -59,6 +59,10 @@ Your pull requests should either consist of:
 It is tempting to write a pull request that addresses two things at once. You might be asked to either split them into two pull requests, or two separate commits in the same pull request.
 Only do that second one if you know how to rebase and update each commit separately.
 
+**Important:** don't amend, rebase, or force-push your commits while the review is in progress. Push each change as a new commit instead.
+This keeps the review comments attached to their code, and helps the reviewer see what changed.
+We'll tidy up the commit history at the end of the review.
+
 ### Many Small Pull Requests is Better Than a Big One
 
 If you're writing a complicated pull request that can be broken into smaller ones, you'll be asked to do it. It makes

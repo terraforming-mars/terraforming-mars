@@ -63,4 +63,22 @@ describe('ChooseCards', () => {
     expect(bought.data[1].type).eq(LogMessageDataType.CARDS);
     expect(bought.data[1].value).to.have.members([aquiferPumping].map(toName));
   });
+
+  it('can buy cards at zero cost with no cash up to the offer limit', () => {
+    player.cardCost = 0;
+    player.megaCredits = 0;
+    const selectCard = cast(
+      new ChooseCards(player, [aquiferPumping, ioMiningIndustries], {paying: true, keepMax: 1}).execute(),
+      SelectCard<IProjectCard>,
+    );
+
+    expect(selectCard.config.min).to.eq(0);
+    expect(selectCard.config.max).to.eq(1);
+    expect(() => selectCard.cb([aquiferPumping, ioMiningIndustries])).to.throw('Selected too many cards');
+    selectCard.cb([aquiferPumping]);
+    runAllActions(player.game);
+
+    expect(player.cardsInHand).to.deep.eq([aquiferPumping]);
+    expect(player.megaCredits).to.eq(0);
+  });
 });

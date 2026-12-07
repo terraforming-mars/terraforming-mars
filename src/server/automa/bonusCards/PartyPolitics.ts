@@ -25,7 +25,7 @@ export class PartyPolitics extends MarsBotBonusCard {
       const revealedCard = marsBot.game.projectDeck.draw(marsBot.game);
       if (revealedCard !== undefined) {
         marsBot.game.log('MarsBot (${0}): reveals ${1} (cost ${2})', (b) => b.bonusCardName(this.name).card(revealedCard).number(revealedCard.cost));
-        marsBot.game.projectDeck.discardPile.push(revealedCard);
+        marsBot.game.projectDeck.discard(revealedCard);
         if (revealedCard.cost % 3 === 0) {
           marsBot.loseMc(5);
           marsBot.game.log('MarsBot (${0}): spends 5:r:mc: to place a second delegate', (b) => b.bonusCardName(this.name));

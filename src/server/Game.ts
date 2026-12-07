@@ -206,7 +206,7 @@ export class Game implements IGame, Logger {
     name: string,
     players: Array<IPlayer>,
     marsBotPlayer: IPlayer | undefined,
-    first: IPlayer,
+    first: PlayerId,
     activePlayer: PlayerId,
     spectatorId: SpectatorId,
     gameOptions: GameOptions,
@@ -222,8 +222,8 @@ export class Game implements IGame, Logger {
     this.gameOptions = {...gameOptions};
     this.players = players;
     const playerIds = players.map(toID);
-    if (playerIds.includes(first.id) === false) {
-      throw new Error('Cannot find first player ' + first.id + ' in [' + playerIds + ']');
+    if (playerIds.includes(first) === false) {
+      throw new Error('Cannot find first player ' + first + ' in [' + playerIds + ']');
     }
     if (playerIds.includes(activePlayer) === false) {
       throw new Error('Cannot find active player ' + activePlayer + ' in [' + playerIds + ']');
@@ -237,8 +237,8 @@ export class Game implements IGame, Logger {
     }
 
     this.activePlayer = this.getPlayerById(activePlayer);
-    this.first = first; // To satisfy the constructor.
-    this.setFirstPlayer(first);
+    this.first = this.getPlayerById(first);
+    this.setFirstPlayer(this.first);
     this.spectatorId = spectatorId;
     this.rng = rng;
     this.projectDeck = projectDeck;
@@ -275,29 +275,10 @@ export class Game implements IGame, Logger {
 
   public static newInstance(id: GameId,
     players: Array<IPlayer>,
-    firstPlayer: IPlayer,
+    firstPlayer: PlayerId,
     spectatorId: SpectatorId,
     partialOptions: Partial<GameOptions> = {},
     rng: GameRandom = new SeededRandom(0)): Game {
-    if (partialOptions.expansions === undefined) {
-      partialOptions.expansions = {
-        corpera: partialOptions.corporateEra ?? false,
-        venus: partialOptions.venusNextExtension ?? false,
-        colonies: partialOptions.coloniesExtension ?? false,
-        prelude: partialOptions.preludeExtension ?? false,
-        prelude2: partialOptions.prelude2Expansion ?? false,
-        turmoil: partialOptions.turmoilExtension ?? false,
-        promo: partialOptions.promoCardsOption ?? false,
-        community: partialOptions.communityCardsOption ?? false,
-        ares: partialOptions.aresExtension ?? false,
-        moon: partialOptions.moonExpansion ?? false,
-        pathfinders: partialOptions.pathfindersExpansion ?? false,
-        ceo: partialOptions.ceoExtension ?? false,
-        starwars: partialOptions.starWarsExpansion ?? false,
-        underworld: partialOptions.underworldExpansion ?? false,
-        deltaProject: partialOptions.deltaProjectExpansion ?? false,
-      };
-    }
     const gameOptions = {...DEFAULT_GAME_OPTIONS, ...partialOptions};
 
     if (gameOptions.clonedGamedId !== undefined) {
@@ -325,7 +306,7 @@ export class Game implements IGame, Logger {
     const ceoDeck = new CeoDeck(gameCards.getCeoCards(), [], rng);
     ceoDeck.shuffle();
 
-    const activePlayer = firstPlayer.id;
+    const activePlayer = firstPlayer;
 
     const tags = new Set<Tag>();
     for (const deck of [projectDeck, corporationDeck, preludeDeck, ceoDeck]) {
@@ -420,7 +401,7 @@ export class Game implements IGame, Logger {
     // handicaps.
     for (const player of game.playersInGenerationOrder) {
       player.setTerraformRating(player.terraformRating + player.handicap);
-      if (!gameOptions.corporateEra) {
+      if (!gameOptions.expansions.corpera) {
         player.production.override({
           megacredits: 1,
           steel: 1,
@@ -705,6 +686,7 @@ export class Game implements IGame, Logger {
 
   private playerHasPickedCorporationCard(player: IPlayer, corporationCard: ICorporationCard): void {
     player.pickedCorporationCard = corporationCard;
+    // Timer could be previously enabled, enabling twice is reentrant safe
     player.timer.enable();
     const players = this.playersInGenerationOrder;
     if (players.every((p) => p.pickedCorporationCard !== undefined)) {
@@ -1516,7 +1498,7 @@ export class Game implements IGame, Logger {
     case SpaceBonus.SCIENCE:
       this.defer(new AddResourcesToCard(player, CardResource.SCIENCE, {count: count}));
       break;
-    case SpaceBonus.TEMPERATURE_4MC:
+    case SpaceBonus.TEMPERATURE:
       if (this.getTemperature() < this.max.temperature) {
         this.defer(new SelectPaymentDeferred(
           player,
@@ -1745,11 +1727,6 @@ export class Game implements IGame, Logger {
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.
     const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
-    const first = players.find((player) => player.id === d.first);
-    if (first === undefined) {
-      throw new Error(`Player ${d.first} not found when rebuilding First Player`);
-    }
-
     const board = GameSetup.deserializeBoard(marsBotPlayer === undefined ? players : [...players, marsBotPlayer], gameOptions, d);
 
     let rng: GameRandom;
@@ -1768,7 +1745,7 @@ export class Game implements IGame, Logger {
 
     const ceoDeck = CeoDeck.deserialize(d.ceoDeck, rng);
 
-    const game = new Game(d.id, d.name, players, marsBotPlayer, first, d.activePlayer, d.spectatorId, gameOptions, rng, board, projectDeck, corporationDeck, preludeDeck, ceoDeck, d.tags);
+    const game = new Game(d.id, d.name, players, marsBotPlayer, d.first, d.activePlayer, d.spectatorId, gameOptions, rng, board, projectDeck, corporationDeck, preludeDeck, ceoDeck, d.tags);
     game.resettable = true;
     game.spectatorId = d.spectatorId;
     game.createdTime = new Date(d.createdTimeMs);
@@ -1797,11 +1774,11 @@ export class Game implements IGame, Logger {
     game.awards = awards;
     game.fundedAwards = deserializeFundedAwards(d.fundedAwards, game.playersPlusMarsBot, awards);
 
-    if (gameOptions.aresExtension) {
+    if (gameOptions.expansions.ares) {
       game.aresData = d.aresData;
     }
     // Reload colonies elements if needed
-    if (gameOptions.coloniesExtension) {
+    if (gameOptions.expansions.colonies) {
       game.colonies = ColonyDeserializer.deserializeAndFilter(d.colonies);
       const colonyDealer = new ColonyDealer(rng, gameOptions);
       colonyDealer.restore(game.colonies);
@@ -1809,16 +1786,16 @@ export class Game implements IGame, Logger {
     }
 
     // Reload turmoil elements if needed
-    if (d.turmoil && gameOptions.turmoilExtension) {
+    if (d.turmoil && gameOptions.expansions.turmoil) {
       game.turmoil = Turmoil.deserialize(d.turmoil, game.playersPlusMarsBot, game.rng);
     }
 
     // Reload moon elements if needed
-    if (d.moonData !== undefined && gameOptions.moonExpansion === true) {
+    if (d.moonData !== undefined && gameOptions.expansions.moon === true) {
       game.moonData = MoonData.deserialize(d.moonData, players);
     }
 
-    if (d.pathfindersData !== undefined && gameOptions.pathfindersExpansion === true) {
+    if (d.pathfindersData !== undefined && gameOptions.expansions.pathfinders === true) {
       game.pathfindersData = PathfindersData.deserialize(d.pathfindersData);
     }
 

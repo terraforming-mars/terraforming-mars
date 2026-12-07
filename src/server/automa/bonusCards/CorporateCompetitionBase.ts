@@ -6,10 +6,9 @@ import {Tag} from '@/common/cards/Tag';
 import {AwardName} from '@/common/ma/AwardName';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEval';
-import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {maybeRemoveAnimalOrMicrobe} from '@/server/automa/bonusCards/bonusCardHelpers';
 import {Board, isSpecialTileSpace} from '@/server/boards/Board';
 import {Space} from '@/server/boards/Space';
 import {IProjectCard} from '@/server/cards/IProjectCard';
@@ -82,7 +81,7 @@ export abstract class CorporateCompetitionBase extends MarsBotBonusCard {
     case 'Cultivator': return marsBot.maybePlaceGreenery();
     case 'Magnate': return tryRevealAndResolveCard(marsBot, this.name, (card) => card.type === CardType.AUTOMATED);
     case 'Space Baron': return tryAdvanceTrackOfTag(marsBot, Tag.SPACE);
-    case 'Excentric': return maybeRemoveAnimalOrMicrobe(marsBot, this.name);
+    case 'Excentric': return this.maybeRemoveAnimalOrMicrobe(marsBot);
     case 'Contractor': return tryAdvanceTrackOfTag(marsBot, Tag.BUILDING);
     // Elysium (B10)
     case 'Celebrity': return tryRevealAndResolveCard(marsBot, this.name, (card) => card.cost >= 20);
@@ -110,7 +109,7 @@ export abstract class CorporateCompetitionBase extends MarsBotBonusCard {
     case 'Promoter': return tryAdvanceTrackOfTag(marsBot, Tag.EVENT);
     case 'Blacksmith': return tryAdvanceEitherTrack(marsBot, [Tag.BUILDING, Tag.SPACE], 'more');
     // Milestones and awards (B14)
-    case 'Administrator': return tryRevealAndResolveCard(marsBot, this.name, (card) => cardTagsIncludingEvent(card).length === 0, 5);
+    case 'Administrator': return tryRevealAndResolveCard(marsBot, this.name, (card) => MarsBotTags.cardTagsIncludingEvent(card).length === 0, 5);
     case 'Biologist': return tryAdvanceTrackOfTag(marsBot, Tag.MICROBE);
     case 'Collector': return tryAdvanceTrack(marsBot, marsBotBoard.getLeastAdvancedTrackIndex());
     case 'Innovator': return tryRevealAndResolveCard(marsBot, this.name, () => true);

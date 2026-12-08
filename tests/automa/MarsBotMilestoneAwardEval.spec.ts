@@ -10,6 +10,7 @@ import {Briber} from '@/server/milestones/Briber';
 import {Gardener} from '@/server/milestones/Gardener';
 import {Hoverlord} from '@/server/milestones/Hoverlord';
 import {Mayor} from '@/server/milestones/Mayor';
+import {milestoneManifest} from '@/server/milestones/Milestones';
 import {Terraformer} from '@/server/milestones/Terraformer';
 import {testGame} from '../TestGame';
 import {addCity} from '../TestingUtils';
@@ -61,20 +62,20 @@ describe('MarsBotMilestoneAwardEval', () => {
   }
 
   for (const run of [
-    {milestone: new Mayor(), cities: 1, megaCredits: 0, turmoil: false, expected: 2},
-    {milestone: new Mayor(), cities: 4, megaCredits: 0, turmoil: false, expected: 0},
-    {milestone: new Terraformer(), cities: 0, megaCredits: 0, turmoil: false, expected: 15},
-    {milestone: new Terraformer(), cities: 0, megaCredits: 0, turmoil: true, expected: 6},
-    {milestone: new Briber(), cities: 0, megaCredits: 0, turmoil: false, expected: Infinity},
-    {milestone: new Briber(), cities: 0, megaCredits: 20, turmoil: false, expected: 0},
+    {milestone: 'Mayor', cities: 1, megaCredits: 0, turmoil: false, expected: 2},
+    {milestone: 'Mayor', cities: 4, megaCredits: 0, turmoil: false, expected: 0},
+    {milestone: 'Terraformer', cities: 0, megaCredits: 0, turmoil: false, expected: 15},
+    {milestone: 'Terraformer', cities: 0, megaCredits: 0, turmoil: true, expected: 6},
+    {milestone: 'Briber', cities: 0, megaCredits: 0, turmoil: false, expected: Infinity},
+    {milestone: 'Briber', cities: 0, megaCredits: 20, turmoil: false, expected: 0},
   ]) {
-    const {milestone, ...inputs} = run;
-    it(`counts the steps the player is from meeting ${milestone.name}: ${JSON.stringify(inputs)}`, () => {
+    it('counts the steps the player is from meeting a milestone ' + JSON.stringify(run), () => {
       const [/* game */, player] = testGame(2, {expansions: {turmoil: run.turmoil}});
       for (let city = 0; city < run.cities; city++) {
         addCity(player);
       }
       player.megaCredits = run.megaCredits;
+      const milestone = milestoneManifest.createOrThrow(run.milestone);
 
       expect(MarsBotMilestoneAwardEval.stepsToMeetMilestone(milestone, player)).eq(run.expected);
     });

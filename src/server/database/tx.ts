@@ -9,7 +9,7 @@ import {databaseMetrics} from './MetricsDelegate';
  */
 export async function tx<T>(pool: Pick<pg.Pool, 'connect'>, fn: (client: pg.PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
-  // The pool stops listening for a connection's 'error' events while it is checked out.
+  // Counts the connection's errors until it's released, so one that drops mid-transaction doesn't crash the process.
   const onError = () => databaseMetrics.operationErrors.inc({operation: 'tx:connection'});
   client.on('error', onError);
   // A failed ROLLBACK leaves the connection in an unknown state, so the pool discards it.

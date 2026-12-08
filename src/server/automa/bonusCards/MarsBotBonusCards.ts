@@ -77,7 +77,7 @@ export class MarsBotBonusCards {
   private constructor() {}
 
   /**
-   * Create a single bonus card by name, from any set.
+   * Creates a single bonus card by name, from any set.
    *
    * Throws for a name with no card, such as one read from a corrupt saved game.
    */

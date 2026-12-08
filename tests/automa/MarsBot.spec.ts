@@ -177,7 +177,7 @@ describe('MarsBot', () => {
     {expansions: {turmoil: true}, expected: BonusCardName.PARTY_POLITICS},
     {expansions: {colonies: true}, expected: BonusCardName.SHIPPING_LINES},
   ]) {
-    it(`builds an action deck with no corp's cards, ${JSON.stringify(run)}`, () => {
+    it("builds an action deck with no corp's cards, " + JSON.stringify(run), () => {
       const marsBot = newMarsBot({expansions: run.expansions});
       marsBot.game.generation = 2;
       marsBot.bonusDeck.drawPile = [];

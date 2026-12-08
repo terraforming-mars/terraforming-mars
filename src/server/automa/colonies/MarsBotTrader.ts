@@ -25,14 +25,12 @@ export class MarsBotTrader {
       return tradeable[0];
     }
 
-    // Highest track position
     const maxTrack = Math.max(...tradeable.map((c) => c.trackPosition));
     let candidates = tradeable.filter((c) => c.trackPosition === maxTrack);
     if (candidates.length === 1) {
       return candidates[0];
     }
 
-    // Prefer tiles where MarsBot has a colony
     const withMarsBotColony = candidates.filter((c) => c.colonies.includes(this.marsBot.player.id));
     if (withMarsBotColony.length === 1) {
       return withMarsBotColony[0];
@@ -41,7 +39,6 @@ export class MarsBotTrader {
       candidates = withMarsBotColony;
     }
 
-    // A revealed project card picks among the tied tiles
     return pickByFlippedCard(game, candidates) ?? candidates[0];
   }
 

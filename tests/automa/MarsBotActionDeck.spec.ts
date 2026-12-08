@@ -257,11 +257,36 @@ describe('MarsBotActionDeck', () => {
   });
 
   for (const run of [
-    {name: 'in the bonus draw pile', where: 'draw', removed: 0, expected: {added: true, bonusDeck: 0}},
-    {name: 'in the bonus discard pile', where: 'discard', removed: 0, expected: {added: true, bonusDeck: 0}},
-    {name: 'nowhere', where: 'none', removed: 0, expected: {added: true, bonusDeck: 0}},
-    {name: 'in the action deck', where: 'action', removed: 0, expected: {added: false, bonusDeck: 0}},
-    {name: 'removed from the game', where: 'none', removed: 1, expected: {added: false, bonusDeck: 0}},
+    {
+      name: 'in the bonus draw pile',
+      where: 'draw',
+      removed: 0,
+      expected: {added: true, fromBonusDeck: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+    },
+    {
+      name: 'in the bonus discard pile',
+      where: 'discard',
+      removed: 0,
+      expected: {added: true, fromBonusDeck: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+    },
+    {
+      name: 'nowhere',
+      where: 'none',
+      removed: 0,
+      expected: {added: true, fromBonusDeck: false, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+    },
+    {
+      name: 'in the action deck',
+      where: 'action',
+      removed: 0,
+      expected: {added: false, fromBonusDeck: false, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+    },
+    {
+      name: 'removed from the game',
+      where: 'none',
+      removed: 1,
+      expected: {added: false, fromBonusDeck: false, inDeck: [], bonusDeck: 0},
+    },
   ]) {
     it('shuffles a bonus card into the action deck once: ' + JSON.stringify(run), () => {
       const {marsBot, corpState, deck} = setup({}, {actionDeckBonusCard: BonusCardName.METEOR_SHOWER});
@@ -279,14 +304,11 @@ describe('MarsBotActionDeck', () => {
 
       const actual = {
         added: added !== undefined,
+        fromBonusDeck: added === card,
+        inDeck: bonusIds(deck.cards),
         bonusDeck: marsBot.bonusDeck.drawPile.length + marsBot.bonusDeck.discardPile.length,
       };
-      const expectedInDeck = run.removed === 0 ? [BonusCardName.METEOR_SHOWER] : [];
       expect(actual).deep.eq(run.expected);
-      expect(bonusIds(deck.cards)).deep.eq(expectedInDeck);
-      if (run.where === 'draw' || run.where === 'discard') {
-        expect(added).eq(card);
-      }
     });
   }
 

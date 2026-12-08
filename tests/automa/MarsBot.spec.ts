@@ -214,7 +214,7 @@ describe('MarsBot', () => {
     {botOnBothTiles: false, expected: true},
     {botOnBothTiles: true, expected: false},
   ]) {
-    it(`knows whether a colony tile has room, ${JSON.stringify(run)}`, () => {
+    it('knows whether a colony tile has room, ' + JSON.stringify(run), () => {
       const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
 
       expect(marsBot.canPlaceColony()).eq(run.expected);
@@ -225,7 +225,7 @@ describe('MarsBot', () => {
     {botOnBothTiles: false, expected: {placed: true, coloniesAdded: 1}},
     {botOnBothTiles: true, expected: {placed: false, coloniesAdded: 0}},
   ]) {
-    it(`builds a colony only when a tile has room, ${JSON.stringify(run)}`, () => {
+    it('builds a colony only when a tile has room, ' + JSON.stringify(run), () => {
       const marsBot = newMarsBotWithColonyTiles(run.botOnBothTiles);
       const before = botColonyCount(marsBot);
 

@@ -55,9 +55,8 @@ export class MarsBotActionDeck {
   public buildInitial(): void {
     const game = this.marsBot.game;
     const numProjectCards = 3 + (game.gameOptions.expansions.prelude ? 3 : 0);
-    const projectCards = game.projectDeck.drawN(game, numProjectCards);
+    const deck: Array<IProjectCard | MarsBotBonusCard> = game.projectDeck.drawN(game, numProjectCards);
     const bonusCard = this.marsBot.bonusDeck.draw(game);
-    const deck: Array<IProjectCard | MarsBotBonusCard> = [...projectCards];
     if (bonusCard) {
       deck.push(bonusCard);
     }
@@ -106,10 +105,8 @@ export class MarsBotActionDeck {
   /** Builds the action deck for a new generation, without the draft. */
   public buildResearch(): void {
     const game = this.marsBot.game;
-    const projectCards = game.projectDeck.drawN(game, 3);
+    const deck: Array<IProjectCard | MarsBotBonusCard> = game.projectDeck.drawN(game, 3);
     const bonusCard = this.marsBot.bonusDeck.draw(game);
-
-    const deck: Array<IProjectCard | MarsBotBonusCard> = [...projectCards];
     if (bonusCard !== undefined) {
       deck.push(bonusCard);
     }

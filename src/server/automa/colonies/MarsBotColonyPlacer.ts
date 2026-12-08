@@ -51,7 +51,6 @@ export class MarsBotColonyPlacer {
     colony.addColony(marsBot.player);
     marsBot.notifyColonyPlaced();
 
-    // Europa places an ocean instead of storing 2 resources
     if (colonyName === ColonyName.EUROPA) {
       // The colony is placed either way (no build bonus, the ocean is the reward). Only the ocean
       // gives way to a Failed Action when none fits (rulebook C, p.5).

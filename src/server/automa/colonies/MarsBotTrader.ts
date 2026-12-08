@@ -5,7 +5,7 @@ import {ColoniesHandler} from '@/server/colonies/ColoniesHandler';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {pickByFlippedCard} from '@/server/automa/MarsBotCardFlip';
 
-/** MarsBot's colony trades (rulebook C, p.5). */
+/** Trades with colonies for MarsBot (rulebook C, p.5). */
 export class MarsBotTrader {
   constructor(private readonly marsBot: IMarsBot) {}
 

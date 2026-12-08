@@ -209,7 +209,7 @@ describe('MarsBot', () => {
     {firstTagOnly: false, expected: {building: 1, plant: 1}},
     {firstTagOnly: true, expected: {building: 1, plant: 0}},
   ]) {
-    it(`draws the top project card and plays it, ${JSON.stringify(run)}`, () => {
+    it('draws the top project card and plays it, ' + JSON.stringify(run), () => {
       const marsBot = newMarsBot();
       const top = fakeCard({tags: [Tag.BUILDING, Tag.PLANT]});
       marsBot.game.projectDeck.drawPile = [fakeCard({tags: [Tag.SCIENCE]}), top];

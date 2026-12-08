@@ -471,7 +471,7 @@ export class PostgreSQL implements IDatabase {
     }
   }
 
-  // Not part of IDatabase, so invisible to MetricsDelegate. write counts its errors.
+  // Not part of IDatabase, so invisible to MetricsDelegate. `write` counts its errors.
   private async trim(game: IGame) {
     if (this.trimCount <= 0) {
       return;

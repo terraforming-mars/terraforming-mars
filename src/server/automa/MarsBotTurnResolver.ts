@@ -1,12 +1,12 @@
-import {IProjectCard} from '../cards/IProjectCard';
-import {ICard} from '../cards/ICard';
-import {CardName} from '../../common/cards/CardName';
-import {Tag} from '../../common/cards/Tag';
-import {GlobalParameter} from '../../common/GlobalParameter';
-import {TrackAction} from '../../common/automa/AutomaTypes';
-import {MarsBotTags} from './MarsBotTags';
-import {MarsBotTilePlacer} from './MarsBotTilePlacer';
-import {IMarsBot} from './IMarsBot';
+import {IProjectCard} from '@/server/cards/IProjectCard';
+import {ICard} from '@/server/cards/ICard';
+import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
+import {GlobalParameter} from '@/common/GlobalParameter';
+import {TrackAction} from '@/common/automa/AutomaTypes';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
+import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
+import {IMarsBot} from '@/server/automa/IMarsBot';
 
 /** Resolves the project cards MarsBot plays: their tags advance its tracks, and the spaces reached resolve their icons. */
 export class MarsBotTurnResolver {

@@ -51,7 +51,7 @@ export class DecreaseAnyProduction extends DeferredAction<boolean> {
         if (targets.length > 1 || targets[0] === this.player) {
           // A player rarely wants to decrease their own production, so they come last.
           const sorted = partition(targets, (p) => p !== this.player).flat();
-          return new SelectPlayer(sorted, this.title, 'Decrease', /* markSelf= */ true)
+          return new SelectPlayer(sorted, this.title, 'Decrease')
             .andThen((candidate) => {
               this.attack(candidate);
               return undefined;

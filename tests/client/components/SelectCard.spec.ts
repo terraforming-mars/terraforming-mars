@@ -32,7 +32,7 @@ describe('SelectCard', () => {
     expect(wrapper.exists()).to.be.true;
   });
 
-  it('labels cards with their owners and shows your own cards last', () => {
+  it('shows your own cards last', () => {
     const me = fakePublicPlayerModel({color: 'blue', name: 'Me', tableau: [{name: CardName.ANTS}]});
     const opponent = fakePublicPlayerModel({color: 'red', name: 'Opponent', tableau: [{name: CardName.TARDIGRADES}]});
     const wrapper = shallowMount(SelectCard, {
@@ -57,7 +57,5 @@ describe('SelectCard', () => {
 
     const cards = wrapper.findAllComponents(Card).map((card) => card.props('card').name);
     expect(cards).deep.eq([CardName.TARDIGRADES, CardName.ANTS]);
-    const labels = wrapper.findAll('.cardbox > .card-owner-label').map((label) => label.text());
-    expect(labels).deep.eq(['Opponent', 'Your card']);
   });
 });

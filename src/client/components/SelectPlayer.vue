@@ -5,7 +5,6 @@
       <input type="radio" v-model="selectedPlayer" :value="player">
       <i class="form-icon"></i>
       <SelectPlayerRow :player="getPlayer(player)" />
-      <span v-if="playerinput.markSelf && player === playerView.thisPlayer.color">{{ ' ' + $t('(you)') }}</span>
     </label>
     <AppButton v-if="showsave === true" size="big" @click="saveData" :title="$t(playerinput.buttonLabel)" />
   </div>

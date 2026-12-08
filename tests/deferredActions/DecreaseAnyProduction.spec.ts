@@ -70,7 +70,6 @@ describe('DecreaseAnyProduction', () => {
     runAllActions(game);
 
     expect(selectPlayer.players).deep.eq([player2, player3, player]);
-    expect(selectPlayer.toModel().markSelf).is.true;
 
     selectPlayer.cb(player3);
 

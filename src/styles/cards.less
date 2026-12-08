@@ -53,15 +53,17 @@
 }
 
 .cardbox-with-owner-label {
-  padding-bottom: 25px;
+  padding-bottom: 40px;
 }
 
 .card-owner-label {
   border-radius: 0px 0px 15px 15px;
-  box-sizing: border-box;
-  // Centered below the card, which is 248px wide with its borders. The width is fixed so a long name doesn't widen the card's cell.
-  width: 208px;
-  margin: 10px 0 0 20px;
+  // Below the card, where the resource counter and the VP badge don't cover it.
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  right: 20px;
+  margin-top: 10px;
   padding: 3px 20px;
   white-space: nowrap;
   overflow: hidden;

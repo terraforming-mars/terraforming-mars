@@ -75,10 +75,10 @@ describe('ChooseCards', () => {
     expect(selectCard.config.min).to.eq(0);
     expect(selectCard.config.max).to.eq(1);
     expect(() => selectCard.cb([aquiferPumping, ioMiningIndustries])).to.throw('Selected too many cards');
-    selectCard.cb([aquiferPumping]);
+    selectCard.process({type: 'card', cards: [CardName.AQUIFER_PUMPING]});
     runAllActions(player.game);
 
-    expect(player.cardsInHand).to.deep.eq([aquiferPumping]);
+    expect(player.cardsInHand.map(toName)).deep.eq([CardName.AQUIFER_PUMPING]);
     expect(player.megaCredits).to.eq(0);
   });
 });

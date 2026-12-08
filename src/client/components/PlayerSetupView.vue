@@ -30,11 +30,9 @@
         <div class="cardbox">
           <Card :card="playerView.pickedCorporationCard[0]" />
         </div>
-        <template v-if="game.gameOptions.expansions.prelude">
-          <div v-for="card in playerView.preludeCardsInHand" :key="card.name" class="cardbox">
-            <Card :card="card" />
-          </div>
-        </template>
+        <div v-for="card in playerView.preludeCardsInHand" :key="card.name" class="cardbox">
+          <Card :card="card" />
+        </div>
         <template v-if="game.gameOptions.expansions.ceo">
           <div v-for="card in playerView.ceoCardsInHand" :key="card.name" class="cardbox">
             <Card :card="card" />

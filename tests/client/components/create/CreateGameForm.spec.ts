@@ -257,6 +257,25 @@ describe('CreateGameForm', () => {
     expect(wrapper.find('.create-game-custom-preludes-warning').exists()).is.true;
   });
 
+  for (const run of [
+    {expansion: 'deltaProject', expected: false},
+    {expansion: 'prelude2', expected: true},
+  ]) {
+    it('updates the Prelude checkbox when enabling an expansion ' + JSON.stringify(run), async () => {
+      const wrapper = shallowMount(CreateGameForm, {
+        ...globalConfig,
+      });
+      const prelude = wrapper.get<HTMLInputElement>('#prelude-checkbox');
+      expect(prelude.element.checked).eq(false);
+
+      const expansion = wrapper.get<HTMLInputElement>(`#${run.expansion}-checkbox`);
+      await expansion.setValue(true);
+
+      expect(expansion.element.checked).eq(true);
+      expect(prelude.element.checked).eq(run.expected);
+    });
+  }
+
   it('replaces a cleared escape velocity field with its default', async () => {
     const wrapper = shallowMount(CreateGameForm, {
       ...globalConfig,

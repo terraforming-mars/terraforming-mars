@@ -17,7 +17,7 @@ import {SpaceRelay} from '../../src/server/cards/pathfinders/SpaceRelay';
 import {RegolithEaters} from '../../src/server/cards/base/RegolithEaters';
 import {VictoryPointsBreakdownBuilder} from '../../src/server/game/VictoryPointsBreakdownBuilder';
 import {Game} from '../../src/server/Game';
-import {cast} from '@/common/utils/utils';
+import {cast, toName} from '@/common/utils/utils';
 import {IPlayer} from '@/server/IPlayer';
 
 function playAllDeltaTrackTags(p: IPlayer) {
@@ -490,6 +490,38 @@ describe('DeltaProjectExpansion', () => {
       const [/* game */, p] = testGame(1);
       expect(p.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.false;
     });
+
+    for (const run of [
+      {prelude: false, expected: 0},
+      {prelude: true, expected: 2},
+    ]) {
+      it(`is given to every player and can be played with Prelude ${run.prelude ? 'enabled' : 'disabled'}`, () => {
+        const [, p1, p2] = testGame(2, {
+          expansions: {deltaProject: true, prelude: run.prelude},
+          skipInitialCardSelection: false,
+          startingCorporations: 1,
+          customCorporationsList: [CardName.HELION, CardName.ECOLINE],
+        });
+
+        for (const player of [p1, p2]) {
+          expect(player.preludeCardsInHand.map(toName)).deep.eq([CardName.DELTA_PROJECT]);
+          const selectedPreludes = player.dealtPreludeCards.slice(0, 2).map(toName);
+          expect(selectedPreludes).to.have.length(run.expected);
+          player.process({type: 'initialCards', responses: [
+            {type: 'card', cards: [player.dealtCorporationCards[0].name]},
+            ...(run.prelude ? [{type: 'card' as const, cards: selectedPreludes}] : []),
+            {type: 'card', cards: []},
+          ]});
+          expect(player.preludeCardsInHand.map(toName)).to.have.members([CardName.DELTA_PROJECT, ...selectedPreludes]);
+        }
+
+        p1.process({type: 'card', cards: [CardName.DELTA_PROJECT]});
+
+        expect(p1.playedCards.get(CardName.DELTA_PROJECT)).is.not.undefined;
+        expect(p1.preludeCardsInHand.map(toName)).not.to.include(CardName.DELTA_PROJECT);
+        expect(p1.preludeCardsInHand).to.have.length(run.expected);
+      });
+    }
 
     it('canAct returns false with no energy', () => {
       const card = new DeltaProject();

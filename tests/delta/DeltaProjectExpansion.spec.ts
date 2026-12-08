@@ -491,10 +491,13 @@ describe('DeltaProjectExpansion', () => {
       expect(p.preludeCardsInHand.some((c) => c.name === CardName.DELTA_PROJECT)).is.false;
     });
 
-    for (const preludeExtension of [false, true]) {
-      it(`is given to every player and can be played ${preludeExtension ? 'with' : 'without'} Prelude`, () => {
+    for (const run of [
+      {prelude: false, expected: 0},
+      {prelude: true, expected: 2},
+    ]) {
+      it(`is given to every player and can be played with Prelude ${run.prelude ? 'enabled' : 'disabled'}`, () => {
         const [, p1, p2] = testGame(2, {
-          expansions: {deltaProject: true, prelude: preludeExtension},
+          expansions: {deltaProject: true, prelude: run.prelude},
           skipInitialCardSelection: false,
           startingCorporations: 1,
           customCorporationsList: [CardName.HELION, CardName.ECOLINE],
@@ -503,10 +506,10 @@ describe('DeltaProjectExpansion', () => {
         for (const player of [p1, p2]) {
           expect(player.preludeCardsInHand.map(toName)).deep.eq([CardName.DELTA_PROJECT]);
           const selectedPreludes = player.dealtPreludeCards.slice(0, 2).map(toName);
-          expect(selectedPreludes).to.have.length(preludeExtension ? 2 : 0);
+          expect(selectedPreludes).to.have.length(run.expected);
           player.process({type: 'initialCards', responses: [
             {type: 'card', cards: [player.dealtCorporationCards[0].name]},
-            ...(preludeExtension ? [{type: 'card' as const, cards: selectedPreludes}] : []),
+            ...(run.prelude ? [{type: 'card' as const, cards: selectedPreludes}] : []),
             {type: 'card', cards: []},
           ]});
           expect(player.preludeCardsInHand.map(toName)).to.have.members([CardName.DELTA_PROJECT, ...selectedPreludes]);
@@ -516,7 +519,7 @@ describe('DeltaProjectExpansion', () => {
 
         expect(p1.playedCards.get(CardName.DELTA_PROJECT)).is.not.undefined;
         expect(p1.preludeCardsInHand.map(toName)).not.to.include(CardName.DELTA_PROJECT);
-        expect(p1.preludeCardsInHand).to.have.length(preludeExtension ? 2 : 0);
+        expect(p1.preludeCardsInHand).to.have.length(run.expected);
       });
     }
 

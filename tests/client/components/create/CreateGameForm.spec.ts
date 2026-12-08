@@ -257,31 +257,24 @@ describe('CreateGameForm', () => {
     expect(wrapper.find('.create-game-custom-preludes-warning').exists()).is.true;
   });
 
-  it('does not automatically enable Prelude when Delta Project is enabled', async () => {
-    const wrapper = shallowMount(CreateGameForm, {
-      ...globalConfig,
+  for (const run of [
+    {expansion: 'deltaProject', expected: false},
+    {expansion: 'prelude2', expected: true},
+  ]) {
+    it('updates the Prelude checkbox when enabling an expansion ' + JSON.stringify(run), async () => {
+      const wrapper = shallowMount(CreateGameForm, {
+        ...globalConfig,
+      });
+      const prelude = wrapper.get<HTMLInputElement>('#prelude-checkbox');
+      expect(prelude.element.checked).eq(false);
+
+      const expansion = wrapper.get<HTMLInputElement>(`#${run.expansion}-checkbox`);
+      await expansion.setValue(true);
+
+      expect(expansion.element.checked).eq(true);
+      expect(prelude.element.checked).eq(run.expected);
     });
-    const model = wrapper.vm as unknown as CreateGameModel;
-    expect(model.expansions.prelude).eq(false);
-
-    await wrapper.get('#deltaProject-checkbox').setValue(true);
-
-    expect(model.expansions.deltaProject).eq(true);
-    expect(model.expansions.prelude).eq(false);
-  });
-
-  it('still automatically enables Prelude when Prelude 2 is enabled', async () => {
-    const wrapper = shallowMount(CreateGameForm, {
-      ...globalConfig,
-    });
-    const model = wrapper.vm as unknown as CreateGameModel;
-    expect(model.expansions.prelude).eq(false);
-
-    await wrapper.get('#prelude2-checkbox').setValue(true);
-
-    expect(model.expansions.prelude2).eq(true);
-    expect(model.expansions.prelude).eq(true);
-  });
+  }
 
   it('replaces a cleared escape velocity field with its default', async () => {
     const wrapper = shallowMount(CreateGameForm, {

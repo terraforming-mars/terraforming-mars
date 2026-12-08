@@ -197,11 +197,15 @@ describe('validateNewGameConfig', () => {
     expect(validate({expansions: {...expansions, prelude: true}}).prelude2WithoutPrelude).is.false;
   });
 
-  it('delta project without prelude', () => {
-    const expansions = newGameConfig().expansions;
-    expect(validate({expansions: {...expansions, deltaProject: true}})).deep.eq(NO_ERRORS);
-    expect(validate({expansions: {...expansions, deltaProject: true, prelude: true}})).deep.eq(NO_ERRORS);
-  });
+  for (const run of [
+    {prelude: false, expected: NO_ERRORS},
+    {prelude: true, expected: NO_ERRORS},
+  ]) {
+    it(`accepts Delta Project with Prelude ${run.prelude ? 'enabled' : 'disabled'}`, () => {
+      const expansions = {...newGameConfig().expansions, deltaProject: true, prelude: run.prelude};
+      expect(validate({expansions})).deep.eq(run.expected);
+    });
+  }
 
   it('not enough corporations', () => {
     const corps = [CardName.ECOLINE, CardName.HELION, CardName.THORGATE];

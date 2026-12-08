@@ -246,7 +246,6 @@ export class MarsBotTurnResolver {
       return;
     }
 
-    // Place tile and raise oxygen (unless the corp intercepts the raise)
     const raiseOxygen = this.marsBot.game.getOxygenLevel() >= this.marsBot.game.max.oxygen ||
       !this.marsBot.interceptsParameterRaise(GlobalParameter.OXYGEN);
     this.marsBot.game.addGreenery(this.marsBot.player, space, raiseOxygen);

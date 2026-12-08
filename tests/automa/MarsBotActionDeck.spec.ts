@@ -108,8 +108,12 @@ describe('MarsBotActionDeck', () => {
     {options: {expansions: {turmoil: true}}, generation: 2, fields: {replacesPartyPolitics: true}, expected: []},
     {options: {expansions: {colonies: true}}, generation: 1, fields: {}, expected: []},
     {options: {expansions: {colonies: true}}, generation: 2, fields: {}, expected: [BonusCardName.SHIPPING_LINES]},
-    {options: {expansions: {colonies: true}}, generation: 2, fields: {hasSecondTradeFleet: true},
-      expected: [BonusCardName.SHIPPING_LINES, BonusCardName.EXTENDED_SHIPPING_LINES]},
+    {
+      options: {expansions: {colonies: true}},
+      generation: 2,
+      fields: {hasSecondTradeFleet: true},
+      expected: [BonusCardName.SHIPPING_LINES, BonusCardName.EXTENDED_SHIPPING_LINES],
+    },
   ]) {
     it("adds the expansions' cards to the next action deck: " + JSON.stringify(run), () => {
       const {game, deck} = setup(run.options, run.fields);
@@ -172,18 +176,48 @@ describe('MarsBotActionDeck', () => {
   });
 
   for (const run of [
-    {name: 'kept', card: BonusCardName.METEOR_SHOWER, destroyed: false, backInDeck: false,
-      expected: {discarded: [BonusCardName.METEOR_SHOWER], destroyedBonusCards: 0, removed: 0}},
-    {name: 'destroyed', card: BonusCardName.METEOR_SHOWER, destroyed: true, backInDeck: false,
-      expected: {discarded: [], destroyedBonusCards: 1, removed: 0}},
-    {name: 'shuffled back', card: BonusCardName.METEOR_SHOWER, destroyed: true, backInDeck: true,
-      expected: {discarded: [], destroyedBonusCards: 0, removed: 0}},
-    {name: 'set aside', card: BonusCardName.GOVERNMENT_INTERVENTION, destroyed: false, backInDeck: false,
-      expected: {discarded: [], destroyedBonusCards: 0, removed: 0}},
-    {name: 'corp card kept', card: BonusCardName.RAPID_SPROUTING, destroyed: false, backInDeck: false,
-      expected: {discarded: [], destroyedBonusCards: 0, removed: 0}},
-    {name: 'corp card destroyed', card: BonusCardName.RAPID_SPROUTING, destroyed: true, backInDeck: false,
-      expected: {discarded: [], destroyedBonusCards: 1, removed: 1}},
+    {
+      name: 'kept',
+      card: BonusCardName.METEOR_SHOWER,
+      destroyed: false,
+      backInDeck: false,
+      expected: {discarded: [BonusCardName.METEOR_SHOWER], destroyedBonusCards: 0, removed: 0},
+    },
+    {
+      name: 'destroyed',
+      card: BonusCardName.METEOR_SHOWER,
+      destroyed: true,
+      backInDeck: false,
+      expected: {discarded: [], destroyedBonusCards: 1, removed: 0},
+    },
+    {
+      name: 'shuffled back',
+      card: BonusCardName.METEOR_SHOWER,
+      destroyed: true,
+      backInDeck: true,
+      expected: {discarded: [], destroyedBonusCards: 0, removed: 0},
+    },
+    {
+      name: 'set aside',
+      card: BonusCardName.GOVERNMENT_INTERVENTION,
+      destroyed: false,
+      backInDeck: false,
+      expected: {discarded: [], destroyedBonusCards: 0, removed: 0},
+    },
+    {
+      name: 'corp card kept',
+      card: BonusCardName.RAPID_SPROUTING,
+      destroyed: false,
+      backInDeck: false,
+      expected: {discarded: [], destroyedBonusCards: 0, removed: 0},
+    },
+    {
+      name: 'corp card destroyed',
+      card: BonusCardName.RAPID_SPROUTING,
+      destroyed: true,
+      backInDeck: false,
+      expected: {discarded: [], destroyedBonusCards: 1, removed: 1},
+    },
   ]) {
     it('puts a resolved bonus card where it goes next: ' + JSON.stringify(run), () => {
       const {marsBot, corpState, deck} = setup({}, {actionDeckBonusCard: BonusCardName.RAPID_SPROUTING});

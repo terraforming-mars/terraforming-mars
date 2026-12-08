@@ -418,7 +418,7 @@ describe('Colony', () => {
     {options: {}, expected: 2},
     {options: {giveTradeIncome: false}, expected: 0},
   ]) {
-    it('giveTradeIncome, ' + JSON.stringify(run.options), () => {
+    it('giveTradeIncome ' + JSON.stringify(run), () => {
       luna.trade(player, run.options);
       runAllActions(game);
 

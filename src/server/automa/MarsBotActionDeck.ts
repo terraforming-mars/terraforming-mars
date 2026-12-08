@@ -1,17 +1,17 @@
-import {BonusCardName} from '../../common/automa/BonusCardName';
-import {CardName} from '../../common/cards/CardName';
-import {Tag} from '../../common/cards/Tag';
-import {Random} from '../../common/utils/Random';
-import {inplaceRemove} from '../../common/utils/utils';
-import {IProjectCard} from '../cards/IProjectCard';
-import {newProjectCard} from '../createCard';
-import {inplaceShuffle} from '../utils/shuffle';
-import {IMarsBot} from './IMarsBot';
-import {MarsBotBonusCard} from './bonusCards/MarsBotBonusCard';
-import {MarsBotBonusCards} from './bonusCards/MarsBotBonusCards';
-import {MarsBotBonusDeckCard} from './MarsBotBonusDeck';
-import {MarsBotTags} from './MarsBotTags';
-import {ACTION_DECK_BONUS_CARD_REMOVED} from './MarsBotCorp';
+import {BonusCardName} from '@/common/automa/BonusCardName';
+import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
+import {Random} from '@/common/utils/Random';
+import {inplaceRemove} from '@/common/utils/utils';
+import {IProjectCard} from '@/server/cards/IProjectCard';
+import {newProjectCard} from '@/server/createCard';
+import {inplaceShuffle} from '@/server/utils/shuffle';
+import {IMarsBot} from '@/server/automa/IMarsBot';
+import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
+import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusDeckCard} from '@/server/automa/MarsBotBonusDeck';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
+import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/MarsBotCorp';
 
 /** Expansion bonus cards set aside at setup: each generation they go back into the action deck. */
 const SET_ASIDE_BONUS_CARDS: ReadonlySet<BonusCardName> = new Set([

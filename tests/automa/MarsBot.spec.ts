@@ -193,7 +193,7 @@ describe('MarsBot', () => {
     expect(track.position).eq(end);
   });
 
-  /** Returns a bot in a game with only the Luna and Ganymede tiles, since a colony on Europa places an ocean, which is still in review. */
+  /** Returns a bot in a game with only the Luna and Ganymede tiles, since a colony on Europa places an ocean. */
   function newMarsBotWithColonyTiles(botOnBothTiles: boolean): MarsBot {
     const marsBot = newMarsBot();
     const tiles = [new Luna(), new Ganymede()];

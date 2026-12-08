@@ -1,11 +1,11 @@
-import {IGame} from '../IGame';
-import {getAutomaMaxGeneration} from '../../common/automa/AutomaTypes';
-import {IMarsBot} from './IMarsBot';
-import {Space} from '../boards/Space';
-import {Board} from '../boards/Board';
-import {MADetail} from '../../common/game/VictoryPointsBreakdown';
-import {MarsBotVPModel} from '../../common/models/MarsBotModel';
-import {Turmoil} from '../turmoil/Turmoil';
+import {IGame} from '@/server/IGame';
+import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
+import {IMarsBot} from '@/server/automa/IMarsBot';
+import {Space} from '@/server/boards/Space';
+import {Board} from '@/server/boards/Board';
+import {MADetail} from '@/common/game/VictoryPointsBreakdown';
+import {MarsBotVPModel} from '@/common/models/MarsBotModel';
+import {Turmoil} from '@/server/turmoil/Turmoil';
 
 /** The calculation of MarsBot's final score, with its automa-specific rules. */
 export class MarsBotScoring {

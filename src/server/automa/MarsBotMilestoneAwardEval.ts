@@ -6,7 +6,7 @@ import {BoardName} from '@/common/boards/BoardName';
 import {marsBotMapSet} from '@/common/automa/marsBotMapSet';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 
-/** Chooses the milestones MarsBot claims and the awards it funds. */
+/** MarsBot's choice of the milestones it claims and the awards it funds. */
 export class MarsBotMilestoneAwardEval {
   constructor(private readonly marsBot: IMarsBot) {}
 

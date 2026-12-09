@@ -8,7 +8,7 @@ import {digit} from '../Options';
 import {IPlayer} from '../../IPlayer';
 import {Space} from '../../boards/Space';
 import {SelectSpace} from '../../inputs/SelectSpace';
-import {Resource} from '../../../common/Resource';
+import {ViralEnhancers} from '@/server/cards/base/ViralEnhancers';
 
 export class GuerillaEcologists extends Card implements IProjectCard {
   constructor() {
@@ -48,10 +48,7 @@ export class GuerillaEcologists extends Card implements IProjectCard {
       return undefined;
     }
 
-    // Viral Enhancers gives the replacement plant after this cost is applied.
-    // Keep the temporary deficit so that existing card interactions continue to work.
-    player.plants -= 4;
-    player.game.log('${0} lost ${1}${2}', (b) => b.player(player).number(4).resource(Resource.PLANTS));
+    ViralEnhancers.payPlantCost(player, 4);
     return new SelectSpace('Select space for greenery tile', availableSpaces)
       .andThen((space) => {
         player.game.addGreenery(player, space);

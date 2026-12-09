@@ -63,6 +63,8 @@ const metrics = {
 export class PostgreSQL implements IDatabase {
   protected trimCount = POSTGRES_TRIM_COUNT;
   protected compressOnWrite = DB_COMPRESS_ON_WRITE;
+  // The last save of each game that hasn't finished writing.
+  private savesInProgress = new Map<GameId, Promise<void>>();
 
   protected statistics = {
     saveCount: 0,
@@ -385,6 +387,25 @@ export class PostgreSQL implements IDatabase {
     const gameCompressed = this.compressOnWrite ? compressToBrotli(gameJSON) : null;
 
     this.statistics.saveCount++;
+
+    // One game's saves write in the order they were taken, because each one rewrites the game's
+    // single log row.
+    const previous = this.savesInProgress.get(game.id);
+    const thisSave = (async () => {
+      await previous;
+      await this.write(game, gameJSON, gameCompressed, log, options);
+    })();
+    this.savesInProgress.set(game.id, thisSave);
+    await thisSave;
+    if (this.savesInProgress.get(game.id) === thisSave) {
+      this.savesInProgress.delete(game.id);
+    }
+  }
+
+  // Writes one save, then trims.
+  //
+  // Never rejects, so a failed save doesn't stop the game's later saves.
+  private async write(game: IGame, gameJSON: string, gameCompressed: Buffer | null, log: string, options: string): Promise<void> {
     try {
       await tx(this.pool, async (client) => {
         // Holding onto a value avoids certain race conditions where saveGame is called twice in a row.
@@ -450,7 +471,7 @@ export class PostgreSQL implements IDatabase {
     }
   }
 
-  // Not part of IDatabase, so invisible to MetricsDelegate. saveGame counts its errors.
+  // Not part of IDatabase, so invisible to MetricsDelegate. `write` counts its errors.
   private async trim(game: IGame) {
     if (this.trimCount <= 0) {
       return;

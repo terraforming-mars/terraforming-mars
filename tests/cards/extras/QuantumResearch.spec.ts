@@ -4,7 +4,7 @@ import {Tag} from '../../../src/common/cards/Tag';
 import {cast, toName} from '../../../src/common/utils/utils';
 import {InventorsGuild} from '../../../src/server/cards/base/InventorsGuild';
 import {Research} from '../../../src/server/cards/base/Research';
-import {QuantumResearch} from '../../../src/server/cards/promo/QuantumResearch';
+import {QuantumResearch} from '../../../src/server/cards/extras/QuantumResearch';
 import {newCorporationCard, newProjectCard} from '../../../src/server/createCard';
 import {Game} from '../../../src/server/Game';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';

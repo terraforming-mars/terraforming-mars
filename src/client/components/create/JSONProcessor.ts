@@ -104,7 +104,7 @@ export class JSONProcessor {
 
     this.model.playersCount = players.length;
 
-    const oldExpansionFields: Record<Expansion, string> = {
+    const oldExpansionFields: Partial<Record<Expansion, string>> = {
       corpera: json_constants.CORPORATEERA,
       promo: json_constants.PROMOCARDSOPTION,
       venus: json_constants.VENUSNEXT,
@@ -123,6 +123,9 @@ export class JSONProcessor {
     } as const;
     for (const expansion of Object.keys(oldExpansionFields)) {
       const x = oldExpansionFields[expansion as Expansion];
+      if (x === undefined) {
+        continue;
+      }
       const val = json[x];
       if (typeof(val) === 'boolean') {
         this.model.expansions[expansion as Expansion] = val;

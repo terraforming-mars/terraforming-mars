@@ -403,7 +403,7 @@
     "You cannot afford any cards": "カードの選択数が多すぎます",
     "Select card(s) to buy": "購入するカードを選択",
     "Select up to 4 card(s) to buy": "購入するカードを4枚まで選択",
-    "Select up to 2 events to return to your hand": "手札に戻るイベントカードを2枚まで選択",
+    "Select 2 events to return to your hand": "手札に戻るイベントカードを2枚選択",
     "Place a greenery tile and raise the oxygen 1 step": "緑地タイルを配置し、酸素+1段階.",
     "Place your initial ocean.": "海洋配置",
     "place an ocean": "海洋配置",

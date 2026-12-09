@@ -365,7 +365,6 @@
   "${0} lowered the habitat rate ${1} step(s)": "${0} csökkentette a Hold élőhely rátát ${1} értékkel.",
   "${0} lowered the logistic rate ${1} step(s)": "${0} csökkentette a Hold logisztikai rátát ${1} értékkel.",
   "${0} sold ${1}:r:steel:": "${0} eladott ${1}:r:steel:.",
-  "${0} had no events": "${0} nem volt esemény.",
   "${0} returned ${1} to their hand": "${0} visszavette a(z) ${1} kártyát a kezébe.",
   "${0} gained 0:r:mc: from ${1} action.": "${0} 0:r:mc:-et kapott a(z) ${1} akció miatt.",
   "${0} gained ${1} M€ from ${2} action.": "${0} ${1} M€-et kapott a(z) ${2} akció miatt.",

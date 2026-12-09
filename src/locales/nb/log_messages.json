@@ -320,7 +320,6 @@
 	"${0} lowered the habitat rate ${1} step(s)": "${0} senket habitatnivået ${1} trinn",
 	"${0} lowered the logistic rate ${1} step(s)": "${0} senket logistikknivået ${1} trinn",
 	"${0} sold ${1}:r:steel:": "${0} solgte ${1}:r:steel:",
-	"${0} had no events": "${0} hadde ingen hendelseskort",
 	"${0} returned ${1} to their hand": "${0} returnerte ${1} til hånden sin",
 	"${0} gained 0:r:mc: from ${1} action.": "${0} fikk 0:r:mc: fra ${1}-handlingen.",
 	"${0} gained ${1} M€ from ${2} action.": "${0} fikk ${1} M€ fra ${2}-handlingen.",

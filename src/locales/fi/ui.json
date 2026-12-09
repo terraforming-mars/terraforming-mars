@@ -541,7 +541,7 @@
   "You cannot afford any cards": "Sinulla ei ole varaa ostaa kortteja",
   "Select card(s) to buy": "Valitse ostettavat kortit",
   "Select up to ${0} card(s) to buy": "Valitse korkeintaan ${0} ostettavaa korttia",
-  "Select up to 2 events to return to your hand": "Valitse korkeintaan 2 tapahtumaa palautettavaksi käteesi",
+  "Select 2 events to return to your hand": "Valitse 2 tapahtumaa palautettavaksi käteesi",
   "Place a greenery tile and raise the oxygen 1 step": "Aseta viheralue ja nosta happipitoisuutta 1 askel",
   "Place your initial ocean.": "Aseta alkuvaltamerisi.",
   "place an ocean": "aseta valtameri",

@@ -115,18 +115,29 @@ export class MarsBoard extends Board {
     return greeneries;
   }
 
+  /**
+   * Returns the spaces of `type` whose placement costs `player` can afford.
+   */
   public getAvailableSpacesForType(player: IPlayer, type: PlacementType, canAffordOptions?: CanAffordOptions | undefined): ReadonlyArray<Space> {
+    // Some methods this relies on don't use canAffordOptions, so they do the extra test individually.
+    // Don't apply this to all calls below, because for most it duplicates effort.
+    const affordable = (spaces: ReadonlyArray<Space>) => {
+      return spaces.filter((space) => {
+        return this.canAfford(player, space, canAffordOptions);
+      });
+    };
+
     switch (type) {
     case 'land': return this.getAvailableSpacesOnLand(player, canAffordOptions);
-    case 'ocean': return this.getAvailableSpacesForOcean(player);
+    case 'ocean': return affordable(this.getAvailableSpacesForOcean(player));
     case 'greenery': return this.getAvailableSpacesForGreenery(player, canAffordOptions);
     case 'city': return this.getAvailableSpacesForCity(player, canAffordOptions);
     case 'away-from-cities': return this.getSpacesAwayFromCities(player, canAffordOptions);
     case 'isolated': return this.getAvailableIsolatedSpaces(player, canAffordOptions);
     case 'volcanic': return this.getAvailableVolcanicSpaces(player, canAffordOptions);
-    case 'upgradeable-ocean': return this.getOceanSpaces({upgradedOceans: false});
+    case 'upgradeable-ocean': return affordable(this.getOceanSpaces({upgradedOceans: false}));
     case 'upgradeable-ocean-new-holland': {
-      const oceanSpaces = this.getOceanSpaces({upgradedOceans: false});
+      const oceanSpaces = affordable(this.getOceanSpaces({upgradedOceans: false}));
       const filtered = this.getAvailableSpacesForCity(player, undefined, oceanSpaces);
       return filtered;
     }

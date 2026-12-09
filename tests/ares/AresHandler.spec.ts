@@ -436,6 +436,19 @@ describe('AresHandler', () => {
       game.addTile(player, adjacentSpace, {tileType: TileType.OCEAN_CITY});
     }).to.throw(/Placing here costs 2 M€/);
   });
+
+  it('Ocean space next to Nuclear Zone is available for a plain ocean', () => {
+    const [game, player] = testGame(2, {expansions: {ares: true}});
+    const oceanSpace = game.board.getAvailableSpacesForOcean(player)[0];
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(oceanSpace).find((s) => s.spaceType === SpaceType.LAND && s.tile === undefined)!;
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.megaCredits = 0;
+
+    const selectSpace = cast(new PlaceOceanTile(player).execute(), SelectSpace);
+
+    expect(selectSpace.spaces).includes(oceanSpace);
+  });
 });
 
 describe('Hazard tests', () => {

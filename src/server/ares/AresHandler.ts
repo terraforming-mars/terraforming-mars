@@ -20,6 +20,7 @@ import {PartyHooks} from '../turmoil/parties/PartyHooks';
 import {message} from '../logs/MessageBuilder';
 import {Units} from '../../common/Units';
 import {PRODUCTION_MINIMUMS} from '../../common/constants';
+import {sum} from '@/common/utils/utils';
 
 export class AresHandler {
   private constructor() {}
@@ -160,34 +161,29 @@ export class AresHandler {
   }
 
   public static computePlacementCosts(player: IPlayer, board: Board, space: Space, subjectToHazardAdjacency: boolean): AdjacencyCost {
-    if (player.tableau.has(CardName.ATHENA)) {
-      subjectToHazardAdjacency = false;
-    }
-
     let megaCreditCost = 0;
     const productionCost: AresProductionCost = {...EMPTY_ARES_PRODUCTION_COST};
-    board.getAdjacentSpaces(space).forEach((adjacentSpace) => {
-      megaCreditCost += adjacentSpace.adjacency?.cost || 0;
-      // TODO(kberg): offset costs with heat and MC bonuses.
-      // for (const bonus of adjacency.bonus) {
-      //   case (bonus) {
-      //     switch SpaceBonus.MEGACREDITS:
-      //       costs.stock.megacredits--;
-      //     switch SpaceBonus.MEGACREDITS:
-      //       costs.stock.megacredits--;
-      //   }
-      // }
-      if (subjectToHazardAdjacency === true) {
-        const severity = hazardSeverity(adjacentSpace.tile?.tileType);
-        if (severity !== 'none') {
-          productionCost[severity]++;
-        }
-      }
-    });
 
+    // Cost for placing on top of a hazard.
     const severity = hazardSeverity(space.tile?.tileType);
     megaCreditCost += HAZARD_STEPS[severity] * 8;
     const tr = HAZARD_STEPS[severity];
+
+    // Costs for placing next to hazards and Nuclear Zone (Ares)
+    if (subjectToHazardAdjacency) {
+      const adjacentSpaces = board.getAdjacentSpaces(space);
+
+      megaCreditCost += sum(adjacentSpaces.map((s) => s.adjacency?.cost ?? 0));
+
+      if (!player.tableau.has(CardName.ATHENA)) {
+        adjacentSpaces.forEach((adjacentSpace) => {
+          const severity = hazardSeverity(adjacentSpace.tile?.tileType);
+          if (severity !== 'none') {
+            productionCost[severity]++;
+          }
+        });
+      }
+    }
 
     return {megacredits: megaCreditCost, production: productionCost, tr};
   }

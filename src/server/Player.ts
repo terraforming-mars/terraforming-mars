@@ -1002,6 +1002,7 @@ export class Player implements IPlayer {
     const additionalCorp = this.playedCards.corporations().length > 0;
 
     this.playedCards.push(corporationCard);
+    this.game.log('${0} played ${1}', (b) => b.player(this).card(corporationCard));
 
     // Update starting MC
     this.stock.add(Resource.MEGACREDITS, corporationCard.startingMegaCredits, {log: true, from: {card: corporationCard}});
@@ -1025,7 +1026,6 @@ export class Player implements IPlayer {
         PathfindersExpansion.addToSolBank(this);
       }
     }
-    this.game.log('${0} played ${1}', (b) => b.player(this).card(corporationCard));
     // Calculating this before playing the corporation card, which might change the player's hand size.
     const numberOfCardInHand = this.cardsInHand.length;
     ColoniesHandler.maybeActivateColonies(this.game, corporationCard);

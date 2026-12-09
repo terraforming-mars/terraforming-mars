@@ -191,4 +191,17 @@ describe('OceanCity', () => {
     expect(oceanSpace.tile!.tileType).to.eq(TileType.OCEAN_CITY);
     expect(player.plants).eq(1);
   });
+
+  it('Ocean next to Nuclear Zone is only available when affordable', () => {
+    const oceanSpace = addOcean(player);
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(oceanSpace).find((s) => s.spaceType === SpaceType.LAND && s.tile === undefined)!;
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+
+    player.megaCredits = 1;
+    expect(game.board.getAvailableSpacesForType(player, 'upgradeable-ocean')).does.not.include(oceanSpace);
+
+    player.megaCredits = 2;
+    expect(game.board.getAvailableSpacesForType(player, 'upgradeable-ocean')).includes(oceanSpace);
+  });
 });

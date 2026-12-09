@@ -11,6 +11,7 @@ import {churn, runAllActions} from '../../TestingUtils';
 import {BoardName} from '../../../src/common/boards/BoardName';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {cast} from '../../../src/common/utils/utils';
+import {EmptyBoard} from '../../testing/EmptyBoard';
 
 describe('NoctisCity', () => {
   let card: NoctisCity;
@@ -71,6 +72,27 @@ describe('NoctisCity', () => {
     const nuclearZoneSpace = game.board.getAdjacentSpaces(noctis)[0];
     nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
     game.simpleAddTile(player2, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.production.add(Resource.ENERGY, 1);
+
+    player.megaCredits = card.cost + 1;
+    expect(player.canPlay(card)).is.false;
+
+    player.megaCredits = card.cost + 2;
+    expect(player.canPlay(card)).is.true;
+  });
+
+  it('Compatibility with Ares Nuclear Zone and maps without a dedicated space', () => {
+    const [game, player, player2] = testGame(2, {expansions: {ares: true}});
+    game.board = EmptyBoard.newInstance();
+    const citySpace = game.board.getSpaceOrThrow('35');
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(citySpace)[0];
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player2, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    for (const space of game.board.spaces) {
+      if (space !== citySpace) {
+        space.player = player2;
+      }
+    }
     player.production.add(Resource.ENERGY, 1);
 
     player.megaCredits = card.cost + 1;

@@ -51,7 +51,7 @@ export class NoctisCity extends Card implements IProjectCard {
       }
       return board.canAfford(player, board.getSpaceOrThrow(noctisCitySpaceId), canAffordOptions);
     }
-    const availableSpaces = player.game.board.getAvailableSpacesForCity(player);
+    const availableSpaces = board.getAvailableSpacesForCity(player, canAffordOptions);
     if (availableSpaces.length === 0) {
       return false;
     }

@@ -1,5 +1,5 @@
 import {IGame} from '../../../src/server/IGame';
-import {NewHolland} from '../../../src/server/cards/promo/NewHolland';
+import {NewHolland} from '../../../src/server/cards/extras/NewHolland';
 import {expect} from 'chai';
 import {TileType} from '../../../src/common/TileType';
 import {SpaceType} from '../../../src/common/boards/SpaceType';

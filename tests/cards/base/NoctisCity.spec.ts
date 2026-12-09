@@ -64,4 +64,19 @@ describe('NoctisCity', () => {
     expect(player2.production.energy).to.eq(0);
     expect(player2.production.megacredits).to.eq(3);
   });
+
+  it('Cannot play when the Noctis space has an unaffordable adjacency cost', () => {
+    const [game, player, player2] = testGame(2, {expansions: {ares: true}});
+    const noctis = game.board.getSpaceOrThrow(SpaceName.NOCTIS_CITY);
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(noctis)[0];
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player2, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.production.add(Resource.ENERGY, 1);
+
+    player.megaCredits = card.cost + 1;
+    expect(player.canPlay(card)).is.false;
+
+    player.megaCredits = card.cost + 2;
+    expect(player.canPlay(card)).is.true;
+  });
 });

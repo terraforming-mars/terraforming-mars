@@ -53,14 +53,17 @@
 }
 
 .cardbox-with-owner-label {
-  padding-bottom: 25px;
+  padding-bottom: 40px;
 }
 
 .card-owner-label {
   border-radius: 0px 0px 15px 15px;
-  margin: auto;
+  // Below the card, where the resource counter and the VP badge don't cover it.
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  right: 20px;
   margin-top: 10px;
-  width: 60%;
   padding: 3px 20px;
   white-space: nowrap;
   overflow: hidden;

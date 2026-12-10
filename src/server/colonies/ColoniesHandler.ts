@@ -64,6 +64,15 @@ export class ColoniesHandler {
   }
 
   /**
+   * Moves a discarded colony tile into the game, in name order with the tiles already there.
+   */
+  public static addTileToGame(game: IGame, colonyTile: IColony): void {
+    game.colonies.push(colonyTile);
+    game.colonies.sort(comparing(toName));
+    inplaceRemove(game.discardedColonies, colonyTile);
+  }
+
+  /**
    * Add a discarded colony tile back into the game, e.g. with Aridor.
    */
   public static addColonyTile(player: IPlayer, options?: {
@@ -100,13 +109,11 @@ export class ColoniesHandler {
 
     const selectColonyTile = new SelectColony(title, 'Add colony tile', [...colonyTiles])
       .andThen((colonyTile) => {
-        game.colonies.push(colonyTile);
-        game.colonies.sort(comparing(toName));
+        ColoniesHandler.addTileToGame(game, colonyTile);
         game.log('${0} added a new Colony tile: ${1}', (b) => b.player(player).colony(colonyTile));
         if (!colonyTile.isActive && colonyTileWillEnterActive(colonyTile, game)) {
           colonyTile.isActive = true;
         }
-        inplaceRemove(game.discardedColonies, colonyTile);
         options?.cb?.(colonyTile);
         return undefined;
       });

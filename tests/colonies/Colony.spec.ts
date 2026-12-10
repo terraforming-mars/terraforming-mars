@@ -17,6 +17,10 @@ import {CardName} from '../../src/common/cards/CardName';
 import {Pallas} from '../../src/server/cards/community/Pallas';
 import {Io} from '../../src/server/colonies/Io';
 import {Europa} from '../../src/server/colonies/Europa';
+import {Luna} from '../../src/server/colonies/Luna';
+import {Ceres} from '../../src/server/colonies/Ceres';
+import {Titan} from '../../src/server/colonies/Titan';
+import {ColoniesHandler} from '../../src/server/colonies/ColoniesHandler';
 import {ColonyName} from '../../src/common/colonies/ColonyName';
 import {ColonyDeserializer} from '../../src/server/colonies/ColonyDeserializer';
 import {testGame} from '../TestGame';
@@ -89,6 +93,28 @@ describe('Colony', () => {
     expect(luna.colonies).has.lengthOf(3);
     expect(luna.colonies[2]).to.eq(player3.id);
     expect(player3.production.megacredits).to.eq(2);
+  });
+
+  it('MarsBot builds without the placement bonus', () => {
+    const [botGame] = testGame(1, {automa: true, expansions: {colonies: true}});
+    const botPlayer = botGame.marsBotPlayer!;
+    const botLuna = new Luna();
+
+    botLuna.addColony(botPlayer);
+
+    expect(botLuna.colonies).deep.eq([botPlayer.id]);
+    expect(botPlayer.production.megacredits).to.eq(0);
+  });
+
+  it('adds a discarded colony tile to the game in name order', () => {
+    const ceres = new Ceres();
+    const titan = new Titan();
+    game.discardedColonies = [ceres, titan];
+
+    ColoniesHandler.addTileToGame(game, ceres);
+
+    expect(game.colonies[1]).eq(ceres);
+    expect(game.discardedColonies).deep.eq([titan]);
   });
 
   it('Should start with a trackPosition at 1', () => {

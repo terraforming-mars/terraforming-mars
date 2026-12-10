@@ -64,3 +64,23 @@ const TO_STRING_MAP = {
 export function spaceBonusToString(spaceBonus: SpaceBonus): string {
   return TO_STRING_MAP[spaceBonus];
 }
+
+const TO_MARKDOWN_MAP: Partial<Record<SpaceBonus, string>> = {
+  [SpaceBonus.TITANIUM]: ':r:titanium:',
+  [SpaceBonus.STEEL]: ':r:steel:',
+  [SpaceBonus.PLANT]: ':r:plants:',
+  [SpaceBonus.HEAT]: ':r:heat:',
+  [SpaceBonus.MEGACREDITS]: ':r:mc:',
+  [SpaceBonus.ANIMAL]: ':cr:animal:',
+  [SpaceBonus.MICROBE]: ':cr:microbe:',
+  [SpaceBonus.ENERGY]: ':r:energy:',
+  [SpaceBonus.DATA]: ':cr:data:',
+  [SpaceBonus.SCIENCE]: ':cr:science:',
+  [SpaceBonus.ENERGY_PRODUCTION]: ':p:energy:',
+  [SpaceBonus.ASTEROID]: ':cr:asteroid:',
+};
+
+/** Icon shortcode for `spaceBonus`, e.g. `:r:steel:`, or its name when it has no icon. */
+export function spaceBonusToMarkdown(spaceBonus: SpaceBonus): string {
+  return TO_MARKDOWN_MAP[spaceBonus] ?? spaceBonusToString(spaceBonus);
+}

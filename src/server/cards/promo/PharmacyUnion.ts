@@ -142,7 +142,7 @@ export class PharmacyUnion extends CorporationCard implements ICorporationCard {
             // TODO (Lynesth): Remove this when #1670 is fixed
             game.log('${0} cannot remove a:cr:disease: from ${1} to gain 1:i:tr: because of unaffordable Reds policy cost', (b) => b.player(player).card(this));
           } else {
-            player.removeResourceFrom(this, 1);
+            player.removeResourceFrom(this, 1, {log: false});
             player.increaseTerraformRating();
             game.log('${0} removed a:cr:disease: from ${1} to gain 1:i:tr:', (b) => b.player(player).card(this));
           }

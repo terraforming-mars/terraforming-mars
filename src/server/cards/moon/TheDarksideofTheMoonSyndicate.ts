@@ -38,8 +38,8 @@ export class TheDarksideofTheMoonSyndicate extends CorporationCard implements IC
             .slash(Size.SMALL)
             .resource(CardResource.SYNDICATE_FLEET).arrow(Size.SMALL).text('steal', {size: Size.TINY}).megacredits(2, {all}).asterix().br;
           b.text('Action: Spend 1 titanium to add 1 syndicate fleet on this card OR ' +
-                'remove 1 syndicate fleet from this card to steal 2 M€ from every opponent.', {size: Size.TINY, isBold: false}).br;
-          b.effect('When you place a tile on The Moon, steal 2 M€ from opponents for each of their tiles next to yours.', (eb) => {
+                'remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.', {size: Size.TINY, isBold: false}).br;
+          b.effect('When you place a tile on The Moon, steal up to 2 M€ from opponents for each of their tiles next to yours.', (eb) => {
             eb.emptyTile('normal', {size: Size.SMALL, secondaryTag: Tag.MOON})
               .startEffect
               .text('STEAL').megacredits(2, {all}).slash().emptyTile('normal', {size: Size.SMALL}).emptyTile('normal', {size: Size.SMALL, all});
@@ -50,9 +50,7 @@ export class TheDarksideofTheMoonSyndicate extends CorporationCard implements IC
   }
 
   public canAct(player: IPlayer): boolean {
-    const canUseFleet = this.resourceCount > 0 &&
-      (player.game.isSoloMode() || player.opponents.every((p) => p.megaCredits >= 2));
-    return player.titanium > 0 || canUseFleet;
+    return player.titanium > 0 || this.resourceCount > 0;
   }
 
   public action(player: IPlayer) {
@@ -65,7 +63,7 @@ export class TheDarksideofTheMoonSyndicate extends CorporationCard implements IC
       }));
     }
     if (this.resourceCount > 0) {
-      orOptions.options.push(new SelectOption('Remove 1 syndicate fleet from this card to steal 2 M€ from every opponent.', 'Remove syndicate fleet').andThen(() => {
+      orOptions.options.push(new SelectOption('Remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.', 'Remove syndicate fleet').andThen(() => {
         player.removeResourceFrom(this);
         if (player.game.isSoloMode()) {
           player.stock.add(Resource.MEGACREDITS, 2);

@@ -4,7 +4,7 @@ import {SelectCard} from '../inputs/SelectCard';
 import {Space} from '../boards/Space';
 import {IPlayer} from '../IPlayer';
 import {CardResource} from '../../common/CardResource';
-import {SpaceBonus, spaceBonusToString} from '../../common/boards/SpaceBonus';
+import {SpaceBonus, spaceBonusToMarkdown} from '@/common/boards/SpaceBonus';
 import {HAZARD_STEPS, HazardSeverity, hazardSeverity} from '../../common/AresTileType';
 import {TileType} from '../../common/TileType';
 import {AresData, MilestoneCount} from '../../common/ares/AresData';
@@ -132,9 +132,9 @@ export class AresHandler {
     }
 
     const bonusText = Array.from(bonuses.multiplicities())
-      .map(([bonus, count]) => `${count} ${spaceBonusToString(bonus)}`)
+      .map(([bonus, count]) => `${count} ${spaceBonusToMarkdown(bonus)}`)
       .join(', ');
-    player.game.log('${0} gains ${1} for placing next to ${2}', (b) => b.player(player).string(bonusText).tileType(tileType));
+    player.game.log('${0} gains ${1} for placing next to ${2}', (b) => b.player(player).markdown(bonusText).tileType(tileType));
   }
 
   public static maybeIncrementMilestones(aresData: AresData, player: IPlayer, space: Space, hazardSeverity: HazardSeverity) {

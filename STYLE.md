@@ -26,7 +26,7 @@
 - Avoid unnecessary spread operators. Be certain any defensive copy of `[...x]` is necessary.
 
 ## Imports
-- Use `@/` imports in new code. The existing uses of `../` are also fine. Just don't do a wholesale rewrite.
+- Use `@/` imports for all new imports. The existing uses of `../` are also fine. Just don't do a wholesale rewrite.
 - Avoid inline or dynamic imports.
 
 ## Comments
@@ -78,6 +78,15 @@
 - Use `maybeDoThis` instead of `doThis` when the method only does the thing _sometimes_.
 - Prefer CSS classes in kebab-case. The stylesheets are inconsistent about this, so it's OK to violate this
   if it matches related CSS.
+
+## Files and Filenames
+- Classes and Interfaces and related Types should be in a file with a camel case name.
+  - The name should match the primary item exported (eg ICard.)
+- Creating new files just to export a couple of utility functions is kinda gross
+  and should be avoided. There are other options, class of static methods (or a class
+  of instance methods that is constructed and maintained through longer lifecycles.)
+  But there are other options, do not limit yourself to those. I just don't want
+  bags of functions all over the place.
 
 ## Tests
 - One top-level `describe` per spec file. Nested describes are the exception, not the norm.

@@ -16,14 +16,13 @@ export class Bjorn extends CeoCard {
           b.opgArrow().text('STEAL').megacredits(1, {text: 'x+2'}).asterix();
           b.br;
         }),
-        description: 'Once per game, steal X+2 M€ from each player that has more M€ than you, where X is the current generation number.',
+        description: 'Once per game, steal up to X+2 M€ from each player that has more M€ than you, where X is the current generation number.',
       },
     });
   }
 
   private targets(player: IPlayer) {
-    const amount = player.game.generation + 2;
-    return player.opponents.filter((p) => p.megaCredits > player.megaCredits && p.megaCredits >= amount);
+    return player.opponents.filter((p) => p.megaCredits > player.megaCredits);
   }
 
   public override canAct(player: IPlayer): boolean {

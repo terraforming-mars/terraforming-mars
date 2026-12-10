@@ -100,4 +100,18 @@ describe('ArcadianCommunities', () => {
     cast(player.popWaitingFor(), undefined);
     expect(player.megaCredits).to.eq(0);
   });
+
+  it('Can claim a hazard space without affording to cover it', () => {
+    [game, player] = testGame(2, {expansions: {ares: true}});
+    board = game.board;
+    const hazardSpace = board.getSpaceOrThrow('10');
+    hazardSpace.tile = {tileType: TileType.DUST_STORM_MILD};
+    player.megaCredits = 0;
+
+    expect(cast(card.initialAction(player), SelectSpace).spaces).includes(hazardSpace);
+
+    board.getSpaceOrThrow('05').player = player;
+
+    expect(cast(card.action(player), SelectSpace).spaces).includes(hazardSpace);
+  });
 });

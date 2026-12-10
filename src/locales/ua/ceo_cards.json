@@ -24,7 +24,7 @@
   "Once per game, draw 10-X awards (min. 1), where X is the current generation number. You may put one into the game and fund it for free.": "У вас +2 бали за всі нагороди. Один раз за гру витягніть 10-X нагород (мін. 1), де X - це поточний номер покоління. Ви можете внести одну в гру і фінансувати її безкоштовно.",
 
   "Bjorn": "Бьорн",
-  "Once per game, steal X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "Один раз за гру викрадіть X+2 M€ у кожного гравця, у якого більше M€, ніж у вас, де X - це поточний номер покоління.",
+  "Once per game, steal up to X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "Один раз за гру викрадіть до X+2 M€ у кожного гравця, у якого більше M€, ніж у вас, де X - це поточний номер покоління.",
 
   "Caesar": "Цезар",
   "Once per game, place X hazard tiles where X is the current generation number. Each opponent loses 1 unit of production of their choice, or 2 units if there are 6 or more hazard tiles.": "Один раз за гру розмістіть X тайлів небезпеки, де X - це поточний номер покоління. Кожен супротивник втрачає 1 одиницю виробництва за своїм вибором, або 2 одиниці, якщо є 6 або більше тайлів небезпеки.",

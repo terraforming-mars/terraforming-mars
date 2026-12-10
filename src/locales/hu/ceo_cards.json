@@ -20,7 +20,7 @@
   "Effect: You have +2 score for all awards.": "Hatás: Minden díjnál +2 pontot kapsz.",
   "Once per game, draw 10-X awards (min. 1), where X is the current generation number. You may put one into the game and fund it for free.": "Egyszer a játék során, húzz 10-X díjat (legalább 1-et), ahol az X a jelenlegi generáció száma. 1 díjat a játékba hozhatsz és megalapíthatod ingyen.",
   "Bjorn": "Björn",
-  "Once per game, steal X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "Egyszer a játék során, lopj X+2 M€-t minden játékostól, akinek több a M€-je, mint neked. Az X a jelenlegi generáció száma.",
+  "Once per game, steal up to X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "Egyszer a játék során, lopj legfeljebb X+2 M€-t minden játékostól, akinek több a M€-je, mint neked. Az X a jelenlegi generáció száma.",
   "Caesar": "Cézár",
   "Once per game, place X hazard tiles where X is the current generation number. Each opponent loses 1 unit of production of their choice, or 2 units if there are 6 or more hazard tiles.": "Egyszer a játék során, helyezz le X Veszélylapkát, ahol az X a jelenlegi generáció száma. Minden ellenfél veszít 1-et egy általuk választott termelésben, vagy 2-öt, ha legalább 6 Veszélylapka van lehelyezve.",
   "Clarke": "",

@@ -63,6 +63,7 @@ describe('EcologicalSurvey', () => {
     ],
     };
     firstSpace.player = player;
+    firstSpace.tile = {tileType: TileType.RESTRICTED_AREA};
 
     const microbeCard = new Ants();
     const animalCard = new Pets();

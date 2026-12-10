@@ -346,7 +346,7 @@ describe('AresHandler', () => {
     expect(player.plants).eq(0);
   });
 
-  it('No adjacency bonuses during WGT', () => {
+  it('Only the tile owner gets an adjacency bonus during WGT', () => {
     const firstSpace = game.board.getAvailableSpacesOnLand(player)[0];
     firstSpace.adjacency = {bonus: [SpaceBonus.DRAW_CARD]};
     game.addTile(otherPlayer, firstSpace, {tileType: TileType.RESTRICTED_AREA});
@@ -360,10 +360,9 @@ describe('AresHandler', () => {
     const adjacentSpace = game.board.getAdjacentSpaces(firstSpace)[0];
     game.addTile(player, adjacentSpace, {tileType: TileType.GREENERY});
 
-    // Neither player gets money or a card.
     expect(player.megaCredits).is.eq(0);
     expect(player.cardsInHand).is.length(0);
-    expect(otherPlayer.megaCredits).is.eq(0);
+    expect(otherPlayer.megaCredits).is.eq(1);
     expect(otherPlayer.cardsInHand).is.length(0);
   });
 

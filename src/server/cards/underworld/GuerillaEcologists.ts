@@ -8,6 +8,7 @@ import {digit} from '../Options';
 import {IPlayer} from '../../IPlayer';
 import {Space} from '../../boards/Space';
 import {SelectSpace} from '../../inputs/SelectSpace';
+import {ViralEnhancers} from '@/server/cards/base/ViralEnhancers';
 
 export class GuerillaEcologists extends Card implements IProjectCard {
   constructor() {
@@ -47,7 +48,7 @@ export class GuerillaEcologists extends Card implements IProjectCard {
       return undefined;
     }
 
-    player.plants -= 4; // This temporarily breaks things if the player only has 3, but Viral Enhancers makes up for it.
+    ViralEnhancers.payPlantCost(player, 4);
     return new SelectSpace('Select space for greenery tile', availableSpaces)
       .andThen((space) => {
         player.game.addGreenery(player, space);

@@ -75,5 +75,7 @@
   "${0} gained ${1} TR from ${2}": "${0} erhielt ${1} TW von ${2}",
   "${0} gained ${1} TR": "${0} erhielt ${1} TW",
   "${0} lost ${1} TR": "${0} verlor ${1} TW",
-  "${0} had no events": "${0} hatte keine Ereignisse"
+  "${0} had no events": "${0} hatte keine Ereignisse",
+  "${0} used ${1} standard project": "${0} hat Standardprojekt ${1} genutzt",
+  "${0} decreased temperature 1 step": "${0} senkte die Temperatur um 2 °C"
 }

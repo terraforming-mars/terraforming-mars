@@ -73,5 +73,7 @@
   "${0} gained ${1} TR from ${2}": "${0} nosti MKL:äänsä ${1} askelta lähteestä ${2}",
   "${0} gained ${1} TR": "${0} nosti MKL:äänsä ${1} askelta",
   "${0} lost ${1} TR": "${0} laski MKL:äänsä ${1} askelta",
-  "${0} had no events": "${0}:lla ei ollut tapahtumia"
+  "${0} had no events": "${0}:lla ei ollut tapahtumia",
+  "${0} used ${1} standard project": "${0} käytti standardiprojektin ${1}",
+  "${0} decreased temperature 1 step": "${0} laski lämpötilaa 1 askel"
 }

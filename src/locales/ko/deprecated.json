@@ -58,5 +58,7 @@
   "${0} has no :cr:science: cards and gained 1 TR.": "",
   "${0} gained ${1} TR": "${0} 플레이어가 테라포밍 등급 ${1} TR 획득.",
   "${0} lost ${1} TR": "${0} 플레이어가 테라포밍 등급 ${1} TR 잃음.",
-  "${0} had no events": ""
+  "${0} had no events": "",
+  "${0} used ${1} standard project": "${0} 플레이어는 ${1} 일반 프로젝트 추진",
+  "${0} decreased temperature 1 step": "${0} 플레이어는 기온을 1단계 낮춤"
 }

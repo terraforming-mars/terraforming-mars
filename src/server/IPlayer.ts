@@ -194,8 +194,6 @@ export interface IPlayer {
   deltaProjectData?: DeltaProjectPlayerModel;
   readonly alliedParty?: AlliedParty;
 
-  tearDown(): void;
-
   // When set, this player can only be accessed by the user.
   user?: DiscordId;
 

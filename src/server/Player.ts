@@ -282,10 +282,6 @@ export class Player implements IPlayer {
     (this.opponents as Array<IPlayer>).push(...game.players.filter((p) => p !== this));
   }
 
-  public tearDown() {
-    this.game = undefined as unknown as Game;
-  }
-
   /**
    * @deprecated use |playedCards|.
    */

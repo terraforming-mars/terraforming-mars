@@ -48,8 +48,8 @@ export class ConvertPlants extends StandardActionCard {
       player.game.board.getAvailableSpacesForGreenery(player))
       .andThen((space) => {
         this.actionUsed(player);
-        player.game.addGreenery(player, space);
         player.stock.deduct(Resource.PLANTS, player.plantsNeededForGreenery, {log: true});
+        player.game.addGreenery(player, space);
         return undefined;
       });
   }

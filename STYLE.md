@@ -26,7 +26,7 @@
 - Avoid unnecessary spread operators. Be certain any defensive copy of `[...x]` is necessary.
 
 ## Imports
-- Use `@/` imports in new code. The existing uses of `../` are also fine. Just don't do a wholesale rewrite.
+- Use `@/` imports for all new imports. The existing uses of `../` are also fine. Just don't do a wholesale rewrite.
 - Avoid inline or dynamic imports.
 
 ## Comments
@@ -79,6 +79,15 @@
 - Prefer CSS classes in kebab-case. The stylesheets are inconsistent about this, so it's OK to violate this
   if it matches related CSS.
 
+## Files and Filenames
+- Classes and Interfaces and related Types should be in a file with a camel case name.
+  - The name should match the primary item exported (eg ICard.)
+- Creating new files just to export a couple of utility functions is kinda gross
+  and should be avoided. There are other options, class of static methods (or a class
+  of instance methods that is constructed and maintained through longer lifecycles.)
+  But there are other options, do not limit yourself to those. I just don't want
+  bags of functions all over the place.
+
 ## Tests
 - One top-level `describe` per spec file. Nested describes are the exception, not the norm.
 - Build games with `testGame`: `const [game, player, player2] = testGame(2, {expansions: {venus: true}});`
@@ -87,6 +96,34 @@
 - 100% test coverage is a troublesome pattern. For instance, if something wasn't logged and
   now it is, that is not worth a test, unless the logging change itself has some meaningful
   change.
+
+### Writing tests in a loop
+- Iterate over `it`, not over `describe`.
+- Start each test case on its own line; never put several cases on one line. A large case may span several lines.
+- When a run has several inputs, put the test's outcomes in an `expected` attribute (or similar name, eg 'expect',
+  'expectedSteel'.) If there are multiple expected values, make it a dictionary.
+- For simpler tests with one or two inputs, `expected` is optional; a descriptive name is fine (eg `{nomadSpace: '09', hazardSpace: '08'}` in `AresSetup`).
+- Give each run a distinct `it` title, so a failure points to the case in the array.
+  - For example a string describing it (eg `PointsPerTag.spec.ts`),
+  - Or simple inputs (eg the client `Milestone.spec.ts`),
+  - Or an index (eg `MilestoneAwardSelector.spec.ts`).
+  - Otherwise, use `JSON.stringify(run)`.
+- Prefer a `CardName` to a card instance when describing a run, and create the card inside the test. It keeps `JSON.stringify` readable and gives each test a fresh card.
+- As an example, here's a test in `Spire`.
+
+```
+for (const run of [
+  {cardName: CardName.TESLARACT, expected: 1}, // 2 tags, not an EVENT
+  {cardName: CardName.SF_MEMORIAL, expected: 0}, // 1 tag, not an EVENT
+  {cardName: CardName.ISHTAR_EXPEDITION, expected: 1}, // EVENT with 1 tag; EVENT counts as +1
+] as const) {
+  it('onCardPlayed ' + JSON.stringify(run), () => {
+    const playedCard = newCard(run.cardName);
+    card.onCardPlayed(player, playedCard);
+    expect(card.resourceCount).to.eq(run.expected);
+  });
+}
+```
 
 ## Vue
 - In Vue templates, pass boolean props explicitly (`:prop="true"`/`:prop="false"`), never the bare

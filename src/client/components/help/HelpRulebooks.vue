@@ -52,6 +52,7 @@ const fanExpansions: ReadonlyArray<RulebookEntry> = [
   {module: 'starwars', name: 'Star Wars', url: RULEBOOK_URLS.starwars},
   {module: 'underworld', name: 'Underworld', url: RULEBOOK_URLS.underworld},
   {module: 'deltaProject', name: 'Delta Project', url: RULEBOOK_URLS.deltaProject},
+  {module: 'extras', name: 'Extras', url: RULEBOOK_URLS.extras},
 ];
 
 export default defineComponent({

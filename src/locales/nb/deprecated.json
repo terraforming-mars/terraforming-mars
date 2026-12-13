@@ -52,5 +52,6 @@
   "${0} cannot turn ${1} face down to gain 3 TR because of unaffordable Reds policy cost": "${0} kan ikke snu ${1} for å få 3 TR fordi de kan ikke betale for De Rødes politikk",
   "${0} turned ${1} face down to gain 3 TR": "${0} snudde ${1} for å få 3 TR",
   "${0} gained ${1} TR": "${0} fikk ${1} TR",
-  "${0} lost ${1} TR": "${0} mistet ${1} TR"
+  "${0} lost ${1} TR": "${0} mistet ${1} TR",
+  "${0} had no events": "${0} hadde ingen hendelseskort"
 }

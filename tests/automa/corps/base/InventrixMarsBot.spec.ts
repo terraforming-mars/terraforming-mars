@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {InventrixMarsBot} from '@/server/automa/corps/base/InventrixMarsBot';
-import {ArtificialLake} from '@/server/cards/base/ArtificialLake';
-import {MagneticFieldGenerators} from '@/server/cards/base/MagneticFieldGenerators';
+import {CardName} from '@/common/cards/CardName';
+import {newProjectCard} from '@/server/createCard';
 import {recordingMarsBot} from '../RecordingMarsBot';
 
 describe('InventrixMarsBot', () => {
@@ -15,13 +15,13 @@ describe('InventrixMarsBot', () => {
   });
 
   for (const run of [
-    {card: new ArtificialLake(), requirements: 'with', expected: ['gainMc(2)']},
-    {card: new MagneticFieldGenerators(), requirements: 'without', expected: []},
+    {cardName: CardName.ARTIFICIAL_LAKE, requirements: 'with', expected: ['gainMc(2)']},
+    {cardName: CardName.MAGNETIC_FIELD_GENERATORS, requirements: 'without', expected: []},
   ]) {
-    it(`gains 2 M€ for a card with requirements, card ${run.requirements} requirements`, () => {
+    it('gains 2 M€ for a card with requirements, ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
 
-      new InventrixMarsBot().onProjectCardResolved(marsBot, run.card);
+      new InventrixMarsBot().onProjectCardResolved(marsBot, newProjectCard(run.cardName)!);
 
       expect(calls).deep.eq(run.expected);
     });

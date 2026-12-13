@@ -9,7 +9,7 @@ describe('AstrodrillMarsBot', () => {
     {cube: 'white', expected: [`advanceTrack(${TRACK.plant})`]},
     {cube: 'black', expected: [`advanceTrack(${TRACK.space})`]},
   ] as const) {
-    it(`advances its least advanced track for a white cube and the space track for a black one, ${run.cube} cube`, () => {
+    it('advances its least advanced track for a white cube and the space track for a black one, ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
       setAllTracks(marsBot, 2);
       setTrack(marsBot, Tag.PLANT, 1);

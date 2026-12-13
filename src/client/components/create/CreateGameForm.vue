@@ -170,6 +170,12 @@
               <div class="create-game-expansion-icon expansion-icon-deltaproject"></div>
               <span v-i18n>Delta Project</span>&nbsp;<span title="Alpha — work in progress">(&#945;)</span><span></span>&nbsp;<a :href="wikiUrls.deltaProject" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
             </label>
+
+            <input type="checkbox" name="extras" id="extras-checkbox" v-model="expansions.extras">
+            <label for="extras-checkbox" class="expansion-button">
+              <div class="create-game-expansion-icon expansion-icon-extras"></div>
+              <span v-i18n>Extras</span>&nbsp;<a :href="wikiUrls.extras" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+            </label>
           </div>
 
           <div class="create-game-page-column">
@@ -650,12 +656,6 @@ export default defineComponent({
       }
     },
     'expansions.prelude2': function(value: boolean) {
-      if (value === true && this.preludeToggled === false && this.uploading === false) {
-        this.expansions.prelude = true;
-        this.preludeToggled = true;
-      }
-    },
-    'expansions.deltaProject': function(value: boolean) {
       if (value === true && this.preludeToggled === false && this.uploading === false) {
         this.expansions.prelude = true;
         this.preludeToggled = true;

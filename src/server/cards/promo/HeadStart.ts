@@ -22,7 +22,7 @@ export class HeadStart extends PreludeCard {
         cardNumber: 'X43',
         renderData: CardRenderer.builder((b) => {
           b.steel(2).br;
-          b.text('GAIN 2 STEEL.', {size: Size.TINY}).br;
+          b.text('GAIN 2 STEEL.', {size: Size.TINY, uppercase, isBold: false}).br;
           b.megacredits(1, {text: '?'}).br;
           b.text('GAIN 2 M€ PER PROJECT CARD YOU HAVE IN HAND.', {size: Size.TINY, uppercase, isBold: false}).br;
           b.arrow().arrow().br;

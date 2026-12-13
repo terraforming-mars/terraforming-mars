@@ -130,8 +130,6 @@
   "Meat Industry": "食肉産業",
   "Effect: When you gain an animal to ANY CARD, gain 2 M€.": "カード上に1動物配置する毎に2MC獲得.",
 
-  "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps and place this tile.": "電力産出-4し、植物産出+2. TR+3段階. 特殊タイルを配置.",
-
   "Orbital Cleanup": "軌道清掃",
   "Action: Gain 1 M€ per science tag you have.": "アクション：科学タグ1つ毎に1MC獲得獲得.",
   "Decrease your M€ production 2 steps.": "MC産出-2.",
@@ -194,7 +192,6 @@
   "Magnetic Field Generators:promo": "磁場発生装置",
   "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps. Place this tile.": "電力産出-4し、植物産出+2. TR+3段階. 特殊タイルを配置.",
 
-  "Requires 8 oceans. 1 VP for each animal on this card.": "条件：海洋8枚以上. このカード上の1動物毎に1VP.",
   "Requires 2 science tags.": "条件：科学タグ2つ以上.",
   "Action: Spend 2X M€ to gain X energy, or decrease energy production 1 step to gain 8 M€.": "アクション：2xMC支払い、x電力獲得 または 電力産出-1し、8MC獲得.",
 

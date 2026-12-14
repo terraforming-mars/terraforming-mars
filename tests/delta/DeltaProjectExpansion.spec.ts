@@ -551,15 +551,20 @@ describe('DeltaProjectExpansion', () => {
       expect(input.validSteps).deep.eq([1, 2, 3]);
     });
 
-    it('action advances the player on the track', () => {
+    it('action spends energy and resolves the chosen destination reward', () => {
       const card = new DeltaProject();
       setupPlayerForThreeStepsFromStart(player);
 
-      const input = cast(card.action(player), DeltaProjectInput);
-      input.cb(2);
+      player.defer(card.action(player));
+      runAllActions(game);
+      player.process({type: 'deltaProject', amount: 2});
 
       expect(player.deltaProjectData!.position).eq(2);
       expect(player.energy).eq(1);
+      const reward = cast(player.getWaitingFor(), OrOptions);
+      expect(reward.options[1].title).eq('Increase heat production 1 step');
+      player.process({type: 'or', index: 1, response: {type: 'option'}});
+      expect(player.production.heat).eq(1);
     });
   });
 

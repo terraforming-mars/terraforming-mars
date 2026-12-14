@@ -22,7 +22,7 @@
   "Add 2 asteroids to this card.": "在此卡添加2个小行星资源。",
 
   "Astra Mechanica": "星械会",
-  "Fan note: You may not choose cards that return cards to your hand.": "注释：不可选择能回收手牌的卡牌。",
+  "Fan expansion note: You may not choose cards that return cards to your hand. This would create a situation where cards could be endlessly retrieved.": "注释：不可选择能回收手牌的卡牌。否则卡牌可以被无限回收。",
   "CHOOSE 2 PROJECT CARDS FROM YOUR EVENT PILE AND TAKE THEM TO HAND. THEY MAY NOT BE CARDS THAT PLACE SPECIAL TILES.": "从你的事件牌堆中选择2张项目牌并收回手牌。不可选择放置特殊板块的牌。",
 
   "Bactoviral Research": "细菌病毒研究",

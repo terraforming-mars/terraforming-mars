@@ -8,6 +8,17 @@ import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 
+/**
+ * The player's cards that react to a MarsBot track advance naming a tag, as if a card with that tag was played.
+ *
+ * A microbe advance resolves Pharmacy Union or Splice (FAQ, rulebook B p.4), and a Jovian one Saturn Systems
+ * (TDaver, BGG 3356105). The other tags on a shared track don't count.
+ */
+const TAG_ADVANCE_CARDS: Partial<Record<Tag, ReadonlyArray<CardName>>> = {
+  [Tag.MICROBE]: [CardName.PHARMACY_UNION, CardName.SPLICE],
+  [Tag.JOVIAN]: [CardName.SATURN_SYSTEMS],
+};
+
 /** Resolves the project cards MarsBot plays: their tags advance its tracks, and the spaces reached resolve their icons. */
 export class MarsBotTurnResolver {
   constructor(
@@ -66,18 +77,16 @@ export class MarsBotTurnResolver {
   }
 
   /**
-   * Runs the player's "when any player plays a card" effects for a card MarsBot resolved.
+   * Runs the "when any player plays a card" effects of `effectCards`, the player's cards by default, for a card
+   * MarsBot resolved.
    *
    * MarsBot keeps no resources on its cards, so the effects see the card without a resource
    * type. Otherwise Splice asks MarsBot to pick between M€ and a microbe on the card, and
    * nobody answers for MarsBot.
    */
-  public notifyPlayerCards(card: ICard, onlyCards?: ReadonlyArray<CardName>): void {
+  public notifyPlayerCards(card: ICard, effectCards: Iterable<ICard> = this.marsBot.humanPlayer.playedCards): void {
     const played = MarsBotTurnResolver.withFields(card, {resourceType: undefined});
-    for (const effectCard of this.marsBot.humanPlayer.playedCards) {
-      if (onlyCards !== undefined && !onlyCards.includes(effectCard.name)) {
-        continue;
-      }
+    for (const effectCard of effectCards) {
       this.marsBot.humanPlayer.defer(effectCard.onCardPlayedByAnyPlayer?.(this.marsBot.humanPlayer, played, this.marsBot.player));
     }
   }
@@ -157,17 +166,12 @@ export class MarsBotTurnResolver {
     return true;
   }
 
-  /**
-   * Tells the player's cards about an advance that names `tag`, as if a card with that tag was played.
-   *
-   * A microbe advance resolves Pharmacy Union or Splice (FAQ, rulebook B p.4), and a Jovian one
-   * Saturn Systems (TDaver, BGG 3356105). The other tags on a shared track don't count.
-   */
+  /** Tells the player's cards in `TAG_ADVANCE_CARDS` about an advance that names `tag`. */
   public notifyTagAdvance(tag: Tag): void {
-    const cards = tag === Tag.MICROBE ? [CardName.PHARMACY_UNION, CardName.SPLICE] :
-      tag === Tag.JOVIAN ? [CardName.SATURN_SYSTEMS] : [];
-    if (cards.length > 0) {
-      this.notifyPlayerCards({tags: [tag]} as Partial<ICard> as ICard, cards);
+    const names = TAG_ADVANCE_CARDS[tag] ?? [];
+    const effectCards = this.marsBot.humanPlayer.playedCards.filter((card) => names.includes(card.name));
+    if (effectCards.length > 0) {
+      this.notifyPlayerCards({tags: [tag]} as Partial<ICard> as ICard, effectCards);
     }
   }
 

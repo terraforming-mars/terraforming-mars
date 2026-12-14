@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import {IGame} from '../../src/server/IGame';
-import {VastitasBorealisBoard} from '../../src/server/boards/VastitasBorealisBoard';
+import {VastitasBorealisFanBoard} from '../../src/server/boards/VastitasBorealisFanBoard';
 import {TileType} from '../../src/common/TileType';
 import {TestPlayer} from '../TestPlayer';
 import {runAllActions} from '../TestingUtils';
@@ -12,18 +12,18 @@ import {SeededRandom} from '../../src/common/utils/Random';
 import {toID} from '../../src/common/utils/utils';
 import {cast} from '../../src/common/utils/utils';
 
-describe('VastitasBorealisBoard', () => {
-  let board: VastitasBorealisBoard;
+describe('VastitasBorealisFanBoard', () => {
+  let board: VastitasBorealisFanBoard;
   let game: IGame;
   let player: TestPlayer;
 
   beforeEach(() => {
     [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS_FAN});
-    board = cast(game.board, VastitasBorealisBoard);
+    board = cast(game.board, VastitasBorealisFanBoard);
   });
 
   it('sanity test', () => {
-    const board = VastitasBorealisBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
+    const board = VastitasBorealisFanBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
     expect(board.spaces).to.deep.eq([
       {id: 'c01', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},
       {id: 'c02', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},

@@ -18,7 +18,7 @@ describe('VastitasBorealisBoard', () => {
   let player: TestPlayer;
 
   beforeEach(() => {
-    [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS});
+    [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS_FAN});
     board = cast(game.board, VastitasBorealisBoard);
   });
 

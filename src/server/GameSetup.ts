@@ -29,8 +29,8 @@ type BoardFactory = (new (spaces: ReadonlyArray<Space>) => MarsBoard) & {newInst
 
 // When renaming a board, add the old name here so saved games can still be loaded.
 const BOARD_RENAMES = new Map<string, BoardName>([
-  ['vastitas borealis novus', BoardName.VASTITAS_BOREALIS_NOVA],
-  ['terra cimmeria novus', BoardName.TERRA_CIMMERIA_NOVA],
+  ['vastitas borealis novus', BoardName.VASTITAS_BOREALIS],
+  ['terra cimmeria novus', BoardName.TERRA_CIMMERIA],
 ]);
 
 export function normalizeBoardName(name: string): BoardName {
@@ -42,12 +42,12 @@ const boards: Record<BoardName, BoardFactory> = {
   [BoardName.HELLAS]: HellasBoard,
   [BoardName.ELYSIUM]: ElysiumBoard,
   [BoardName.UTOPIA_PLANITIA]: UtopiaPlanitiaBoard,
-  [BoardName.VASTITAS_BOREALIS_NOVA]: VastitasBorealisNovaBoard,
-  [BoardName.TERRA_CIMMERIA_NOVA]: TerraCimmeriaNovaBoard,
-  [BoardName.AMAZONIS]: AmazonisBoard,
+  [BoardName.VASTITAS_BOREALIS]: VastitasBorealisNovaBoard,
+  [BoardName.TERRA_CIMMERIA]: TerraCimmeriaNovaBoard,
+  [BoardName.AMAZONIS_PLANITIA_FAN]: AmazonisBoard,
   [BoardName.ARABIA_TERRA]: ArabiaTerraBoard,
-  [BoardName.TERRA_CIMMERIA]: TerraCimmeriaBoard,
-  [BoardName.VASTITAS_BOREALIS]: VastitasBorealisBoard,
+  [BoardName.TERRA_CIMMERIA_FAN]: TerraCimmeriaBoard,
+  [BoardName.VASTITAS_BOREALIS_FAN]: VastitasBorealisBoard,
   [BoardName.HOLLANDIA]: HollandiaBoard,
   [BoardName.AMAZONIS_PLANITIA]: AmazonisPlanitiaBoard,
 } satisfies Record<BoardName, BoardFactory>;

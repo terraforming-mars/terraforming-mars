@@ -52,7 +52,7 @@ describe('Planetologist', () => {
     {modularMA: true, power: 3, earth: 0, venus: 3, expected: true},
   ] as const) {
     it('MarsBot follows the Terra Cimmeria rule, except with the Milestones & Awards expansion: ' + JSON.stringify(run), () => {
-      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA_NOVA, modularMA: run.modularMA});
+      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA, modularMA: run.modularMA});
       const marsBot = fakeMarsBot({tracks: [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK], game});
       setTrack(marsBot, Tag.POWER, run.power);
       setTrack(marsBot, Tag.EARTH, run.earth);

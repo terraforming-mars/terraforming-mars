@@ -45,7 +45,7 @@ describe('Fundraiser', () => {
     {modularMA: true, event: 8, expected: true},
   ] as const) {
     it('MarsBot needs space 10 of its Event track on Terra Cimmeria and space 8 with the expansion: ' + JSON.stringify(run), () => {
-      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA_NOVA, modularMA: run.modularMA});
+      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA, modularMA: run.modularMA});
       const marsBot = fakeMarsBot({game});
       setTrack(marsBot, Tag.EVENT, run.event);
 

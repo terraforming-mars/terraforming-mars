@@ -172,7 +172,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.VASTITAS_BOREALIS_NOVA">
+        <template v-if="boardName === BoardName.VASTITAS_BOREALIS">
           <g id="hecates_tholus_vastitas_borealis_novus" transform="translate(270, 70)">
             <text class="board-caption">
               <tspan dy="15">Hecates</tspan>
@@ -245,7 +245,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.AMAZONIS">
+        <template v-if="boardName === BoardName.AMAZONIS_PLANITIA_FAN">
           <g id="albor_tholus" transform="translate(85, 175)">
             <text class="board-caption" dx="47">
               <tspan dy="-7">Albor</tspan>
@@ -280,7 +280,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.VASTITAS_BOREALIS">
+        <template v-if="boardName === BoardName.VASTITAS_BOREALIS_FAN">
           <g id="elysium_mons_vastitas_borealis" transform="translate(410, 70)">
             <text class="board-caption">
               <tspan dy="15">Elysium</tspan>
@@ -313,7 +313,7 @@
           </g>
         </template>
 
-        <template v-if="boardName === BoardName.TERRA_CIMMERIA">
+        <template v-if="boardName === BoardName.TERRA_CIMMERIA_FAN">
           <g id="albor_tholus" transform="translate(260, 70)">
             <text class="board-caption">
               <tspan dy="15">Albor</tspan>

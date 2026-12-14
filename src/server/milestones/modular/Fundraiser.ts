@@ -8,7 +8,7 @@ import {marsBotUsesBoardGoals} from '@/server/automa/MarsBotMilestoneAwardEval';
 export class Fundraiser extends BaseMilestone {
   public readonly automaDescription = 'Event track ≥ 8';
   public readonly automaMapDescriptions = {
-    [BoardName.TERRA_CIMMERIA_NOVA]: 'Event track ≥ 10',
+    [BoardName.TERRA_CIMMERIA]: 'Event track ≥ 10',
   };
   constructor() {
     super(
@@ -27,7 +27,7 @@ export class Fundraiser extends BaseMilestone {
    * The Milestones & Awards expansion asks for space 8 (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    const threshold = marsBotUsesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA_NOVA) ? 10 : 8;
+    const threshold = marsBotUsesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA) ? 10 : 8;
     return marsBot.marsBotBoard.trackPosition(Tag.EVENT) >= threshold;
   }
 }

@@ -18,7 +18,7 @@ describe('AridorMarsBot', () => {
   // Each board has the Jovian and city tags on different rows, named here by their first tag
   for (const run of [
     {boardName: BoardName.THARSIS, expected: {jovianTrack: 'power', cityTrack: 'earth'}},
-    {boardName: BoardName.TERRA_CIMMERIA_NOVA, expected: {jovianTrack: 'earth', cityTrack: 'science'}},
+    {boardName: BoardName.TERRA_CIMMERIA, expected: {jovianTrack: 'earth', cityTrack: 'science'}},
   ] as const) {
     it('puts a white cube on #6 of the Jovian track and a black one on #6 of the city track: ' + JSON.stringify(run), () => {
       const expected = [

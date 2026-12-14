@@ -10,8 +10,8 @@ import {
 } from '../../common/constants';
 import {SpaceCosts} from './Board';
 
-export class VastitasBorealisNovaBoard extends MarsBoard {
-  public static newInstance(gameOptions: GameOptions, rng: Random): VastitasBorealisNovaBoard {
+export class VastitasBorealisBoard extends MarsBoard {
+  public static newInstance(gameOptions: GameOptions, rng: Random): VastitasBorealisBoard {
     const builder = new BoardBuilder(gameOptions, rng);
 
     const PLANT = SpaceBonus.PLANT;
@@ -42,7 +42,7 @@ export class VastitasBorealisNovaBoard extends MarsBoard {
     builder.row((r) => r.land(DELEGATE).land().land(DRAW_CARD).land(STEEL).land(TITANIUM));
 
     const spaces = builder.build();
-    return new VastitasBorealisNovaBoard(spaces);
+    return new VastitasBorealisBoard(spaces);
   }
 
   public override getAvailableSpacesOnLand(player: IPlayer, canAffordOptions?: CanAffordOptions) {

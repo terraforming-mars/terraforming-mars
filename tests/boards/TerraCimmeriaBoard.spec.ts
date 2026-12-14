@@ -1,11 +1,11 @@
 import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {expect} from 'chai';
-import {TerraCimmeriaNovaBoard} from '../../src/server/boards/TerraCimmeriaNovaBoard';
+import {TerraCimmeriaBoard} from '../../src/server/boards/TerraCimmeriaBoard';
 import {SeededRandom} from '../../src/common/utils/Random';
 
-describe('TerraCimmeriaNovaBoard', () => {
+describe('TerraCimmeriaBoard', () => {
   it('sanity test', () => {
-    const board = TerraCimmeriaNovaBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
+    const board = TerraCimmeriaBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
     expect(board.spaces).to.deep.eq([
       {id: 'c01', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},
       {id: 'c02', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},

@@ -43,33 +43,21 @@ export class MarsBotTurnResolver {
 
     // A card with no tags is still played: its corp and player effects apply below.
     if (tags.length === 0) {
-      this.marsBot.game.log('MarsBot takes a Failed Action (card has no tags)');
       this.failedAction();
     }
 
-    let advancedAny = false;
     for (const tag of tags) {
       this.marsBot.notifyTagResolved(tag);
       if (tag === Tag.WILD) {
         // Prelude rule: advance the least-advanced track, topmost if tied
-        const leastIndex = this.marsBot.marsBotBoard.getLeastAdvancedTrackIndex();
-        this.marsBot.game.log('MarsBot: wild tag advances least-advanced track ${0}', (b) => b.number(leastIndex + 1));
-        this.advanceTrack(leastIndex);
-        advancedAny = true;
+        this.advanceTrack(this.marsBot.marsBotBoard.getLeastAdvancedTrackIndex());
         continue;
       }
 
       const trackIndex = this.marsBot.marsBotBoard.tagToTrack[tag];
-      if (trackIndex === undefined) {
-        this.marsBot.game.log('MarsBot: tag ${0} has no matching track, ignored', (b) => b.rawString(tag));
-        continue;
+      if (trackIndex !== undefined) {
+        this.advanceTrack(trackIndex);
       }
-
-      this.advanceTrack(trackIndex);
-      advancedAny = true;
-    }
-    if (!advancedAny && tags.length > 0) {
-      this.marsBot.game.log('MarsBot: no tracks advanced');
     }
 
     this.marsBot.notifyProjectCardResolved(resolved);
@@ -112,7 +100,6 @@ export class MarsBotTurnResolver {
    */
   public advanceTrack(trackIndex: number): boolean {
     const track = this.marsBot.marsBotBoard.tracks[trackIndex];
-    const name = this.trackName(trackIndex);
     if (this.marsBot.gameHasEnded()) {
       return false;
     }
@@ -122,25 +109,17 @@ export class MarsBotTurnResolver {
     const result = track.advance();
 
     if (result.type === 'maxed') {
-      this.marsBot.game.log('MarsBot: ${0} track at max, Failed Action', (b) => b.string(name));
       this.failedAction();
       return false;
     }
 
-    // A cube's effect can move this track on again, so the log keeps the space reached here.
+    // A cube's effect can move this track on again, so this keeps the space reached here
     const position = track.position;
+    this.marsBot.game.log('MarsBot: ${0} track to ${1}', (b) => b.string(this.trackName(trackIndex)).number(position));
 
     // A cube fires before the icon on its space resolves (corp, colony and trade fleet cubes)
-    if (this.marsBot.triggerTrackCube(trackIndex, position)) {
-      this.marsBot.game.log('MarsBot: ${0} track to ${1}, icon replaced by a corp cube',
-        (b) => b.string(name).number(position));
-    } else if (result.type === 'action') {
-      this.marsBot.game.log('MarsBot: ${0} track to ${1}, action: ${2}',
-        (b) => b.string(name).number(position).rawString(result.action));
+    if (!this.marsBot.triggerTrackCube(trackIndex, position) && result.type === 'action') {
       this.resolveTrackAction(result.action, trackIndex);
-    } else {
-      this.marsBot.game.log('MarsBot: ${0} track to ${1}',
-        (b) => b.string(name).number(position));
     }
 
     if (!reAdvance) {
@@ -179,8 +158,7 @@ export class MarsBotTurnResolver {
     const trMatch = action.match(/^tr(\d+)$/);
     if (trMatch) {
       const amount = parseInt(trMatch[1], 10);
-      this.marsBot.player.increaseTerraformRating(amount);
-      this.marsBot.game.log('MarsBot gains ${0} TR', (b) => b.number(amount));
+      this.marsBot.player.increaseTerraformRating(amount, {log: true});
       return;
     }
 
@@ -258,7 +236,6 @@ export class MarsBotTurnResolver {
     this.marsBot.game.addGreenery(this.marsBot.player, space, raiseOxygen);
 
     this.marsBot.gainMc(this.tilePlacer.getTotalPlacementMC(space));
-    this.marsBot.game.log('MarsBot places greenery');
   }
 
   public placeOcean(): void {
@@ -278,7 +255,6 @@ export class MarsBotTurnResolver {
     this.marsBot.game.addOcean(this.marsBot.player, space);
 
     this.marsBot.gainMc(this.tilePlacer.getTotalPlacementMC(space));
-    this.marsBot.game.log('MarsBot places ocean');
   }
 
   public placeCity(): void {
@@ -291,7 +267,6 @@ export class MarsBotTurnResolver {
     this.marsBot.game.addCity(this.marsBot.player, space);
 
     this.marsBot.gainMc(this.tilePlacer.getTotalPlacementMC(space));
-    this.marsBot.game.log('MarsBot places city');
   }
 
   // ---- Utilities ----

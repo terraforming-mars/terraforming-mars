@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {VastitasBorealisNovaBoard} from '../../src/server/boards/VastitasBorealisNovaBoard';
+import {VastitasBorealisBoard} from '../../src/server/boards/VastitasBorealisBoard';
 import {addGreenery, runAllActions} from '../TestingUtils';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {testGame} from '../TestGame';
@@ -11,9 +11,9 @@ import {TileType} from '../../src/common/TileType';
 import {toID} from '../../src/common/utils/utils';
 import {cast} from '../../src/common/utils/utils';
 
-describe('VastitasBorealisNovaBoard', () => {
+describe('VastitasBorealisBoard', () => {
   it('sanity test', () => {
-    const board = VastitasBorealisNovaBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
+    const board = VastitasBorealisBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
     expect(board.spaces).to.deep.eq([
       {id: 'c01', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},
       {id: 'c02', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},
@@ -84,7 +84,7 @@ describe('VastitasBorealisNovaBoard', () => {
 
   it('Delegate bonuses work without Turmoil', () => {
     const [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS});
-    const board = cast(game.board, VastitasBorealisNovaBoard);
+    const board = cast(game.board, VastitasBorealisBoard);
     const delegateSpace = board.spaces.filter((space) => space.bonus.includes(SpaceBonus.DELEGATE))[0];
     expect(board.getAvailableSpacesOnLand(player, {cost: 0})).includes(delegateSpace);
 
@@ -95,7 +95,7 @@ describe('VastitasBorealisNovaBoard', () => {
 
   it('Delegate bonuses work with Turmoil', () => {
     const [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS, expansions: {turmoil: true}});
-    const board = cast(game.board, VastitasBorealisNovaBoard);
+    const board = cast(game.board, VastitasBorealisBoard);
     const delegateSpace = board.spaces.filter((space) => space.bonus.includes(SpaceBonus.DELEGATE))[0];
     expect(board.getAvailableSpacesOnLand(player, {cost: 0})).includes(delegateSpace);
 
@@ -106,7 +106,7 @@ describe('VastitasBorealisNovaBoard', () => {
 
   it('Grants temperature bonus', () => {
     const [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS});
-    const board = cast(game.board, VastitasBorealisNovaBoard);
+    const board = cast(game.board, VastitasBorealisBoard);
     const space = board.spaces.find((space) => space.bonus.includes(SpaceBonus.TEMPERATURE))!;
 
     player.megaCredits = 3;

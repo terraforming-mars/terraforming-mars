@@ -18,8 +18,8 @@ import {SerializedGame} from './SerializedGame';
 import {TerraCimmeriaFanBoard} from './boards/TerraCimmeriaFanBoard';
 import {AmazonisPlanitiaFanBoard} from './boards/AmazonisPlanitiaFanBoard';
 import {UtopiaPlanitiaBoard} from './boards/UtopiaPlanitiaBoard';
-import {VastitasBorealisNovaBoard} from './boards/VastitasBorealisNovaBoard';
-import {TerraCimmeriaNovaBoard} from './boards/TerraCimmeriaNovaBoard';
+import {VastitasBorealisBoard} from './boards/VastitasBorealisBoard';
+import {TerraCimmeriaBoard} from './boards/TerraCimmeriaBoard';
 import {Board} from './boards/Board';
 import {Space} from './boards/Space';
 import {HollandiaBoard} from './boards/HollandiaBoard';
@@ -42,8 +42,8 @@ const boards: Record<BoardName, BoardFactory> = {
   [BoardName.HELLAS]: HellasBoard,
   [BoardName.ELYSIUM]: ElysiumBoard,
   [BoardName.UTOPIA_PLANITIA]: UtopiaPlanitiaBoard,
-  [BoardName.VASTITAS_BOREALIS]: VastitasBorealisNovaBoard,
-  [BoardName.TERRA_CIMMERIA]: TerraCimmeriaNovaBoard,
+  [BoardName.VASTITAS_BOREALIS]: VastitasBorealisBoard,
+  [BoardName.TERRA_CIMMERIA]: TerraCimmeriaBoard,
   [BoardName.AMAZONIS_PLANITIA_FAN]: AmazonisPlanitiaFanBoard,
   [BoardName.ARABIA_TERRA]: ArabiaTerraBoard,
   [BoardName.TERRA_CIMMERIA_FAN]: TerraCimmeriaFanBoard,

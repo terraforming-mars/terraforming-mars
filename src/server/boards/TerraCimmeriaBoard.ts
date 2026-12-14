@@ -7,8 +7,8 @@ import {Space} from './Space';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
 import {TERRA_CIMMERIA_COLONY_COST} from '../../common/constants';
 
-export class TerraCimmeriaNovaBoard extends MarsBoard {
-  public static newInstance(gameOptions: GameOptions, rng: Random): TerraCimmeriaNovaBoard {
+export class TerraCimmeriaBoard extends MarsBoard {
+  public static newInstance(gameOptions: GameOptions, rng: Random): TerraCimmeriaBoard {
     const builder = new BoardBuilder(gameOptions, rng);
 
     const PLANT = SpaceBonus.PLANT;
@@ -42,7 +42,7 @@ export class TerraCimmeriaNovaBoard extends MarsBoard {
     if (gameOptions.expansions.colonies !== true) {
       spaces.forEach((space) => space.bonus = space.bonus.filter((bonus) => bonus !== COLONY));
     }
-    return new TerraCimmeriaNovaBoard(spaces);
+    return new TerraCimmeriaBoard(spaces);
   }
 
   public override spaceCosts(space: Space) {

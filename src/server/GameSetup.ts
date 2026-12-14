@@ -13,10 +13,10 @@ import {Player} from './Player';
 import {TileType} from '../common/TileType';
 import {Random} from '../common/utils/Random';
 import {ArabiaTerraBoard} from './boards/ArabiaTerraBoard';
-import {VastitasBorealisBoard} from './boards/VastitasBorealisBoard';
+import {VastitasBorealisFanBoard} from './boards/VastitasBorealisFanBoard';
 import {SerializedGame} from './SerializedGame';
-import {TerraCimmeriaBoard} from './boards/TerraCimmeriaBoard';
-import {AmazonisBoard} from './boards/AmazonisBoard';
+import {TerraCimmeriaFanBoard} from './boards/TerraCimmeriaFanBoard';
+import {AmazonisPlanitiaFanBoard} from './boards/AmazonisPlanitiaFanBoard';
 import {UtopiaPlanitiaBoard} from './boards/UtopiaPlanitiaBoard';
 import {VastitasBorealisNovaBoard} from './boards/VastitasBorealisNovaBoard';
 import {TerraCimmeriaNovaBoard} from './boards/TerraCimmeriaNovaBoard';
@@ -44,10 +44,10 @@ const boards: Record<BoardName, BoardFactory> = {
   [BoardName.UTOPIA_PLANITIA]: UtopiaPlanitiaBoard,
   [BoardName.VASTITAS_BOREALIS]: VastitasBorealisNovaBoard,
   [BoardName.TERRA_CIMMERIA]: TerraCimmeriaNovaBoard,
-  [BoardName.AMAZONIS_PLANITIA_FAN]: AmazonisBoard,
+  [BoardName.AMAZONIS_PLANITIA_FAN]: AmazonisPlanitiaFanBoard,
   [BoardName.ARABIA_TERRA]: ArabiaTerraBoard,
-  [BoardName.TERRA_CIMMERIA_FAN]: TerraCimmeriaBoard,
-  [BoardName.VASTITAS_BOREALIS_FAN]: VastitasBorealisBoard,
+  [BoardName.TERRA_CIMMERIA_FAN]: TerraCimmeriaFanBoard,
+  [BoardName.VASTITAS_BOREALIS_FAN]: VastitasBorealisFanBoard,
   [BoardName.HOLLANDIA]: HollandiaBoard,
   [BoardName.AMAZONIS_PLANITIA]: AmazonisPlanitiaBoard,
 } satisfies Record<BoardName, BoardFactory>;

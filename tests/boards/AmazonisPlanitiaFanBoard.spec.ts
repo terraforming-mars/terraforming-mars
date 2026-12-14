@@ -1,11 +1,11 @@
 import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {expect} from 'chai';
-import {AmazonisBoard} from '../../src/server/boards/AmazonisBoard';
+import {AmazonisPlanitiaFanBoard} from '../../src/server/boards/AmazonisPlanitiaFanBoard';
 import {SeededRandom} from '../../src/common/utils/Random';
 
-describe('AmazonisBoard', () => {
+describe('AmazonisPlanitiaFanBoard', () => {
   it('sanity test', () => {
-    const board = AmazonisBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
+    const board = AmazonisPlanitiaFanBoard.newInstance(DEFAULT_GAME_OPTIONS, new SeededRandom(0));
     expect(board.spaces).to.deep.eq([
       {id: 'c01', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},
       {id: 'c02', spaceType: 'colony', x: -1, y: -1, bonus: [], edge: false},

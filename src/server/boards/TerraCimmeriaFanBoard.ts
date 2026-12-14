@@ -4,8 +4,8 @@ import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
 import {MarsBoard} from './MarsBoard';
 
-export class TerraCimmeriaBoard extends MarsBoard {
-  public static newInstance(gameOptions: GameOptions, rng: Random): TerraCimmeriaBoard {
+export class TerraCimmeriaFanBoard extends MarsBoard {
+  public static newInstance(gameOptions: GameOptions, rng: Random): TerraCimmeriaFanBoard {
     const builder = new BoardBuilder(gameOptions, rng);
 
     const PLANT = SpaceBonus.PLANT;
@@ -36,6 +36,6 @@ export class TerraCimmeriaBoard extends MarsBoard {
 
 
     const spaces = builder.build();
-    return new TerraCimmeriaBoard(spaces);
+    return new TerraCimmeriaFanBoard(spaces);
   }
 }

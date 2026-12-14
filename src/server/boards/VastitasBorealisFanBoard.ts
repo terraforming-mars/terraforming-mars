@@ -8,8 +8,8 @@ import {GameOptions} from '../game/GameOptions';
 import {VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST} from '../../common/constants';
 import {MarsBoard} from './MarsBoard';
 
-export class VastitasBorealisBoard extends MarsBoard {
-  public static newInstance(gameOptions: GameOptions, rng: Random): VastitasBorealisBoard {
+export class VastitasBorealisFanBoard extends MarsBoard {
+  public static newInstance(gameOptions: GameOptions, rng: Random): VastitasBorealisFanBoard {
     const builder = new BoardBuilder(gameOptions, rng);
 
     const PLANT = SpaceBonus.PLANT;
@@ -40,7 +40,7 @@ export class VastitasBorealisBoard extends MarsBoard {
 
 
     const spaces = builder.build();
-    return new VastitasBorealisBoard(spaces);
+    return new VastitasBorealisFanBoard(spaces);
   }
 
   public override spaceCosts(space: Space): SpaceCosts {

@@ -23,7 +23,7 @@ export class MarsBotTurnResolver {
    * With `firstTagOnly` the other tags are ignored (Thorgate).
    */
   public resolveProjectCard(original: IProjectCard, firstTagOnly: boolean = false): void {
-    this.marsBot.game.log('MarsBot plays ${0}', (b) => b.card(original));
+    this.marsBot.game.log('${0} played ${1}', (b) => b.player(this.marsBot.player).card(original));
 
     const allTags = MarsBotTags.cardTagsIncludingEvent(original);
     const tags = firstTagOnly ? allTags.slice(0, 1) : allTags;

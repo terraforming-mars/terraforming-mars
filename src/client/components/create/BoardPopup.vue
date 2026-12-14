@@ -20,7 +20,6 @@
             <label :for="boardName+'-checkbox'" class="expansion-button">
               <span class="create-game-board-hexagon" :class="boardColorClass(boardName)">&#x2B22;</span>
               <span v-i18n>{{ boardNameToString(boardName) }}</span>
-              <template v-if="boardName === BoardName.AMAZONIS_PLANITIA">&nbsp;<span title="In development">(α)</span></template>
               &nbsp;<a :href="boardHref(boardName)" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
             </label>
           </div>

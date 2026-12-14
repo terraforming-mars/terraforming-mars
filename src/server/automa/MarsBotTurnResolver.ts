@@ -113,8 +113,7 @@ export class MarsBotTurnResolver {
   public advanceTrack(trackIndex: number): boolean {
     const track = this.marsBot.marsBotBoard.tracks[trackIndex];
     const name = this.trackName(trackIndex);
-    if (this.marsBot.game.isDoneWithFinalProduction()) {
-      this.marsBot.game.log('MarsBot: the game has ended, ${0} track does not advance', (b) => b.rawString(name));
+    if (this.marsBot.gameHasEnded()) {
       return false;
     }
     // Moving back up after a regression retriggers nothing (rulebook B, p.3-4)

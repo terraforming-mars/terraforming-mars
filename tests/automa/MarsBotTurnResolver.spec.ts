@@ -42,6 +42,7 @@ function setup(action?: TrackAction, fields: Partial<IMarsBot> = {}) {
     notifyProjectCardResolved: (card) => notices.push(`notifyProjectCardResolved(${card.name})`),
     notifyTrackSpaceResolved: (trackIndex, position) => notices.push(`notifyTrackSpaceResolved(${trackIndex}, ${position})`),
     notifyFailedAction: () => notices.push('notifyFailedAction()'),
+    gameHasEnded: () => game.isDoneWithFinalProduction(),
     ...fields,
   });
   const resolver = new MarsBotTurnResolver(marsBot, new MarsBotTilePlacer(marsBot));

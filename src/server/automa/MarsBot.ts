@@ -169,17 +169,8 @@ export class MarsBot implements IMarsBot {
     this.turnResolver.resolveProjectCard(card, firstTagOnly);
   }
 
-  /**
-   * Returns true once the game has ended, and logs it.
-   *
-   * The bot then draws and resolves no more cards, like its tracks advance no more (`MarsBotTurnResolver.advanceTrack`).
-   */
-  private gameHasEnded(): boolean {
-    if (!this.game.isDoneWithFinalProduction()) {
-      return false;
-    }
-    this.game.log('MarsBot: the game has ended, it draws no card');
-    return true;
+  public gameHasEnded(): boolean {
+    return this.game.isDoneWithFinalProduction();
   }
 
   public removePlayedProjectCard(card: IProjectCard): void {

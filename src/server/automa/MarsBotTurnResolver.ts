@@ -22,14 +22,13 @@ export class MarsBotTurnResolver {
    *
    * With `firstTagOnly` the other tags are ignored (Thorgate).
    */
-  public resolveProjectCard(original: IProjectCard, firstTagOnly: boolean = false): void {
-    this.marsBot.game.log('${0} played ${1}', (b) => b.player(this.marsBot.player).card(original));
+  public resolveProjectCard(card: IProjectCard, firstTagOnly: boolean = false): void {
+    this.marsBot.game.log('${0} played ${1}', (b) => b.player(this.marsBot.player).card(card));
 
-    const allTags = MarsBotTags.cardTagsIncludingEvent(original);
+    const allTags = MarsBotTags.cardTagsIncludingEvent(card);
     const tags = firstTagOnly ? allTags.slice(0, 1) : allTags;
-    // Effects below see only the resolved tags. `Object.create` keeps the prototype (methods like
-    // `getVictoryPoints`).
-    const card = firstTagOnly ? Object.create(original, {tags: {value: tags}}) as IProjectCard : original;
+    // Effects below see only the resolved tags
+    const resolved = firstTagOnly ? MarsBotTurnResolver.withFields(card, {tags}) : card;
 
     // A card with no tags is still played: its corp and player effects apply below.
     if (tags.length === 0) {
@@ -62,8 +61,8 @@ export class MarsBotTurnResolver {
       this.marsBot.game.log('MarsBot: no tracks advanced');
     }
 
-    this.marsBot.notifyProjectCardResolved(card);
-    this.notifyPlayerCards(card);
+    this.marsBot.notifyProjectCardResolved(resolved);
+    this.notifyPlayerCards(resolved);
   }
 
   /**
@@ -74,13 +73,18 @@ export class MarsBotTurnResolver {
    * nobody answers for MarsBot.
    */
   public notifyPlayerCards(card: ICard, onlyCards?: ReadonlyArray<CardName>): void {
-    const played: ICard = Object.create(card, {resourceType: {value: undefined}});
+    const played = MarsBotTurnResolver.withFields(card, {resourceType: undefined});
     for (const effectCard of this.marsBot.humanPlayer.playedCards) {
       if (onlyCards !== undefined && !onlyCards.includes(effectCard.name)) {
         continue;
       }
       this.marsBot.humanPlayer.defer(effectCard.onCardPlayedByAnyPlayer?.(this.marsBot.humanPlayer, played, this.marsBot.player));
     }
+  }
+
+  /** Copies `card` with `fields` in place of its own, keeping its methods (like `getVictoryPoints`). */
+  private static withFields<T extends ICard>(card: T, fields: Partial<T>): T {
+    return Object.create(card, Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, {value}])));
   }
 
   // ---- Track Advancement ----

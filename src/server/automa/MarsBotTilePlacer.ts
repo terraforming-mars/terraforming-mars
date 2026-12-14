@@ -28,11 +28,11 @@ const DEFAULT_TIEBREAKERS: ReadonlyArray<TiebreakerName> = ['oceans', 'icons'];
 const MAP_TIEBREAKERS: Partial<Record<BoardName, ReadonlyArray<TiebreakerName>>> = {
   [BoardName.HELLAS]: ['oceans', 'polarRegion', 'icons'],
   [BoardName.ELYSIUM]: ['oceans', 'icons', 'southernRegion'],
-  [BoardName.TERRA_CIMMERIA_NOVA]: ['oceans', 'specialTiles', 'icons'],
+  [BoardName.TERRA_CIMMERIA]: ['oceans', 'specialTiles', 'icons'],
   [BoardName.UTOPIA_PLANITIA]: ['oceans', 'icons'],
   // The aid reads "edge spaces, if possible, otherwise adjacent to as many oceans as possible".
   // The oceans are the next tiebreaker, so they also decide between edge spaces.
-  [BoardName.VASTITAS_BOREALIS_NOVA]: ['icons', 'edge', 'oceans'],
+  [BoardName.VASTITAS_BOREALIS]: ['icons', 'edge', 'oceans'],
 };
 
 /**
@@ -316,7 +316,7 @@ export class MarsBotTilePlacer {
     if ((map === BoardName.UTOPIA_PLANITIA || this.inPlay('Suburbian')) && space.edge) {
       count++;
     }
-    if ((map === BoardName.VASTITAS_BOREALIS_NOVA || this.inPlay('Geologist')) &&
+    if ((map === BoardName.VASTITAS_BOREALIS || this.inPlay('Geologist')) &&
       (space.volcanic === true || board.getAdjacentSpaces(space).some((s) => s.volcanic === true))) {
       count++;
     }

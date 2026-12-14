@@ -83,17 +83,17 @@ describe('MilestoneAwardSelector', () => {
     const avoidedAwards = [
       awardManifest.expansions['ares'],
       awardManifest.expansions['moon'],
-      awardManifest.boards[BoardName.AMAZONIS],
+      awardManifest.boards[BoardName.AMAZONIS_PLANITIA_FAN],
       awardManifest.boards[BoardName.ARABIA_TERRA],
-      awardManifest.boards[BoardName.TERRA_CIMMERIA],
-      awardManifest.boards[BoardName.VASTITAS_BOREALIS]].flat();
+      awardManifest.boards[BoardName.TERRA_CIMMERIA_FAN],
+      awardManifest.boards[BoardName.VASTITAS_BOREALIS_FAN]].flat();
     const avoidedMilestones = [
       milestoneManifest.expansions['ares'],
       milestoneManifest.expansions['moon'],
-      milestoneManifest.boards[BoardName.AMAZONIS],
+      milestoneManifest.boards[BoardName.AMAZONIS_PLANITIA_FAN],
       milestoneManifest.boards[BoardName.ARABIA_TERRA],
-      milestoneManifest.boards[BoardName.TERRA_CIMMERIA],
-      milestoneManifest.boards[BoardName.VASTITAS_BOREALIS]].flat();
+      milestoneManifest.boards[BoardName.TERRA_CIMMERIA_FAN],
+      milestoneManifest.boards[BoardName.VASTITAS_BOREALIS_FAN]].flat();
     for (let idx = 0; idx < 1_000; idx++) {
       const mas = choose({
         randomMA: RandomMAOptionType.UNLIMITED,
@@ -134,7 +134,7 @@ describe('MilestoneAwardSelector', () => {
   it('nova maps with no randomness render correctly', () => {
     const mas = chooseMilestonesAndAwards({
       ...DEFAULT_GAME_OPTIONS,
-      'boardName': BoardName.TERRA_CIMMERIA_NOVA,
+      'boardName': BoardName.TERRA_CIMMERIA,
       'expansions': {...DEFAULT_GAME_OPTIONS.expansions, ares: true, pathfinders: true, venus: true},
       'includeFanMA': false,
       'randomMA': RandomMAOptionType.NONE,

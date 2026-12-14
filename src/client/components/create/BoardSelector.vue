@@ -6,7 +6,7 @@
       <span v-i18n>Board</span>
       <template v-if="boards.length === 1">
         &nbsp;&nbsp;<span class="create-game-board-hexagon" :class="boardColorClass(boards[0])">&#x2B22;</span>
-        <span class="capitalized" v-i18n>{{ boards[0] }}</span>
+        <span v-i18n>{{ boardNameToString(boards[0]) }}</span>
       </template>
       <template v-else>
         &nbsp;Random ({{ boards.length }})
@@ -27,8 +27,8 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import BoardPopup from '@/client/components/create/BoardPopup.vue';
-import {boardColorClass} from '@/client/components/create/boardOptions';
-import {BoardName} from '@/common/boards/BoardName';
+import {boardColorClass} from '@/client/utils/boardColorClass';
+import {BoardName, boardNameToString} from '@/common/boards/BoardName';
 
 defineProps<{
   boards: Array<BoardName>;

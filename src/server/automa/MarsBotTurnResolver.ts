@@ -116,7 +116,7 @@ export class MarsBotTurnResolver {
     if (this.marsBot.gameHasEnded()) {
       return false;
     }
-    // Moving back up after a regression retriggers nothing (rulebook B, p.3-4)
+    // The corp doesn't trigger again on a space the track regressed from (rulebook B, p.3)
     const reAdvance = track.regressedPositions.has(track.position + 1);
 
     const result = track.advance();

@@ -122,7 +122,7 @@ export class MarsBotTurnResolver {
     const result = track.advance();
 
     if (result.type === 'maxed') {
-      this.marsBot.game.log('MarsBot: ${0} track at max, Failed Action', (b) => b.rawString(name));
+      this.marsBot.game.log('MarsBot: ${0} track at max, Failed Action', (b) => b.string(name));
       this.failedAction();
       return false;
     }
@@ -133,14 +133,14 @@ export class MarsBotTurnResolver {
     // A cube fires before the icon on its space resolves (corp, colony and trade fleet cubes)
     if (this.marsBot.triggerTrackCube(trackIndex, position)) {
       this.marsBot.game.log('MarsBot: ${0} track to ${1}, icon replaced by a corp cube',
-        (b) => b.rawString(name).number(position));
+        (b) => b.string(name).number(position));
     } else if (result.type === 'action') {
       this.marsBot.game.log('MarsBot: ${0} track to ${1}, action: ${2}',
-        (b) => b.rawString(name).number(position).rawString(result.action));
+        (b) => b.string(name).number(position).rawString(result.action));
       this.resolveTrackAction(result.action, trackIndex);
     } else {
       this.marsBot.game.log('MarsBot: ${0} track to ${1}',
-        (b) => b.rawString(name).number(position));
+        (b) => b.string(name).number(position));
     }
 
     if (!reAdvance) {

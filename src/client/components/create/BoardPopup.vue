@@ -19,8 +19,7 @@
             <input type="checkbox" :value="boardName" :checked="selectedBoards.includes(boardName)" @change="select(boardName, $event)" :id="boardName+'-checkbox'">
             <label :for="boardName+'-checkbox'" class="expansion-button">
               <span class="create-game-board-hexagon" :class="boardColorClass(boardName)">&#x2B22;</span>
-              <span class="capitalized" v-i18n>{{ boardName }}</span>
-              <template v-if="boardName === BoardName.AMAZONIS_PLANITIA">&nbsp;<span title="In development">(α)</span></template>
+              <span v-i18n>{{ boardNameToString(boardName) }}</span>
               &nbsp;<a :href="boardHref(boardName)" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
             </label>
           </div>
@@ -41,8 +40,8 @@
 <script setup lang="ts">
 import {ref} from 'vue';
 import PopupPanel from '@/client/components/common/PopupPanel.vue';
-import {BoardName} from '@/common/boards/BoardName';
-import {boardColorClass} from '@/client/components/create/boardOptions';
+import {BoardName, boardNameToString} from '@/common/boards/BoardName';
+import {boardColorClass} from '@/client/utils/boardColorClass';
 import {WIKI, WIKI_URLS} from '@/client/utils/WikiLinks';
 import {inplaceRemove} from '@/common/utils/utils';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
@@ -63,11 +62,11 @@ const WIKI_ANCHORS: Record<BoardName, string> = {
   [BoardName.ELYSIUM]: 'elysium',
   [BoardName.ARABIA_TERRA]: 'arabia-terra',
   [BoardName.UTOPIA_PLANITIA]: 'utopia-planitia',
-  [BoardName.VASTITAS_BOREALIS_NOVA]: 'vastitas-borealis-nova',
-  [BoardName.VASTITAS_BOREALIS]: 'vastitas-borealis',
-  [BoardName.AMAZONIS]: 'amazonis-p',
-  [BoardName.TERRA_CIMMERIA]: 'terra-cimmeria',
-  [BoardName.TERRA_CIMMERIA_NOVA]: 'terra-cimmeria-nova',
+  [BoardName.VASTITAS_BOREALIS]: 'vastitas-borealis-nova',
+  [BoardName.VASTITAS_BOREALIS_FAN]: 'vastitas-borealis',
+  [BoardName.AMAZONIS_PLANITIA_FAN]: 'amazonis-p',
+  [BoardName.TERRA_CIMMERIA_FAN]: 'terra-cimmeria',
+  [BoardName.TERRA_CIMMERIA]: 'terra-cimmeria-nova',
   [BoardName.HOLLANDIA]: 'hollandia',
   [BoardName.AMAZONIS_PLANITIA]: 'amazonis-planitia',
 };
@@ -103,16 +102,16 @@ const OFFICIAL_GROUP_BOARDS = [
   BoardName.HELLAS,
   BoardName.ELYSIUM,
   BoardName.UTOPIA_PLANITIA,
-  BoardName.VASTITAS_BOREALIS_NOVA,
-  BoardName.TERRA_CIMMERIA_NOVA,
+  BoardName.VASTITAS_BOREALIS,
+  BoardName.TERRA_CIMMERIA,
   BoardName.AMAZONIS_PLANITIA,
 ] as const;
 
 const FAN_GROUP_BOARDS = [
   BoardName.ARABIA_TERRA,
-  BoardName.AMAZONIS,
-  BoardName.TERRA_CIMMERIA,
-  BoardName.VASTITAS_BOREALIS,
+  BoardName.AMAZONIS_PLANITIA_FAN,
+  BoardName.TERRA_CIMMERIA_FAN,
+  BoardName.VASTITAS_BOREALIS_FAN,
   BoardName.HOLLANDIA,
 ] as const;
 

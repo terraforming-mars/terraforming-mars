@@ -26,7 +26,7 @@
   "Once per game, draw 10-X awards (min. 1), where X is the current generation number. You may put one into the game and fund it for free.": "褒賞のスコアを数えるとき、スコア+2. CEOアクション：10から世代数を引いた数(最低1)褒賞を見る. その内、1つゲームに追加し支援してもよい.",
 
 	"Bjorn": "ビョルン",
-	"Once per game, steal X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "CEOアクション：自分よりMCを多く所持しているプレイヤーから、世代数に2を足した数分、1MC盗む.",
+	"Once per game, steal up to X+2 M€ from each player that has more M€ than you, where X is the current generation number.": "CEOアクション：自分よりMCを多く所持しているプレイヤーから、最大で世代数に2を足した数のMCを盗む.",
 
 	"Caesar": "シーザー",
 	"Once per game, place X hazard tiles where X is the current generation number. Each opponent loses 1 unit of production of their choice, or 2 units if there are 6 or more hazard tiles.": "CEOアクション：世代数の数分、災害タイルを配置. 他プレイヤーは任意の産出-1(災害タイルが6枚以上ある場合は任意の産出-2).",

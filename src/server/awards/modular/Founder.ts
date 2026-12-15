@@ -9,7 +9,13 @@ export class Founder implements IAward {
   public readonly automaDescription = 'Tiles next to special tiles (Neural Instance counts for MarsBot)';
 
   public getScore(player: IPlayer): number {
-    const board = player.game.board;
+    const boardScore = this.scoreBoard(player, player.game.board);
+    const moon = player.game.moonData?.moon;
+    const moonScore = moon === undefined ? 0 : this.scoreBoard(player, moon);
+    return boardScore + moonScore;
+  }
+
+  private scoreBoard(player: IPlayer, board: Board): number {
     const specialTiles = board.spaces.filter((space) => {
       const tileType = space.tile?.tileType;
       // The Neural Instance tile is MarsBot's, so only MarsBot counts it as special (rulebook C p.9 and p.15).
@@ -20,10 +26,9 @@ export class Founder implements IAward {
     });
     const adjacentToSpecialSpaces = new Set(specialTiles.map((s) => board.getAdjacentSpaces(s)).flat());
 
-    const count = board.spaces.filter(Board.ownedBy(player))
+    return board.spaces.filter(Board.ownedBy(player))
       .filter((space) => space.tile !== undefined)
       .filter((space) => adjacentToSpecialSpaces.has(space))
       .length;
-    return count;
   }
 }

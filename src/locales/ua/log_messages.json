@@ -348,7 +348,6 @@
   "${0} lowered the habitat rate ${1} step(s)": "${0} знизив швидкість житлових зон ${1} крок(ів)",
   "${0} lowered the logistic rate ${1} step(s)": "${0} знизив швидкість логістики ${1} крок(ів)",
   "${0} sold ${1}:r:steel:": "${0} продав ${1}:r:steel:",
-  "${0} had no events": "${0} не мав подій",
   "${0} gained 0:r:mc: from ${1} action.": "${0} отримав 0:r:mc: з дії ${1}.",
   "${0} gained ${1} M€ from ${2} action.": "${0} отримав ${1} M€ з дії ${2}.",
   "${0} cannot afford to use the ${1} effect": "${0} не може собі дозволити використовувати ефект ${1}",

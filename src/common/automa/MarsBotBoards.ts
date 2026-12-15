@@ -6,6 +6,6 @@ export const MARSBOT_BOARD_NAMES: ReadonlyArray<BoardName> = [
   BoardName.HELLAS,
   BoardName.ELYSIUM,
   BoardName.UTOPIA_PLANITIA,
-  BoardName.VASTITAS_BOREALIS_NOVA,
-  BoardName.TERRA_CIMMERIA_NOVA,
+  BoardName.VASTITAS_BOREALIS,
+  BoardName.TERRA_CIMMERIA,
 ];

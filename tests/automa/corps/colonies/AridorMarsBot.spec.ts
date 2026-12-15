@@ -2,6 +2,7 @@ import {expect} from 'chai';
 import {BoardName} from '@/common/boards/BoardName';
 import {MARSBOT_BOARDS} from '@/server/automa/boards/MarsBotBoards';
 import {AridorMarsBot} from '@/server/automa/corps/colonies/AridorMarsBot';
+import {MarsBotColonyPlacer} from '@/server/automa/colonies/MarsBotColonyPlacer';
 import {Titan} from '@/server/colonies/Titan';
 import {testGame} from '../../../TestGame';
 import {TRACK, recordingMarsBot, trackCubes} from '../RecordingMarsBot';
@@ -18,7 +19,7 @@ describe('AridorMarsBot', () => {
   // Each board has the Jovian and city tags on different rows, named here by their first tag
   for (const run of [
     {boardName: BoardName.THARSIS, expected: {jovianTrack: 'power', cityTrack: 'earth'}},
-    {boardName: BoardName.TERRA_CIMMERIA_NOVA, expected: {jovianTrack: 'earth', cityTrack: 'science'}},
+    {boardName: BoardName.TERRA_CIMMERIA, expected: {jovianTrack: 'earth', cityTrack: 'science'}},
   ] as const) {
     it('puts a white cube on #6 of the Jovian track and a black one on #6 of the city track: ' + JSON.stringify(run), () => {
       const expected = [
@@ -33,6 +34,7 @@ describe('AridorMarsBot', () => {
   it('adds a colony tile to the game at setup, active, and builds no colony', () => {
     const [game] = testGame(1, {expansions: {colonies: true}});
     const {marsBot, calls} = recordingMarsBot({game});
+    Object.assign(marsBot, {colonyPlacer: new MarsBotColonyPlacer(marsBot)});
     const titan = new Titan();
     game.discardedColonies = [titan];
 
@@ -47,6 +49,7 @@ describe('AridorMarsBot', () => {
   it('adds nothing at setup when every colony tile is already in play', () => {
     const [game] = testGame(1, {expansions: {colonies: true}});
     const {marsBot} = recordingMarsBot({game});
+    Object.assign(marsBot, {colonyPlacer: new MarsBotColonyPlacer(marsBot)});
     game.discardedColonies = [];
     const inPlay = game.colonies.slice();
 

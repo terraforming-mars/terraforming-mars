@@ -7,7 +7,7 @@ import {competitionBot, fund} from './CorporateCompetitionBot';
 
 describe('CorporateCompetitionCimmeria', () => {
   it('helps with Forecaster on Terra Cimmeria for free', () => {
-    const bot = competitionBot({boardName: BoardName.TERRA_CIMMERIA_NOVA});
+    const bot = competitionBot({boardName: BoardName.TERRA_CIMMERIA});
     fund(bot, 'Forecaster');
     bot.game.projectDeck.drawPile.push(...cardsFromJSON([CardName.MINE, CardName.ALGAE]).toReversed());
 

@@ -4,8 +4,8 @@ import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
 import {MarsBoard} from './MarsBoard';
 
-export class AmazonisBoard extends MarsBoard {
-  public static newInstance(gameOptions: GameOptions, rng: Random): AmazonisBoard {
+export class AmazonisPlanitiaFanBoard extends MarsBoard {
+  public static newInstance(gameOptions: GameOptions, rng: Random): AmazonisPlanitiaFanBoard {
     const builder = new BoardBuilder(gameOptions, rng);
 
     const PLANT = SpaceBonus.PLANT;
@@ -38,6 +38,6 @@ export class AmazonisBoard extends MarsBoard {
 
 
     const spaces = builder.build();
-    return new AmazonisBoard(spaces);
+    return new AmazonisPlanitiaFanBoard(spaces);
   }
 }

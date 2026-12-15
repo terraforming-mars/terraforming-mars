@@ -413,7 +413,6 @@
   "${0} lowered the habitat rate ${1} step(s)": "${0} senkte die Habitatwertung um ${1} Schritt(e).",
   "${0} lowered the logistic rate ${1} step(s)": "${0} senkte die Logistikwertung um ${1} Schritt(e).",
   "${0} sold ${1}:r:steel:": "${0} verkaufte ${1}:r:steel:",
-  "${0} had no events": "${0} hatte keine Ereignisse",
   "${0} gained 0:r:mc: from ${1} action.": "${0} erhielt 0:r:mc: aus der Aktion ${1}.",
   "${0} gained ${1} M€ from ${2} action.": "${0} erhielt ${1} M€ aus der Aktion ${2}.",
   "${0} cannot afford to use the ${1} effect": "${0} kann es sich nicht leisten, den ${1}-Effekt zu nutzen",

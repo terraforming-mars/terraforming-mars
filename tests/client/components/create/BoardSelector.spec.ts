@@ -26,7 +26,7 @@ describe('BoardSelector', () => {
     const wrapper = mountSelector();
     const text = wrapper.find('label[for="boardSelector-checkbox"]').text();
     expect(text).to.include('Board');
-    expect(text).to.include(BoardName.HELLAS);
+    expect(text).to.include('Hellas');
   });
 
   for (const run of [

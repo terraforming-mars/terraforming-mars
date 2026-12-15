@@ -86,7 +86,7 @@ describe('MarsBotBonusDeck', () => {
       expansions: 'Terra Cimmeria',
       venus: false,
       colonies: false,
-      boardName: BoardName.TERRA_CIMMERIA_NOVA,
+      boardName: BoardName.TERRA_CIMMERIA,
       expected: {
         removed: [BonusCardName.CORPORATE_COMPETITION],
         added: [BonusCardName.CORPORATE_COMPETITION_CIMMERIA],
@@ -96,7 +96,7 @@ describe('MarsBotBonusDeck', () => {
       expansions: 'Vastitas Borealis',
       venus: false,
       colonies: false,
-      boardName: BoardName.VASTITAS_BOREALIS_NOVA,
+      boardName: BoardName.VASTITAS_BOREALIS,
       expected: {
         removed: [BonusCardName.CORPORATE_COMPETITION],
         added: [BonusCardName.CORPORATE_COMPETITION_BOREALIS],

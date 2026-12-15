@@ -23,7 +23,7 @@ describe('CreateGameSettingsStorage', () => {
 
     expect(createGameSettingsStorage.load()).deep.eq({
       players: [PLAYER],
-      boards: ['hellas'],
+      boards: [BoardName.HELLAS],
       solarPhaseOption: true,
     });
   });
@@ -47,7 +47,7 @@ describe('CreateGameSettingsStorage', () => {
   it('clears saved settings', () => {
     createGameSettingsStorage.save({
       players: [PLAYER],
-      boards: ['hellas'],
+      boards: [BoardName.HELLAS],
       solarPhaseOption: true,
     } as NewGameConfig);
 
@@ -73,15 +73,15 @@ describe('CreateGameSettingsStorage', () => {
       BoardName.HELLAS,
       BoardName.ELYSIUM,
       BoardName.UTOPIA_PLANITIA,
-      BoardName.VASTITAS_BOREALIS_NOVA,
-      BoardName.TERRA_CIMMERIA_NOVA,
+      BoardName.VASTITAS_BOREALIS,
+      BoardName.TERRA_CIMMERIA,
     ]);
   });
 
   it('loads old fashioned settings correctly - b', () => {
     global.localStorage.setItem('tm_last_game_settings', JSON.stringify({
       players: [PLAYER],
-      board: BoardName.TERRA_CIMMERIA,
+      board: BoardName.TERRA_CIMMERIA_FAN,
       solarPhaseOption: true,
     }));
 
@@ -90,6 +90,6 @@ describe('CreateGameSettingsStorage', () => {
     processor.applyJSON(createGameSettingsStorage.load()!);
 
     expect(processor.warnings).is.empty;
-    expect(model.boards).deep.eq([BoardName.TERRA_CIMMERIA]);
+    expect(model.boards).deep.eq([BoardName.TERRA_CIMMERIA_FAN]);
   });
 });

@@ -9,7 +9,7 @@ export class Traveller implements IAward {
   public readonly description = 'Have the most Jovian and Earth tags in play combined';
   public readonly automaDescription = 'Higher of Earth or Jovian track + 5';
   public readonly automaMapDescriptions = {
-    [BoardName.VASTITAS_BOREALIS_NOVA]: 'Earth/Jovian track + 5',
+    [BoardName.VASTITAS_BOREALIS]: 'Earth/Jovian track + 5',
   };
   public getScore(player: IPlayer): number {
     return player.tags.multipleCount([Tag.JOVIAN, Tag.EARTH], 'award');

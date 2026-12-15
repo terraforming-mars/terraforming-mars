@@ -48,7 +48,8 @@ export default defineConfig({
   plugins: [
     vue({template: {transformAssetUrls: false}}),
     serviceWorker(),
-    checker({vueTsc: {tsconfigPath: 'tsconfig.vue-tsc.json'}}),
+    // Type checks in dev only; builds rely on `npm run lint:client`, which CI runs.
+    checker({vueTsc: {tsconfigPath: 'tsconfig.vue-tsc.json'}, enableBuild: false}),
   ],
   publicDir: false,
   resolve: {

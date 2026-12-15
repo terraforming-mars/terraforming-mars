@@ -277,7 +277,7 @@ export interface IGame extends Logger {
   standardProjects: ReadonlyArray<IStandardProjectCard>;
 
   log(message: string, f?: (builder: LogMessageBuilder) => void, options?: {reservedFor?: IPlayer}): void;
-  discardForCost(cardCount: 1 | 2, toPlace: TileType): number;
+  discardForCost(cardCount: number, toPlace?: TileType): number;
   expectedPurgeTimeMs(): number;
   logIllegalState(description: string, metadata: {}): void;
 

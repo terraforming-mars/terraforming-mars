@@ -376,4 +376,29 @@ describe('ApiCreateGame', () => {
     expect(res.statusCode).eq(statusCode.badRequest);
     expect(res.content).contains('Must select at least one board');
   });
+
+  it('login required, refuses a creator who is not logged in', async () => {
+    scaffolding.ctx.requireLoginEnabled = true;
+    await postConfig({...newGameConfigForTest(), experiment: {auth: true}});
+    expect(res.statusCode).eq(statusCode.forbidden);
+  });
+
+  it('login required, creates the game for a logged-in creator', async () => {
+    scaffolding.ctx.requireLoginEnabled = true;
+    scaffolding.ctx.user = {id: '111', username: 'alice', discriminator: '0'};
+    await postConfig({...newGameConfigForTest(), experiment: {auth: true}});
+    expect(res.statusCode).eq(statusCode.ok);
+    const model = JSON.parse(res.content) as SimpleGameModel;
+    const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+    expect(game!.gameOptions.experiment).deep.eq({auth: true});
+    expect(game!.players[0].user).is.undefined;
+  });
+
+  it('login required, turned off for the server, creates a normal game', async () => {
+    await postConfig({...newGameConfigForTest(), experiment: {auth: true}});
+    expect(res.statusCode).eq(statusCode.ok);
+    const model = JSON.parse(res.content) as SimpleGameModel;
+    const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+    expect(game!.gameOptions.experiment).is.undefined;
+  });
 });

@@ -21,7 +21,11 @@ export class MarsBotProduction extends Production {
     }
   }
 
-  /** Moves the track that carries `resource` back for each production lost, stopping at its start. */
+  /**
+   * Moves the track that carries `resource` back, stopping at its start.
+   *
+   * The rulebook says one space, but a decrease of several steps moves it that many (BGG 3355768).
+   */
   public override add(resource: Resource, amount: number, options?: {log: boolean, from?: From, stealing?: boolean}): void {
     const track = this.trackOf(resource);
     if (track === undefined) {

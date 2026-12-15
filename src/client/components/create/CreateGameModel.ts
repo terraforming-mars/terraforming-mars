@@ -2,7 +2,7 @@ import {CardName} from '@/common/cards/CardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {GameId} from '@/common/Types';
 import {AgendaStyle} from '@/common/turmoil/Types';
-import {NewPlayerModel} from '@/common/game/NewGameConfig';
+import {ExperimentOptions, NewPlayerModel} from '@/common/game/NewGameConfig';
 import {GoalSettings} from './goals/types';
 import {Expansions} from '@/common/cards/GameModule';
 import {BoardName} from '@/common/boards/BoardName';
@@ -28,6 +28,7 @@ export type CreateGameModel = {
   escapeVelocityPeriod: number;
   escapeVelocityThreshold: number;
   expansions: Expansions,
+  experiment: ExperimentOptions;
   fastModeOption: boolean;
   /** The milestones and awards settings. The form converts them to the game options. */
   goals: GoalSettings;

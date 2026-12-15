@@ -1690,19 +1690,18 @@ export class Game implements IGame, Logger {
     this.gameAge++;
   }
 
-  public discardForCost(cardCount: number, toPlace?: TileType): number {
+  public discardForCost(cardCount: number, toPlace?: TileType) {
     // This method uses drawNOrThrow, which means if there are really no more cards, it breaks the game.
     // I predict it will be an exceedingly rare problem.
     const cards = this.projectDeck.drawNOrThrow(this, cardCount);
-    for (const card of cards) {
-      this.projectDeck.discard(card);
-    }
+    this.projectDeck.discard(...cards);
+    const cost = sum(cards.map((card) => card.cost));
     if (toPlace !== undefined) {
       this.log('Drew and discarded ${0} to place a ${1}', (b) => b.cards(cards, {cost: true}).tileType(toPlace));
     } else {
       this.log('Drew and discarded ${0}', (b) => b.cards(cards, {cost: true}));
     }
-    return sum(cards.map((card) => card.cost));
+    return cost;
   }
 
   public pickByDiscardedCard<T>(options: ReadonlyArray<T>): T {

@@ -95,10 +95,14 @@ export function internalServerError(
   res.end();
 }
 
-export function forbidden(req: Request, res: Response): void {
+export function forbidden(req: Request, res: Response, err?: string): void {
   console.warn('Forbidden', req.method, req.url);
   res.writeHead(statusCode.forbidden);
   res.write('forbidden');
+  if (err) {
+    res.write(': ');
+    res.write(err);
+  }
   res.end();
 }
 

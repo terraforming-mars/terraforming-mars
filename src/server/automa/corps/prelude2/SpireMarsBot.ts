@@ -2,7 +2,7 @@ import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 
 export class SpireMarsBot extends MarsBotCorp {
@@ -16,7 +16,7 @@ export class SpireMarsBot extends MarsBotCorp {
   }
 
   public override onProjectCardResolved(marsBot: IMarsBot, card: IProjectCard): void {
-    const tagCount = cardTagsIncludingEvent(card).length;
+    const tagCount = MarsBotTags.cardTagsIncludingEvent(card).length;
     if (tagCount >= 2) {
       marsBot.setCorpState('scienceResources', marsBot.getCorpState('scienceResources') + 1);
       marsBot.game.log('MarsBot (${0}): card with ${1} tags, +1 science resource', (b) => b.cardName(this.name).number(tagCount));

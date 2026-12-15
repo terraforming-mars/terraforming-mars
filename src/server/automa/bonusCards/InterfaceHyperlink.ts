@@ -1,6 +1,6 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {Tag} from '@/common/cards/Tag';
-import {cardTagsIncludingEvent} from '@/server/automa/MarsBotTags';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {IProjectCard} from '@/server/cards/IProjectCard';
@@ -23,8 +23,8 @@ export class InterfaceHyperlink extends MarsBotBonusCard {
       return false;
     }
     // Science cards first, then the most expensive, then the most tags, then at random
-    const science = (card: IProjectCard) => cardTagsIncludingEvent(card).includes(Tag.SCIENCE) ? 1 : 0;
-    const tagCount = (card: IProjectCard) => cardTagsIncludingEvent(card).length;
+    const science = (card: IProjectCard) => MarsBotTags.cardTagsIncludingEvent(card).includes(Tag.SCIENCE) ? 1 : 0;
+    const tagCount = (card: IProjectCard) => MarsBotTags.cardTagsIncludingEvent(card).length;
     inplaceShuffle(drawn, marsBot.game.rng);
     drawn.sort((a, b) => science(b) - science(a) || b.cost - a.cost || tagCount(b) - tagCount(a));
     const discarded = drawn.splice(2);

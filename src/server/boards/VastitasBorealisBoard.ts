@@ -1,12 +1,14 @@
 import {SpaceBonus} from '../../common/boards/SpaceBonus';
-import {SpaceName} from '../../common/boards/SpaceName';
-import {SpaceCosts} from './Board';
-import {Space} from './Space';
+import {CanAffordOptions, IPlayer} from '../IPlayer';
 import {BoardBuilder} from './BoardBuilder';
 import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
-import {VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST} from '../../common/constants';
 import {MarsBoard} from './MarsBoard';
+import {Space} from './Space';
+import {
+  VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST,
+} from '../../common/constants';
+import {SpaceCosts} from './Board';
 
 export class VastitasBorealisBoard extends MarsBoard {
   public static newInstance(gameOptions: GameOptions, rng: Random): VastitasBorealisBoard {
@@ -14,38 +16,48 @@ export class VastitasBorealisBoard extends MarsBoard {
 
     const PLANT = SpaceBonus.PLANT;
     const STEEL = SpaceBonus.STEEL;
-    const DRAW_CARD = SpaceBonus.DRAW_CARD;
     const HEAT = SpaceBonus.HEAT;
+    const DRAW_CARD = SpaceBonus.DRAW_CARD;
     const TITANIUM = SpaceBonus.TITANIUM;
     const TEMPERATURE = SpaceBonus.TEMPERATURE;
+    const DELEGATE = SpaceBonus.DELEGATE;
 
     // y=0
-    builder.row((r) => r.land(STEEL, STEEL).land(PLANT).land().land().volcanic(TITANIUM, TITANIUM));
+    builder.row((r) => r.land(PLANT).land().volcanic(STEEL).land().land());
     // y=1
-    builder.row((r) => r.land(STEEL, STEEL).land(STEEL).land().land().volcanic(TITANIUM).land(PLANT));
+    builder.row((r) => r.land(PLANT, PLANT).land(PLANT, PLANT).land().land().land(PLANT).volcanic(DRAW_CARD));
     // y=2
-    builder.row((r) => r.land(TITANIUM).land().land().land().land(DRAW_CARD).ocean(PLANT, DRAW_CARD).ocean(PLANT));
+    builder.row((r) => r.land(DRAW_CARD).ocean(PLANT, PLANT).ocean(PLANT, PLANT).land(PLANT, PLANT).land(PLANT).land().land());
     // y=3
-    builder.row((r) => r.volcanic(STEEL, TITANIUM).volcanic(STEEL, DRAW_CARD).land(STEEL).ocean(HEAT, HEAT).ocean(HEAT, HEAT).ocean().ocean(PLANT, PLANT).land(STEEL, PLANT));
+    builder.row((r) => r.volcanic(STEEL, STEEL).land(TITANIUM).ocean(PLANT, PLANT).land(PLANT).land().land(DRAW_CARD).land(PLANT).land(DELEGATE));
     // y=4
-    builder.row((r) => r.land().land().land().ocean(HEAT, HEAT).land(TEMPERATURE).doNotShuffleLastSpace().land(STEEL).land().land(PLANT).ocean(TITANIUM));
+    builder.row((r) => r.land().land().ocean(PLANT).land(PLANT, PLANT).land(TEMPERATURE).doNotShuffleLastSpace().ocean(PLANT, PLANT).ocean(PLANT, PLANT).ocean(PLANT, PLANT).land(DRAW_CARD, DRAW_CARD));
     // y=5
-    builder.row((r) => r.land(PLANT).land().land(PLANT).ocean(HEAT, HEAT).land(HEAT, HEAT).land().land(PLANT).land(TITANIUM, PLANT));
+    builder.row((r) => r.land(DRAW_CARD, DRAW_CARD).land().land(PLANT).ocean(HEAT, HEAT).ocean(HEAT, HEAT, PLANT).ocean(DRAW_CARD).land(PLANT).land(TITANIUM, TITANIUM));
     // y=6
-    builder.row((r) => r.land(PLANT, PLANT).land().ocean().land().land(STEEL, PLANT).land(PLANT).land(PLANT, PLANT));
+    builder.row((r) => r.volcanic(TITANIUM).land(STEEL).ocean().ocean(HEAT, HEAT).land(PLANT, PLANT).land(PLANT).land());
     // y=7
-    builder.row((r) => r.ocean(PLANT).land().land(DRAW_CARD).land(STEEL).land().land(PLANT, PLANT));
+    builder.row((r) => r.land(PLANT).land().land(PLANT).land(PLANT, STEEL).land(STEEL).land(PLANT));
     // y=8
-    builder.row((r) => r.ocean(PLANT, PLANT).land().land(PLANT).land(PLANT, PLANT).land(STEEL, PLANT));
-
+    builder.row((r) => r.land(DELEGATE).land().land(DRAW_CARD).land(STEEL).land(TITANIUM));
 
     const spaces = builder.build();
     return new VastitasBorealisBoard(spaces);
   }
 
+  public override getAvailableSpacesOnLand(player: IPlayer, canAffordOptions?: CanAffordOptions) {
+    return super.getAvailableSpacesOnLand(player, canAffordOptions).filter((space) => {
+      if (space.bonus.includes(SpaceBonus.DELEGATE)) {
+        const turmoil = player.game.turmoil;
+        return !turmoil || turmoil.delegateReserve.has(player);
+      }
+      return true;
+    });
+  }
+
   public override spaceCosts(space: Space): SpaceCosts {
     const costs = super.spaceCosts(space);
-    if (space.id === SpaceName.VASTITAS_BOREALIS_NORTH_POLE) {
+    if (space.bonus.includes(SpaceBonus.TEMPERATURE)) {
       costs.megacredits = VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST;
       costs.tr.temperature = 1;
     }

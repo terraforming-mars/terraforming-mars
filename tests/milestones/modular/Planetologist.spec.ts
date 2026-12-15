@@ -13,13 +13,15 @@ import {fakeMarsBot, setTrack} from '../../automa/FakeMarsBot';
 describe('Planetologist', () => {
   const canClaimRuns = [
     {earth: 0, jovian: 0, venus: 0, wild: 0, expected: {score: 0, canClaim: false}},
-    {earth: 0, jovian: 2, venus: 2, wild: 0, expected: {score: 4, canClaim: false}},
-    {earth: 2, jovian: 2, venus: 2, wild: 0, expected: {score: 6, canClaim: true}},
-    {earth: 7, jovian: 3, venus: 7, wild: 0, expected: {score: 6, canClaim: true}},
-    {earth: 1, jovian: 2, venus: 2, wild: 0, expected: {score: 5, canClaim: false}},
-    {earth: 1, jovian: 2, venus: 2, wild: 1, expected: {score: 6, canClaim: true}},
-    {earth: 1, jovian: 1, venus: 1, wild: 1, expected: {score: 4, canClaim: false}},
-    {earth: 0, jovian: 0, venus: 0, wild: 6, expected: {score: 6, canClaim: true}},
+    {earth: 0, jovian: 2, venus: 2, wild: 0, expected: {score: 0, canClaim: false}},
+    {earth: 2, jovian: 2, venus: 2, wild: 0, expected: {score: 2, canClaim: true}},
+    {earth: 7, jovian: 3, venus: 7, wild: 0, expected: {score: 3, canClaim: true}},
+    {earth: 1, jovian: 2, venus: 2, wild: 0, expected: {score: 1, canClaim: false}},
+    {earth: 1, jovian: 2, venus: 2, wild: 1, expected: {score: 2, canClaim: true}},
+    {earth: 1, jovian: 1, venus: 1, wild: 1, expected: {score: 1, canClaim: false}},
+    {earth: 1, jovian: 1, venus: 1, wild: 3, expected: {score: 2, canClaim: true}},
+    {earth: 0, jovian: 0, venus: 0, wild: 3, expected: {score: 1, canClaim: false}},
+    {earth: 0, jovian: 0, venus: 0, wild: 6, expected: {score: 2, canClaim: true}},
   ] as const;
   for (const run of canClaimRuns) {
     it('canClaim ' + JSON.stringify(run), () => {
@@ -35,11 +37,11 @@ describe('Planetologist', () => {
     const milestone = new Planetologist();
     const [/* game */, player] = testGame(2);
     player.playedCards.push(new Chimera());
-    expect(milestone.getScore(player)).eq(1);
+    expect(milestone.getScore(player)).eq(0);
 
     player.playedCards.push(fakeCard({tags: [Tag.EARTH, Tag.EARTH, Tag.VENUS, Tag.VENUS]}));
     player.playedCards.push(fakeCard({tags: [Tag.JOVIAN]}));
-    expect(milestone.getScore(player)).eq(6);
+    expect(milestone.getScore(player)).eq(2);
     expect(milestone.canClaim(player)).is.true;
   });
 
@@ -50,7 +52,7 @@ describe('Planetologist', () => {
     {modularMA: true, power: 3, earth: 0, venus: 3, expected: true},
   ] as const) {
     it('MarsBot follows the Terra Cimmeria rule, except with the Milestones & Awards expansion: ' + JSON.stringify(run), () => {
-      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA_NOVA, modularMA: run.modularMA});
+      const [game] = testGame(1, {boardName: BoardName.TERRA_CIMMERIA, modularMA: run.modularMA});
       const marsBot = fakeMarsBot({tracks: [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK], game});
       setTrack(marsBot, Tag.POWER, run.power);
       setTrack(marsBot, Tag.EARTH, run.earth);

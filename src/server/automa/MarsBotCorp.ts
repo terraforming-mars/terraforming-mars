@@ -14,6 +14,9 @@ export type MarsBotCorpProperties =
   Pick<MarsBotCorp, 'name' | 'description'> &
   Partial<Pick<MarsBotCorp, 'tags' | 'requiredExpansions' | 'draftPriority' | 'actionDeckBonusCard' | 'trackCubes' | 'trackCubesTriggerEveryAdvance'>>;
 
+/** M€ a silver resource cube is worth, which the bot gains on reaching a `credit` cube (Cheung Shing, Morning Star). */
+export const SILVER_CUBE_MC = 5;
+
 /**
  * A corporation MarsBot plays.
  *
@@ -37,7 +40,7 @@ export abstract class MarsBotCorp {
    * Once its removal condition removes it (Vitor's Overachievement), it stays out of the game.
    */
   public readonly actionDeckBonusCard?: BonusCardName;
-  /** Cubes seeded onto the bot's board tracks during setup, read through `corpTrackCubes`. */
+  /** Cubes seeded onto the bot's board tracks during setup, read through `MarsBotCorpTrackCubes`. */
   public readonly trackCubes?: ReadonlyArray<MarsBotTrackCube | MarsBotTagTrackCube>;
   /**
    * True when the corp's cubes trigger on every advance onto their space, not only the first.
@@ -56,6 +59,25 @@ export abstract class MarsBotCorp {
     this.actionDeckBonusCard = properties.actionDeckBonusCard;
     this.trackCubes = properties.trackCubes;
     this.trackCubesTriggerEveryAdvance = properties.trackCubesTriggerEveryAdvance;
+  }
+
+  /** White cubes on all 18 positions of a track. */
+  protected static whiteTrackCubes(trackIndex: number): Array<MarsBotTrackCube> {
+    return Array.from({length: 18}, (_, i) => ({trackIndex, position: i + 1, cubeType: 'white' as const}));
+  }
+
+  /**
+   * Resolves the track cube rule Point Luna and Astrodrill share: a white cube advances MarsBot's
+   * least-advanced track, a black cube advances its space track.
+   */
+  protected static whiteLeastBlackSpaceHandler(marsBot: IMarsBot, cubeType: CubeType, corpName: CardName): void {
+    if (cubeType === 'white') {
+      marsBot.advanceTrack(marsBot.marsBotBoard.getLeastAdvancedTrackIndex());
+      marsBot.game.log('MarsBot (${0}): white cube: advance least-advanced track', (b) => b.cardName(corpName));
+    } else if (cubeType === 'black') {
+      marsBot.advanceTrack(1);
+      marsBot.game.log('MarsBot (${0}): black cube: advance space track', (b) => b.cardName(corpName));
+    }
   }
 
   /** Runs once, right after the bot's corporation is chosen. */

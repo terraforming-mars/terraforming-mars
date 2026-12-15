@@ -23,7 +23,7 @@ export class AncientShipyards extends Card {
       metadata: {
         cardNumber: 'M19',
         renderData: CardRenderer.builder((b) => {
-          b.action('Steal 2 M€ from each player and add a resource cube here.', (eb) => {
+          b.action('Steal up to 2 M€ from each player and add a resource cube here.', (eb) => {
             eb.empty().startAction.text('Steal').nbsp.megacredits(2, {all}).asterix().colon().resource(CardResource.RESOURCE_CUBE);
           }).br.br;
           b.titanium(-3, {digit}).plainText('Spend 3 titanium.', /** parens */ true).br;
@@ -33,11 +33,8 @@ export class AncientShipyards extends Card {
     });
   }
 
-  public canAct(player: IPlayer): boolean {
-    if (player.game.isSoloMode()) {
-      return true;
-    }
-    return player.opponents.every((p) => p.megaCredits >= 2);
+  public canAct(): boolean {
+    return true;
   }
 
   public action(player: IPlayer) {

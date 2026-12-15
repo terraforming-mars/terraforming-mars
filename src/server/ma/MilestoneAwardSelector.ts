@@ -76,11 +76,11 @@ export function chooseMilestonesAndAwards(gameOptions: GameOptions): DrawnMilest
     case BoardName.ELYSIUM:
     case BoardName.UTOPIA_PLANITIA:
     case BoardName.ARABIA_TERRA:
-    case BoardName.AMAZONIS:
+    case BoardName.AMAZONIS_PLANITIA_FAN:
+    case BoardName.TERRA_CIMMERIA_FAN:
     case BoardName.TERRA_CIMMERIA:
-    case BoardName.TERRA_CIMMERIA_NOVA:
+    case BoardName.VASTITAS_BOREALIS_FAN:
     case BoardName.VASTITAS_BOREALIS:
-    case BoardName.VASTITAS_BOREALIS_NOVA:
     case BoardName.AMAZONIS_PLANITIA:
       push(milestoneManifest.boards[boardName], awardManifest.boards[gameOptions.boardName]);
       break;

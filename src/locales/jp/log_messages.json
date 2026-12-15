@@ -348,7 +348,6 @@
     "${0} lowered the habitat rate ${1} step(s)": "${0}が居住地レート-1段階",
     "${0} lowered the logistic rate ${1} step(s)": "${0}が物流レート-1段階",
     "${0} sold ${1}:r:steel:": "${0}が${1}:r:steel:を売却",
-    "${0} had no events": "${0}はイベント未所持",
     "${0} returned ${1} to their hand": "${0}が${1}を手札に戻しました",
     "${0} gained 0:r:mc: from ${1} action.": "${0}が${1}のアクションによって、0:r:mc:獲得.",
     "${0} gained ${1} M€ from ${2} action.": "${0}が${2}のアクションによって、${1}MC獲得.",

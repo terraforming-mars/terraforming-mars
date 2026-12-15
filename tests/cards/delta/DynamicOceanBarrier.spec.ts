@@ -11,13 +11,34 @@ import {fakeCard, runAllActions} from '../../TestingUtils';
 
 describe('DynamicOceanBarrier', () => {
   for (const run of [
-    {name: 'offers a free move at zero energy', position: 0, tags: [], energy: 0, cost: 0},
-    {name: 'prefers a free move when energy is available', position: 0, tags: [], energy: 1, cost: 0},
-    {name: 'offers a paid waiver with a missing tag', position: 1, tags: [], energy: 1, cost: 1},
-    {name: 'combines a wild tag and a paid waiver', position: 2, tags: [Tag.WILD], energy: 1, cost: 1},
-    {name: 'offers no move without energy for a waiver', position: 1, tags: [], energy: 0, cost: undefined},
-    {name: 'offers no move when two tags are missing', position: 2, tags: [], energy: 1, cost: undefined},
-    {name: 'offers no move at the end of the track', position: MAX_TRACK_POSITION, tags: [], energy: 1, cost: undefined},
+    {
+      name: 'offers a free move at zero energy', position: 0, tags: [], energy: 0,
+      expected: {advanceTitle: 'for free', position: 1, energy: 0},
+    },
+    {
+      name: 'prefers a free move when energy is available', position: 0, tags: [], energy: 1,
+      expected: {advanceTitle: 'for free', position: 1, energy: 1},
+    },
+    {
+      name: 'offers a paid waiver with a missing tag', position: 1, tags: [], energy: 1,
+      expected: {advanceTitle: 'Spend 1 energy', position: 2, energy: 0},
+    },
+    {
+      name: 'combines a wild tag and a paid waiver', position: 2, tags: [Tag.WILD], energy: 1,
+      expected: {advanceTitle: 'Spend 1 energy', position: 3, energy: 0},
+    },
+    {
+      name: 'offers no move without energy for a waiver', position: 1, tags: [], energy: 0,
+      expected: {advanceTitle: undefined, position: 1, energy: 0},
+    },
+    {
+      name: 'offers no move when two tags are missing', position: 2, tags: [], energy: 1,
+      expected: {advanceTitle: undefined, position: 2, energy: 1},
+    },
+    {
+      name: 'offers no move at the end of the track', position: MAX_TRACK_POSITION, tags: [], energy: 1,
+      expected: {advanceTitle: undefined, position: MAX_TRACK_POSITION, energy: 1},
+    },
   ]) {
     it(run.name, () => {
       const [game, player] = testGame(2, {expansions: {deltaProject: true}});
@@ -28,19 +49,16 @@ describe('DynamicOceanBarrier', () => {
       game.addOcean(player, game.board.getAvailableSpacesForOcean(player)[0]);
       runAllActions(game);
 
-      if (run.cost === undefined) {
+      if (run.expected.advanceTitle === undefined) {
         expect(player.getWaitingFor()).is.undefined;
-        expect(player.deltaProjectData!.position).eq(run.position);
-        expect(player.energy).eq(run.energy);
-        return;
+      } else {
+        const input = cast(player.getWaitingFor(), OrOptions);
+        expect(input.options.map((option) => option.buttonLabel)).deep.eq(['Advance', 'Skip']);
+        expect(input.options[0].title).includes(run.expected.advanceTitle);
+        player.process({type: 'or', index: 0, response: {type: 'option'}});
       }
-
-      const input = cast(player.getWaitingFor(), OrOptions);
-      expect(input.options.map((option) => option.buttonLabel)).deep.eq(['Advance', 'Skip']);
-      expect(input.options[0].title).includes(run.cost === 0 ? 'for free' : 'Spend 1 energy');
-      player.process({type: 'or', index: 0, response: {type: 'option'}});
-      expect(player.deltaProjectData!.position).eq(run.position + 1);
-      expect(player.energy).eq(run.energy - run.cost);
+      expect(player.deltaProjectData!.position).eq(run.expected.position);
+      expect(player.energy).eq(run.expected.energy);
     });
   }
 
@@ -73,7 +91,11 @@ describe('DynamicOceanBarrier', () => {
     expect(DeltaProjectExpansion.canAdvance(player, 1)).is.false;
   });
 
-  for (const placement of ['opponent', 'World Government', 'ocean upgrade'] as const) {
+  for (const placement of [
+    'opponent',
+    'World Government',
+    'ocean upgrade',
+  ] as const) {
     it(`ignores a placement by way of ${placement}`, () => {
       const [game, player, opponent] = testGame(2, {expansions: {deltaProject: true, ares: true}});
       player.playedCards.push(new DynamicOceanBarrier());

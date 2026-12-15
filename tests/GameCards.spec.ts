@@ -228,7 +228,10 @@ describe('GameCards', () => {
     expect(names).to.not.contain(CardName.DELTA_PROJECT);
   });
 
-  for (const deltaProject of [true, false]) {
+  for (const deltaProject of [
+    true,
+    false,
+  ]) {
     it(`includes the Delta Project project cards only with its expansion (enabled: ${deltaProject})`, () => {
       const gameOptions: GameOptions = {
         ...DEFAULT_GAME_OPTIONS,

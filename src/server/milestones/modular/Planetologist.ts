@@ -7,7 +7,7 @@ import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEv
 export class Planetologist extends BaseMilestone {
   public readonly automaDescription = 'Two of Energy, Earth and Venus tracks ≥ 3';
   public readonly automaMapDescriptions = {
-    [BoardName.TERRA_CIMMERIA_NOVA]: 'Earth/Jovian + Venus tracks ≥ 5',
+    [BoardName.TERRA_CIMMERIA]: 'Earth/Jovian + Venus tracks ≥ 5',
   };
   constructor() {
     super(
@@ -36,7 +36,7 @@ export class Planetologist extends BaseMilestone {
    * tracks (rulebook C p.14).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    if (MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA_NOVA)) {
+    if (MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA)) {
       return marsBot.marsBotBoard.trackPosition(Tag.EARTH) + marsBot.marsBotBoard.trackPosition(Tag.VENUS) >= 5;
     }
     const positions = [Tag.POWER, Tag.EARTH, Tag.VENUS].map((tag) => marsBot.marsBotBoard.trackPosition(tag));

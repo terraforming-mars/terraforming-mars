@@ -1,7 +1,7 @@
 {
   "Floyd Continuum": "Floyd kontinuum",
   "Action: Gain 3 M€ per completed terraforming parameter.": "Handling: Få 3 M€ per fullførte terraformingsparameter.",
-  "FAN NOTE: This will apply to Venus but not The Moon.": "Fan notat: Dette gjelder Venus, men ikke Månen.",
+  "Fan expansion note: This will apply to Venus but not The Moon.": "Fan notat: Dette gjelder Venus, men ikke Månen.",
 
   "Martian Lumber Corp": "Mars Trelastselskap",
   "When playing a building tag, plants may be used as 3 M€ each.": "Effekt: Når du spiller et bygningssymbol, kan planter brukes som 3 M€ hver.",
@@ -128,8 +128,6 @@
   "Meat Industry": "Kjøttindustri",
   "When you gain an animal to ANY CARD, gain 2 M€.": "Effekt: Når du får et dyr på hvilket som helst kort, få 2 M€.",
 
-  "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps and place this tile.": "Senk energiproduksjonen din med 4 og øk planteproduksjonen din med 2. Øk TR med 3 og plasser denne brikken.",
-
   "Orbital Cleanup": "Orbital opprydding",
   "Action: Gain 1 M€ per science tag you have.": "Handling: Få 1 M€ per vitenskapssymbol du har.",
   "Decrease your M€ production 2 steps.": "Senk din M€ produksjon med 2 steg.",
@@ -188,7 +186,6 @@
   "Requires 4 ocean tiles. Increase your energy production 2 steps. Place this tile ADJACENT TO an ocean tile.": "Krever 4 hav. Øk din energiproduksjon med 2 steg. Plasser denne brikken inntil et hav.",
 
 
-  "Requires 8 oceans. 1 VP for each animal on this card.": "Krever 8 hav. 1 SP per dyr på dette kortet.",
   "Action: Spend 2X M€ to gain X energy, or decrease energy production 1 step to gain 8 M€.": "Handling: Bruk 2X M€ for å få X energi, eller senk energiproduksjonen din med 1 steg for å få 8 M€.",
 
   "Bactoviral Research": "Baktoviral forskning",

@@ -226,6 +226,6 @@ function isHighlanderSpace(marsBot: IMarsBot, space: Space): boolean {
   if (isNextToOcean(board, space)) {
     return false;
   }
-  return !MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS_NOVA) ||
+  return !MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS) ||
     !board.getAdjacentSpaces(space).some((adjacent) => adjacent.spaceType === SpaceType.OCEAN);
 }

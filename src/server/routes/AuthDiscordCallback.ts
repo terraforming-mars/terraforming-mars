@@ -8,8 +8,8 @@ import {paths} from '../../common/app/paths';
 import {sessionIdCookieName} from '../server/auth/authcookies';
 
 /** Receives the authentication response from Discord. */
-export class DiscordAuth extends Handler {
-  public static readonly INSTANCE = new DiscordAuth();
+export class AuthDiscordCallback extends Handler {
+  public static readonly INSTANCE = new AuthDiscordCallback();
 
   public override async get(_req: Request, res: Response, ctx: Context): Promise<void> {
     const code = ctx.urlParams.get('code');

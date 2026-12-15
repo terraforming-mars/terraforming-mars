@@ -1450,6 +1450,16 @@ describe('Game', () => {
     });
   }
 
+  it('discardForCost discards the cards it draws and returns their total cost', () => {
+    const [game] = testGame(1);
+    const cards = [fakeCard({cost: 5}), fakeCard({cost: 12})];
+    game.projectDeck.drawPile.push(...cards);
+
+    expect(game.discardForCost(2)).eq(17);
+
+    expect(game.projectDeck.discardPile.slice(-2)).to.have.members(cards);
+  });
+
   it('timer is disabled until the player picks their corporation', () => {
     const [/* game */, player, player2] = testGame(2, {skipInitialCardSelection: false});
     const selectInitialCards = cast(player.getWaitingFor(), SelectInitialCards);

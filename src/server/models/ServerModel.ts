@@ -457,6 +457,7 @@ export class Server {
       draftVariant: options.draftVariant,
       escapeVelocity: options.escapeVelocity,
       expansions: options.expansions,
+      experiment: options.experiment,
       fastModeOption: options.fastModeOption,
       includedCards: options.includedCards,
       includeFanMA: options.includeFanMA,

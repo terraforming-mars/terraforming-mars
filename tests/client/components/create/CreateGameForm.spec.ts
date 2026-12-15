@@ -294,4 +294,31 @@ describe('CreateGameForm', () => {
       penaltyVPPerPeriod: 1,
     });
   });
+
+  it('disables Create game for a game that requires login until Test finds a login', async () => {
+    const originalFetch = global.fetch;
+    let profile: object = {success: true, requireLoginEnabled: true};
+    global.fetch = (() => Promise.resolve(new Response(JSON.stringify(profile)))) as typeof fetch;
+
+    try {
+      const wrapper = shallowMount(CreateGameForm, {
+        ...globalConfig,
+      });
+      const createGameButton = () => wrapper.findAllComponents({name: 'AppButton'}).find((button) => button.props('title') === 'Create game');
+
+      wrapper.vm.experiment.auth = true;
+      await wrapper.vm.testLogin();
+      await wrapper.vm.$nextTick();
+      expect(createGameButton()?.props('disabled')).is.true;
+
+      profile = {success: true, requireLoginEnabled: true, _user: {userid: 'alice'}};
+      await wrapper.vm.testLogin();
+      await wrapper.vm.$nextTick();
+      expect(wrapper.vm.loggedInUser).eq('alice');
+      expect(createGameButton()?.props('disabled')).is.false;
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
 });
+

@@ -1,8 +1,11 @@
 import * as responses from '../server/responses';
+import prometheus from '@prometheus-io/client';
 import {IHandler, Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {DiscordId} from '../server/auth/discord';
+import {IPlayer} from '@/server/IPlayer';
+import {IGame} from '@/server/IGame';
 import {RouteError} from './RouteError';
 import {assertNever} from '../../common/utils/utils';
 
@@ -13,6 +16,15 @@ export type Options = {
 }
 
 const DISCORD_ADMIN_USER_IDS: Array<string> = [];
+
+export const handlerMetrics = {
+  seatChecks: new prometheus.Counter({
+    name: 'seat_check_count',
+    help: 'Number of requests for a seat in a game that requires login, by whether the caller holds the seat',
+    labelNames: ['result'] as const,
+    registers: [prometheus.register],
+  }),
+};
 
 {
   const idsString = process.env.DISCORD_ADMIN_USER_IDS ?? '';
@@ -47,9 +59,11 @@ export abstract class Handler implements IHandler {
     };
   }
 
-  // TODO(kberg): provide a good not authorized path. This collapses two failures into
-  // one boolean: no session at all (401) and someone else's data (403). Callers can only
-  // report `forbidden`.
+  /**
+   * True when the caller may act for `userId`: either nobody owns it, the caller is that user, or the caller is an admin.
+   *
+   * A false result doesn't say whether the caller isn't logged in (401) or is someone else (403).
+   */
   protected isUser(userId: DiscordId | undefined, ctx: Context): boolean {
     // Nobody's data to protect
     if (userId === undefined) {
@@ -65,6 +79,29 @@ export abstract class Handler implements IHandler {
       return true;
     }
     return false;
+  }
+
+  /** True when `game` requires login and this server has Require Login turned on. */
+  protected requiresLogin(game: IGame, ctx: Context): boolean {
+    return ctx.requireLoginEnabled && game.gameOptions.experiment?.auth === true;
+  }
+
+  /**
+   * True when the caller may see and act as `player`.
+   *
+   * When the server has Require Login turned off, anyone may. In a game that requires login, nobody may use a seat
+   * until it's claimed.
+   */
+  protected isPlayerUser(player: IPlayer, ctx: Context): boolean {
+    if (!ctx.requireLoginEnabled) {
+      return true;
+    }
+    if (!this.requiresLogin(player.game, ctx)) {
+      return this.isUser(player.user, ctx);
+    }
+    const authorized = player.user !== undefined && this.isUser(player.user, ctx);
+    handlerMetrics.seatChecks.inc({result: authorized ? 'authorized' : 'unauthorized'});
+    return authorized;
   }
 
   private isServerIdValid(ctx: Context): boolean {

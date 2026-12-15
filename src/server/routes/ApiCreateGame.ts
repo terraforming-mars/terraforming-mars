@@ -127,6 +127,7 @@ function toGameOptions(config: NewGameConfig, boardName: BoardName): GameOptions
     boardName: boardName,
     clonedGamedId: config.clonedGamedId,
     expansions: config.expansions,
+    experiment: config.experiment?.auth === true ? {auth: true} : undefined,
     ceosDraftVariant: config.ceosDraftVariant,
     customCeos: config.customCeos,
     customColoniesList: config.customColoniesList,
@@ -197,6 +198,13 @@ export class ApiCreateGame extends Handler {
     try {
       const config = JSON.parse(body) as NewGameConfig;
       validate(config);
+      if (config.experiment?.auth === true) {
+        if (!ctx.requireLoginEnabled) {
+          config.experiment = {...config.experiment, auth: undefined};
+        } else if (ctx.user === undefined) {
+          throw RouteError.forbidden('Log in to create a game that requires login.');
+        }
+      }
       const game = await createGame(config);
       ctx.gameLoader.add(game);
       // Only games that are actually created count against the quota.

@@ -48,7 +48,7 @@ export class PlayerInput extends Handler {
       console.warn(`unable to find player ${playerId}`, err);
       throw RouteError.notFound();
     }
-    if (!this.isUser(player.user, ctx)) {
+    if (!this.isPlayerUser(player, ctx)) {
       throw RouteError.forbidden();
     }
     ctx.ipTracker.addParticipant(playerId, ctx.ip);

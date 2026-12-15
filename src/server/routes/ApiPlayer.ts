@@ -6,15 +6,19 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {RouteError} from './RouteError';
 import {IPlayer} from '@/server/IPlayer';
+import {stringToBoolean} from '@/server/database/utils';
 
 export class ApiPlayer extends Handler {
   public static readonly INSTANCE = new ApiPlayer();
 
-  private constructor() {
+  /**
+   * `allowMultipleSeats` lets one user claim several seats in the same game, which is useful for testing.
+   */
+  public constructor(private readonly allowMultipleSeats = stringToBoolean(process.env.AUTH_ALLOW_MULTIPLE_SEATS, false)) {
     super();
   }
 
-  public override async get(_req: Request, res: Response, ctx: Context): Promise<void> {
+  public override async get(req: Request, res: Response, ctx: Context): Promise<void> {
     const playerId = ctx.urlParams.playerId('id');
     const game = await ctx.gameLoader.getGame(playerId);
     if (game === undefined) {
@@ -27,11 +31,38 @@ export class ApiPlayer extends Handler {
       console.warn(`unable to find player ${playerId}`, err);
       throw RouteError.notFound();
     }
-    if (!this.isUser(player.user, ctx)) {
+
+    await this.maybeClaimSeat(player, ctx);
+    if (!this.isPlayerUser(player, ctx)) {
+      if (this.requiresLogin(game, ctx)) {
+        if (ctx.user === undefined) {
+          responses.unauthorized(req, res);
+        } else {
+          responses.loginRequired(req, res, game.spectatorId);
+        }
+        return;
+      }
       throw RouteError.forbidden();
     }
 
     ctx.ipTracker.addParticipant(playerId, ctx.ip);
     responses.writeJson(res, ctx, Server.getPlayerModel(player));
+  }
+
+  /**
+   * Gives an unclaimed seat in a game that requires login to the logged-in caller.
+   *
+   * A caller who already holds another seat in the game doesn't get this one, unless `allowMultipleSeats` is set.
+   */
+  private async maybeClaimSeat(player: IPlayer, ctx: Context): Promise<void> {
+    const user = ctx.user;
+    if (!this.requiresLogin(player.game, ctx) || player.user !== undefined || user === undefined) {
+      return;
+    }
+    if (!this.allowMultipleSeats && player.game.players.some((p) => p.user === user.id)) {
+      return;
+    }
+    player.user = user.id;
+    await ctx.gameLoader.saveGame(player.game);
   }
 }

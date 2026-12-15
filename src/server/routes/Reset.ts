@@ -46,6 +46,9 @@ export class Reset extends Handler {
     if (player === undefined) {
       throw RouteError.notFound();
     }
+    if (!this.isPlayerUser(player, ctx)) {
+      throw RouteError.forbidden();
+    }
     if (player.game.activePlayer.id !== player.id) {
       throw RouteError.badRequest('Not the active player');
     }

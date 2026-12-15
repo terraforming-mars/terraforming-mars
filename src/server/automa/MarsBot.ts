@@ -37,6 +37,7 @@ export class MarsBot implements IMarsBot {
   public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
   public readonly colonyPlacer: MarsBotColonyPlacer = new MarsBotColonyPlacer(this);
+  private readonly trader: MarsBotTrader = new MarsBotTrader(this);
 
   public megacredits: number = 0;
   public readonly failedActionMc: number = FAILED_ACTION_MC;

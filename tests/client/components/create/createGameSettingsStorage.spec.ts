@@ -23,7 +23,7 @@ describe('CreateGameSettingsStorage', () => {
 
     expect(createGameSettingsStorage.load()).deep.eq({
       players: [PLAYER],
-      boards: ['hellas'],
+      boards: [BoardName.HELLAS],
       solarPhaseOption: true,
     });
   });
@@ -47,7 +47,7 @@ describe('CreateGameSettingsStorage', () => {
   it('clears saved settings', () => {
     createGameSettingsStorage.save({
       players: [PLAYER],
-      boards: ['hellas'],
+      boards: [BoardName.HELLAS],
       solarPhaseOption: true,
     } as NewGameConfig);
 

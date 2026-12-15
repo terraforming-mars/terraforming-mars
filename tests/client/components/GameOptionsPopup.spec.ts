@@ -16,7 +16,7 @@ describe('GameOptionsPopup', () => {
       props: {gameOptions},
     });
     const lines = wrapper.find('.game-options-markdown').text().split('\n');
-    expect(lines).to.include('- boardName: tharsis');
+    expect(lines).to.include('- boardName: Tharsis');
     expect(lines).to.include('- bannedCards: Algae, Birds');
     expect(lines).to.include('- includedCards: none');
     expect(lines).to.include('- expansions:');

@@ -27,16 +27,6 @@ import {AmazonisPlanitiaBoard} from './boards/AmazonisPlanitiaBoard';
 
 type BoardFactory = (new (spaces: ReadonlyArray<Space>) => MarsBoard) & {newInstance: (gameOptions: GameOptions, rng: Random) => MarsBoard};
 
-// When renaming a board, add the old name here so saved games can still be loaded.
-const BOARD_RENAMES = new Map<string, BoardName>([
-  ['vastitas borealis novus', BoardName.VASTITAS_BOREALIS],
-  ['terra cimmeria novus', BoardName.TERRA_CIMMERIA],
-]);
-
-export function normalizeBoardName(name: string): BoardName {
-  return BOARD_RENAMES.get(name) ?? name as BoardName;
-}
-
 const boards: Record<BoardName, BoardFactory> = {
   [BoardName.THARSIS]: TharsisBoard,
   [BoardName.HELLAS]: HellasBoard,

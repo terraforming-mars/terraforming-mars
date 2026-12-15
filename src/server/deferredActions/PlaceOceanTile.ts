@@ -41,10 +41,7 @@ export class PlaceOceanTile extends DeferredAction<Space | undefined> {
       availableSpaces = this.options.spaces;
     } else {
       const on = this.options?.on || 'ocean';
-      // Oceans aren't subject to Ares hazard adjacency costs.
-      availableSpaces = on === 'land' ?
-        this.player.game.board.getAvailableSpacesOnLand(this.player, undefined, false) :
-        this.player.game.board.getAvailableSpacesForType(this.player, on);
+      availableSpaces = this.getAvailableSpaces(on);
       title = this.options?.title ?? this.getTitle(on);
     }
 
@@ -54,6 +51,18 @@ export class PlaceOceanTile extends DeferredAction<Space | undefined> {
         this.creditedPlayer.defer(this.cb(space));
         return undefined;
       });
+  }
+
+  // Returns the spaces where an ocean may be placed on `on`.
+  private getAvailableSpaces(on: PlacementType) {
+    const board = this.player.game.board;
+    switch (on) {
+    case 'land': return board.getAvailableSpacesOnLand(this.player, undefined, false);
+    // Plain oceans pay no Ares adjacency or hazard costs, so skip the affordability filter
+    // `getAvailableSpacesForType` applies.
+    case 'ocean': return board.getAvailableSpacesForOcean(this.player);
+    default: return board.getAvailableSpacesForType(this.player, on);
+    }
   }
 
   private getTitle(type: PlacementType) {

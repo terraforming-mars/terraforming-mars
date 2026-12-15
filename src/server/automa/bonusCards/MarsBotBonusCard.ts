@@ -52,7 +52,7 @@ export abstract class MarsBotBonusCard {
       return true;
     }
     if (isProtected) {
-      game.log('MarsBot (${0}): blocked by Protected Habitats', (b) => b.bonusCardName(this.name));
+      game.log('MarsBot (${0}): blocked by ${1}', (b) => b.bonusCardName(this.name).cardName(CardName.PROTECTED_HABITATS));
     } else {
       game.log('MarsBot (${0}): no animal/microbe resources to remove', (b) => b.bonusCardName(this.name));
     }

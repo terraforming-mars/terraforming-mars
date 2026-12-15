@@ -46,12 +46,12 @@ export class ArcadianCommunities extends CorporationCard implements ICorporation
   }
 
   public override initialAction(player: IPlayer) {
-    return this.askToClaimSpace(player, player.game.board.getAvailableSpacesOnLand(player));
+    return this.askToClaimSpace(player, player.game.board.getNonReservedLandSpaces());
   }
 
   public getAvailableSpacesForMarker(player: IPlayer): Array<Space> {
     const board = player.game.board;
-    const candidateSpaces = board.getAvailableSpacesOnLand(player);
+    const candidateSpaces = board.getNonReservedLandSpaces();
     const spaces = candidateSpaces.filter((space) => {
       // Exclude spaces that already have a player marker.
       if (space.player !== undefined) {

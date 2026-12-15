@@ -9,7 +9,7 @@ import {marsBotUsesBoardGoals} from '@/server/automa/MarsBotMilestoneAwardEval';
 export class Farmer extends BaseMilestone {
   public readonly automaDescription = 'Bio track ≥ 7';
   public readonly automaMapDescriptions = {
-    [BoardName.VASTITAS_BOREALIS_NOVA]: 'Science/Microbe track or Bio track ≥ 6',
+    [BoardName.VASTITAS_BOREALIS]: 'Science/Microbe track or Bio track ≥ 6',
   };
   constructor() {
     super(
@@ -29,7 +29,7 @@ export class Farmer extends BaseMilestone {
    * space 7 of the bio track (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    if (marsBotUsesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS_NOVA)) {
+    if (marsBotUsesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS)) {
       return marsBot.marsBotBoard.trackPosition(Tag.SCIENCE) >= 6 || marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 6;
     }
     return marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 7;

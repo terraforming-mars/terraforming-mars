@@ -7,7 +7,7 @@ import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {testGame} from '../../TestGame';
 import {Space} from '../../../src/server/boards/Space';
 import {TileType} from '../../../src/common/TileType';
-import {AmazonisBoard} from '../../../src/server/boards/AmazonisBoard';
+import {AmazonisPlanitiaFanBoard} from '../../../src/server/boards/AmazonisPlanitiaFanBoard';
 import {UnseededRandom} from '../../../src/common/utils/Random';
 import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
 import {BoardName} from '../../../src/common/boards/BoardName';
@@ -61,7 +61,7 @@ describe('GagarinMobileBase', () => {
 
     expect(selectSpace.spaces.map((s) => s.id)).to.have.members(['33']);
 
-    game.board = AmazonisBoard.newInstance(game.gameOptions, UnseededRandom.INSTANCE);
+    game.board = AmazonisPlanitiaFanBoard.newInstance(game.gameOptions, UnseededRandom.INSTANCE);
 
     const selectSpace2 = cast(card.action(player), SelectSpace);
     expect(selectSpace2.spaces.map((s) => s.id)).to.have.members(

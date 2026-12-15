@@ -54,6 +54,24 @@
   padding-bottom: 10px;
 }
 
+.create-game-fan-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.create-game-fan-expansions {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+// Collapsed, not removed, so the column is already as wide as the expanded section.
+.create-game-fan-expansions--collapsed {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 .create-game-page-container {
   display: flex;
   flex-flow: row wrap;

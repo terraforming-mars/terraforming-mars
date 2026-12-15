@@ -36,8 +36,8 @@ describe('TheDarksideofTheMoonSyndicate', () => {
     player3.megaCredits = 2;
     expect(card.canAct(player)).is.true;
 
-    player2.megaCredits = 1; // one opponent can't cover the steal
-    expect(card.canAct(player)).is.false;
+    player2.megaCredits = 1;
+    expect(card.canAct(player)).is.true;
 
     player.titanium = 0;
     card.resourceCount = 0;
@@ -197,6 +197,25 @@ describe('TheDarksideofTheMoonSyndicate', () => {
     expect(player.megaCredits).eq(4);
     expect(player2.megaCredits).eq(8);
     expect(player3.megaCredits).eq(8);
+  });
+
+  it('action - steal, opponent has fewer than 2 M€', () => {
+    player.titanium = 0;
+    card.resourceCount = 3;
+
+    player.megaCredits = 5;
+    player2.megaCredits = 5;
+    player3.megaCredits = 1;
+
+    cast(card.action(player), undefined);
+
+    runAllActions(game);
+    cast(player.getWaitingFor(), undefined);
+
+    expect(card.resourceCount).eq(2);
+    expect(player.megaCredits).eq(8);
+    expect(player2.megaCredits).eq(3);
+    expect(player3.megaCredits).eq(0);
   });
 });
 

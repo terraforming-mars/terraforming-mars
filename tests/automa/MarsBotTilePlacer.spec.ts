@@ -325,7 +325,7 @@ describe('MarsBotTilePlacer', () => {
     {
       // The tile is on 17. 10 is next to it and has no icons, 12 is not and has two.
       rule: 'Terra Cimmeria: a space next to a special tile comes before reward icons',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA},
+      options: {boardName: BoardName.TERRA_CIMMERIA},
       specialTile: '17',
       loser: '12',
       expected: '10',
@@ -340,14 +340,14 @@ describe('MarsBotTilePlacer', () => {
     {
       // 12 is next to the volcano on 13, 18 is not near one. Both are inland and have one icon.
       rule: 'Vastitas Borealis: a volcanic space and the spaces next to it count as one more reward icon',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       loser: '18',
       expected: '12',
     },
     {
       // The ocean is on 16. 32 has two icons and no ocean next to it, 24 has one icon and is next to the ocean.
       rule: 'Vastitas Borealis: reward icons come before ocean adjacency',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       oceans: ['16'],
       loser: '24',
       expected: '32',
@@ -355,7 +355,7 @@ describe('MarsBotTilePlacer', () => {
     {
       // The ocean is on 16. 03 is on the edge with no ocean next to it, 24 is inland and next to the ocean. Both have one icon.
       rule: 'Vastitas Borealis: an edge space comes before ocean adjacency',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       oceans: ['16'],
       loser: '24',
       expected: '03',
@@ -363,7 +363,7 @@ describe('MarsBotTilePlacer', () => {
     {
       // The ocean is on 15. 08 is next to it, 37 is not. Both are on the edge and have two icons.
       rule: 'Vastitas Borealis: ocean adjacency breaks a tie between edge spaces',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       oceans: ['15'],
       loser: '37',
       expected: '08',
@@ -371,21 +371,21 @@ describe('MarsBotTilePlacer', () => {
     {
       // 03 has one icon. 28 has only the delegate icon. Both are on the edge.
       rule: 'Vastitas Borealis: without Turmoil the delegate hex counts no reward icon',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       loser: '28',
       expected: '03',
     },
     {
       // 28 has the delegate icon, 60 has no icons. Both are on the edge.
       rule: 'Vastitas Borealis: with Turmoil the delegate hex counts a reward icon',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA, expansions: {turmoil: true}},
+      options: {boardName: BoardName.VASTITAS_BOREALIS, expansions: {turmoil: true}},
       loser: '60',
       expected: '28',
     },
     {
       // The ocean is on 16. 24 has one icon and is next to it, 32 has two icons and is not.
       rule: 'Milestones & Awards: any map plays by the Tharsis tiebreakers',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA, modularMA: true},
+      options: {boardName: BoardName.VASTITAS_BOREALIS, modularMA: true},
       oceans: ['16'],
       loser: '32',
       expected: '24',
@@ -449,7 +449,7 @@ describe('MarsBotTilePlacer', () => {
     {
       // The ocean is on 16. 03 is on the edge with no ocean next to it, 24 is inland and next to the ocean. Both have one icon.
       rule: 'Highlander on Vastitas Borealis: ocean adjacency stays after the edge',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       awards: [new Highlander()],
       oceans: ['16'],
       loser: '24',
@@ -481,14 +481,14 @@ describe('MarsBotTilePlacer', () => {
     {
       // 33 is the North Pole. 32 is inland too and has two icons.
       rule: 'North Pole: with 4 M€ and a temperature to raise it beats a space with two icons',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       bot: {megacredits: 4},
       loser: '32',
       expected: '33',
     },
     {
       rule: 'North Pole: with the temperature maxed it counts as a space without rewards',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       bot: {megacredits: 20},
       before: () => setTemperature(game, game.max.temperature),
       loser: '33',
@@ -497,21 +497,21 @@ describe('MarsBotTilePlacer', () => {
     {
       // 16 is MSL Curiosity. 25 has two icons and 40 has three.
       rule: 'MSL Curiosity: with 5 M€ and a colony to place it beats a space with two icons',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}},
+      options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}},
       bot: {megacredits: 5},
       loser: '25',
       expected: '16',
     },
     {
       rule: 'MSL Curiosity: it does not beat a space with three icons',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}},
+      options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}},
       bot: {megacredits: 5},
       loser: '16',
       expected: '40',
     },
     {
       rule: 'MSL Curiosity: with no colony left it counts as a space without rewards',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}},
+      options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}},
       bot: {megacredits: 20, noColonyLeft: true},
       loser: '16',
       expected: '25',
@@ -540,7 +540,7 @@ describe('MarsBotTilePlacer', () => {
 
   for (const run of [
     {rule: 'South Pole', options: {boardName: BoardName.HELLAS}, hex: '61'},
-    {rule: 'MSL Curiosity', options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}}, hex: '16'},
+    {rule: 'MSL Curiosity', options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}}, hex: '16'},
   ] as const) {
     it('offers MarsBot the hex that costs M€ even when it cannot pay, but not the human: ' + run.rule, () => {
       const [soloGame, soloHuman] = testGame(1, {...run.options, automa: true});
@@ -595,7 +595,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'North Pole: raises the temperature and costs 4 M€',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       hex: '33',
       bot: {megacredits: 6},
       expected: {
@@ -605,7 +605,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'North Pole: costs nothing when the temperature does not rise',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       hex: '33',
       bot: {megacredits: 6, swallows: true},
       expected: {
@@ -615,7 +615,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'MSL Curiosity: places a colony and costs 5 M€',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}},
+      options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}},
       hex: '16',
       bot: {megacredits: 7},
       expected: {
@@ -625,7 +625,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'MSL Curiosity: costs nothing when no colony is placed',
-      options: {boardName: BoardName.TERRA_CIMMERIA_NOVA, expansions: {colonies: true}},
+      options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}},
       hex: '16',
       bot: {megacredits: 7, swallows: true},
       expected: {
@@ -635,7 +635,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'Viking: gives 1 M€ for its delegate icon with Turmoil',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA, expansions: {turmoil: true}},
+      options: {boardName: BoardName.VASTITAS_BOREALIS, expansions: {turmoil: true}},
       hex: '28',
       bot: {megacredits: 3},
       expected: {
@@ -646,7 +646,7 @@ describe('MarsBotTilePlacer', () => {
     },
     {
       rule: 'Viking: gives nothing without Turmoil',
-      options: {boardName: BoardName.VASTITAS_BOREALIS_NOVA},
+      options: {boardName: BoardName.VASTITAS_BOREALIS},
       hex: '28',
       bot: {megacredits: 3},
       expected: {

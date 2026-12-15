@@ -20,6 +20,8 @@ import {GlobalParameter} from '../../../src/common/GlobalParameter';
 import {Worms} from '../../../src/server/cards/base/Worms';
 import {testGame} from '../../TestGame';
 import {cast} from '../../../src/common/utils/utils';
+import {CardName} from '@/common/cards/CardName';
+import {newProjectCard} from '@/server/createCard';
 
 describe('Playwrights', () => {
   let card: Playwrights;
@@ -110,12 +112,12 @@ describe('Playwrights', () => {
   });
 
   const opponentDiscountRuns = [
-    {factory: () => new IndenturedWorkers(), discount: 8},
-    {factory: () => new Conscription(), discount: 16},
+    {cardName: CardName.INDENTURED_WORKERS, expected: 23},
+    {cardName: CardName.CONSCRIPTION, expected: 15},
   ] as const;
   for (const run of opponentDiscountRuns) {
-    it('Replaying opponent one time discount keeps it for both players: ' + run.factory().name, () => {
-      const event = run.factory();
+    it('Replaying opponent one time discount keeps it for both players: ' + JSON.stringify(run), () => {
+      const event = newProjectCard(run.cardName)!;
       player2.playCard(event);
 
       player.megaCredits = event.cost;
@@ -124,8 +126,8 @@ describe('Playwrights', () => {
       runAllActions(game);
 
       const deimosDown = new DeimosDown();
-      expect(player.getCardCost(deimosDown)).to.eq(deimosDown.cost - run.discount);
-      expect(player2.getCardCost(deimosDown)).to.eq(deimosDown.cost - run.discount);
+      expect(player.getCardCost(deimosDown)).to.eq(run.expected);
+      expect(player2.getCardCost(deimosDown)).to.eq(run.expected);
     });
   }
 

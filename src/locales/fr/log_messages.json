@@ -360,7 +360,6 @@
   "${0} lowered the habitat rate ${1} step(s)": "${0} a diminué le niveau de peuplement de ${1}",
   "${0} lowered the logistic rate ${1} step(s)": "${0} a diminué le niveau de logistique de ${1}",
   "${0} sold ${1}:r:steel:": "${0} a vendu ${1}:r:steel:",
-  "${0} had no events": "${0} n'a pas d'évènement",
   "${0} gained 0:r:mc: from ${1} action.": "${0} a gagné 0:r:mc: de l'action ${1}.",
   "${0} gained ${1} M€ from ${2} action.": "${0} a gagné ${1} M€ de l'action ${2}.",
   "${0} cannot afford to use the ${1} effect": "${0} ne peut pas utilisé l'effet ${1} pour cause de fond insuffisant",

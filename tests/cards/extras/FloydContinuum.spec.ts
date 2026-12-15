@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {FloydContinuum} from '../../../src/server/cards/promo/FloydContinuum';
+import {FloydContinuum} from '../../../src/server/cards/extras/FloydContinuum';
 import {testGame} from '../../TestGame';
 import {TestPlayer} from '../../TestPlayer';
 import {maxOutOceans, runAllActions, setOxygenLevel, setTemperature, setVenusScaleLevel} from '../../TestingUtils';

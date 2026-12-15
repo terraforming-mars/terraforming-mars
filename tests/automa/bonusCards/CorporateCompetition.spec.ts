@@ -178,7 +178,7 @@ describe('CorporateCompetition', () => {
     {modularMA: true, expected: true},
   ] as const) {
     it('keeps the Vastitas Borealis Highlander greenery away from the spaces reserved for an ocean, unlike the modular one: ' + JSON.stringify(run), () => {
-      const bot = competitionBot({boardName: BoardName.VASTITAS_BOREALIS_NOVA, modularMA: run.modularMA});
+      const bot = competitionBot({boardName: BoardName.VASTITAS_BOREALIS, modularMA: run.modularMA});
       const board = bot.game.board;
       const nextToReservedOcean = (space: Space) => board.getAdjacentSpaces(space).some((s) => s.spaceType === SpaceType.OCEAN);
       for (const space of board.getSpaces(SpaceType.LAND)) {

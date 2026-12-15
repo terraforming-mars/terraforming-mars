@@ -51,16 +51,21 @@ describe('PhilaresMarsBot', () => {
     expect(corpState.get('scienceResources')).eq(1);
   });
 
-  // Each adjacency between the two sides' tiles, whoever just placed the tile
-  for (const byMarsBot of [true, false]) {
-    it(`gains a science resource for each of the other side's tiles that a tile placed by ${byMarsBot ? 'MarsBot' : 'the player'} touches`, () => {
-      const bot = sides();
+  it('gains a science resource for each player tile next to a tile MarsBot places', () => {
+    const bot = sides();
 
-      placeTile(bot, byMarsBot, TileType.CITY, 2, 1);
+    placeTile(bot, true, TileType.CITY, 2, 1);
 
-      expect(bot.corpState.get('scienceResources')).eq(2);
-    });
-  }
+    expect(bot.corpState.get('scienceResources')).eq(2);
+  });
+
+  it('gains a science resource for each MarsBot tile next to a tile the player places', () => {
+    const bot = sides();
+
+    placeTile(bot, false, TileType.CITY, 2, 1);
+
+    expect(bot.corpState.get('scienceResources')).eq(2);
+  });
 
   it('spends 4 science resources per advance of its most-advanced track that is not maxed, but not for oceans or after the game has ended', () => {
     const bot = sides();

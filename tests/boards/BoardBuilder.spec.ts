@@ -7,7 +7,7 @@ import {MultiSet} from 'mnemonist';
 import {SpaceName} from '../../src/common/boards/SpaceName';
 import {ArabiaTerraBoard} from '../../src/server/boards/ArabiaTerraBoard';
 import {BoardBuilder, preservingShuffle} from '../../src/server/boards/BoardBuilder';
-import {AmazonisBoard} from '../../src/server/boards/AmazonisBoard';
+import {AmazonisPlanitiaFanBoard} from '../../src/server/boards/AmazonisPlanitiaFanBoard';
 import {CardName} from '../../src/common/cards/CardName';
 
 describe('BoardBuilder', () => {
@@ -78,7 +78,7 @@ describe('BoardBuilder', () => {
   it('Randomized maps do not have spaces bonuses on restricted spaces #6593', () => {
     for (let idx = 0; idx < 500; idx++) {
       const seed = Math.random();
-      const board = AmazonisBoard.newInstance({
+      const board = AmazonisPlanitiaFanBoard.newInstance({
         ...DEFAULT_GAME_OPTIONS,
         shuffleMapOption: true,
       },

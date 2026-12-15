@@ -30,7 +30,7 @@ describe('AlbedoPlants', () => {
     {tags: 1, expected: 3},
     {tags: 2, expected: 6},
   ]) {
-    it(`onCardPlayed: ${run.tags} tags`, () => {
+    it('onCardPlayed ' + JSON.stringify(run), () => {
       card.onCardPlayed(player, fakeCard({tags: Array(run.tags).fill(Tag.PLANT)}));
       expect(player.heat).to.eq(run.expected);
     });
@@ -40,7 +40,7 @@ describe('AlbedoPlants', () => {
     {tag: Tag.PLANT, expected: 3},
     {tag: Tag.SCIENCE, expected: 0},
   ]) {
-    it(`onNonCardTagAdded: ${run.tag} tag`, () => {
+    it('onNonCardTagAdded ' + JSON.stringify(run), () => {
       card.onNonCardTagAdded(player, run.tag);
       expect(player.heat).to.eq(run.expected);
     });

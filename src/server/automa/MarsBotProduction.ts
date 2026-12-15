@@ -1,6 +1,7 @@
 import {ALL_RESOURCES, Resource} from '@/common/Resource';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotTrack} from '@/server/automa/MarsBotBoard';
+import {From} from '@/server/logs/From';
 import {Production} from '@/server/player/Production';
 
 /**
@@ -21,7 +22,7 @@ export class MarsBotProduction extends Production {
   }
 
   /** Moves the track that carries `resource` back for each production lost, stopping at its start. */
-  public override add(resource: Resource, amount: number): void {
+  public override add(resource: Resource, amount: number, options?: {log: boolean, from?: From, stealing?: boolean}): void {
     const track = this.trackOf(resource);
     if (track === undefined) {
       return;
@@ -30,8 +31,8 @@ export class MarsBotProduction extends Production {
     while (steps < -amount && track.regress()) {
       steps++;
     }
-    if (steps > 0) {
-      this.player.game.log('MarsBot\'s ${0} production track moves back ${1} step(s)', (b) => b.string(resource).number(steps));
+    if (options?.log === true) {
+      this.logUnitDelta(resource, -steps, /* production*/ true, options.from, options.stealing);
     }
   }
 

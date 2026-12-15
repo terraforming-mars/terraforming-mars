@@ -197,8 +197,6 @@ export interface IMarsBot {
   canPlaceColony(): boolean;
   /** Takes the bot's player marker off `space`. True when the space had one. */
   removeMarker(space: Space): boolean;
-  /** True once the game has ended, after which the bot draws no cards and its tracks advance no more. */
-  gameHasEnded(): boolean;
   /** The bot's bonus deck. */
   readonly bonusDeck: MarsBotBonusDeck;
   /** Puts one of the bot's player markers on `space`, which reserves the space for the bot. */

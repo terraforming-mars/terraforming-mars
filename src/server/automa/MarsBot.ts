@@ -148,7 +148,7 @@ export class MarsBot implements IMarsBot {
   }
 
   private maybeDrawAndPlayProjectCard(firstTagOnly: boolean): void {
-    if (this.gameHasEnded()) {
+    if (this.game.isDoneWithFinalProduction()) {
       return;
     }
     const card = this.game.projectDeck.draw(this.game);
@@ -167,10 +167,6 @@ export class MarsBot implements IMarsBot {
   private playProjectCard(card: IProjectCard, firstTagOnly: boolean): void {
     this.playedProjectCards.push(card);
     this.turnResolver.resolveProjectCard(card, firstTagOnly);
-  }
-
-  public gameHasEnded(): boolean {
-    return this.game.isDoneWithFinalProduction();
   }
 
   public removePlayedProjectCard(card: IProjectCard): void {
@@ -206,7 +202,7 @@ export class MarsBot implements IMarsBot {
   }
 
   public maybeDrawAndResolveBonusCard(): void {
-    if (this.gameHasEnded()) {
+    if (this.game.isDoneWithFinalProduction()) {
       return;
     }
     const card = this.bonusDeck.draw(this.game);

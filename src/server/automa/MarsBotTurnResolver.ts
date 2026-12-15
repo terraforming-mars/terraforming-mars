@@ -100,7 +100,7 @@ export class MarsBotTurnResolver {
    */
   public advanceTrack(trackIndex: number): boolean {
     const track = this.marsBot.marsBotBoard.tracks[trackIndex];
-    if (this.marsBot.gameHasEnded()) {
+    if (this.marsBot.game.isDoneWithFinalProduction()) {
       return false;
     }
     // The corp doesn't trigger again on a space the track regressed from (rulebook B, p.3)

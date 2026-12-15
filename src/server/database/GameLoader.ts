@@ -36,7 +36,7 @@ const metrics = {
   gamesCreated: new prometheus.Counter({
     name: 'game_created',
     help: 'Number of games created',
-    labelNames: ['players'] as const,
+    labelNames: ['players', 'require_login'] as const,
     registers: [prometheus.register],
   }),
   gamesFinished: new prometheus.Counter({
@@ -160,7 +160,7 @@ export class GameLoader implements IGameLoader {
       d.participantIds.set(player.id, game.id);
     }
     if (isNew) {
-      metrics.gamesCreated.inc({players: String(game.players.length)});
+      metrics.gamesCreated.inc({players: String(game.players.length), require_login: String(game.gameOptions.experiment?.auth === true)});
     }
   }
 

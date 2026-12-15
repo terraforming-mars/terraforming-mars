@@ -1,6 +1,8 @@
 import * as responses from '../server/responses';
 import {AuthCookies} from '@/server/server/auth/authcookies';
 import {CookieName} from '@/server/server/auth/CookieName';
+import prometheus from '@prometheus-io/client';
+import {SessionId} from '@/server/auth/Session';
 import {Handler} from './Handler';
 import {Context} from './IHandler';
 import {Request} from '../Request';
@@ -16,6 +18,15 @@ const COOKIE_LIFETIME_SECONDS = 90 * 24 * 60 * 60;
 /** Where `npm run dev` serves the client. Matches the Vite port in `vite.config.mts`. */
 const DEV_CLIENT_ROOT = 'http://localhost:5173';
 
+export const discordAuthMetrics = {
+  logins: new prometheus.Counter({
+    name: 'login_count',
+    help: 'Number of logins, by result: success, failure, or bad_state when the OAuth state didn\'t match',
+    labelNames: ['result'] as const,
+    registers: [prometheus.register],
+  }),
+};
+
 /** Receives the authentication response from Discord. */
 export class AuthDiscordCallback extends Handler {
   public static readonly INSTANCE = new AuthDiscordCallback();
@@ -25,11 +36,19 @@ export class AuthDiscordCallback extends Handler {
     responses.clearCookie(res, CookieName.oauthState);
     const redirect = AuthCookies.takeLoginRedirect(req, res);
     if (!AuthDiscordCallback.isSameState(ctx.urlParams.stringOrUndefined('state'), expectedState)) {
+      discordAuthMetrics.logins.inc({result: 'bad_state'});
       throw RouteError.forbidden('Login could not be verified. Try logging in again.');
     }
-    const code = ctx.urlParams.get('code');
-    const discordUser = await getDiscordUser(code);
-    const sessionId = await ctx.sessionManager.create(discordUser);
+    let sessionId: SessionId;
+    try {
+      const code = ctx.urlParams.get('code');
+      const discordUser = await getDiscordUser(code);
+      sessionId = await ctx.sessionManager.create(discordUser);
+    } catch (e) {
+      discordAuthMetrics.logins.inc({result: 'failure'});
+      throw e;
+    }
+    discordAuthMetrics.logins.inc({result: 'success'});
 
     // Find or create user in your database
     // let user = await db.findUserByDiscordId(discordUser.id);

@@ -51,7 +51,7 @@ const metrics = {
     name: 'http_request_count',
     help: 'Request count',
     registers: [prometheus.register],
-    labelNames: ['path', 'method'] as const,
+    labelNames: ['path', 'method', 'logged_in'] as const,
   }),
   request_bytes: new prometheus.Histogram({
     name: 'http_request_bytes',
@@ -194,6 +194,7 @@ function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; se
 export async function processRequest(req: Request, res: Response): Promise<void> {
   const start = process.hrtime.bigint();
   let metricsPathname = '_unknown_';
+  let loggedIn = false;
   try {
     const ipAddress = getIPAddress(req);
     ipTracker.add(ipAddress);
@@ -218,6 +219,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
     if (handler !== undefined) {
       metricsPathname = metricsPathOf(pathname);
       const {user, sessionid} = getAuthenticatedUser(req);
+      loggedIn = user !== undefined;
       const ctx: Context = {
         url: url,
         clock,
@@ -241,7 +243,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
   } finally {
     const durationNanos = Number(process.hrtime.bigint() - start);
     const durationMillis = durationNanos / 1_000_000;
-    metrics.request_count.inc({path: metricsPathname, method: req.method});
+    metrics.request_count.inc({path: metricsPathname, method: req.method, logged_in: String(loggedIn)});
     metrics.request_bytes.observe({path: metricsPathname}, Number(req.headers['content-length'] || 0));
     metrics.response_count.inc({code: res.statusCode.toString(), path: metricsPathname, method: req.method});
     metrics.response_bytes.observe({path: metricsPathname}, Number(res.getHeader('content-length') || 0));

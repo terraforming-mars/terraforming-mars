@@ -10,6 +10,8 @@ import {paths} from '../../common/app/paths';
 import {RouteError} from './RouteError';
 import {timingSafeEqual} from 'crypto';
 
+const COOKIE_LIFETIME_SECONDS = 90 * 24 * 60 * 60;
+
 /** Receives the authentication response from Discord. */
 export class AuthDiscordCallback extends Handler {
   public static readonly INSTANCE = new AuthDiscordCallback();
@@ -29,7 +31,7 @@ export class AuthDiscordCallback extends Handler {
     // if (!user) {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
-    responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: 86400});
+    responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
     responses.redirect(res, '/' + paths.LOGIN);
   }
 

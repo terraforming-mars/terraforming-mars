@@ -1690,22 +1690,24 @@ export class Game implements IGame, Logger {
     this.gameAge++;
   }
 
-  public discardForCost(cardCount: 1 | 2, toPlace: TileType) {
-    // This method uses drawOrThrow, which means if there are really no more cards, it breaks the game.
+  public discardForCost(cardCount: number, toPlace?: TileType): number {
+    // This method uses drawNOrThrow, which means if there are really no more cards, it breaks the game.
     // I predict it will be an exceedingly rare problem.
-    if (cardCount === 1) {
-      const card = this.projectDeck.drawOrThrow(this);
+    const cards = this.projectDeck.drawNOrThrow(this, cardCount);
+    for (const card of cards) {
       this.projectDeck.discard(card);
-      this.log('Drew and discarded ${0} to place a ${1}', (b) => b.card(card, {cost: true}).tileType(toPlace));
-      return card.cost;
-    } else {
-      const card1 = this.projectDeck.drawOrThrow(this);
-      this.projectDeck.discard(card1);
-      const card2 = this.projectDeck.drawOrThrow(this);
-      this.projectDeck.discard(card2);
-      this.log('Drew and discarded ${0} and ${1} to place a ${2}', (b) => b.card(card1, {cost: true}).card(card2, {cost: true}).tileType(toPlace));
-      return card1.cost + card2.cost;
     }
+    if (toPlace !== undefined) {
+      this.log('Drew and discarded ${0} to place a ${1}', (b) => b.cards(cards, {cost: true}).tileType(toPlace));
+    } else {
+      this.log('Drew and discarded ${0}', (b) => b.cards(cards, {cost: true}));
+    }
+    return sum(cards.map((card) => card.cost));
+  }
+
+  public pickByDiscardedCard<T>(options: ReadonlyArray<T>): T {
+    const cost = this.discardForCost(1);
+    return options[(cost - 1 + options.length) % options.length];
   }
 
   public expectedPurgeTimeMs(): number {

@@ -2,7 +2,6 @@ import {ColoniesHandler} from '../../colonies/ColoniesHandler';
 import {IColony} from '../../colonies/IColony';
 import {ColonyName} from '../../../common/colonies/ColonyName';
 import {IMarsBot} from '../IMarsBot';
-import {MarsBotCardReveal} from '../MarsBotCardReveal';
 
 /** Builds MarsBot's colonies and adds colony tiles to the game (rulebook C, p.4-5). */
 export class MarsBotColonyPlacer {
@@ -14,7 +13,11 @@ export class MarsBotColonyPlacer {
    * Returns undefined when no tile is eligible.
    */
   public selectColony(): IColony | undefined {
-    return MarsBotCardReveal.pick(this.marsBot.game, this.marsBot.player.colonies.getPlayableColonies());
+    const colonies = this.marsBot.player.colonies.getPlayableColonies();
+    if (colonies.length === 0) {
+      return undefined;
+    }
+    return this.marsBot.game.pickByDiscardedCard(colonies);
   }
 
   /**
@@ -25,10 +28,10 @@ export class MarsBotColonyPlacer {
    */
   public addRandomTile(): IColony | undefined {
     const game = this.marsBot.game;
-    const colony = MarsBotCardReveal.pick(game, game.discardedColonies);
-    if (colony === undefined) {
+    if (game.discardedColonies.length === 0) {
       return undefined;
     }
+    const colony = game.pickByDiscardedCard(game.discardedColonies);
     ColoniesHandler.addTileToGame(game, colony);
     // Every colony tile in a MarsBot game starts active, Titan, Enceladus and Miranda included (rulebook C, p.4)
     colony.isActive = true;

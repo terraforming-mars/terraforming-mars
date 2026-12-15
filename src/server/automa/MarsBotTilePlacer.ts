@@ -262,7 +262,7 @@ export class MarsBotTilePlacer {
       return tied[0];
     }
 
-    return this.randomTiebreak(tied);
+    return this.marsBot.game.pickByDiscardedCard(tied);
   }
 
   /** Scores spaces for one of the map's tiebreakers. */
@@ -406,21 +406,6 @@ export class MarsBotTilePlacer {
     if (resolved) {
       marsBot.megacredits -= this.specialHexCost(bonus);
     }
-  }
-
-  /**
-   * Breaks a tie by revealing a project card and counting its cost through the tied spaces.
-   *
-   * Counting starts at 1 on the first space and goes back to the first after passing the last. A cost
-   * of 0 picks the last space.
-   */
-  private randomTiebreak(spaces: ReadonlyArray<Space>): Space {
-    const game = this.marsBot.game;
-    const card = game.projectDeck.drawOrThrow(game);
-    game.projectDeck.discard(card);
-    game.log('MarsBot reveals ${0} to break a tie', (b) => b.card(card, {cost: true}));
-    const index = card.cost === 0 ? spaces.length - 1 : (card.cost - 1) % spaces.length;
-    return spaces[index];
   }
 
   /** Calculates the M€ MarsBot gains from placement bonuses, 1 M€ per icon covered. */

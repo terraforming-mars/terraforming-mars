@@ -3,7 +3,6 @@ import {IParty} from '@/server/turmoil/parties/IParty';
 import {PartyName} from '@/common/turmoil/PartyName';
 import {IPlayer} from '@/server/IPlayer';
 import {IGame} from '@/server/IGame';
-import {MarsBotCardReveal} from '@/server/automa/MarsBotCardReveal';
 
 /** MarsBot's delegate placement in an automa game (Party Politics, rulebook C p.6). */
 export class MarsBotTurmoilHelper {
@@ -66,7 +65,7 @@ export class MarsBotTurmoilHelper {
     if (candidates.length === 1) {
       return candidates[0].name;
     }
-    return (MarsBotCardReveal.pick(this.game, candidates) ?? candidates[0]).name;
+    return this.game.pickByDiscardedCard(candidates).name;
   }
 
   /**

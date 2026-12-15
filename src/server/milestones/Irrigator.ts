@@ -26,7 +26,7 @@ export class Irrigator extends BaseMilestone {
 export class Coastguard extends Irrigator {
   public readonly automaDescription = '4+ tiles adjacent to ocean';
   public readonly automaMapDescriptions = {
-    [BoardName.TERRA_CIMMERIA_NOVA]: '3+ tiles adjacent to ocean',
+    [BoardName.TERRA_CIMMERIA]: '3+ tiles adjacent to ocean',
   };
   constructor() {
     super('Coastguard', 3);
@@ -38,7 +38,7 @@ export class Coastguard extends Irrigator {
    * The Milestones & Awards expansion asks for 4 tiles adjacent to oceans (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    if (marsBotUsesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA_NOVA)) {
+    if (marsBotUsesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA)) {
       return this.canClaim(marsBot.player);
     }
     return this.getScore(marsBot.player) >= 4;

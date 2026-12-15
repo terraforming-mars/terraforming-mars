@@ -2,7 +2,6 @@ import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {addRandomColonyTile} from '@/server/automa/colonies/MarsBotColonyPlacer';
 
 export class AridorMarsBot extends MarsBotCorp {
   constructor() {
@@ -27,7 +26,7 @@ export class AridorMarsBot extends MarsBotCorp {
   }
 
   public override setup(marsBot: IMarsBot): void {
-    if (addRandomColonyTile(marsBot.game) === undefined) {
+    if (marsBot.colonyPlacer.addRandomTile() === undefined) {
       marsBot.game.log('MarsBot (${0}): no colony tile left to add', (b) => b.cardName(this.name));
     }
   }

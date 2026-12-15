@@ -2,7 +2,6 @@ import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {whiteTrackCubes} from '@/server/automa/corps/corpHelpers';
 
 export class EcotecMarsBot extends MarsBotCorp {
   constructor() {
@@ -11,7 +10,7 @@ export class EcotecMarsBot extends MarsBotCorp {
       description: 'Tag: Plant. Draft: Plant > Microbe > Animal. Setup: 2 plant resources on card. Each Plant, Microbe or Animal tag (starting tag included) adds 1. Before the action phase, at 5+, spend 5 to advance plant track. Your cards may remove or steal plants from this card instead of from MarsBot\'s M€.',
       tags: [Tag.PLANT],
       draftPriority: {type: 'tags', tags: [Tag.PLANT, Tag.MICROBE, Tag.ANIMAL]},
-      trackCubes: whiteTrackCubes(6),
+      trackCubes: MarsBotCorp.whiteTrackCubes(6),
     });
   }
 

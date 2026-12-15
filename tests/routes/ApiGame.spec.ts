@@ -60,7 +60,7 @@ describe('ApiGame', () => {
           'altVenusBoard': false,
           'aresExtremeVariant': false,
           'bannedCards': [],
-          'boardName': 'tharsis',
+          'boardName': 'Tharsis',
           'draftVariant': false,
           'expansions': {
             'ares': false,
@@ -69,6 +69,7 @@ describe('ApiGame', () => {
             'community': false,
             'corpera': true,
             'deltaProject': false,
+            'extras': false,
             'moon': false,
             'pathfinders': false,
             'prelude': false,

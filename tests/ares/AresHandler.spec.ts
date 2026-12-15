@@ -346,7 +346,7 @@ describe('AresHandler', () => {
     expect(player.plants).eq(0);
   });
 
-  it('No adjacency bonuses during WGT', () => {
+  it('Only the tile owner gets an adjacency bonus during WGT', () => {
     const firstSpace = game.board.getAvailableSpacesOnLand(player)[0];
     firstSpace.adjacency = {bonus: [SpaceBonus.DRAW_CARD]};
     game.addTile(otherPlayer, firstSpace, {tileType: TileType.RESTRICTED_AREA});
@@ -360,10 +360,9 @@ describe('AresHandler', () => {
     const adjacentSpace = game.board.getAdjacentSpaces(firstSpace)[0];
     game.addTile(player, adjacentSpace, {tileType: TileType.GREENERY});
 
-    // Neither player gets money or a card.
     expect(player.megaCredits).is.eq(0);
     expect(player.cardsInHand).is.length(0);
-    expect(otherPlayer.megaCredits).is.eq(0);
+    expect(otherPlayer.megaCredits).is.eq(1);
     expect(otherPlayer.cardsInHand).is.length(0);
   });
 
@@ -409,6 +408,45 @@ describe('AresHandler', () => {
     // No costs or benefits
     expect(player.megaCredits).is.eq(8);
     expect(player.terraformRating).eq(20);
+  });
+
+  it('Placing an ocean does not pay adjacency costs', () => {
+    const firstSpace = game.board.getAvailableSpacesOnLand(player)[0];
+    firstSpace.adjacency = {bonus: [], cost: 2};
+    game.addTile(otherPlayer, firstSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.megaCredits = 0;
+
+    const adjacentSpace = game.board.getAdjacentSpaces(firstSpace)[0];
+    game.addTile(player, adjacentSpace, {tileType: TileType.OCEAN});
+
+    expect(game.deferredActions.peek()).is.undefined;
+    expect(adjacentSpace.tile?.tileType).eq(TileType.OCEAN);
+  });
+
+  it('Upgrading an ocean pays adjacency costs', () => {
+    const firstSpace = game.board.getAvailableSpacesOnLand(player)[0];
+    firstSpace.adjacency = {bonus: [], cost: 2};
+    game.addTile(otherPlayer, firstSpace, {tileType: TileType.NUCLEAR_ZONE});
+    const adjacentSpace = game.board.getAdjacentSpaces(firstSpace)[0];
+    game.simpleAddTile(player, adjacentSpace, {tileType: TileType.OCEAN});
+    player.megaCredits = 0;
+
+    expect(() => {
+      game.addTile(player, adjacentSpace, {tileType: TileType.OCEAN_CITY});
+    }).to.throw(/Placing here costs 2 M€/);
+  });
+
+  it('Ocean space next to Nuclear Zone is available for a plain ocean', () => {
+    const [game, player] = testGame(2, {expansions: {ares: true}});
+    const oceanSpace = game.board.getAvailableSpacesForOcean(player)[0];
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(oceanSpace).find((s) => s.spaceType === SpaceType.LAND && s.tile === undefined)!;
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.megaCredits = 0;
+
+    const selectSpace = cast(new PlaceOceanTile(player).execute(), SelectSpace);
+
+    expect(selectSpace.spaces).includes(oceanSpace);
   });
 });
 

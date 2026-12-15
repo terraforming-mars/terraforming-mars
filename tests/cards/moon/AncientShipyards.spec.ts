@@ -33,13 +33,10 @@ describe('AncientShipyards', () => {
     expect(player.titanium).eq(0);
   });
 
-  it('canAct: false when any opponent has fewer than 2 M€', () => {
+  it('Can act when an opponent has fewer than 2 M€', () => {
     player2.megaCredits = 2;
     player3.megaCredits = 1;
-    expect(card.canAct(player)).is.false;
-
-    player3.megaCredits = 2;
-    expect(card.canAct(player)).is.true;
+    expect(card.canAct()).is.true;
   });
 
   it('act', () => {
@@ -76,6 +73,19 @@ describe('AncientShipyards', () => {
     expect(card.getVictoryPoints(player)).eq(-2);
     card.resourceCount = 3;
     expect(card.getVictoryPoints(player)).eq(-3);
+  });
+
+  it('act, opponent has fewer than 2 M€', () => {
+    player.megaCredits = 0;
+    player2.megaCredits = 10;
+    player3.megaCredits = 1;
+
+    expect(churn(card.action(player), player)).is.undefined;
+
+    expect(player.megaCredits).eq(3);
+    expect(player2.megaCredits).eq(8);
+    expect(player3.megaCredits).eq(0);
+    expect(card.resourceCount).eq(1);
   });
 });
 

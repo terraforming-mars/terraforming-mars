@@ -3,7 +3,6 @@ import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
-import {whiteTrackCubes} from '@/server/automa/corps/corpHelpers';
 
 export class TeractorMarsBot extends MarsBotCorp {
   constructor() {
@@ -11,7 +10,7 @@ export class TeractorMarsBot extends MarsBotCorp {
       name: CardName.TERACTOR,
       description: 'Draft: Earth. Setup: +25 M€, white cubes on Earth track. Each Earth track advance earns 2 M€.',
       draftPriority: {type: 'tags', tags: [Tag.EARTH]},
-      trackCubes: whiteTrackCubes(5),
+      trackCubes: MarsBotCorp.whiteTrackCubes(5),
       trackCubesTriggerEveryAdvance: true,
     });
   }

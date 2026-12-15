@@ -578,10 +578,12 @@ export enum CardName {
   BOOM_TOWN = 'Boom Town',
   SHIPMENT_TO_EARTH = 'Shipment to Earth',
 
+  // Extras
   // Promo cards from Dutch Open
   FLOYD_CONTINUUM = 'Floyd Continuum',
   NEW_HOLLAND = 'New Holland',
   POLDERTECH_DUTCH = 'PolderTECH Dutch',
+  QUANTUM_RESEARCH = 'Quantum Research',
 
   // End of promo cards
 

@@ -26,6 +26,9 @@ COPY . .
 # Run building
 RUN npm run build
 
+# Fail the image on client type errors
+RUN npm run lint:client
+
 
 # Create image to prepare prod dependencies to be copied from
 FROM install AS installprod

@@ -753,7 +753,7 @@ describe('UnderworldExpansion', () => {
   });
 
   it('Cannot identify the restricted space on Amazonis Planitia', () => {
-    const [game, player1] = testGame(2, {expansions: {underworld: true}, boardName: BoardName.AMAZONIS});
+    const [game, player1] = testGame(2, {expansions: {underworld: true}, boardName: BoardName.AMAZONIS_PLANITIA_FAN});
     const restrictedSpace = game.board.spaces.filter((space) => space.spaceType === SpaceType.RESTRICTED)[0];
     expect(UnderworldExpansion.identifiableSpaces(player1)).to.not.include(restrictedSpace);
     expect(UnderworldExpansion.excavatableSpaces(player1)).to.not.include(restrictedSpace);

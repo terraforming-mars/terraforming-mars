@@ -10,6 +10,7 @@ import {SelectCard} from '../src/server/inputs/SelectCard';
 import {SelectInitialCards} from '../src/server/inputs/SelectInitialCards';
 import {TestPlayer} from './TestPlayer';
 import {Message} from '@/common/logs/Message';
+import {Phase} from '@/common/Phase';
 
 // Tests for drafting
 describe('drafting', () => {
@@ -1099,6 +1100,62 @@ describe('drafting', () => {
         CardName.MUSK,
       ],
     });
+  });
+
+  it('2 player - project draft - short deck deals smaller hands', () => {
+    const [game, player, otherPlayer] = testGame(2, {
+      skipInitialShuffling: true,
+      draftVariant: true,
+    });
+    const deck = game.projectDeck;
+    deck.drawPile.length = 0;
+    deck.discardPile.length = 0;
+    unshiftCards(deck.drawPile, [
+      CardName.ACQUIRED_COMPANY,
+      CardName.BIOFERTILIZER_FACILITY,
+      CardName.CAPITAL,
+      CardName.DECOMPOSERS,
+      CardName.EARTH_OFFICE,
+      CardName.FISH]);
+
+    game.generation = 1;
+    finishGeneration(game);
+
+    expect(draftSelection(player)).deep.eq([
+      CardName.ACQUIRED_COMPANY,
+      CardName.BIOFERTILIZER_FACILITY,
+      CardName.CAPITAL]);
+    expect(draftSelection(otherPlayer)).deep.eq([
+      CardName.DECOMPOSERS,
+      CardName.EARTH_OFFICE,
+      CardName.FISH]);
+
+    selectCard(player, CardName.CAPITAL);
+    selectCard(otherPlayer, CardName.FISH);
+
+    selectCard(player, CardName.DECOMPOSERS);
+    selectCard(otherPlayer, CardName.ACQUIRED_COMPANY);
+
+    expect(game.phase).eq(Phase.RESEARCH);
+  });
+
+  it('2 player - project draft - too few cards left for everyone', () => {
+    const [game, player, otherPlayer] = testGame(2, {
+      skipInitialShuffling: true,
+      draftVariant: true,
+    });
+    const deck = game.projectDeck;
+    deck.drawPile.length = 0;
+    deck.discardPile.length = 0;
+    unshiftCards(deck.drawPile, [CardName.ACQUIRED_COMPANY]);
+
+    game.generation = 1;
+    finishGeneration(game);
+
+    expect(game.phase).eq(Phase.RESEARCH);
+    expect(draftSelection(player)).is.empty;
+    expect(draftSelection(otherPlayer)).is.empty;
+    expect(deck.drawPile.map(toName)).deep.eq([CardName.ACQUIRED_COMPANY]);
   });
 
   // Every initial draft includes project cards first.

@@ -7,7 +7,7 @@ describe('KuiperCooperativeMarsBot', () => {
     {cube: 'white', expected: ['raiseTemperature(1)']},
     {cube: 'black', expected: ['placeOcean()']},
   ] as const) {
-    it(`raises the temperature for a white cube and places an ocean for a black one, ${run.cube} cube`, () => {
+    it('raises the temperature for a white cube and places an ocean for a black one, ' + JSON.stringify(run), () => {
       const {marsBot, calls} = recordingMarsBot();
 
       new KuiperCooperativeMarsBot().onTrackCubeTrigger(marsBot, TRACK.space, 4, run.cube);
@@ -18,8 +18,12 @@ describe('KuiperCooperativeMarsBot', () => {
 
   it('puts its cubes on the space track', () => {
     expect(trackCubes(new KuiperCooperativeMarsBot())).to.have.members([
-      ...[4, 8, 12].map((position) => `space white ${position}`),
-      ...[7, 10, 14].map((position) => `space black ${position}`),
+      'space white 4',
+      'space white 8',
+      'space white 12',
+      'space black 7',
+      'space black 10',
+      'space black 14',
     ]);
   });
 });

@@ -6,7 +6,7 @@ import {competitionBot, fund} from './CorporateCompetitionBot';
 
 describe('CorporateCompetitionBorealis', () => {
   it('advances the event track for Promoter on Vastitas Borealis', () => {
-    const bot = competitionBot({boardName: BoardName.VASTITAS_BOREALIS_NOVA});
+    const bot = competitionBot({boardName: BoardName.VASTITAS_BOREALIS});
     fund(bot, 'Promoter');
 
     new CorporateCompetitionBorealis().resolve(bot.marsBot);

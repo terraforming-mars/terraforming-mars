@@ -1,4 +1,4 @@
-import {PolderTechDutch} from '../../../src/server/cards/promo/PolderTechDutch';
+import {PolderTechDutch} from '../../../src/server/cards/extras/PolderTechDutch';
 import {SpaceType} from '../../../src/common/boards/SpaceType';
 import {expect} from 'chai';
 import {addCity, addGreenery, addOcean, fakeCard, runAllActions} from '../../TestingUtils';

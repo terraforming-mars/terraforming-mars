@@ -4,9 +4,9 @@ import {SelectCard} from '../inputs/SelectCard';
 import {Space} from '../boards/Space';
 import {IPlayer} from '../IPlayer';
 import {CardResource} from '../../common/CardResource';
-import {SpaceBonus, spaceBonusToString} from '../../common/boards/SpaceBonus';
+import {SpaceBonus, spaceBonusToMarkdown} from '@/common/boards/SpaceBonus';
 import {HAZARD_STEPS, HazardSeverity, hazardSeverity} from '../../common/AresTileType';
-import {TileType, tileTypeToString} from '../../common/TileType';
+import {TileType} from '../../common/TileType';
 import {AresData, MilestoneCount} from '../../common/ares/AresData';
 import {AdjacencyCost, AresProductionCost, EMPTY_ARES_PRODUCTION_COST} from './AdjacencyCost';
 import {MultiSet} from 'mnemonist';
@@ -20,6 +20,8 @@ import {PartyHooks} from '../turmoil/parties/PartyHooks';
 import {message} from '../logs/MessageBuilder';
 import {Units} from '../../common/Units';
 import {PRODUCTION_MINIMUMS} from '../../common/constants';
+import {sum} from '@/common/utils/utils';
+import {AdjacencyBonus} from '@/server/ares/AdjacencyBonus';
 
 export class AresHandler {
   private constructor() {}
@@ -40,16 +42,33 @@ export class AresHandler {
   }
 
   // |player| placed a tile at |space| next to |adjacentSpace|.
-  // Returns true if the adjacent space contains a bonus for adjacency.
   private static earnAdacencyBonus(newTileSpace: Space, adjacentSpace: Space, player: IPlayer, giveAresTileOwnerBonus: boolean = true): void {
     if (adjacentSpace.adjacency === undefined || adjacentSpace.adjacency.bonus.length === 0) {
       return;
     }
+    const tileType = adjacentSpace.tile?.tileType;
+    if (tileType === undefined) {
+      throw new Error('A space with an adjacency bonus must contain a tile: ' + adjacentSpace.id);
+    }
     const adjacentPlayer = adjacentSpace.player;
     if (adjacentPlayer === undefined) {
-      throw new Error(`A tile with an adjacency bonus must have an owner (${adjacentSpace.id} ${adjacentSpace.adjacency.bonus}`);
+      throw new Error('A tile with an adjacency bonus must have an owner: ' + adjacentSpace.id);
     }
 
+    // A tile placed during the solar phase pays the neighboring tile's owner, but not the player who placed it.
+    if (player.game.phase !== Phase.SOLAR) {
+      this.grantPlacerBonuses(newTileSpace, adjacentSpace, adjacentSpace.adjacency, tileType, player);
+    }
+
+    if (giveAresTileOwnerBonus) {
+      const ownerBonus = adjacentPlayer.tableau.has(CardName.MARKETING_EXPERTS) ? 2 : 1;
+      adjacentPlayer.megaCredits += ownerBonus;
+      player.game.log('${0} gains ${1}:r:mc: for a tile placed next to ${2}', (b) => b.player(adjacentPlayer).number(ownerBonus).tileType(tileType));
+    }
+  }
+
+  /* Grants `player` the `adjacency` bonus of `adjacentSpace`, for placing a tile at `newTileSpace`. */
+  private static grantPlacerBonuses(newTileSpace: Space, adjacentSpace: Space, adjacency: AdjacencyBonus, tileType: TileType, player: IPlayer): void {
     const addResourceToCard = function(player: IPlayer, resourceType: CardResource, resourceAsText: string) {
       const availableCards = player.getResourceCards(resourceType);
       if (availableCards.length === 0) {
@@ -70,7 +89,7 @@ export class AresHandler {
 
     const bonuses = new MultiSet<SpaceBonus>();
 
-    for (const bonus of adjacentSpace.adjacency.bonus) {
+    for (const bonus of adjacency.bonus) {
       if (bonus !== 'callback') {
         bonuses.add(bonus);
         continue;
@@ -113,20 +132,9 @@ export class AresHandler {
     }
 
     const bonusText = Array.from(bonuses.multiplicities())
-      .map(([bonus, count]) => `${count} ${spaceBonusToString(bonus)}`)
+      .map(([bonus, count]) => `${count} ${spaceBonusToMarkdown(bonus)}`)
       .join(', ');
-    const tileText = adjacentSpace.tile !== undefined ? tileTypeToString[adjacentSpace.tile.tileType] : 'no tile';
-    player.game.log('${0} gains ${1} for placing next to ${2}', (b) => b.player(player).string(bonusText).string(tileText));
-
-    if (giveAresTileOwnerBonus) {
-      let ownerBonus = 1;
-      if (adjacentPlayer.tableau.has(CardName.MARKETING_EXPERTS)) {
-        ownerBonus = 2;
-      }
-
-      adjacentPlayer.megaCredits += ownerBonus;
-      player.game.log('${0} gains ${1}:r:mc: for a tile placed next to ${2}', (b) => b.player(adjacentPlayer).number(ownerBonus).string(tileText));
-    }
+    player.game.log('${0} gains ${1} for placing next to ${2}', (b) => b.player(player).markdown(bonusText).tileType(tileType));
   }
 
   public static maybeIncrementMilestones(aresData: AresData, player: IPlayer, space: Space, hazardSeverity: HazardSeverity) {
@@ -160,34 +168,29 @@ export class AresHandler {
   }
 
   public static computePlacementCosts(player: IPlayer, board: Board, space: Space, subjectToHazardAdjacency: boolean): AdjacencyCost {
-    if (player.tableau.has(CardName.ATHENA)) {
-      subjectToHazardAdjacency = false;
-    }
-
     let megaCreditCost = 0;
     const productionCost: AresProductionCost = {...EMPTY_ARES_PRODUCTION_COST};
-    board.getAdjacentSpaces(space).forEach((adjacentSpace) => {
-      megaCreditCost += adjacentSpace.adjacency?.cost || 0;
-      // TODO(kberg): offset costs with heat and MC bonuses.
-      // for (const bonus of adjacency.bonus) {
-      //   case (bonus) {
-      //     switch SpaceBonus.MEGACREDITS:
-      //       costs.stock.megacredits--;
-      //     switch SpaceBonus.MEGACREDITS:
-      //       costs.stock.megacredits--;
-      //   }
-      // }
-      if (subjectToHazardAdjacency === true) {
-        const severity = hazardSeverity(adjacentSpace.tile?.tileType);
-        if (severity !== 'none') {
-          productionCost[severity]++;
-        }
-      }
-    });
 
+    // Cost for placing on top of a hazard.
     const severity = hazardSeverity(space.tile?.tileType);
     megaCreditCost += HAZARD_STEPS[severity] * 8;
     const tr = HAZARD_STEPS[severity];
+
+    // Costs for placing next to hazards and Nuclear Zone (Ares)
+    if (subjectToHazardAdjacency) {
+      const adjacentSpaces = board.getAdjacentSpaces(space);
+
+      megaCreditCost += sum(adjacentSpaces.map((s) => s.adjacency?.cost ?? 0));
+
+      if (!player.tableau.has(CardName.ATHENA)) {
+        adjacentSpaces.forEach((adjacentSpace) => {
+          const severity = hazardSeverity(adjacentSpace.tile?.tileType);
+          if (severity !== 'none') {
+            productionCost[severity]++;
+          }
+        });
+      }
+    }
 
     return {megacredits: megaCreditCost, production: productionCost, tr};
   }

@@ -24,7 +24,10 @@ describe('PoliticalAgendas', () => {
     PoliticalAgendas.randomElement = randomElement;
   });
 
-  const deserialized = [false, true];
+  const deserialized = [
+    false,
+    true,
+  ];
 
   deserialized.forEach((deserialize) => {
     const suffix = deserialize ? ', but deserialized' : '';

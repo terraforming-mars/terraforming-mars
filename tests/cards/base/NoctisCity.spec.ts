@@ -11,6 +11,7 @@ import {churn, runAllActions} from '../../TestingUtils';
 import {BoardName} from '../../../src/common/boards/BoardName';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {cast} from '../../../src/common/utils/utils';
+import {EmptyBoard} from '../../testing/EmptyBoard';
 
 describe('NoctisCity', () => {
   let card: NoctisCity;
@@ -63,5 +64,41 @@ describe('NoctisCity', () => {
     // Net: +1 from space, -1 from card = 0; +3 MC from behavior
     expect(player2.production.energy).to.eq(0);
     expect(player2.production.megacredits).to.eq(3);
+  });
+
+  it('Cannot play when the Noctis space has an unaffordable adjacency cost', () => {
+    const [game, player, player2] = testGame(2, {expansions: {ares: true}});
+    const noctis = game.board.getSpaceOrThrow(SpaceName.NOCTIS_CITY);
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(noctis)[0];
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player2, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    player.production.add(Resource.ENERGY, 1);
+
+    player.megaCredits = card.cost + 1;
+    expect(player.canPlay(card)).is.false;
+
+    player.megaCredits = card.cost + 2;
+    expect(player.canPlay(card)).is.true;
+  });
+
+  it('Compatibility with Ares Nuclear Zone and maps without a dedicated space', () => {
+    const [game, player, player2] = testGame(2, {expansions: {ares: true}});
+    game.board = EmptyBoard.newInstance();
+    const citySpace = game.board.getSpaceOrThrow('35');
+    const nuclearZoneSpace = game.board.getAdjacentSpaces(citySpace)[0];
+    nuclearZoneSpace.adjacency = {bonus: [], cost: 2};
+    game.simpleAddTile(player2, nuclearZoneSpace, {tileType: TileType.NUCLEAR_ZONE});
+    for (const space of game.board.spaces) {
+      if (space !== citySpace) {
+        space.player = player2;
+      }
+    }
+    player.production.add(Resource.ENERGY, 1);
+
+    player.megaCredits = card.cost + 1;
+    expect(player.canPlay(card)).is.false;
+
+    player.megaCredits = card.cost + 2;
+    expect(player.canPlay(card)).is.true;
   });
 });

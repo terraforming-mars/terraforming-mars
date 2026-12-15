@@ -7,6 +7,7 @@ import {Database} from '../database/Database';
 import {IDatabase} from '../database/IDatabase';
 import {LocalFilesystem} from '../database/LocalFilesystem';
 import {exportLogs} from './exportLogs';
+import {stringToBoolean} from '../database/utils';
 
 const args = process.argv.slice(2);
 const id = args[0];
@@ -14,7 +15,7 @@ const id = args[0];
 if (id === undefined) {
   throw new Error('missing game id');
 }
-if (process.env.LOCAL_FS_DB !== undefined) {
+if (stringToBoolean(process.env.LOCAL_FS_DB, false)) {
   throw new Error('Do not run exportGame on local filesystem. Just access the files themselves');
 }
 

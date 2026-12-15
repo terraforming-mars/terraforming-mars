@@ -4,6 +4,7 @@ import {PlayerInputType} from '../common/input/PlayerInputType';
 import {InputResponse} from '../common/inputs/InputResponse';
 import {IPlayer} from './IPlayer';
 import {PlayerInputModel} from '../common/models/PlayerInputModel';
+import {stringToBoolean} from './database/utils';
 
 export interface PlayerInput {
     type: PlayerInputType;
@@ -63,7 +64,7 @@ export abstract class BasePlayerInput<T> implements PlayerInput {
 
   public andThen(cb: (param: T) => PlayerInput | undefined): this {
     if (this.cb !== NULL_FUNCTION) {
-      const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
+      const THROW_STATE_ERRORS = stringToBoolean(process.env.THROW_STATE_ERRORS, false);
       if (THROW_STATE_ERRORS) {
         throw new Error('andThen called twice');
       } else {

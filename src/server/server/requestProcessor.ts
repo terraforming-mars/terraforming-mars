@@ -22,6 +22,7 @@ import {ApiStats} from '../routes/ApiStats';
 import {ApiWaitingFor} from '../routes/ApiWaitingFor';
 import {Autopass} from '../routes/Autopass';
 import {AuthDiscordCallback} from '../routes/AuthDiscordCallback';
+import {AuthDiscordStart} from '../routes/AuthDiscordStart';
 import {GameHandler} from '../routes/Game';
 import {GamesOverview} from '../routes/GamesOverview';
 import {Context, IHandler} from '../routes/IHandler';
@@ -116,6 +117,7 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.LOGIN, Login.INSTANCE],
     [paths.API_LOGOUT, ApiLogout.INSTANCE],
     [paths.AUTH_DISCORD_CALLBACK, AuthDiscordCallback.INSTANCE],
+    [paths.AUTH_DISCORD_START, AuthDiscordStart.INSTANCE],
     [paths.NEW_GAME, ServeApp.INSTANCE],
     [paths.PLAYER, ServeApp.INSTANCE],
     [paths.PLAYER_INPUT, PlayerInput.INSTANCE],
@@ -178,7 +180,7 @@ function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; se
   let user: DiscordUser | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
   try {
-    sessionid = authcookies.extract(req);
+    sessionid = authcookies.extract(req, authcookies.sessionIdCookieName);
     if (sessionid !== undefined) {
       user = sessionManager.get(sessionid);
     }

@@ -1,17 +1,24 @@
 import * as responses from '../server/responses';
+import * as authcookies from '../server/auth/authcookies';
 import {Handler} from './Handler';
 import {Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {getDiscordUser} from '../server/auth/discord';
 import {paths} from '../../common/app/paths';
-import {sessionIdCookieName} from '../server/auth/authcookies';
+import {RouteError} from './RouteError';
+import {timingSafeEqual} from 'crypto';
 
 /** Receives the authentication response from Discord. */
 export class AuthDiscordCallback extends Handler {
   public static readonly INSTANCE = new AuthDiscordCallback();
 
-  public override async get(_req: Request, res: Response, ctx: Context): Promise<void> {
+  public override async get(req: Request, res: Response, ctx: Context): Promise<void> {
+    const expectedState = authcookies.extract(req, authcookies.oauthStateCookieName);
+    responses.clearCookie(res, authcookies.oauthStateCookieName);
+    if (!AuthDiscordCallback.isSameState(ctx.urlParams.stringOrUndefined('state'), expectedState)) {
+      throw RouteError.forbidden('Login could not be verified. Try logging in again.');
+    }
     const code = ctx.urlParams.get('code');
     const discordUser = await getDiscordUser(code);
     const sessionId = await ctx.sessionManager.create(discordUser);
@@ -21,7 +28,17 @@ export class AuthDiscordCallback extends Handler {
     // if (!user) {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
-    responses.setCookie(res, sessionIdCookieName, sessionId, 86400);
+    responses.setCookie(res, authcookies.sessionIdCookieName, sessionId, {maxAge: 86400});
     responses.redirect(res, '/' + paths.LOGIN);
+  }
+
+  // True when Discord sent back the `state` this browser's login started with.
+  private static isSameState(state: string | undefined, expected: string | undefined): boolean {
+    if (state === undefined || expected === undefined) {
+      return false;
+    }
+    const a = Buffer.from(state);
+    const b = Buffer.from(expected);
+    return a.length === b.length && timingSafeEqual(a, b);
   }
 }

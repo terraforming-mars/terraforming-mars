@@ -16,6 +16,7 @@ export const paths = {
   API_STATS: 'api/stats',
   API_WAITING_FOR: 'api/waitingfor',
   AUTH_DISCORD_CALLBACK: 'auth/discord/callback',
+  AUTH_DISCORD_START: 'auth/discord/start',
   AUTOPASS: 'autopass',
   CARDS: 'cards',
   END_GAME_LOG: 'end_game_log',

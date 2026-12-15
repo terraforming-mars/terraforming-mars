@@ -5,6 +5,7 @@ import {Response} from '../Response';
 import {statusCode} from '../../common/http/statusCode';
 import {AppError} from './AppError';
 import {AppErrorResponse} from '@/common/app/AppErrorId';
+import {asArray} from '@/common/utils/utils';
 
 export function badRequest(req: Request, res: Response, err?: string): void {
   console.warn('bad request', req.url);
@@ -44,12 +45,23 @@ export function notFound(req: Request, res: Response, err?: string): void {
   res.end();
 }
 
-export function setCookie(res: Response, key: string, value: string, lifetimeSeconds: number) {
-  res.setHeader('Set-Cookie', `${key}=${value}; HttpOnly; Secure; SameSite=Strict; Max-Age=${lifetimeSeconds}; Path=/`);
+/** Adds `cookie` as a `Set-Cookie` header, keeping any cookies already set on `res`. */
+function appendSetCookie(res: Response, cookie: string) {
+  const existing = res.getHeader('Set-Cookie');
+  if (existing === undefined) {
+    res.setHeader('Set-Cookie', cookie);
+  } else {
+    res.setHeader('Set-Cookie', asArray(existing).map(String).concat(cookie));
+  }
+}
+
+export function setCookie(res: Response, key: string, value: string, options: {maxAge: number, sameSite?: 'Strict' | 'Lax'}) {
+  const sameSite = options.sameSite ?? 'Strict';
+  appendSetCookie(res, `${key}=${value}; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${options.maxAge}; Path=/`);
 }
 
 export function clearCookie(res: Response, key: string) {
-  res.setHeader('Set-Cookie', `${key}=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`);
+  appendSetCookie(res, `${key}=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`);
 }
 
 export function redirect(res: Response, destination: string) {

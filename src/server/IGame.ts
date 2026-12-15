@@ -277,14 +277,7 @@ export interface IGame extends Logger {
   standardProjects: ReadonlyArray<IStandardProjectCard>;
 
   log(message: string, f?: (builder: LogMessageBuilder) => void, options?: {reservedFor?: IPlayer}): void;
-  /** Draws and discards `cardCount` project cards, for placing `toPlace` if set, and returns their total cost. */
   discardForCost(cardCount: number, toPlace?: TileType): number;
-  /**
-   * Discards the top project card and returns the option its cost counts to, starting at 1 on the first option.
-   *
-   * The count wraps around, and a card that costs 0 picks the last option. `options` must not be empty.
-   */
-  pickByDiscardedCard<T>(options: ReadonlyArray<T>): T;
   expectedPurgeTimeMs(): number;
   logIllegalState(description: string, metadata: {}): void;
 

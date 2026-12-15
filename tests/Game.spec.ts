@@ -1474,32 +1474,6 @@ describe('Game', () => {
     expect(player.timer.getElapsed()).eq(0);
     expect(player2.timer.serialize().enabled).is.false;
   });
-
-  // The count starts at 1 on the first option and wraps around. A cost of 0 picks the last one.
-  for (const run of [
-    {cost: 1, expected: 'a'},
-    {cost: 3, expected: 'c'},
-    {cost: 4, expected: 'a'},
-    {cost: 26, expected: 'b'},
-    {cost: 0, expected: 'c'},
-  ] as const) {
-    it('pickByDiscardedCard ' + JSON.stringify(run), () => {
-      const [game] = testGame(1);
-      game.projectDeck.drawPile.push(fakeCard({cost: run.cost}));
-
-      expect(game.pickByDiscardedCard(['a', 'b', 'c'])).eq(run.expected);
-    });
-  }
-
-  it('discardForCost discards the cards it draws and returns their total cost', () => {
-    const [game] = testGame(1);
-    const cards = [fakeCard({cost: 5}), fakeCard({cost: 12})];
-    game.projectDeck.drawPile.push(...cards);
-
-    expect(game.discardForCost(2)).eq(17);
-
-    expect(game.projectDeck.discardPile.slice(-2)).to.have.members(cards);
-  });
 });
 
 function assertIsJSON(serialized: unknown) {

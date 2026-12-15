@@ -262,7 +262,7 @@ export class MarsBotTilePlacer {
       return tied[0];
     }
 
-    return this.marsBot.game.pickByDiscardedCard(tied);
+    return this.marsBot.breakTie(tied);
   }
 
   /** Scores spaces for one of the map's tiebreakers. */

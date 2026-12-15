@@ -44,7 +44,7 @@ export abstract class MarsBotBonusCard {
     if (candidates.length > 0) {
       const best = Math.max(...candidates.map(MarsBotBonusCard.vpPerResource));
       const tied = candidates.filter((played) => MarsBotBonusCard.vpPerResource(played) === best);
-      const card = tied.length > 1 ? game.pickByDiscardedCard(tied) : tied[0];
+      const card = tied.length > 1 ? marsBot.breakTie(tied) : tied[0];
       humanPlayer.removeResourceFrom(card, 1, {removingPlayer: marsBot.player, log: false});
       game.log('MarsBot (${0}): removed 1 ${1} from ${2}',
         (b) => b.bonusCardName(this.name).rawString(card.resourceType ?? '').card(card));

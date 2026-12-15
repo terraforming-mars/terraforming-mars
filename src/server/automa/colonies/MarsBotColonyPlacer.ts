@@ -17,7 +17,7 @@ export class MarsBotColonyPlacer {
     if (colonies.length === 0) {
       return undefined;
     }
-    return this.marsBot.game.pickByDiscardedCard(colonies);
+    return this.marsBot.breakTie(colonies);
   }
 
   /**
@@ -31,7 +31,7 @@ export class MarsBotColonyPlacer {
     if (game.discardedColonies.length === 0) {
       return undefined;
     }
-    const colony = game.pickByDiscardedCard(game.discardedColonies);
+    const colony = this.marsBot.breakTie(game.discardedColonies);
     ColoniesHandler.addTileToGame(game, colony);
     // Every colony tile in a MarsBot game starts active, Titan, Enceladus and Miranda included (rulebook C, p.4)
     colony.isActive = true;

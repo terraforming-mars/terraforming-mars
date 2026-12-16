@@ -45,6 +45,7 @@ import * as responses from './responses';
 import {EndGameLog} from '../routes/EndGameLog';
 import {UrlParams} from '../routes/UrlParams';
 import {isObject} from '@/common/utils/utils';
+import {stringToBoolean} from '@/server/database/utils';
 
 const metrics = {
   request_count: new prometheus.Counter({
@@ -176,6 +177,8 @@ export function metricsPathOf(pathname: string): string {
   return pathname.replace(/-[A-Za-z0-9_-]{8}(?=\.(?:js|css)(?:\.map)?$)/, '');
 }
 
+const AUTH_ENABLED = stringToBoolean(process.env.AUTH_ENABLED, false);
+
 function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; sessionid: SessionId | undefined } {
   const sessionManager = SessionManager.getInstance();
   let user: DiscordUser | undefined = undefined;
@@ -233,6 +236,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
         },
         sessionid: sessionid,
         user: user,
+        requireLoginEnabled: AUTH_ENABLED,
         urlParams: new UrlParams(url.searchParams),
       };
 

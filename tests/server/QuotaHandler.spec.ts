@@ -20,6 +20,7 @@ describe('QuotaHandler', () => {
       ipTracker: {} as IPTracker,
       gameLoader: {} as GameLoader,
       sessionManager: {} as ISessionManager,
+      requireLoginEnabled: false,
       ids: {
         serverId: '1',
         statsId: '2',

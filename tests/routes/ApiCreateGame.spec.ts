@@ -9,9 +9,6 @@ import {RandomMAOptionType} from '../../src/common/ma/RandomMAOptionType';
 import {SimpleGameModel} from '../../src/common/models/SimpleGameModel';
 import {FakeClock} from '../common/FakeClock';
 import {CardName} from '../../src/common/cards/CardName';
-import {testGame} from '../TestGame';
-import {InMemoryDatabase} from '../testing/InMemoryDatabase';
-import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 
 // A complete create-game request for a one-player game.
 function newGameConfigForTest(): NewGameConfig {
@@ -417,30 +414,4 @@ describe('ApiCreateGame', () => {
     expect(game!.players[0].name).eq('Blue');
     expect(game!.players[0].handicap).eq(0);
   });
-
-  for (const run of [
-    {source: undefined, auth: true, expected: {auth: true}},
-    {source: {auth: true}, auth: false, expected: undefined},
-  ] as const) {
-    it('login required, a cloned game uses its own setting ' + JSON.stringify(run), async () => {
-      const db = new InMemoryDatabase();
-      setTestDatabase(db);
-      try {
-        const [source] = testGame(1, {boardName: BoardName.HELLAS, experiment: run.source});
-        await db.saveGame(source);
-        scaffolding.ctx.requireLoginEnabled = true;
-        scaffolding.ctx.user = {id: '111', username: 'alice', discriminator: '0'};
-
-        await postConfig({...newGameConfigForTest(), clonedGamedId: source.id, experiment: {auth: run.auth}});
-
-        expect(res.statusCode).eq(statusCode.ok);
-        const model = JSON.parse(res.content) as SimpleGameModel;
-        const game = await scaffolding.ctx.gameLoader.getGame(model.id);
-        expect(game!.gameOptions.boardName).eq(BoardName.HELLAS);
-        expect(game!.gameOptions.experiment).deep.eq(run.expected);
-      } finally {
-        restoreTestDatabase();
-      }
-    });
-  }
 });

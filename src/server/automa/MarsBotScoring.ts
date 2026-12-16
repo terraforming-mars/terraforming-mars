@@ -1,50 +1,26 @@
 import {IGame} from '@/server/IGame';
 import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {CardName} from '@/common/cards/CardName';
-import {VictoryPointsBreakdown} from '@/common/game/VictoryPointsBreakdown';
-import {Board} from '@/server/boards/Board';
 import {VictoryPointsBreakdownBuilder} from '@/server/game/VictoryPointsBreakdownBuilder';
 
-/** The calculation of MarsBot's final score, with its automa-specific rules. */
+/** The part of MarsBot's score that has its own rules. `calculateVictoryPoints` scores the rest. */
 export class MarsBotScoring {
   constructor(
     private readonly marsBot: IMarsBot,
   ) {}
 
-  /** Calculates MarsBot's VP, with what only MarsBot scores listed next to the cards. */
-  public calculate(): VictoryPointsBreakdown {
-    const builder = new VictoryPointsBreakdownBuilder();
-    const board = this.marsBot.game.board;
-    const cities = board.getCities(this.marsBot.player);
-
-    builder.setVictoryPoints('terraformRating', this.marsBot.player.terraformRating);
-    this.scoreMilestones(builder);
+  /** Adds MarsBot's awards to `builder`, and what only MarsBot scores, listed next to the cards. */
+  public score(builder: VictoryPointsBreakdownBuilder): void {
     this.scoreAwards(builder);
-    builder.setVictoryPoints('greenery', board.getGreeneries(this.marsBot.player).length);
-    for (const city of cities) {
-      builder.setVictoryPoints('city', board.getAdjacentSpaces(city).filter(Board.isGreenerySpace).length);
-    }
 
     const others: ReadonlyArray<[name: string, vp: number]> = [
       ['Neural Instance', this.neuralInstanceVP()],
       ['MC to VP', this.megacreditsVP()],
-      [CardName.VERMIN, this.marsBot.game.verminInEffect ? -cities.length : 0],
-      ['Turmoil Points', this.turmoilVP()],
       ['Corporation', this.marsBot.corpVictoryPoints()],
     ];
     for (const [name, vp] of others) {
       if (vp !== 0) {
         builder.setVictoryPoints('victoryPoints', vp, name);
-      }
-    }
-    return builder.build();
-  }
-
-  private scoreMilestones(builder: VictoryPointsBreakdownBuilder): void {
-    for (const claimed of this.marsBot.game.claimedMilestones) {
-      if (claimed.player === this.marsBot.player) {
-        builder.setVictoryPoints('milestones', 5, 'Claimed ${0} milestone', [claimed.milestone.name]);
       }
     }
   }
@@ -70,11 +46,6 @@ export class MarsBotScoring {
   private megacreditsVP(): number {
     const mcPerVP = MarsBotScoring.currentMcPerVP(this.marsBot.game);
     return mcPerVP === undefined ? 0 : Math.floor(this.marsBot.megacredits / mcPerVP);
-  }
-
-  /** 1 VP for each Party Leader or Chairman position MarsBot holds (rulebook C, p.7). */
-  private turmoilVP(): number {
-    return this.marsBot.game.turmoil?.getVictoryPoints(this.marsBot.player) ?? 0;
   }
 
   private static buildMcToVpTable(maxGen: number): ReadonlyArray<{maxGeneration: number, mcPerVP: number}> {

@@ -1,14 +1,18 @@
 <template>
   <div class="login-home">
-    <template v-if="user !== undefined">
-      You are {{ user }}
-      <a :href="logoutURL">Log out</a>
-    </template>
-    <template v-else>
-      <a :href="loginUrl">
-        <img style="width: 87px; height: 24px;" src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/6257d23c5fb25be7e0b6e220_Open%20Source%20Projects%20_%20Discord-7.svg">
-        Login with Discord</a>
-    </template>
+    <div class="login-home-panel">
+      <div class="login-home-title">TERRAFORMING MARS</div>
+      <template v-if="user !== undefined">
+        <div class="login-home-user">You are <strong>{{ user }}</strong></div>
+        <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
+      </template>
+      <template v-else>
+        <a class="login-home-button login-home-button--discord" :href="loginUrl">
+          <DiscordLogo class="login-home-discord-logo" />
+          Login with Discord
+        </a>
+      </template>
+    </div>
   </div>
 </template>
 
@@ -16,6 +20,7 @@
 import {defineComponent} from 'vue';
 import raw_settings from '@/genfiles/settings.json';
 import {paths} from '@/common/app/paths';
+import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
 
 type Data = {
   user: string | undefined;
@@ -24,6 +29,9 @@ type Data = {
 
 export default defineComponent({
   name: 'LoginHome',
+  components: {
+    DiscordLogo,
+  },
   data(): Data {
     return {
       user: undefined,
@@ -68,3 +76,77 @@ export default defineComponent({
   },
 });
 </script>
+
+<style scoped lang="less">
+.login-home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url(/assets/stars.jpg);
+}
+
+.login-home-panel {
+  width: 360px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #333;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.login-home-title {
+  font-family: Prototype, sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #daab63;
+  text-shadow: 0 0 2px black, 0 2px 2px black;
+}
+
+.login-home-user {
+  font-size: 18px;
+  color: #eee;
+}
+
+.login-home-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+
+  &:hover,
+  &:visited,
+  &:active,
+  &:focus {
+    color: white;
+    text-decoration: none;
+  }
+
+  &:hover {
+    filter: brightness(115%);
+  }
+}
+
+.login-home-button--discord {
+  background: #5865f2;
+}
+
+.login-home-button--logout {
+  background: #444;
+}
+
+.login-home-discord-logo {
+  width: 28px;
+  height: 28px;
+}
+</style>

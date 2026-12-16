@@ -7,10 +7,14 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {getDiscordUser} from '../server/auth/discord';
 import {paths} from '../../common/app/paths';
+import {isDevelopment} from '@/server/utils/server';
 import {RouteError} from './RouteError';
 import {timingSafeEqual} from 'crypto';
 
 const COOKIE_LIFETIME_SECONDS = 90 * 24 * 60 * 60;
+
+/** Where `npm run dev` serves the client. Matches the Vite port in `vite.config.mts`. */
+const DEV_CLIENT_ROOT = 'http://localhost:5173';
 
 /** Receives the authentication response from Discord. */
 export class AuthDiscordCallback extends Handler {
@@ -32,7 +36,9 @@ export class AuthDiscordCallback extends Handler {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
     responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
-    responses.redirect(res, '/' + paths.LOGIN);
+    const loginPage = '/' + paths.LOGIN;
+    // Discord returns to URL_ROOT (the server's port), so in dev send the browser back to Vite.
+    responses.redirect(res, isDevelopment() ? DEV_CLIENT_ROOT + loginPage : loginPage);
   }
 
   // True when Discord sent back the `state` this browser's login started with.

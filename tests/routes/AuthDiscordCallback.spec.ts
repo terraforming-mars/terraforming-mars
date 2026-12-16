@@ -56,5 +56,25 @@ describe('AuthDiscordCallback', () => {
     const cookies = res.getHeader('Set-Cookie') as unknown as Array<string>;
     expect(cookies[0]).to.match(/^oauthState=deleted;/);
     expect(cookies[1]).to.match(/^sessionId=1234;/);
+    expect(res.getHeader('Location')).eq('/login');
+  });
+
+  it('sends the browser back to the Vite client under npm run dev', async () => {
+    const originalNodeEnv = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'development';
+    try {
+      scaffolding.req.headers.cookie = 'oauthState=abc';
+      scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+      await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+      expect(res.getHeader('Location')).eq('http://localhost:5173/login');
+    } finally {
+      if (originalNodeEnv === undefined) {
+        delete process.env.NODE_ENV;
+      } else {
+        process.env.NODE_ENV = originalNodeEnv;
+      }
+    }
   });
 });

@@ -441,7 +441,7 @@
                 <template v-for="(newPlayer, index) in getPlayers" :key="index">
                   <div>
                     <div :class="'form-group col6 create-game-player '+getPlayerContainerColorClass(newPlayer.color)">
-                      <div>
+                      <div v-if="!requiresLogin">
                         <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" v-model="newPlayer.name">
                       </div>
                       <div class="create-game-page-color-row">
@@ -461,7 +461,7 @@
                           <i class="form-icon"></i> <span v-i18n>Beginner?</span>&nbsp;<a :href="wikiUrls.beginnerCorporation" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
                         </label>
 
-                        <label class="form-label">
+                        <label class="form-label" v-if="!requiresLogin">
                           <input type="number" class="form-input form-inline player-handicap" value="0" min="0" :max="10" v-model.number="newPlayer.handicap">
                           <i class="form-icon"></i><span v-i18n>TR Boost</span>&nbsp;<a :href="wikiUrls.trBoost" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
                         </label>
@@ -827,6 +827,10 @@ export default defineComponent({
     /** True when the server has Require Login turned on, the game requires it, and the creator isn't logged in. */
     needsLogin(): boolean {
       return this.requireLoginEnabled && this.experiment.auth === true && this.loggedInUser === undefined;
+    },
+    /** True when the game requires login, so players get their names from their logins and have no handicap. */
+    requiresLogin(): boolean {
+      return this.requireLoginEnabled && this.experiment.auth === true;
     },
     PLAYER_COLORS(): typeof PLAYER_COLORS {
       return PLAYER_COLORS;

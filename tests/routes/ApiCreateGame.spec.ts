@@ -401,4 +401,17 @@ describe('ApiCreateGame', () => {
     const game = await scaffolding.ctx.gameLoader.getGame(model.id);
     expect(game!.gameOptions.experiment).is.undefined;
   });
+
+  it('login required, ignores player names and handicaps', async () => {
+    scaffolding.ctx.requireLoginEnabled = true;
+    scaffolding.ctx.user = {id: '111', username: 'alice', discriminator: '0'};
+    const config = newGameConfigForTest();
+    config.players[0].handicap = 5;
+    await postConfig({...config, experiment: {auth: true}});
+    expect(res.statusCode).eq(statusCode.ok);
+    const model = JSON.parse(res.content) as SimpleGameModel;
+    const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+    expect(game!.players[0].name).eq('Blue');
+    expect(game!.players[0].handicap).eq(0);
+  });
 });

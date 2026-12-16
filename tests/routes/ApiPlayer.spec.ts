@@ -192,4 +192,41 @@ describe('ApiPlayer', () => {
     expect(values.find((v) => v.labels.result === 'authorized')?.value).eq(1);
     expect(values.find((v) => v.labels.result === 'unauthorized')?.value).eq(1);
   });
+
+  it('login required, a claimed seat takes the display name', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = {...alice, global_name: 'Alice A.'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(player.name).eq('Alice A.');
+  });
+
+  it('login required, a claimed seat takes the username without a display name', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(player.name).eq('alice');
+  });
+
+  it('login required, a claim that fails to save is undone', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.gameLoader.saveGame = () => Promise.reject(new Error('disk full'));
+    const name = player.name;
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.internalServerError);
+    expect(player.user).is.undefined;
+    expect(player.name).eq(name);
+  });
 });

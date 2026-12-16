@@ -320,5 +320,20 @@ describe('CreateGameForm', () => {
       global.fetch = originalFetch;
     }
   });
+
+  it('hides player names and handicaps for a game that requires login', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    expect(wrapper.find('.create-game-player-name').exists()).is.true;
+    expect(wrapper.find('.player-handicap').exists()).is.true;
+
+    wrapper.vm.requireLoginEnabled = true;
+    wrapper.vm.experiment.auth = true;
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find('.create-game-player-name').exists()).is.false;
+    expect(wrapper.find('.player-handicap').exists()).is.false;
+  });
 });
 

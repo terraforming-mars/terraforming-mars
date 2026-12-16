@@ -301,6 +301,11 @@ export class MarsBot implements IMarsBot {
     return false;
   }
 
+  /** Returns 0: the bot has no corp yet. */
+  public corpVictoryPoints(): number {
+    return 0;
+  }
+
   /** Does nothing: the bot has no corp yet. */
   public notifyTagResolved(_tag: Tag): void {}
 

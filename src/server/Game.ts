@@ -1719,6 +1719,11 @@ export class Game implements IGame, Logger {
     return cost;
   }
 
+  public pickByDiscardedCard<T>(options: ReadonlyArray<T>): T {
+    const cost = this.discardForCost(1);
+    return options[(cost - 1 + options.length) % options.length];
+  }
+
   public expectedPurgeTimeMs(): number {
     if (this.createdTime.getTime() === 0) {
       return 0;

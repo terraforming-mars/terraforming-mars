@@ -1,3 +1,4 @@
+import {normalizeBoardName} from '@/common/boards/BoardName';
 import {NewGameConfig} from '@/common/game/NewGameConfig';
 import {JSONObject} from '@/common/Types';
 import {safeLocalStorage} from '@/client/utils/SafeLocalStorage';
@@ -17,7 +18,15 @@ export const createGameSettingsStorage = {
       return undefined;
     }
     try {
-      return JSON.parse(data) as JSONObject;
+      const settings = JSON.parse(data) as JSONObject;
+      // `JSONProcessor` warns about old board names, but a player can't edit these settings.
+      if (Array.isArray(settings.boards)) {
+        settings.boards = settings.boards.map((name) => typeof name === 'string' ? normalizeBoardName(name) : name);
+      }
+      if (typeof settings.board === 'string') {
+        settings.board = normalizeBoardName(settings.board);
+      }
+      return settings;
     } catch (err) {
       console.warn('Unable to load create game settings:', err);
       return undefined;

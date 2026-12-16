@@ -92,4 +92,20 @@ describe('CreateGameSettingsStorage', () => {
     expect(processor.warnings).is.empty;
     expect(model.boards).deep.eq([BoardName.TERRA_CIMMERIA_FAN]);
   });
+
+  for (const run of [
+    {saved: {boards: ['tharsis', 't. cimmeria', BoardName.HELLAS]}, expected: [BoardName.THARSIS, BoardName.TERRA_CIMMERIA_FAN, BoardName.HELLAS]},
+    {saved: {board: 'elysium'}, expected: [BoardName.ELYSIUM]},
+  ]) {
+    it('loads renamed boards without a warning: ' + JSON.stringify(run), () => {
+      global.localStorage.setItem('tm_last_game_settings', JSON.stringify({players: [PLAYER], solarPhaseOption: true, ...run.saved}));
+
+      const model = defaultCreateGameModel();
+      const processor = new JSONProcessor(model);
+      processor.applyJSON(createGameSettingsStorage.load()!);
+
+      expect(processor.warnings).is.empty;
+      expect(model.boards).deep.eq(run.expected);
+    });
+  }
 });

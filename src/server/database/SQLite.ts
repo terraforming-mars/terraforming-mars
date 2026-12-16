@@ -7,6 +7,7 @@ import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 import {daysAgoToSeconds} from './utils';
 import {MultiMap} from 'mnemonist';
 import {Session, SessionId} from '../auth/Session';
@@ -220,6 +221,21 @@ export class SQLite implements IDatabase {
 
     // This must occur after the save.
     game.lastSaveId++;
+  }
+
+  updateSavedPlayers(gameId: GameId, update: (players: ReadonlyArray<SerializedPlayer>) => void): Promise<void> {
+    return new Promise((resolve) => {
+      // Reads and writes without a pause in between, so simultaneous updates can't overwrite each other.
+      const row = this.db.prepare<unknown[], {save_id: number, game: string}>(
+        'SELECT save_id, game FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT 1').get(gameId);
+      if (row === undefined) {
+        throw new Error(`Game ${gameId} not found`);
+      }
+      const serialized: SerializedGame = JSON.parse(row.game);
+      update(serialized.players);
+      this.db.prepare('UPDATE games SET game = ? WHERE game_id = ? AND save_id = ?').run(JSON.stringify(serialized), gameId, row.save_id);
+      resolve();
+    });
   }
 
   deleteGameNbrSaves(gameId: GameId, rollbackCount: number): Promise<void> {

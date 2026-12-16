@@ -89,6 +89,8 @@ export class GameLoader implements IGameLoader {
   private readonly config: CacheConfig;
   private readonly clock: Clock;
   private purgedGames: Array<GameId>;
+  /** The most recent `saveGame` of each game, which may still be in progress. */
+  private readonly lastSaves: WeakMap<IGame, Promise<void>> = new WeakMap();
 
   private constructor(config: CacheConfig, clock: Clock) {
     this.config = config;
@@ -245,6 +247,15 @@ export class GameLoader implements IGameLoader {
     const serializedGame = await Database.getInstance().getGame(gameId);
     const game = Game.deserialize(serializedGame);
     await this.add(game);
+    if (current.players.some((player) => player.user !== undefined)) {
+      // The restored save can be older than a claim.
+      for (const player of game.players) {
+        const {user, name} = current.getPlayerById(player.id);
+        player.user = user;
+        player.name = name;
+      }
+      await this.saveSeatOwners(game);
+    }
     game.undoCount++;
     return game;
   }
@@ -274,7 +285,21 @@ export class GameLoader implements IGameLoader {
     if (this.purgedGames.includes(game.id)) {
       throw new Error('This game no longer exists');
     }
-    return Database.getInstance().saveGame(game);
+    const save = Database.getInstance().saveGame(game);
+    this.lastSaves.set(game, save);
+    return save;
+  }
+
+  public async saveSeatOwners(game: IGame): Promise<void> {
+    // A save still in progress was made without the new owners, and would become the most recent one.
+    await this.lastSaves.get(game);
+    await Database.getInstance().updateSavedPlayers(game.id, (players) => {
+      for (const player of players) {
+        const {user, name} = game.getPlayerById(player.id);
+        player.user = user;
+        player.name = name;
+      }
+    });
   }
 
   public async maintenance() {

@@ -112,6 +112,39 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
       expect(allSaveIds).has.members([0, 1, 2, 3]);
     });
 
+    it('updateSavedPlayers changes only the last save', async () => {
+      const [game, player] = testGame(2);
+      await db.lastSaveGamePromise;
+      await db.saveGame(game);
+      const before = await db.getGame(game.id);
+      const expected = structuredClone(before);
+      expected.players[0].user = '111';
+
+      await db.updateSavedPlayers(game.id, (players) => {
+        players.find((p) => p.id === player.id)!.user = '111';
+      });
+
+      expect(await db.getGame(game.id)).deep.eq(expected);
+      expect((await db.getGameVersion(game.id, 0)).players[0].user).is.undefined;
+      expect(await db.getSaveIds(game.id)).has.members([0, 1]);
+    });
+
+    it('updateSavedPlayers keeps simultaneous updates', async () => {
+      const [game] = testGame(3);
+      await db.lastSaveGamePromise;
+
+      await Promise.all(game.players.map((player, idx) => db.updateSavedPlayers(game.id, (players) => {
+        players.find((p) => p.id === player.id)!.user = String(idx);
+      })));
+
+      const stored = await db.getGame(game.id);
+      expect(game.players.map((player) => stored.players.find((p) => p.id === player.id)?.user)).deep.eq(['0', '1', '2']);
+    });
+
+    it('updateSavedPlayers fails for a game that was never saved', async () => {
+      await expect(db.updateSavedPlayers('game-id-unknown', () => {})).to.be.rejected;
+    });
+
     it('getSaveIds returns only the requested game, not games sharing its id prefix', async () => {
       // One game's id can be a prefix of another's, since ids are variable-length
       // ('game-id-1' is a prefix of 'game-id-12'). getSaveIds must return only the

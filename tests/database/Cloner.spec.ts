@@ -5,9 +5,20 @@ import {SeededRandom} from '../../src/common/utils/Random';
 import {Player} from '../../src/server/Player';
 import {Turmoil} from '../../src/server/turmoil/Turmoil';
 import {DELEGATES_PER_PLAYER} from '../../src/common/constants';
+import {testGame} from '../TestGame';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 
 describe('Cloner', () => {
+  it('does not copy seat owners', () => {
+    const [game, player] = testGame(1);
+    player.user = '111';
+    const newPlayer = new Player('new-player1', 'red', false, 0, 'p-new-player1-id');
+
+    const newGame = Cloner.clone('g-new-id', 's-new-id', [newPlayer], newPlayer.id, game.serialize());
+
+    expect(newGame.players[0].user).is.undefined;
+  });
+
   it('solo game preserved', () => {
     const player = new Player('old-player1', 'yellow', true, 9, 'p-old-player1-id');
     const game = Game.newInstance(

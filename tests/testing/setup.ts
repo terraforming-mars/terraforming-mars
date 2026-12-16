@@ -17,6 +17,7 @@ const FAKE_DATABASE: IDatabase = {
   initialize: () => Promise.resolve(),
   saveGameResults: () => {},
   saveGame: () => Promise.resolve(),
+  updateSavedPlayers: () => Promise.resolve(),
   purgeUnfinishedGames: () => Promise.resolve([]),
   compressCompletedGames: () => Promise.resolve(),
   stats: () => Promise.resolve({}),

@@ -3,6 +3,7 @@ import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, isGameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 import {Dirent, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync} from 'fs';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
@@ -63,6 +64,15 @@ export class LocalFilesystem implements IDatabase {
     const text = JSON.stringify(serializedGame, null, 2);
     writeFileSync(this.filename(serializedGame.id), text);
     writeFileSync(this.historyFilename(serializedGame.id, serializedGame.lastSaveId), text);
+  }
+
+  updateSavedPlayers(gameId: GameId, update: (players: ReadonlyArray<SerializedPlayer>) => void): Promise<void> {
+    return new Promise((resolve) => {
+      const serializedGame: SerializedGame = JSON.parse(readFileSync(this.filename(gameId)).toString());
+      update(serializedGame.players);
+      this.saveSerializedGame(serializedGame);
+      resolve();
+    });
   }
 
   getGame(gameId: GameId): Promise<SerializedGame> {

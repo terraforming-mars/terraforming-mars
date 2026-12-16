@@ -454,6 +454,56 @@ describe('GameLoader', () => {
     expect(await database.getSaveIds(game.id)).deep.eq([0, 1, 2]);
   });
 
+  it('restoreGameAt keeps seats claimed since that save', async () => {
+    game.save();
+    game.players[0].user = '111';
+    game.players[0].name = 'alice';
+    await instance.saveSeatOwners(game);
+    game.save();
+
+    const restored = await instance.restoreGameAt(game.id, 0);
+
+    expect(restored.players[0].user).eq('111');
+    const stored = await database.getGame(game.id);
+    expect(stored.players[0].user).eq('111');
+    expect(stored.players[0].name).eq('alice');
+  });
+
+  it('saveSeatOwners does not store the current state', async () => {
+    game.generation = 12;
+    game.players[0].user = '111';
+
+    await instance.saveSeatOwners(game);
+
+    const stored = await database.getGame(game.id);
+    expect(stored.players[0].user).eq('111');
+    expect(stored.generation).eq(1);
+    expect(await database.getSaveIds(game.id)).deep.eq([0]);
+  });
+
+  it('saveSeatOwners waits for a save in progress', async () => {
+    const saveGame = database.saveGame.bind(database);
+    let finishSave = () => {};
+    database.saveGame = (game) => {
+      const saved = new InMemoryDatabase();
+      saved.saveGame(game);
+      return new Promise((resolve) => finishSave = () => {
+        database.games.get(game.id)!.push(saved.games.get(game.id)!.at(-1));
+        resolve();
+      });
+    };
+    instance.saveGame(game);
+    database.saveGame = saveGame;
+    game.players[0].user = '111';
+
+    const saved = instance.saveSeatOwners(game);
+    finishSave();
+    await saved;
+
+    expect((await database.getGame(game.id)).players[0].user).eq('111');
+    expect(await database.getSaveIds(game.id)).deep.eq([0, 1]);
+  });
+
   it('saveGame', async () => {
     game.generation = 12;
     instance.saveGame(game);

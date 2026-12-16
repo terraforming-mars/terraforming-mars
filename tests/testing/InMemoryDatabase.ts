@@ -1,6 +1,7 @@
 import {IGame, Score} from '../../src/server/IGame';
 import {GameOptions} from '../../src/server/game/GameOptions';
 import {SerializedGame} from '../../src/server/SerializedGame';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 import {GameIdLedger, IDatabase} from '../../src/server/database/IDatabase';
 import {GameId, ParticipantId} from '../../src/common/Types';
 import {Session, SessionId} from '../../src/server/auth/Session';
@@ -75,6 +76,9 @@ export class InMemoryDatabase implements IDatabase {
     row[game.lastSaveId] = game.serialize();
     game.lastSaveId++;
     return Promise.resolve();
+  }
+  async updateSavedPlayers(gameId: GameId, update: (players: ReadonlyArray<SerializedPlayer>) => void): Promise<void> {
+    update((await this.getGame(gameId)).players);
   }
   saveGameResults(_gameId: GameId, _players: number, _generations: number, _gameOptions: GameOptions, _scores: Score[]): void {
     throw new Error('Method not implemented.');

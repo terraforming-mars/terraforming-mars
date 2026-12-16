@@ -97,7 +97,7 @@ describe('ApiPlayer', () => {
     const [game, player] = loginRequiredGame();
     await scaffolding.ctx.gameLoader.add(game);
     let saves = 0;
-    scaffolding.ctx.gameLoader.saveGame = () => {
+    scaffolding.ctx.gameLoader.saveSeatOwners = () => {
       saves++;
       return Promise.resolve();
     };
@@ -218,7 +218,7 @@ describe('ApiPlayer', () => {
   it('login required, a claim that fails to save is undone', async () => {
     const [game, player] = loginRequiredGame();
     await scaffolding.ctx.gameLoader.add(game);
-    scaffolding.ctx.gameLoader.saveGame = () => Promise.reject(new Error('disk full'));
+    scaffolding.ctx.gameLoader.saveSeatOwners = () => Promise.reject(new Error('disk full'));
     const name = player.name;
     scaffolding.ctx.user = alice;
     scaffolding.url = '/api/player?id=' + player.id;

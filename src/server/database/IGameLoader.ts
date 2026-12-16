@@ -41,6 +41,12 @@ export interface IGameLoader {
    * Do not call IDatabase.saveGame directly in a running system.
    */
   saveGame(game: IGame): Promise<void>;
+  /**
+   * Stores who owns each seat in the game's most recent save.
+   *
+   * Unlike `saveGame`, this doesn't store the game's current state, so it's safe in the middle of an action.
+   */
+  saveSeatOwners(game: IGame): Promise<void>;
   completeGame(game: IGame): Promise<void>;
   maintenance(): Promise<void>;
 }

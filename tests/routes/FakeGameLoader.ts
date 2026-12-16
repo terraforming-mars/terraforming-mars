@@ -40,6 +40,9 @@ export class FakeGameLoader implements IGameLoader {
   public saveGame(_game: Game) {
     return Promise.resolve(undefined);
   }
+  public saveSeatOwners(_game: Game): Promise<void> {
+    return Promise.resolve();
+  }
   public maintenance(): Promise<void> {
     return Promise.resolve();
   }

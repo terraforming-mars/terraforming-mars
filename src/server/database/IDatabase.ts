@@ -2,6 +2,7 @@ import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 import {Session, SessionId} from '../auth/Session';
 
 export type GameIdLedger = {gameId: GameId, participantIds: Array<ParticipantId>}
@@ -73,6 +74,13 @@ export interface IDatabase {
      * Do not call directly.
      */
     saveGame(game: IGame): Promise<void>;
+
+    /**
+     * Applies `update` to the players in the game's most recent save, and changes nothing else in it.
+     *
+     * Doesn't create a save, so it's safe in the middle of an action. Rejects when the game has no saves.
+     */
+    updateSavedPlayers(gameId: GameId, update: (players: ReadonlyArray<SerializedPlayer>) => void): Promise<void>;
 
     /**
      * Stores the results of a game in perpetuity in a separate table from normal

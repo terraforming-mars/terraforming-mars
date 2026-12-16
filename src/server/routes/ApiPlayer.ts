@@ -68,7 +68,7 @@ export class ApiPlayer extends Handler {
     player.user = user.id;
     player.name = user.global_name ?? user.username;
     try {
-      await ctx.gameLoader.saveGame(player.game);
+      await ctx.gameLoader.saveSeatOwners(player.game);
     } catch (e) {
       player.user = undefined;
       player.name = previousName;

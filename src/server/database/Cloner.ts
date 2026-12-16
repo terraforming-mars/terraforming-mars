@@ -68,6 +68,8 @@ export class Cloner {
     // id is already copied over.
     to.color = from.color;
     to.name = from.name;
+    // The source game's first save can have seat owners.
+    to.user = from.user;
 
     // Handicap updates are only done during game set-up. So when cloning, adjust the
     // terraforming rating to the difference between the two handicaps.

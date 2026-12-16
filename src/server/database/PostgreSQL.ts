@@ -5,6 +5,7 @@ import {IGame, Score} from '../IGame';
 import {GameOptions} from '../game/GameOptions';
 import {GameId, ParticipantId, isGameId, safeCast} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 import {daysAgoToSeconds, stringToBoolean, stringToNumber} from './utils';
 import {GameIdLedger} from './IDatabase';
 import {Session, SessionId} from '../auth/Session';
@@ -366,6 +367,25 @@ export class PostgreSQL implements IDatabase {
       const maxSaveId = await this.getMaxSaveId(gameId);
       await this.pool.query('DELETE FROM games WHERE game_id = $1 AND save_id < $2 AND save_id > 0', [gameId, maxSaveId]);
       await this.pool.query('DELETE FROM completed_game where game_id = $1', [gameId]);
+    });
+  }
+
+  async updateSavedPlayers(gameId: GameId, update: (players: ReadonlyArray<SerializedPlayer>) => void): Promise<void> {
+    await tx(this.pool, async (client) => {
+      // FOR UPDATE makes simultaneous updates take turns, so neither overwrites the other.
+      const res = await client.query(
+        'SELECT save_id, game, game_compressed FROM games WHERE game_id = $1 ORDER BY save_id DESC LIMIT 1 FOR UPDATE',
+        [gameId]);
+      if (res.rows.length === 0) {
+        throw new Error(`Game ${gameId} not found`);
+      }
+      const row = res.rows[0];
+      const stored: StoredSerializedGame = JSON.parse(this.resolveGameText(row));
+      update(stored.players);
+      const gameJSON = JSON.stringify(stored);
+      await client.query(
+        'UPDATE games SET game = $3, game_compressed = $4 WHERE game_id = $1 AND save_id = $2',
+        [gameId, row.save_id, this.compressOnWrite ? null : gameJSON, this.compressOnWrite ? compressToBrotli(gameJSON) : null]);
     });
   }
 

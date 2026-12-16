@@ -30,7 +30,7 @@ import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
  *
  * It is not a `Player`. It drives the `Player` that owns its tiles and holds its TR from outside.
  * Nothing creates it yet: the turn loop, the game's hooks into it, save and restore, and the
- * client model come later. Members whose logic is still in review throw.
+ * client model come later.
  */
 export class MarsBot implements IMarsBot {
   public readonly player: IPlayer;

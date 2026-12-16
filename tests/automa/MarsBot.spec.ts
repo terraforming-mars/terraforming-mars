@@ -318,10 +318,4 @@ describe('MarsBot', () => {
       expect(botColonyCount(marsBot)).eq(before + run.expected.coloniesAdded);
     });
   }
-
-  it('throws for a member whose logic is still in review', () => {
-    const marsBot = newMarsBot();
-
-    expect(() => marsBot.maybeMoveBonusCardToActionDeck()).to.throw(/TODO\(ignac8\)/);
-  });
 });

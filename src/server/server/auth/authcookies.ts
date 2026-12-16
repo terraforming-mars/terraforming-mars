@@ -16,8 +16,9 @@ function localPath(url: string | undefined): string | undefined {
   if (url === undefined || !url.startsWith('/')) {
     return undefined;
   }
-  const resolved = new URL(url, LOCAL_ORIGIN);
-  if (resolved.origin !== LOCAL_ORIGIN) {
+  const resolved = URL.parse(url, LOCAL_ORIGIN);
+  // A path like `/.//evil.com` resolves to `//evil.com`, which a browser takes to another site.
+  if (resolved === null || resolved.origin !== LOCAL_ORIGIN || resolved.pathname.startsWith('//')) {
     return undefined;
   }
   return resolved.pathname + resolved.search + resolved.hash;

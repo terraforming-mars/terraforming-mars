@@ -38,7 +38,7 @@ export class MarsBotTrader {
       candidates = withMarsBotColony;
     }
 
-    return game.pickByDiscardedCard(candidates);
+    return this.marsBot.breakTie(candidates);
   }
 
   /**

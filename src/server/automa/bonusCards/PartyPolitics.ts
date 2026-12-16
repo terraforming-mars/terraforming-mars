@@ -12,7 +12,7 @@ export class PartyPolitics extends MarsBotBonusCard {
   public override resolve(marsBot: IMarsBot): boolean {
     const turmoil = Turmoil.getTurmoil(marsBot.game);
     // Place 1 delegate from reserve using the priority list (rulebook C, p.6)
-    const placed = new MarsBotTurmoilHelper(marsBot.game).maybePlaceDelegate();
+    const placed = new MarsBotTurmoilHelper(marsBot).maybePlaceDelegate();
     if (placed === undefined) {
       marsBot.game.log('MarsBot (${0}): no delegates in reserve', (b) => b.bonusCardName(this.name));
       return false;
@@ -29,7 +29,7 @@ export class PartyPolitics extends MarsBotBonusCard {
         if (revealedCard.cost % 3 === 0) {
           marsBot.loseMc(5);
           marsBot.game.log('MarsBot (${0}): spends 5:r:mc: to place a second delegate', (b) => b.bonusCardName(this.name));
-          new MarsBotTurmoilHelper(marsBot.game).maybePlaceDelegate();
+          new MarsBotTurmoilHelper(marsBot).maybePlaceDelegate();
         }
       }
     }

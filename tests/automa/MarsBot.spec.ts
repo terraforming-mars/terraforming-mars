@@ -307,4 +307,20 @@ describe('MarsBot', () => {
 
     expect(() => marsBot.maybeMoveBonusCardToActionDeck()).to.throw(/TODO\(ignac8\)/);
   });
+
+  // The count starts at 1 on the first option and wraps around. A cost of 0 picks the last one.
+  for (const run of [
+    {cost: 1, expected: 'a'},
+    {cost: 3, expected: 'c'},
+    {cost: 4, expected: 'a'},
+    {cost: 26, expected: 'b'},
+    {cost: 0, expected: 'c'},
+  ] as const) {
+    it('breakTie ' + JSON.stringify(run), () => {
+      const marsBot = newMarsBot();
+      marsBot.game.projectDeck.drawPile.push(fakeCard({cost: run.cost}));
+
+      expect(marsBot.breakTie(['a', 'b', 'c'])).eq(run.expected);
+    });
+  }
 });

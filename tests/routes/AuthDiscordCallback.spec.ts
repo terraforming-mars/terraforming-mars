@@ -59,6 +59,23 @@ describe('AuthDiscordCallback', () => {
     expect(res.getHeader('Location')).eq('/login');
   });
 
+  for (const run of [
+    {cookie: '%2Fplayer%3Fid%3Dp123', expected: '/player?id=p123'},
+    {cookie: 'https%3A%2F%2Fexample.com%2F', expected: '/login'},
+    {cookie: '%2F%2Fexample.com%2F', expected: '/login'},
+    {cookie: '%2F%09%2Fexample.com%2F', expected: '/login'},
+    {cookie: '%E0%A4%A', expected: '/login'},
+  ] as const) {
+    it('returns to the page the login started from ' + JSON.stringify(run), async () => {
+      scaffolding.req.headers.cookie = 'oauthState=abc; loginRedirect=' + run.cookie;
+      scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+      await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+      expect(res.getHeader('Location')).eq(run.expected);
+    });
+  }
+
   it('sends the browser back to the Vite client under npm run dev', async () => {
     const originalNodeEnv = process.env.NODE_ENV;
     process.env.NODE_ENV = 'development';

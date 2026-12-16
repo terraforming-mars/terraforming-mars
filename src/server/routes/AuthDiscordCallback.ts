@@ -23,6 +23,7 @@ export class AuthDiscordCallback extends Handler {
   public override async get(req: Request, res: Response, ctx: Context): Promise<void> {
     const expectedState = AuthCookies.extract(req, CookieName.oauthState);
     responses.clearCookie(res, CookieName.oauthState);
+    const redirect = AuthCookies.takeLoginRedirect(req, res);
     if (!AuthDiscordCallback.isSameState(ctx.urlParams.stringOrUndefined('state'), expectedState)) {
       throw RouteError.forbidden('Login could not be verified. Try logging in again.');
     }
@@ -36,9 +37,9 @@ export class AuthDiscordCallback extends Handler {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
     responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
-    const loginPage = '/' + paths.LOGIN;
+    const destination = redirect ?? '/' + paths.LOGIN;
     // Discord returns to URL_ROOT (the server's port), so in dev send the browser back to Vite.
-    responses.redirect(res, isDevelopment() ? DEV_CLIENT_ROOT + loginPage : loginPage);
+    responses.redirect(res, isDevelopment() ? DEV_CLIENT_ROOT + destination : destination);
   }
 
   // True when Discord sent back the `state` this browser's login started with.

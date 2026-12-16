@@ -38,4 +38,14 @@ describe('LoginHome', () => {
     const wrapper = mount('test-client-id');
     expect(wrapper.vm.loginUrl).to.equal('/auth/discord/start');
   });
+
+  it('loginUrl passes along the page to return to', () => {
+    window.history.replaceState(null, '', '/login?redirect=' + encodeURIComponent('/player?id=p123'));
+    try {
+      const wrapper = mount('test-client-id');
+      expect(wrapper.vm.loginUrl).to.equal('/auth/discord/start?redirect=%2Fplayer%3Fid%3Dp123');
+    } finally {
+      window.history.replaceState(null, '', '/');
+    }
+  });
 });

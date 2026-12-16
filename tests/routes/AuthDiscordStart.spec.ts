@@ -3,6 +3,7 @@ import {AuthDiscordStart} from '@/server/routes/AuthDiscordStart';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '@/common/http/statusCode';
+import {CookieName} from '@/server/server/auth/CookieName';
 
 describe('AuthDiscordStart', () => {
   let scaffolding: RouteTestScaffolding;
@@ -46,4 +47,23 @@ describe('AuthDiscordStart', () => {
     expect(location.searchParams.get('client_id')).eq('test-client-id');
     expect(location.searchParams.get('state')).eq(match![1]);
   });
+
+  for (const run of [
+    {name: 'a page on this server', redirect: '/player?id=p123', expected: '%2Fplayer%3Fid%3Dp123'},
+    {name: 'no redirect', redirect: undefined, expected: 'deleted'},
+    {name: 'another site', redirect: 'https://example.com/', expected: 'deleted'},
+    {name: 'another site without a scheme', redirect: '//example.com/', expected: 'deleted'},
+    {name: 'another site with a backslash', redirect: '/\\example.com/', expected: 'deleted'},
+    {name: 'another site after a tab', redirect: '/\t/example.com/', expected: 'deleted'},
+    {name: 'another site after a newline', redirect: '/\n/example.com/', expected: 'deleted'},
+  ] as const) {
+    it('remembers only a redirect to this server: ' + run.name, async () => {
+      process.env.DISCORD_CLIENT_ID = 'test-client-id';
+      scaffolding.url = '/auth/discord/start' + (run.redirect === undefined ? '' : '?redirect=' + encodeURIComponent(run.redirect));
+
+      await scaffolding.get(AuthDiscordStart.INSTANCE, res);
+
+      expect(res.cookie(CookieName.loginRedirect)).eq(run.expected);
+    });
+  }
 });

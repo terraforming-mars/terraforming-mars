@@ -63,13 +63,22 @@ export class MockResponse implements Response {
     this.headersSent = true;
     this.ended = true;
   }
-  public writeHead(statusCode: number): http.ServerResponse {
+  public writeHead(statusCode: number, headers?: string | http.OutgoingHttpHeaders | Array<http.OutgoingHttpHeader>): http.ServerResponse {
     this.assertOpen('write headers');
     if (this.headersSent) {
       throw new Error('Cannot write headers after they are sent to the client');
     }
     this.headersSent = true;
     this.statusCode = statusCode;
+
+    // testing for "object" specifically because strings are status messages
+    // and arrays are flat [name, value, name, value] header lists,
+    // both of which can be ignored.
+    if (typeof headers === 'object' && !Array.isArray(headers)) {
+      for (const [key, value] of Object.entries(headers)) {
+        this.headers.set(key, String(value));
+      }
+    }
     return this as unknown as http.ServerResponse;
   }
   public getHeader(name: string): number | string | string[] | undefined {

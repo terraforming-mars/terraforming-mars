@@ -55,6 +55,9 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
   }
 
   drawNOrThrow(logger: Logger, count: number): Array<T> {
+    if (!this.canDraw(count)) {
+      throw new Error(`${this.type} deck cannot draw ${count} cards`);
+    }
     const cards: Array<T> = [];
     for (let idx = 0; idx < count; idx++) {
       cards.push(this.drawOrThrow(logger));

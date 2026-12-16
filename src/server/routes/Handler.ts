@@ -91,7 +91,7 @@ export abstract class Handler implements IHandler {
         responses.contentTooLarge(req, res);
         break;
       case 'forbidden':
-        responses.forbidden(req, res);
+        responses.forbidden(req, res, e.detail);
         break;
       case 'internalServerError':
         responses.internalServerError(req, res, e.detail);

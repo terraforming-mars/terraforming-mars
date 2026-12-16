@@ -2,6 +2,7 @@ import * as constants from '../src/common/constants';
 import {expect} from 'chai';
 import {Game} from '../src/server/Game';
 import {Mayor} from '../src/server/milestones/Mayor';
+import {VanAllen} from '../src/server/cards/ceos/VanAllen';
 import {Banker} from '../src/server/awards/Banker';
 import {Thermalist} from '../src/server/awards/Thermalist';
 import {Birds} from '../src/server/cards/base/Birds';
@@ -227,6 +228,13 @@ describe('Game', () => {
     game.playerHasPassed(player);
     game.playerIsFinishedTakingActions();
     expect(game.getGeneration()).to.eq(2);
+  });
+
+  it('Solo games have no milestones or awards', () => {
+    const [game] = testGame(1);
+
+    expect(game.allMilestonesClaimed()).is.true;
+    expect(game.allAwardsFunded()).is.true;
   });
 
   it('Should not finish game before Venus is terraformed, if chosen', () => {
@@ -712,6 +720,26 @@ describe('Game', () => {
     expect(() => claimMilestoneAction.options[0].cb()).to.throw(/Terraformer is already claimed/);
     const actions2 = cast(player.getActions(), OrOptions);
     expect(actions2.options.some((option) => option.title === 'Claim a milestone')).is.false;
+  });
+
+  it('claims a milestone for a player without charging them', () => {
+    const [game, player] = testGame(2);
+    player.megaCredits = 20;
+    const milestone = new Mayor();
+
+    game.claimMilestone(player, milestone);
+
+    expect(game.claimedMilestones).deep.eq([{player, milestone}]);
+    expect(player.megaCredits).eq(20);
+  });
+
+  it('pays Van Allen 3 M€ when another player claims a milestone', () => {
+    const [game, player, vanAllenPlayer] = testGame(2);
+    vanAllenPlayer.playedCards.push(new VanAllen());
+
+    game.claimMilestone(player, new Mayor());
+
+    expect(vanAllenPlayer.megaCredits).eq(3);
   });
 
   it('specifically-requested corps override expansion corps', () => {
@@ -1449,6 +1477,16 @@ describe('Game', () => {
       }
     });
   }
+
+  it('discardForCost discards the cards it draws and returns their total cost', () => {
+    const [game] = testGame(1);
+    const cards = [fakeCard({cost: 5}), fakeCard({cost: 12})];
+    game.projectDeck.drawPile.push(...cards);
+
+    expect(game.discardForCost(2)).eq(17);
+
+    expect(game.projectDeck.discardPile.slice(-2)).to.have.members(cards);
+  });
 
   it('timer is disabled until the player picks their corporation', () => {
     const [/* game */, player, player2] = testGame(2, {skipInitialCardSelection: false});

@@ -115,6 +115,11 @@ export class Cache extends EventEmitter {
   /** The ids of games due for eviction: those scheduled by mark() and those idle past the threshold. */
   private shouldEvict(gameId: GameId, game: IGame): boolean {
     const now = this.clock.now();
+    const last = this.lastAccess.get(gameId);
+    const delta = last ? now - last : undefined;
+    if (delta !== undefined && delta < this.config.recentAccessMillis) {
+      return false;
+    }
     const evictionTimeMillis = this.evictionSchedule.get(gameId);
     if (evictionTimeMillis !== undefined && evictionTimeMillis <= now) {
       return true;
@@ -125,8 +130,7 @@ export class Cache extends EventEmitter {
       if (game.players.length > 1 || game.lastSaveId > Cache.MAX_SAVES_FOR_IDLE_EVICTION) {
         return false;
       }
-      const last = this.lastAccess.get(gameId);
-      if (last !== undefined && now - last > this.config.idleMillis) {
+      if (delta && delta > this.config.idleMillis) {
         return true;
       }
     }
@@ -138,8 +142,6 @@ export class Cache extends EventEmitter {
     if (game === undefined) {
       return;
     }
-    game.players.forEach((p) => p.tearDown());
-    game.marsBotPlayer?.tearDown();
     this.games.set(gameId, undefined); // Setting to undefined is the same as "not yet loaded."
     this.lastAccess.delete(gameId);
   }

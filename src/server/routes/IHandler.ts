@@ -39,5 +39,7 @@ export type Context = {
   sessionid?: SessionId;
   // The user associated with the session ID, if any.
   user?: DiscordUser;
+  /** True when this server has Require Login turned on (`AUTH_ENABLED`). */
+  requireLoginEnabled: boolean;
   urlParams: UrlParams,
 }

@@ -178,6 +178,8 @@ async function createGame(config: NewGameConfig): Promise<IGame> {
 
   if (gameOptions.clonedGamedId !== undefined && !gameOptions.clonedGamedId.startsWith('#')) {
     const serialized = await Database.getInstance().getGameVersion(gameOptions.clonedGamedId, 0);
+    // Requiring login is a choice about the new game, not a part of the setup being cloned.
+    serialized.gameOptions.experiment = gameOptions.experiment;
     return Cloner.clone(gameId, spectatorId, players, firstPlayerId, serialized);
   } else {
     return Game.newInstance(gameId, players, firstPlayerId, spectatorId, gameOptions, StrongRandom.newInstance());

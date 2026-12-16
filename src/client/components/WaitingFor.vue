@@ -182,6 +182,12 @@ export default defineComponent({
             return;
           }
 
+          if (response.status === statusCode.forbidden) {
+            // The login expired. Fetching the player sends the browser to the login page.
+            root.updatePlayer();
+            return;
+          }
+
           const showAlert = vueRoot(this).showAlert;
           if (response.status === statusCode.badRequest) {
             const resp = await response.json() as AppErrorResponse;
@@ -260,6 +266,9 @@ export default defineComponent({
               return;
             }
             vueApp.waitForUpdate();
+          } else if (xhr.status === statusCode.forbidden) {
+            // As in `fetchPlayerInput`. Polling again could interrupt the trip to the login page.
+            root.updatePlayer();
           } else {
             pollFailed('Error with input', `Received unexpected response from server (${xhr.status}). This is often due to the server restarting.`);
           }

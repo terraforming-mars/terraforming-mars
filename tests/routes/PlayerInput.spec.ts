@@ -260,4 +260,17 @@ describe('PlayerInput', () => {
       expect(values.find((v) => v.metricName === 'player_input_response_interval_sum')?.value).eq(300);
     });
   });
+
+  it('refuses a seat claimed by someone else', async () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = '111';
+    scaffolding.ctx.user = {id: '222', username: 'bob', discriminator: '0'};
+    scaffolding.url = '/player/input?id=' + player.id;
+
+    await scaffolding.post(PlayerInput.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.forbidden);
+  });
 });

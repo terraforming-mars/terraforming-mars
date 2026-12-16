@@ -1,16 +1,21 @@
 import {Request} from '../../Request';
+import {CookieName} from '@/server/server/auth/CookieName';
 
-export const sessionIdCookieName = 'sessionId';
-export function extract(req: Request) {
+/** The value of the cookie `name`, or undefined when the request doesn't have it. */
+function extract(req: Request, name: CookieName) {
   const cookieHeader = req.headers.cookie;
 
   if (cookieHeader) {
     for (const cookie of cookieHeader.split(';')) {
-      const [name, value] = cookie.trim().split('=');
-      if (name === sessionIdCookieName) {
+      const [cookieName, value] = cookie.trim().split('=');
+      if (cookieName === name) {
         return value;
       }
     }
   }
   return undefined;
 }
+
+export const AuthCookies = {
+  extract,
+} as const;

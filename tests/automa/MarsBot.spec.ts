@@ -1,7 +1,10 @@
 import {expect} from 'chai';
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
+import {Phase} from '@/common/Phase';
 import {SeededRandom} from '@/common/utils/Random';
+import {definedOrThrow} from '@/common/utils/utils';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
@@ -10,7 +13,7 @@ import {Landlord} from '@/server/awards/Landlord';
 import {Ganymede} from '@/server/colonies/Ganymede';
 import {Luna} from '@/server/colonies/Luna';
 import {TestGameOptions, testGame} from '../TestGame';
-import {setTemperature} from '../TestingUtils';
+import {fakeCard, setTemperature} from '../TestingUtils';
 
 describe('MarsBot', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
@@ -121,6 +124,25 @@ describe('MarsBot', () => {
     expect(marsBot.awardValue(new Landlord())).eq(1);
   });
 
+  it('claims a milestone it meets', () => {
+    const marsBot = newMarsBot();
+    marsBot.raiseTR(35 - marsBot.player.terraformRating);
+
+    expect(marsBot.maybeClaimMilestone()).is.true;
+
+    expect(marsBot.game.claimedMilestones.map((claimed) => claimed.milestone.name)).deep.eq(['Terraformer']);
+  });
+
+  it('funds the award it leads by the most', () => {
+    const marsBot = newMarsBot();
+    // Miner and Thermalist both start 5 ahead, and a tie goes to Thermalist, so move the space track on.
+    marsBot.marsBotBoard.tracks[definedOrThrow(marsBot.marsBotBoard.tagToTrack[Tag.SPACE])].position = 3;
+
+    expect(marsBot.maybeFundAward()).is.true;
+
+    expect(marsBot.game.fundedAwards.map((funded) => funded.award.name)).deep.eq(['Miner']);
+  });
+
   it('gives back TR and M€ gained under Government Intervention, keeping what it may keep', () => {
     const megacredits = 4;
     const kept = 2;
@@ -193,6 +215,51 @@ describe('MarsBot', () => {
     expect(track.position).eq(end);
   });
 
+  // Space 1 of the Building and Plant tracks carries no icon, so only the tracks move.
+  it('plays a project card, advancing the track of each tag', () => {
+    const marsBot = newMarsBot();
+    const card = fakeCard({tags: [Tag.BUILDING, Tag.PLANT]});
+
+    marsBot.resolveProjectCard(card);
+
+    expect(marsBot.playedProjectCards).deep.eq([card]);
+    expect(marsBot.marsBotBoard.trackPosition(Tag.BUILDING)).eq(1);
+    expect(marsBot.marsBotBoard.trackPosition(Tag.PLANT)).eq(1);
+  });
+
+  for (const run of [
+    {firstTagOnly: false, expected: {building: 1, plant: 1}},
+    {firstTagOnly: true, expected: {building: 1, plant: 0}},
+  ]) {
+    it('draws the top project card and plays it, ' + JSON.stringify(run), () => {
+      const marsBot = newMarsBot();
+      const top = fakeCard({tags: [Tag.BUILDING, Tag.PLANT]});
+      marsBot.game.projectDeck.drawPile = [fakeCard({tags: [Tag.SCIENCE]}), top];
+
+      if (run.firstTagOnly) {
+        marsBot.maybeDrawAndResolveProjectCardFirstTagOnly();
+      } else {
+        marsBot.maybeDrawAndResolveProjectCard();
+      }
+
+      expect(marsBot.playedProjectCards).deep.eq([top]);
+      expect(marsBot.marsBotBoard.trackPosition(Tag.BUILDING)).eq(run.expected.building);
+      expect(marsBot.marsBotBoard.trackPosition(Tag.PLANT)).eq(run.expected.plant);
+    });
+  }
+
+  it('draws no project card once the game has ended', () => {
+    const marsBot = newMarsBot();
+    const top = fakeCard({tags: [Tag.BUILDING]});
+    marsBot.game.projectDeck.drawPile = [top];
+    marsBot.game.phase = Phase.END;
+
+    marsBot.maybeDrawAndResolveProjectCard();
+
+    expect(marsBot.playedProjectCards).is.empty;
+    expect(marsBot.game.projectDeck.drawPile).deep.eq([top]);
+  });
+
   /** Returns a bot in a game with only the Luna and Ganymede tiles, since a colony on Europa places an ocean. */
   function newMarsBotWithColonyTiles(botOnBothTiles: boolean): MarsBot {
     const marsBot = newMarsBot();
@@ -238,6 +305,6 @@ describe('MarsBot', () => {
   it('throws for a member whose logic is still in review', () => {
     const marsBot = newMarsBot();
 
-    expect(() => marsBot.maybeAdvanceTrack(0)).to.throw(/TODO\(ignac8\)/);
+    expect(() => marsBot.maybeMoveBonusCardToActionDeck()).to.throw(/TODO\(ignac8\)/);
   });
 });

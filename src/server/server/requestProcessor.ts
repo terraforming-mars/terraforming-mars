@@ -21,7 +21,8 @@ import {ApiSpectator} from '../routes/ApiSpectator';
 import {ApiStats} from '../routes/ApiStats';
 import {ApiWaitingFor} from '../routes/ApiWaitingFor';
 import {Autopass} from '../routes/Autopass';
-import {DiscordAuth} from '../routes/DiscordAuth';
+import {AuthDiscordCallback} from '../routes/AuthDiscordCallback';
+import {AuthDiscordStart} from '../routes/AuthDiscordStart';
 import {GameHandler} from '../routes/Game';
 import {GamesOverview} from '../routes/GamesOverview';
 import {Context, IHandler} from '../routes/IHandler';
@@ -36,7 +37,8 @@ import {serverId, statsId} from '../utils/server-ids';
 import {newIpBlocklist} from './IPBlocklist';
 import {newIpTracker} from './IPTracker';
 import {SessionManager} from './auth/SessionManager';
-import * as authcookies from './auth/authcookies';
+import {AuthCookies} from '@/server/server/auth/authcookies';
+import {CookieName} from '@/server/server/auth/CookieName';
 import {DiscordUser} from './auth/discord';
 import {getHerokuIpAddress} from './heroku';
 import * as responses from './responses';
@@ -115,7 +117,8 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.LOAD_GAME, LoadGame.INSTANCE],
     [paths.LOGIN, Login.INSTANCE],
     [paths.API_LOGOUT, ApiLogout.INSTANCE],
-    [paths.AUTH_DISCORD_CALLBACK, DiscordAuth.INSTANCE],
+    [paths.AUTH_DISCORD_CALLBACK, AuthDiscordCallback.INSTANCE],
+    [paths.AUTH_DISCORD_START, AuthDiscordStart.INSTANCE],
     [paths.NEW_GAME, ServeApp.INSTANCE],
     [paths.PLAYER, ServeApp.INSTANCE],
     [paths.PLAYER_INPUT, PlayerInput.INSTANCE],
@@ -178,7 +181,7 @@ function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; se
   let user: DiscordUser | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
   try {
-    sessionid = authcookies.extract(req);
+    sessionid = AuthCookies.extract(req, CookieName.sessionId);
     if (sessionid !== undefined) {
       user = sessionManager.get(sessionid);
     }

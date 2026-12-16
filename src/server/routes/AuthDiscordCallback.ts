@@ -1,5 +1,6 @@
 import * as responses from '../server/responses';
-import * as authcookies from '../server/auth/authcookies';
+import {AuthCookies} from '@/server/server/auth/authcookies';
+import {CookieName} from '@/server/server/auth/CookieName';
 import {Handler} from './Handler';
 import {Context} from './IHandler';
 import {Request} from '../Request';
@@ -14,8 +15,8 @@ export class AuthDiscordCallback extends Handler {
   public static readonly INSTANCE = new AuthDiscordCallback();
 
   public override async get(req: Request, res: Response, ctx: Context): Promise<void> {
-    const expectedState = authcookies.extract(req, authcookies.oauthStateCookieName);
-    responses.clearCookie(res, authcookies.oauthStateCookieName);
+    const expectedState = AuthCookies.extract(req, CookieName.oauthState);
+    responses.clearCookie(res, CookieName.oauthState);
     if (!AuthDiscordCallback.isSameState(ctx.urlParams.stringOrUndefined('state'), expectedState)) {
       throw RouteError.forbidden('Login could not be verified. Try logging in again.');
     }
@@ -28,7 +29,7 @@ export class AuthDiscordCallback extends Handler {
     // if (!user) {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
-    responses.setCookie(res, authcookies.sessionIdCookieName, sessionId, {maxAge: 86400});
+    responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: 86400});
     responses.redirect(res, '/' + paths.LOGIN);
   }
 

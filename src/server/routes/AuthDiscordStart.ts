@@ -6,11 +6,16 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {RouteError} from './RouteError';
 import {discordAuthorizeUrl} from '../server/auth/discord';
-import {oauthStateCookieName} from '../server/auth/authcookies';
+import {CookieName} from '@/server/server/auth/CookieName';
 
 const OAUTH_STATE_LIFETIME_SECONDS = 10 * 60;
 
-/** Starts a Discord login, remembering a random OAuth `state` that `AuthDiscordCallback` checks when Discord sends the user back. */
+/**
+ * Starts a Discord login.
+ *
+ * Discord sends the browser back to `AuthDiscordCallback` with a code for the user's details.
+ * To prevent CSRF, it also sets a random OAuth `state`, which Discord returns and `AuthDiscordCallback` checks.
+ */
 export class AuthDiscordStart extends Handler {
   public static readonly INSTANCE = new AuthDiscordStart();
   private constructor() {
@@ -23,7 +28,7 @@ export class AuthDiscordStart extends Handler {
     }
     const state = randomBytes(32).toString('base64url');
     // Lax, not Strict: the browser only sends it back on the redirect from Discord, which comes from another site.
-    responses.setCookie(res, oauthStateCookieName, state, {maxAge: OAUTH_STATE_LIFETIME_SECONDS, sameSite: 'Lax'});
+    responses.setCookie(res, CookieName.oauthState, state, {maxAge: OAUTH_STATE_LIFETIME_SECONDS, sameSite: 'Lax'});
     responses.redirect(res, discordAuthorizeUrl(state));
     return Promise.resolve();
   }

@@ -52,6 +52,8 @@ export class ApiPlayer extends Handler {
   /**
    * Gives an unclaimed seat in a game that requires login to the logged-in caller.
    *
+   * The seat takes the caller's Discord display name, or their username when they have none.
+   *
    * A caller who already holds another seat in the game doesn't get this one, unless `allowMultipleSeats` is set.
    */
   private async maybeClaimSeat(player: IPlayer, ctx: Context): Promise<void> {
@@ -62,7 +64,15 @@ export class ApiPlayer extends Handler {
     if (!this.allowMultipleSeats && player.game.players.some((p) => p.user === user.id)) {
       return;
     }
+    const previousName = player.name;
     player.user = user.id;
-    await ctx.gameLoader.saveGame(player.game);
+    player.name = user.global_name ?? user.username;
+    try {
+      await ctx.gameLoader.saveGame(player.game);
+    } catch (e) {
+      player.user = undefined;
+      player.name = previousName;
+      throw e;
+    }
   }
 }

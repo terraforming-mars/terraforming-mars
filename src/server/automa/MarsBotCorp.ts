@@ -14,6 +14,9 @@ export type MarsBotCorpProperties =
   Pick<MarsBotCorp, 'name' | 'description'> &
   Partial<Pick<MarsBotCorp, 'tags' | 'requiredExpansions' | 'draftPriority' | 'actionDeckBonusCard' | 'trackCubes' | 'trackCubesTriggerEveryAdvance'>>;
 
+/** Corp state key, set to 1 once the corporation's `actionDeckBonusCard` removed itself from the game. */
+export const ACTION_DECK_BONUS_CARD_REMOVED = 'actionDeckBonusCardRemoved';
+
 /** M€ a silver resource cube is worth, which the bot gains on reaching a `credit` cube (Cheung Shing, Morning Star). */
 export const SILVER_CUBE_MC = 5;
 

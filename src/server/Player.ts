@@ -81,8 +81,9 @@ import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {SelectStandardProjectToPlay} from './inputs/SelectStandardProjectToPlay';
 import {Turmoil} from './turmoil/Turmoil';
+import {stringToBoolean} from './database/utils';
 
-const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
+const THROW_STATE_ERRORS = stringToBoolean(process.env.THROW_STATE_ERRORS, false);
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
   [GlobalParameter.OCEANS]: 0,
   [GlobalParameter.OXYGEN]: 0,
@@ -280,10 +281,6 @@ export class Player implements IPlayer {
   public setup(game: IGame) {
     this.game = game;
     (this.opponents as Array<IPlayer>).push(...game.players.filter((p) => p !== this));
-  }
-
-  public tearDown() {
-    this.game = undefined as unknown as Game;
   }
 
   /**
@@ -1110,27 +1107,14 @@ export class Player implements IPlayer {
       throw new Error(milestone.name + ' is already claimed');
     }
 
-    const recordClaim = () => {
-      this.game.log('${0} claimed ${1} milestone', (b) => b.player(this).milestone(milestone));
-      this.game.claimedMilestones.push({
-        player: this,
-        milestone: milestone,
-      });
-      // VanAllen CEO Hook for Milestones
-      const vanAllen = this.game.getCardPlayerOrUndefined(CardName.VANALLEN);
-      if (vanAllen !== undefined) {
-        vanAllen.stock.add(Resource.MEGACREDITS, 3, {log: true, from: {card: CardName.VANALLEN}});
-      }
-    };
-
     if (this.playedCards.has(CardName.VANALLEN)) {
-      recordClaim();
+      this.game.claimMilestone(this, milestone);
     } else {
       const baseCost = this.milestoneCost();
       const cost = baseCost + ((milestone.name === 'Briber') ? 12 : 0);
       const reserveUnits = (milestone instanceof BaseMerchant) ? milestone.reserveUnits : Units.EMPTY;
       this.game.defer(new SelectPaymentDeferred(this, cost, {title: 'Select how to pay for milestone', reserveUnits: reserveUnits})).andThen(() => {
-        recordClaim();
+        this.game.claimMilestone(this, milestone);
       });
     }
   }

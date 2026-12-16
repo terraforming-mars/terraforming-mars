@@ -294,6 +294,7 @@ function parseConfigString(stringValue: string): CacheConfig {
     evictMillis: durationToMilliseconds('15m'),
     sleepMillis: durationToMilliseconds('5m'),
     idleMillis: durationToMilliseconds('1h'),
+    recentAccessMillis: durationToMilliseconds('30s'),
   };
   const parsed = Object.fromEntries((stringValue ?? '').split(';').map((s) => s.split('=', 2)));
   if (parsed.sweep === 'auto' || parsed.sweep === 'manual') {

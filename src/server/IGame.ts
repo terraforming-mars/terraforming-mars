@@ -159,6 +159,7 @@ export interface IGame extends Logger {
   getPlayerById(id: PlayerId): IPlayer;
   defer<T>(action: IDeferredAction<T>, priority?: Priority): AndThen<T>;
   milestoneClaimed(milestone: IMilestone): boolean;
+  claimMilestone(player: IPlayer, milestone: IMilestone): void;
   /** Returns true if Mars is fully terraformed, meaning the game should end with this generation. */
   marsIsTerraformed(): boolean;
   lastSoloGeneration(): number;
@@ -277,7 +278,7 @@ export interface IGame extends Logger {
   standardProjects: ReadonlyArray<IStandardProjectCard>;
 
   log(message: string, f?: (builder: LogMessageBuilder) => void, options?: {reservedFor?: IPlayer}): void;
-  discardForCost(cardCount: 1 | 2, toPlace: TileType): number;
+  discardForCost(cardCount: number, toPlace?: TileType): number;
   expectedPurgeTimeMs(): number;
   logIllegalState(description: string, metadata: {}): void;
 

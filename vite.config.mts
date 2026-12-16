@@ -35,7 +35,6 @@ const SERVER_PATHS = [
   // Server-checked pages: their redirects and validations must also run in dev.
   '/game',
   '/load',
-  '/login',
   '/games-overview',
 ];
 

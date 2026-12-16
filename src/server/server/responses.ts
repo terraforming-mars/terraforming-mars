@@ -123,7 +123,7 @@ export function downgradeRedirect(_req: Request, res: Response, ctx: Context): v
 export function writeJson(res: Response, ctx: Context, json: object, space?: string | number | undefined) {
   res.setHeader('Content-Type', 'application/json');
   if (ctx.user) {
-    Object.assign(json, {_user: {userid: ctx.user.global_name}});
+    Object.assign(json, {_user: {userid: ctx.user.global_name ?? ctx.user.username}});
   }
   const s = JSON.stringify(json, undefined, space);
   res.setHeader('Content-Length', Buffer.byteLength(s));

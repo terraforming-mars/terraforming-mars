@@ -68,7 +68,13 @@ export default defineComponent({
       if (!this.discordClientId) {
         return '';
       }
-      return '/' + paths.AUTH_DISCORD_START;
+      const start = '/' + paths.AUTH_DISCORD_START;
+      const redirect = new URLSearchParams(window.location.search).get('redirect');
+      if (redirect === null) {
+        return start;
+      } else {
+        return start + '?redirect=' + encodeURIComponent(redirect);
+      }
     },
     logoutURL(): string {
       return paths.API_LOGOUT;

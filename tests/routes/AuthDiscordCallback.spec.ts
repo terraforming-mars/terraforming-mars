@@ -67,6 +67,7 @@ describe('AuthDiscordCallback', () => {
     {cookie: 'https%3A%2F%2Fexample.com%2F', expected: '/login'},
     {cookie: '%2F%2Fexample.com%2F', expected: '/login'},
     {cookie: '%2F%09%2Fexample.com%2F', expected: '/login'},
+    {cookie: '%2F.%2F%2Fexample.com%2F', expected: '/login'},
     {cookie: '%E0%A4%A', expected: '/login'},
   ] as const) {
     it('returns to the page the login started from ' + JSON.stringify(run), async () => {

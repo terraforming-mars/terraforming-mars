@@ -56,6 +56,8 @@ describe('AuthDiscordStart', () => {
     {name: 'another site with a backslash', redirect: '/\\example.com/', expected: 'deleted'},
     {name: 'another site after a tab', redirect: '/\t/example.com/', expected: 'deleted'},
     {name: 'another site after a newline', redirect: '/\n/example.com/', expected: 'deleted'},
+    {name: 'another site after a dot segment', redirect: '/.//localhost//example.com/', expected: 'deleted'},
+    {name: 'no host', redirect: '//', expected: 'deleted'},
   ] as const) {
     it('remembers only a redirect to this server: ' + run.name, async () => {
       process.env.DISCORD_CLIENT_ID = 'test-client-id';

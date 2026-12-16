@@ -37,7 +37,8 @@ import {serverId, statsId} from '../utils/server-ids';
 import {newIpBlocklist} from './IPBlocklist';
 import {newIpTracker} from './IPTracker';
 import {SessionManager} from './auth/SessionManager';
-import * as authcookies from './auth/authcookies';
+import {AuthCookies} from '@/server/server/auth/authcookies';
+import {CookieName} from '@/server/server/auth/CookieName';
 import {DiscordUser} from './auth/discord';
 import {getHerokuIpAddress} from './heroku';
 import * as responses from './responses';
@@ -180,7 +181,7 @@ function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; se
   let user: DiscordUser | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
   try {
-    sessionid = authcookies.extract(req, authcookies.sessionIdCookieName);
+    sessionid = AuthCookies.extract(req, CookieName.sessionId);
     if (sessionid !== undefined) {
       user = sessionManager.get(sessionid);
     }

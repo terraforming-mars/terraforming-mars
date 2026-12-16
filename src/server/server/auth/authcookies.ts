@@ -1,14 +1,8 @@
 import {Request} from '../../Request';
-
-// TODO enum of CookieNames perhaps
-
-/** The cookie holding the session id of a logged-in user. */
-export const sessionIdCookieName = 'sessionId';
-/** The cookie holding the OAuth `state` for a login in progress. */
-export const oauthStateCookieName = 'oauthState';
+import {CookieName} from '@/server/server/auth/CookieName';
 
 /** The value of the cookie `name`, or undefined when the request doesn't have it. */
-export function extract(req: Request, name: string) {
+function extract(req: Request, name: CookieName) {
   const cookieHeader = req.headers.cookie;
 
   if (cookieHeader) {
@@ -21,3 +15,7 @@ export function extract(req: Request, name: string) {
   }
   return undefined;
 }
+
+export const AuthCookies = {
+  extract,
+} as const;

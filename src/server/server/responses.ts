@@ -6,6 +6,7 @@ import {statusCode} from '../../common/http/statusCode';
 import {AppError} from './AppError';
 import {AppErrorResponse} from '@/common/app/AppErrorId';
 import {asArray} from '@/common/utils/utils';
+import {CookieName} from '@/server/server/auth/CookieName';
 
 export function badRequest(req: Request, res: Response, err?: string): void {
   console.warn('bad request', req.url);
@@ -55,12 +56,12 @@ function appendSetCookie(res: Response, cookie: string) {
   }
 }
 
-export function setCookie(res: Response, key: string, value: string, options: {maxAge: number, sameSite?: 'Strict' | 'Lax'}) {
+export function setCookie(res: Response, key: CookieName, value: string, options: {maxAge: number, sameSite?: 'Strict' | 'Lax'}) {
   const sameSite = options.sameSite ?? 'Strict';
   appendSetCookie(res, `${key}=${value}; HttpOnly; Secure; SameSite=${sameSite}; Max-Age=${options.maxAge}; Path=/`);
 }
 
-export function clearCookie(res: Response, key: string) {
+export function clearCookie(res: Response, key: CookieName) {
   appendSetCookie(res, `${key}=deleted; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT`);
 }
 

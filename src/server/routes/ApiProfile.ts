@@ -16,7 +16,7 @@ export class ApiProfile extends Handler {
     if (ctx.user !== undefined) {
       response.user = {name: ctx.user.name};
     }
-    responses.writeJson(res, ctx, response);
+    responses.writeJson(res, response);
     return Promise.resolve();
   }
 }

@@ -46,7 +46,7 @@ export class ApiPlayer extends Handler {
     }
 
     ctx.ipTracker.addParticipant(playerId, ctx.ip);
-    responses.writeJson(res, ctx, Server.getPlayerModel(player));
+    responses.writeJson(res, Server.getPlayerModel(player));
   }
 
   /**

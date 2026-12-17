@@ -30,14 +30,14 @@ describe('Route', () => {
   });
 
   it('writeJson sets Content-Length to the byte length of the body', () => {
-    responses.writeJson(res, scaffolding.ctx, {foo: 'bar'});
+    responses.writeJson(res, {foo: 'bar'});
     expect(res.getHeader('Content-Length')).eq(Buffer.byteLength(res.content));
   });
 
   it('writeJson sets Content-Length by byte length, not string length', () => {
     // A multi-byte character makes byte length diverge from string length,
     // guarding against a regression back to using `s.length`.
-    responses.writeJson(res, scaffolding.ctx, {name: '🚀'});
+    responses.writeJson(res, {name: '🚀'});
     expect(res.getHeader('Content-Length')).eq(Buffer.byteLength(res.content));
     expect(res.getHeader('Content-Length')).not.eq(res.content.length);
   });

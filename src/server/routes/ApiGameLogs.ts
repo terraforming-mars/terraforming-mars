@@ -24,7 +24,7 @@ export class ApiGameLogs extends Handler {
       throw RouteError.forbidden();
     }
     const logs = this.gameLogs.getLogsForGameView(id, game, generation);
-    responses.writeJson(res, ctx, logs);
+    responses.writeJson(res, logs);
   }
 }
 

@@ -52,7 +52,7 @@ export class ApiPlayer extends Handler {
   /**
    * Gives an unclaimed seat in a game that requires login to the logged-in caller.
    *
-   * The seat takes the caller's Discord display name, or their username when they have none.
+   * The seat takes the caller's login name, `AuthUser.name`.
    *
    * A caller who already holds another seat in the game doesn't get this one, unless `allowMultipleSeats` is set.
    */

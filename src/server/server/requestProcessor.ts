@@ -23,6 +23,8 @@ import {ApiWaitingFor} from '../routes/ApiWaitingFor';
 import {Autopass} from '../routes/Autopass';
 import {AuthDiscordCallback} from '../routes/AuthDiscordCallback';
 import {AuthDiscordStart} from '../routes/AuthDiscordStart';
+import {AuthGoogleCallback} from '@/server/routes/AuthGoogleCallback';
+import {AuthGoogleStart} from '@/server/routes/AuthGoogleStart';
 import {GameHandler} from '../routes/Game';
 import {GamesOverview} from '../routes/GamesOverview';
 import {Context, IHandler} from '../routes/IHandler';
@@ -120,6 +122,8 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.API_LOGOUT, ApiLogout.INSTANCE],
     [paths.AUTH_DISCORD_CALLBACK, AuthDiscordCallback.INSTANCE],
     [paths.AUTH_DISCORD_START, AuthDiscordStart.INSTANCE],
+    [paths.AUTH_GOOGLE_CALLBACK, AuthGoogleCallback.INSTANCE],
+    [paths.AUTH_GOOGLE_START, AuthGoogleStart.INSTANCE],
     [paths.NEW_GAME, ServeApp.INSTANCE],
     [paths.PLAYER, ServeApp.INSTANCE],
     [paths.PLAYER_INPUT, PlayerInput.INSTANCE],

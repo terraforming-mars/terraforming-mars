@@ -34,7 +34,7 @@ function setLoginRedirect(res: Response, url: string | undefined, maxAge: number
   if (path === undefined) {
     responses.clearCookie(res, CookieName.loginRedirect);
   } else {
-    // Lax, not Strict: the browser only sends it back on the redirect from Discord, which comes from another site.
+    // Lax, not Strict: the browser only sends it back on the redirect from the login provider, which comes from another site.
     responses.setCookie(res, CookieName.loginRedirect, encodeURIComponent(path), {maxAge, sameSite: 'Lax'});
   }
 }

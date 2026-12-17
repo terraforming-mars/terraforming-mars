@@ -14,6 +14,7 @@ const OAUTH_STATE_LIFETIME_SECONDS = 10 * 60;
 /** The name of each login provider, as people read it. */
 const PROVIDER_NAMES: Readonly<Record<LoginProvider, string>> = {
   discord: 'Discord',
+  google: 'Google',
 };
 
 /**

@@ -7,9 +7,13 @@
         <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
       </template>
       <template v-else>
-        <a v-if="loginProviders.includes('discord')" class="login-home-button login-home-button--discord" :href="loginUrl">
+        <a v-if="loginProviders.includes('discord')" class="login-home-button login-home-button--discord" :href="loginUrl('discord')">
           <DiscordLogo class="login-home-discord-logo" />
           Login with Discord
+        </a>
+        <a v-if="loginProviders.includes('google')" class="login-home-button login-home-button--google" :href="loginUrl('google')">
+          <GoogleLogo class="login-home-google-logo" />
+          Login with Google
         </a>
         <div v-if="loaded && loginProviders.length === 0" class="login-home-unavailable">Login isn't available on this server.</div>
       </template>
@@ -23,6 +27,12 @@ import {paths} from '@/common/app/paths';
 import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
 import {LoginProvider} from '@/common/app/LoginProvider';
 import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
+import GoogleLogo from '@/client/components/auth/GoogleLogo.vue';
+
+const START_PATHS: Readonly<Record<LoginProvider, string>> = {
+  discord: paths.AUTH_DISCORD_START,
+  google: paths.AUTH_GOOGLE_START,
+};
 
 type Data = {
   user: ProfileUser | undefined;
@@ -35,6 +45,7 @@ export default defineComponent({
   name: 'LoginHome',
   components: {
     DiscordLogo,
+    GoogleLogo,
   },
   data(): Data {
     return {
@@ -66,17 +77,20 @@ export default defineComponent({
       });
   },
   computed: {
-    loginUrl(): string {
-      const start = '/' + paths.AUTH_DISCORD_START;
+    logoutURL(): string {
+      return paths.API_LOGOUT;
+    },
+  },
+  methods: {
+    /** The URL that starts a login with `provider`, and returns to the page in this page's `redirect` parameter. */
+    loginUrl(provider: LoginProvider): string {
+      const start = '/' + START_PATHS[provider];
       const redirect = new URLSearchParams(window.location.search).get('redirect');
       if (redirect === null) {
         return start;
       } else {
         return start + '?redirect=' + encodeURIComponent(redirect);
       }
-    },
-    logoutURL(): string {
-      return paths.API_LOGOUT;
     },
   },
 });
@@ -147,6 +161,19 @@ export default defineComponent({
   background: #5865f2;
 }
 
+.login-home-button--google {
+  background: white;
+  box-shadow: inset 0 0 0 1px #747775;
+
+  &,
+  &:hover,
+  &:visited,
+  &:active,
+  &:focus {
+    color: #1f1f1f;
+  }
+}
+
 .login-home-button--logout {
   background: #444;
 }
@@ -154,5 +181,10 @@ export default defineComponent({
 .login-home-discord-logo {
   width: 28px;
   height: 28px;
+}
+
+.login-home-google-logo {
+  width: 24px;
+  height: 24px;
 }
 </style>

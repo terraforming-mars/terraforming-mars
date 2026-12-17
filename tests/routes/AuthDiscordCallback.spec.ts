@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {AuthDiscordCallback, discordAuthMetrics} from '@/server/routes/AuthDiscordCallback';
+import {AuthDiscordCallback} from '@/server/routes/AuthDiscordCallback';
+import {loginMetrics} from '@/server/routes/AuthCallback';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '@/common/http/statusCode';
@@ -34,7 +35,7 @@ describe('AuthDiscordCallback', () => {
     {name: 'different state', cookie: 'abc', state: 'xyz'},
   ]) {
     it('refuses the login: ' + run.name, async () => {
-      discordAuthMetrics.logins.reset();
+      loginMetrics.logins.reset();
       if (run.cookie !== undefined) {
         scaffolding.req.headers.cookie = 'oauthState=' + run.cookie;
       }
@@ -44,7 +45,7 @@ describe('AuthDiscordCallback', () => {
 
       expect(res.statusCode).eq(statusCode.forbidden);
       expect(fetchCalls).eq(0);
-      const values = (await discordAuthMetrics.logins.get()).values;
+      const values = (await loginMetrics.logins.get()).values;
       expect(values.find((v) => v.labels.result === 'bad_state')?.value).eq(1);
     });
   }

@@ -1,5 +1,4 @@
-/** A service a user can log in with. */
-export type LoginProvider = 'discord';
+import {LoginProvider} from '@/common/app/LoginProvider';
 
 const LOGIN_PROVIDERS: ReadonlyArray<LoginProvider> = ['discord'];
 
@@ -53,4 +52,10 @@ export function toAuthUserId(value: string): AuthUserId {
 export function providerId(id: AuthUserId, provider: LoginProvider): string | undefined {
   const prefix = provider + ':';
   return id.startsWith(prefix) ? id.slice(prefix.length) : undefined;
+}
+
+// TODO(kberg): Consider disabling no-undef in ESLint, and typing `env` as `NodeJS.ProcessEnv`.
+/** The login providers this server has both a client id and a client secret for, in `env`. */
+export function configuredLoginProviders(env: Readonly<Record<string, string | undefined>> = process.env): ReadonlyArray<LoginProvider> {
+  return env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET ? ['discord'] : [];
 }

@@ -40,7 +40,6 @@ declare module '@/genfiles/settings.json' {
     builtAt: string;
     waitingForTimeout: number;
     logLength: number;
-    discordClientId: string;
   };
   export default settings;
 }

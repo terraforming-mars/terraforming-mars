@@ -39,7 +39,7 @@ import {newIpTracker} from './IPTracker';
 import {SessionManager} from './auth/SessionManager';
 import {AuthCookies} from '@/server/server/auth/authcookies';
 import {CookieName} from '@/server/server/auth/CookieName';
-import {AuthUser} from '@/server/server/auth/AuthUser';
+import {AuthUser, configuredLoginProviders} from '@/server/server/auth/AuthUser';
 import {getHerokuIpAddress} from './heroku';
 import * as responses from './responses';
 import {EndGameLog} from '../routes/EndGameLog';
@@ -178,6 +178,7 @@ export function metricsPathOf(pathname: string): string {
 }
 
 const AUTH_ENABLED = stringToBoolean(process.env.AUTH_ENABLED, false);
+const LOGIN_PROVIDERS = configuredLoginProviders();
 
 function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessionid: SessionId | undefined } {
   const sessionManager = SessionManager.getInstance();
@@ -237,6 +238,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
         sessionid: sessionid,
         user: user,
         requireLoginEnabled: AUTH_ENABLED,
+        loginProviders: LOGIN_PROVIDERS,
         urlParams: new UrlParams(url.searchParams),
       };
 

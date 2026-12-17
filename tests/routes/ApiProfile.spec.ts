@@ -29,4 +29,13 @@ describe('ApiProfile', () => {
     const response: ProfileResponse = JSON.parse(res.content);
     expect(response.user).deep.eq({name: 'Alice'});
   });
+
+  it('lists the login providers', async () => {
+    scaffolding.ctx.loginProviders = ['discord'];
+
+    await scaffolding.get(ApiProfile.INSTANCE, res);
+
+    const response: ProfileResponse = JSON.parse(res.content);
+    expect(response.loginProviders).deep.eq(['discord']);
+  });
 });

@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {authUserId, providerId, toAuthUserId} from '@/server/server/auth/AuthUser';
+import {authUserId, configuredLoginProviders, providerId, toAuthUserId} from '@/server/server/auth/AuthUser';
 
 describe('AuthUser', () => {
   for (const run of [
@@ -32,6 +32,17 @@ describe('AuthUser', () => {
   ]) {
     it('authUserId refuses an id that is ' + run.name, () => {
       expect(() => authUserId('discord', JSON.parse(run.profile).id)).to.throw(/Invalid discord user id/);
+    });
+  }
+
+  for (const run of [
+    {env: {}, expected: []},
+    {env: {DISCORD_CLIENT_ID: 'id'}, expected: []},
+    {env: {DISCORD_CLIENT_SECRET: 'secret'}, expected: []},
+    {env: {DISCORD_CLIENT_ID: 'id', DISCORD_CLIENT_SECRET: 'secret'}, expected: ['discord']},
+  ]) {
+    it('configuredLoginProviders ' + JSON.stringify(run), () => {
+      expect(configuredLoginProviders(run.env)).deep.eq(run.expected);
     });
   }
 });

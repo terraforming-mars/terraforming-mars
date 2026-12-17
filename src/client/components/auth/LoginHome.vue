@@ -7,10 +7,11 @@
         <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
       </template>
       <template v-else>
-        <a class="login-home-button login-home-button--discord" :href="loginUrl">
+        <a v-if="loginProviders.includes('discord')" class="login-home-button login-home-button--discord" :href="loginUrl">
           <DiscordLogo class="login-home-discord-logo" />
           Login with Discord
         </a>
+        <div v-if="loaded && loginProviders.length === 0" class="login-home-unavailable">Login isn't available on this server.</div>
       </template>
     </div>
   </div>
@@ -18,14 +19,16 @@
 
 <script lang="ts">
 import {defineComponent} from 'vue';
-import raw_settings from '@/genfiles/settings.json';
 import {paths} from '@/common/app/paths';
 import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
+import {LoginProvider} from '@/common/app/LoginProvider';
 import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
 
 type Data = {
   user: ProfileUser | undefined;
-  discordClientId: string;
+  loginProviders: ReadonlyArray<LoginProvider>;
+  /** True once `api/profile` has answered, or failed. */
+  loaded: boolean;
 };
 
 export default defineComponent({
@@ -36,7 +39,8 @@ export default defineComponent({
   data(): Data {
     return {
       user: undefined,
-      discordClientId: raw_settings.discordClientId,
+      loginProviders: [],
+      loaded: false,
     };
   },
   mounted() {
@@ -51,17 +55,18 @@ export default defineComponent({
       })
       .then((data: ProfileResponse | null) => {
         this.user = data?.user;
+        this.loginProviders = data?.loginProviders ?? [];
       })
       .catch((err) => {
         alert('Error getting session profile data');
         console.error(err);
+      })
+      .finally(() => {
+        this.loaded = true;
       });
   },
   computed: {
     loginUrl(): string {
-      if (!this.discordClientId) {
-        return '';
-      }
       const start = '/' + paths.AUTH_DISCORD_START;
       const redirect = new URLSearchParams(window.location.search).get('redirect');
       if (redirect === null) {
@@ -106,7 +111,8 @@ export default defineComponent({
   text-shadow: 0 0 2px black, 0 2px 2px black;
 }
 
-.login-home-user {
+.login-home-user,
+.login-home-unavailable {
   font-size: 18px;
   color: #eee;
 }

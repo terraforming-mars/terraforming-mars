@@ -57,7 +57,7 @@ describe('ApiPlayer', () => {
     await scaffolding.ctx.gameLoader.add(game);
     player.user = '111';
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '222', name: 'bob'};
+    scaffolding.ctx.user = {id: '222', provider: 'discord', name: 'bob'};
     scaffolding.url = '/api/player?id=' + player.id;
 
     await scaffolding.get(ApiPlayer.INSTANCE, res);
@@ -65,8 +65,8 @@ describe('ApiPlayer', () => {
     expect(res.statusCode).eq(statusCode.forbidden);
   });
 
-  const alice: DiscordAuthUser = {id: '111', name: 'alice'};
-  const bob: DiscordAuthUser = {id: '222', name: 'bob'};
+  const alice: DiscordAuthUser = {id: '111', provider: 'discord', name: 'alice'};
+  const bob: DiscordAuthUser = {id: '222', provider: 'discord', name: 'bob'};
 
   function loginRequiredGame(): [IGame, TestPlayer, TestPlayer] {
     const player = TestPlayer.BLUE.newPlayer();

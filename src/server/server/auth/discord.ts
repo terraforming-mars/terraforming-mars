@@ -25,6 +25,7 @@ export type DiscordUser = {
 /** The parts of a Discord user kept in a login session. */
 export type DiscordAuthUser = {
   id: DiscordId;
+  provider: 'discord';
   /** The user's Discord display name, or their username when they have none. */
   name: string;
   /** The user's avatar hash, absent when they have no avatar. */
@@ -35,6 +36,7 @@ export type DiscordAuthUser = {
 export function toDiscordAuthUser(user: DiscordUser): DiscordAuthUser {
   const authUser: DiscordAuthUser = {
     id: user.id,
+    provider: 'discord',
     name: user.global_name ?? user.username,
   };
   if (user.avatar) {

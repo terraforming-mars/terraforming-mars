@@ -6,13 +6,17 @@ const LOGIN_PROVIDERS: ReadonlyArray<LoginProvider> = ['discord'];
 /** The id of one login at one provider, e.g. `discord:123`. Ids from different providers never collide. */
 export type AuthUserId = `${LoginProvider}:${string}`;
 
-/** The parts of a logged-in user kept in a login session. */
+/**
+ * A logged-in user, as their login provider describes them.
+ *
+ * A person who logs in with two providers is two different `AuthUser`s.
+ */
 export type AuthUser = {
-  id: string;
-  provider: 'discord';
+  id: AuthUserId;
+  provider: LoginProvider;
   /** The name to show for the user. Not an id. */
   name: string;
-  /** The user's avatar hash, absent when they have no avatar. */
+  /** The user's avatar, whose meaning depends on `provider`. For Discord, the avatar hash. */
   avatar?: string;
 };
 

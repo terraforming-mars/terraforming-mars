@@ -32,7 +32,7 @@ import {AlliedParty} from '../common/turmoil/Types';
 import {IParty} from './turmoil/parties/IParty';
 import {Message} from '../common/logs/Message';
 import {SelectOption} from '@/server/inputs/SelectOption';
-import {DiscordId} from './server/auth/discord';
+import {AuthUserId} from '@/server/server/auth/AuthUser';
 import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {Tag} from '../common/cards/Tag';
@@ -202,7 +202,7 @@ export interface IPlayer {
    * If this is not set, anybody may act as this player, except in a game that requires login, where a logged-in user
    * must claim the seat first.
    */
-  user?: DiscordId;
+  user?: AuthUserId;
 
   /**
    * When this player was given their current input request. Used to throttle bots.

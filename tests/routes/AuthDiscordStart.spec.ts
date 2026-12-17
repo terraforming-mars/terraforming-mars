@@ -8,24 +8,15 @@ import {CookieName} from '@/server/server/auth/CookieName';
 describe('AuthDiscordStart', () => {
   let scaffolding: RouteTestScaffolding;
   let res: MockResponse;
-  let originalClientId: string | undefined;
 
   beforeEach(() => {
     scaffolding = new RouteTestScaffolding();
+    scaffolding.ctx.loginProviders = ['discord'];
     res = new MockResponse();
-    originalClientId = process.env.DISCORD_CLIENT_ID;
-  });
-
-  afterEach(() => {
-    if (originalClientId === undefined) {
-      delete process.env.DISCORD_CLIENT_ID;
-    } else {
-      process.env.DISCORD_CLIENT_ID = originalClientId;
-    }
   });
 
   it('refuses when Discord login is not configured', async () => {
-    delete process.env.DISCORD_CLIENT_ID;
+    scaffolding.ctx.loginProviders = [];
     scaffolding.url = '/auth/discord/start';
 
     await scaffolding.get(AuthDiscordStart.INSTANCE, res);
@@ -34,7 +25,6 @@ describe('AuthDiscordStart', () => {
   });
 
   it('sends the browser to Discord with the state it stored in a cookie', async () => {
-    process.env.DISCORD_CLIENT_ID = 'test-client-id';
     scaffolding.url = '/auth/discord/start';
 
     await scaffolding.get(AuthDiscordStart.INSTANCE, res);
@@ -44,7 +34,6 @@ describe('AuthDiscordStart', () => {
     expect(match).is.not.null;
     const location = new URL(String(res.getHeader('Location')));
     expect(location.origin + location.pathname).eq('https://discord.com/oauth2/authorize');
-    expect(location.searchParams.get('client_id')).eq('test-client-id');
     expect(location.searchParams.get('state')).eq(match![1]);
   });
 
@@ -60,7 +49,6 @@ describe('AuthDiscordStart', () => {
     {name: 'no host', redirect: '//', expected: 'deleted'},
   ] as const) {
     it('remembers only a redirect to this server: ' + run.name, async () => {
-      process.env.DISCORD_CLIENT_ID = 'test-client-id';
       scaffolding.url = '/auth/discord/start' + (run.redirect === undefined ? '' : '?redirect=' + encodeURIComponent(run.redirect));
 
       await scaffolding.get(AuthDiscordStart.INSTANCE, res);

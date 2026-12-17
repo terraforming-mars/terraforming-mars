@@ -3,7 +3,7 @@
     <div class="login-home-panel">
       <div class="login-home-title">TERRAFORMING MARS</div>
       <template v-if="user !== undefined">
-        <div class="login-home-user">You are <strong>{{ user }}</strong></div>
+        <div class="login-home-user">You are <strong>{{ user.name }}</strong></div>
         <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
       </template>
       <template v-else>
@@ -20,11 +20,11 @@
 import {defineComponent} from 'vue';
 import raw_settings from '@/genfiles/settings.json';
 import {paths} from '@/common/app/paths';
-import {ProfileResponse} from '@/common/app/ProfileResponse';
+import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
 import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
 
 type Data = {
-  user: string | undefined;
+  user: ProfileUser | undefined;
   discordClientId: string;
 };
 
@@ -50,7 +50,7 @@ export default defineComponent({
         return resp.json();
       })
       .then((data: ProfileResponse | null) => {
-        this.user = data?.user?.name;
+        this.user = data?.user;
       })
       .catch((err) => {
         alert('Error getting session profile data');

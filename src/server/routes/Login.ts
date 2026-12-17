@@ -15,7 +15,7 @@ export class Login extends Handler {
   }
 
   public override get(req: Request, res: Response, ctx: Context): Promise<void> {
-    if (!process.env.DISCORD_CLIENT_ID) {
+    if (ctx.loginProviders.length === 0) {
       throw RouteError.forbidden('Auth is not configured for this server.');
     }
     req.url = '/build/index.html';

@@ -5,6 +5,7 @@ import {Response} from '../Response';
 import {Clock} from '../../common/Timer';
 import {SessionId} from '../auth/Session';
 import {AuthUser} from '@/server/server/auth/AuthUser';
+import {LoginProvider} from '@/common/app/LoginProvider';
 import {ISessionManager} from '../server/auth/SessionManager';
 import {UrlParams} from './UrlParams';
 
@@ -41,5 +42,7 @@ export type Context = {
   user?: AuthUser;
   /** True when this server has Require Login turned on (`AUTH_ENABLED`). */
   requireLoginEnabled: boolean;
+  /** The services a user can log in with on this server. */
+  loginProviders: ReadonlyArray<LoginProvider>;
   urlParams: UrlParams,
 }

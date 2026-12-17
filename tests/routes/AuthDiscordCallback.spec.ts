@@ -105,6 +105,6 @@ describe('AuthDiscordCallback', () => {
 
     await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
 
-    expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq({id: '111', name: 'Alice', avatar: 'hash'});
+    expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq({id: '111', provider: 'discord', name: 'Alice', avatar: 'hash'});
   });
 });

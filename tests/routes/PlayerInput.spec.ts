@@ -267,7 +267,7 @@ describe('PlayerInput', () => {
     await scaffolding.ctx.gameLoader.add(game);
     player.user = '111';
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '222', name: 'bob'};
+    scaffolding.ctx.user = {id: '222', provider: 'discord', name: 'bob'};
     scaffolding.url = '/player/input?id=' + player.id;
 
     await scaffolding.post(PlayerInput.INSTANCE, res);

@@ -84,7 +84,7 @@ describe('ApiWaitingFor', () => {
     const game = Game.newInstance('game-id', [player], player.id, 'spectatorid', {experiment: {auth: true}});
     await scaffolding.ctx.gameLoader.add(game);
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '111', name: 'alice'};
+    scaffolding.ctx.user = {id: '111', provider: 'discord', name: 'alice'};
 
     scaffolding.url = '/api/waitingfor?id=' + player.id + '&gameAge=50&undoCount=0';
     await scaffolding.get(ApiWaitingFor.INSTANCE, res);

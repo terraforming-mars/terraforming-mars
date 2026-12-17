@@ -142,7 +142,7 @@ describe('ApiGameLogs', () => {
     await scaffolding.ctx.gameLoader.add(game);
     player.user = '111';
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '222', name: 'bob'};
+    scaffolding.ctx.user = {id: '222', provider: 'discord', name: 'bob'};
 
     scaffolding.url = '/api/game/logs?id=' + player.id;
     await scaffolding.get(ApiGameLogs.INSTANCE, res);

@@ -11,7 +11,7 @@ import {GameId, ParticipantId} from '../../src/common/Types';
 import {statusCode} from '../../src/common/http/statusCode';
 import {cast} from '@/common/utils/utils';
 import {SelectInitialCards} from '../../src/server/inputs/SelectInitialCards';
-import {DiscordUser} from '../../src/server/server/auth/discord';
+import {DiscordAuthUser} from '@/server/server/auth/discord';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 
 // Removes any fields that have undefined values, and filters undefined from arrays.
@@ -418,7 +418,7 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
     });
 
     if (dtor.omit?.sessions !== true) {
-      const discordUser = {id: 'xyz'} as DiscordUser;
+      const discordUser: DiscordAuthUser = {id: 'xyz', name: 'x'};
       it('createSession', async () => {
         const expirationTimeMillis = Date.now() + 100000;
         await db.createSession({id: '123', expirationTimeMillis, data: {discordUser}});

@@ -7,7 +7,7 @@ import {Handler} from './Handler';
 import {Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
-import {getDiscordUser} from '../server/auth/discord';
+import {getDiscordUser, toDiscordAuthUser} from '@/server/server/auth/discord';
 import {paths} from '../../common/app/paths';
 import {isDevelopment} from '@/server/utils/server';
 import {RouteError} from './RouteError';
@@ -42,7 +42,7 @@ export class AuthDiscordCallback extends Handler {
     let sessionId: SessionId;
     try {
       const code = ctx.urlParams.get('code');
-      const discordUser = await getDiscordUser(code);
+      const discordUser = toDiscordAuthUser(await getDiscordUser(code));
       sessionId = await ctx.sessionManager.create(discordUser);
     } catch (e) {
       discordAuthMetrics.logins.inc({result: 'failure'});

@@ -21,7 +21,7 @@ describe('Reset', () => {
     await scaffolding.ctx.gameLoader.add(game);
     player.user = '111';
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '222', username: 'bob', discriminator: '0'};
+    scaffolding.ctx.user = {id: '222', name: 'bob'};
 
     scaffolding.url = '/reset?id=' + player.id;
     await scaffolding.get(Reset.INSTANCE, res);

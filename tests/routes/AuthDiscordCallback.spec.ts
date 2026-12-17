@@ -19,7 +19,7 @@ describe('AuthDiscordCallback', () => {
       fetchCalls++;
       const body = url.endsWith('/oauth2/token') ?
         {token_type: 'Bearer', access_token: 'token'} :
-        {id: '111', username: 'alice', discriminator: '0'};
+        {id: '111', username: 'alice', discriminator: '0', global_name: 'Alice', avatar: 'hash', locale: 'en-US'};
       return Promise.resolve(new Response(JSON.stringify(body)));
     }) as typeof fetch;
   });
@@ -97,5 +97,14 @@ describe('AuthDiscordCallback', () => {
         process.env.NODE_ENV = originalNodeEnv;
       }
     }
+  });
+
+  it('keeps only the id, display name and avatar in the session', async () => {
+    scaffolding.req.headers.cookie = 'oauthState=abc';
+    scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+    await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+    expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq({id: '111', name: 'Alice', avatar: 'hash'});
   });
 });

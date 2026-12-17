@@ -1,4 +1,4 @@
-import {DiscordUser} from './discord';
+import {DiscordAuthUser, parseStoredDiscordUser} from '@/server/server/auth/discord';
 import {Session, SessionId} from '../../auth/Session';
 import {v4 as uuidv4} from 'uuid';
 import {Clock} from '../../../common/Timer';
@@ -8,8 +8,8 @@ import {durationToMilliseconds} from '../../utils/durations';
 
 export interface ISessionManager {
   initialize(): Promise<void>;
-  create(discordUser: DiscordUser): Promise<SessionId>;
-  get(sessionid: SessionId): DiscordUser | undefined;
+  create(discordUser: DiscordAuthUser): Promise<SessionId>;
+  get(sessionid: SessionId): DiscordAuthUser | undefined;
   expire(sessionid: SessionId): Promise<void>;
   sessionIds(): ReadonlyArray<SessionId>;
 }
@@ -62,7 +62,7 @@ export class SessionManager implements ISessionManager {
     }
   }
 
-  async create(discordUser: DiscordUser): Promise<SessionId> {
+  async create(discordUser: DiscordAuthUser): Promise<SessionId> {
     const sessionid = uuidv4();
     const session: Session = {
       id: sessionid,
@@ -75,12 +75,12 @@ export class SessionManager implements ISessionManager {
     return Promise.resolve(sessionid);
   }
 
-  get(sessionid: SessionId): DiscordUser | undefined {
+  get(sessionid: SessionId): DiscordAuthUser | undefined {
     const session = this.sessions.get(sessionid);
 
     if (session !== undefined) {
       if (this.clock.now() < session.expirationTimeMillis) {
-        return session.data.discordUser;
+        return parseStoredDiscordUser(session.data.discordUser);
       } else {
         // Not awaiting this since it doesn't need to be immediate.
         this.expire(sessionid);

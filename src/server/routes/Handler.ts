@@ -3,8 +3,7 @@ import prometheus from '@prometheus-io/client';
 import {IHandler, Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
-import {DiscordId} from '../server/auth/discord';
-import {authUserId} from '@/server/server/auth/AuthUser';
+import {AuthUserId, authUserId} from '@/server/server/auth/AuthUser';
 import {IPlayer} from '@/server/IPlayer';
 import {IGame} from '@/server/IGame';
 import {RouteError} from './RouteError';
@@ -16,7 +15,7 @@ export type Options = {
   auth: boolean;
 }
 
-const DISCORD_ADMIN_USER_IDS: Array<string> = [];
+const DISCORD_ADMIN_USER_IDS: Array<AuthUserId> = [];
 
 export const handlerMetrics = {
   seatChecks: new prometheus.Counter({
@@ -65,7 +64,7 @@ export abstract class Handler implements IHandler {
    *
    * A false result doesn't say whether the caller isn't logged in (401) or is someone else (403).
    */
-  protected isUser(userId: DiscordId | undefined, ctx: Context): boolean {
+  protected isUser(userId: AuthUserId | undefined, ctx: Context): boolean {
     // Nobody's data to protect
     if (userId === undefined) {
       return true;
@@ -76,7 +75,7 @@ export abstract class Handler implements IHandler {
     if (ctx.user.id === userId) {
       return true;
     }
-    if (DISCORD_ADMIN_USER_IDS.includes(ctx.user?.id)) {
+    if (DISCORD_ADMIN_USER_IDS.includes(ctx.user.id)) {
       return true;
     }
     return false;
@@ -106,7 +105,7 @@ export abstract class Handler implements IHandler {
   }
 
   private isServerIdValid(ctx: Context): boolean {
-    if (ctx.user?.id && DISCORD_ADMIN_USER_IDS.includes(ctx.user?.id)) {
+    if (ctx.user !== undefined && DISCORD_ADMIN_USER_IDS.includes(ctx.user.id)) {
       return true;
     }
     const serverId = ctx.urlParams.stringOrUndefined('serverId');

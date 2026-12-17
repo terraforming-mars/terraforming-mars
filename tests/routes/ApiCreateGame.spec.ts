@@ -385,7 +385,7 @@ describe('ApiCreateGame', () => {
 
   it('login required, creates the game for a logged-in creator', async () => {
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '111', provider: 'discord', name: 'alice'};
+    scaffolding.ctx.user = {id: 'discord:111', provider: 'discord', name: 'alice'};
     await postConfig({...newGameConfigForTest(), experiment: {auth: true}});
     expect(res.statusCode).eq(statusCode.ok);
     const model = JSON.parse(res.content) as SimpleGameModel;
@@ -404,7 +404,7 @@ describe('ApiCreateGame', () => {
 
   it('login required, ignores player names and handicaps', async () => {
     scaffolding.ctx.requireLoginEnabled = true;
-    scaffolding.ctx.user = {id: '111', provider: 'discord', name: 'alice'};
+    scaffolding.ctx.user = {id: 'discord:111', provider: 'discord', name: 'alice'};
     const config = newGameConfigForTest();
     config.players[0].handicap = 5;
     await postConfig({...config, experiment: {auth: true}});

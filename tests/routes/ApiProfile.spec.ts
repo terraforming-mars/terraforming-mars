@@ -22,7 +22,7 @@ describe('ApiProfile', () => {
   });
 
   it('names the logged-in user', async () => {
-    scaffolding.ctx.user = {id: '111', provider: 'discord', name: 'Alice'};
+    scaffolding.ctx.user = {id: 'discord:111', provider: 'discord', name: 'Alice'};
 
     await scaffolding.get(ApiProfile.INSTANCE, res);
 

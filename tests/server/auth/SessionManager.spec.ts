@@ -15,7 +15,7 @@ describe('SessionManager', () => {
     fakeClock = new FakeClock();
     database = new InMemoryDatabase(fakeClock);
     authUser = {
-      id: 'theid',
+      id: 'discord:theid',
       provider: 'discord',
       name: 'thename',
     };
@@ -115,6 +115,6 @@ describe('SessionManager', () => {
     const sessionManager = new SessionManager(fakeClock, database, /* expiration_time_millis= */1_000);
     await sessionManager.initialize();
 
-    expect(sessionManager.get('session-id')).deep.eq({id: 'theid', provider: 'discord', name: 'The Name', avatar: 'hash'});
+    expect(sessionManager.get('session-id')).deep.eq({id: 'discord:theid', provider: 'discord', name: 'The Name', avatar: 'hash'});
   });
 });

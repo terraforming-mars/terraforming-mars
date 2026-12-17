@@ -1,3 +1,11 @@
+/** A service a user can log in with. */
+export type LoginProvider = 'discord';
+
+const LOGIN_PROVIDERS: ReadonlyArray<LoginProvider> = ['discord'];
+
+/** The id of one login at one provider, e.g. `discord:123`. Ids from different providers never collide. */
+export type AuthUserId = `${LoginProvider}:${string}`;
+
 /** The parts of a logged-in user kept in a login session. */
 export type AuthUser = {
   id: string;
@@ -7,3 +15,38 @@ export type AuthUser = {
   /** The user's avatar hash, absent when they have no avatar. */
   avatar?: string;
 };
+
+/**
+ * Builds the id of the user whom `provider` knows as `providerId`.
+ *
+ * Throws when `providerId` isn't a non-empty string, so a provider's missing id never becomes a shared account.
+ */
+export function authUserId(provider: LoginProvider, providerId: string): AuthUserId {
+  if (typeof providerId !== 'string' || providerId === '') {
+    throw new Error(`Invalid ${provider} user id ${providerId}`);
+  }
+  return `${provider}:${providerId}`;
+}
+
+/**
+ * Reads a saved user id.
+ *
+ * A bare id is read as a Discord id.
+ */
+export function toAuthUserId(value: string): AuthUserId {
+  if (/^[0-9]+$/.test(value)) {
+    return authUserId('discord', value);
+  }
+  const colon = value.indexOf(':');
+  const provider = colon < 0 ? undefined : LOGIN_PROVIDERS.find((p) => p === value.slice(0, colon));
+  if (provider === undefined || colon === value.length - 1) {
+    throw new Error('Invalid user id ' + value);
+  }
+  return authUserId(provider, value.slice(colon + 1));
+}
+
+/** The id `provider` uses for the user `id`, or undefined when `id` belongs to another provider. */
+export function providerId(id: AuthUserId, provider: LoginProvider): string | undefined {
+  const prefix = provider + ':';
+  return id.startsWith(prefix) ? id.slice(prefix.length) : undefined;
+}

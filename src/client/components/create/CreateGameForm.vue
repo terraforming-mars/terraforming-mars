@@ -344,7 +344,7 @@
             </template>
             <div v-if="requireLoginEnabled && experiment.auth">
               <template v-if="loggedInUser !== undefined">
-                <span v-i18n>Logged in as</span>&nbsp;{{ loggedInUser }}
+                <span v-i18n>Logged in as</span>&nbsp;{{ loggedInUser.name }}
               </template>
               <template v-else>
                 <a :href="paths.LOGIN" target="_blank" v-i18n>Log in</a>
@@ -612,7 +612,7 @@ import {sanitizeEscapeVelocityOptions} from '@/common/game/escapeVelocity';
 import {validateNewGameConfig, validationDetails, ValidationErrors} from '@/common/game/validateNewGameConfig';
 import ValidationErrorsPopup from './ValidationErrorsPopup.vue';
 import {getPreferences, PreferencesManager} from '@/client/utils/PreferencesManager';
-import {ProfileResponse} from '@/common/app/ProfileResponse';
+import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
 
 type Refs = {
   file: HTMLInputElement;
@@ -625,8 +625,8 @@ type FormModel = {
   previousViewport: string;
   /** True when the Fan-made expansions section is visible. */
   showFanExpansions: boolean;
-  /** The logged-in user's name, or undefined when not logged in or not yet checked. */
-  loggedInUser: string | undefined;
+  /** The logged-in user, or undefined when not logged in or not yet checked. */
+  loggedInUser: ProfileUser | undefined;
   /** True when this server has Require Login turned on. */
   requireLoginEnabled: boolean;
 };
@@ -1109,7 +1109,7 @@ export default defineComponent({
         }
         const data: ProfileResponse = await response.json();
         this.requireLoginEnabled = data.requireLoginEnabled === true;
-        this.loggedInUser = data.user?.name;
+        this.loggedInUser = data.user;
       } catch (err) {
         console.error('Error getting session profile data', err);
       }

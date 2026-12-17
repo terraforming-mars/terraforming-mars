@@ -216,7 +216,7 @@ export class ApiCreateGame extends Handler {
       ctx.gameLoader.add(game);
       // Only games that are actually created count against the quota.
       this.quotaHandlers.forEach((handler) => handler.record(ctx));
-      responses.writeJson(res, ctx, Server.getSimpleGameModel(game));
+      responses.writeJson(res, Server.getSimpleGameModel(game));
     } catch (error) {
       if (error instanceof RouteError) {
         throw error;

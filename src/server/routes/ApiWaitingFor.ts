@@ -63,7 +63,7 @@ export class ApiWaitingFor extends Handler {
     }
 
     if (isSpectatorId(id)) {
-      responses.writeJson(res, ctx, this.getSpectatorWaitingForModel(game, gameAge, undoCount));
+      responses.writeJson(res, this.getSpectatorWaitingForModel(game, gameAge, undoCount));
       return;
     }
 
@@ -80,6 +80,6 @@ export class ApiWaitingFor extends Handler {
       throw RouteError.forbidden();
     }
     ctx.ipTracker.addParticipant(id, ctx.ip);
-    responses.writeJson(res, ctx, this.getPlayerWaitingForModel(player, game, gameAge, undoCount));
+    responses.writeJson(res, this.getPlayerWaitingForModel(player, game, gameAge, undoCount));
   }
 }

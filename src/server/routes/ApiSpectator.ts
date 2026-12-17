@@ -19,6 +19,6 @@ export class ApiSpectator extends Handler {
     if (game === undefined) {
       throw RouteError.notFound();
     }
-    responses.writeJson(res, ctx, Server.getSpectatorModel(game));
+    responses.writeJson(res, Server.getSpectatorModel(game));
   }
 }

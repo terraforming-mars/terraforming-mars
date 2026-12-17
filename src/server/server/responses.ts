@@ -139,7 +139,7 @@ export function downgradeRedirect(_req: Request, res: Response, ctx: Context): v
   res.end();
 }
 
-export function writeJson(res: Response, _ctx: Context, json: object, space?: string | number | undefined) {
+export function writeJson(res: Response, json: object, space?: string | number | undefined) {
   res.setHeader('Content-Type', 'application/json');
   const s = JSON.stringify(json, undefined, space);
   res.setHeader('Content-Length', Buffer.byteLength(s));

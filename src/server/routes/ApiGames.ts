@@ -16,6 +16,6 @@ export class ApiGames extends Handler {
     if (list === undefined) {
       throw RouteError.notFound('could not load game list');
     }
-    responses.writeJson(res, ctx, list);
+    responses.writeJson(res, list);
   }
 }

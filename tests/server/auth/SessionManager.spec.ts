@@ -9,12 +9,12 @@ import {DiscordUser} from '@/server/server/auth/discord';
 describe('SessionManager', () => {
   let fakeClock: FakeClock;
   let database: InMemoryDatabase;
-  let user: AuthUser;
+  let authUser: AuthUser;
 
   beforeEach(() => {
     fakeClock = new FakeClock();
     database = new InMemoryDatabase(fakeClock);
-    user = {
+    authUser = {
       id: 'theid',
       provider: 'discord',
       name: 'thename',
@@ -29,10 +29,10 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
     const actual = sessionManager.get(sessionId);
 
-    expect(actual).deep.eq(user);
+    expect(actual).deep.eq(authUser);
   });
 
   it('cannot initialize twice', async () => {
@@ -61,7 +61,7 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
 
     expect(sessionManager.get(sessionId)).is.not.undefined;
 
@@ -78,7 +78,7 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
 
     expect(sessionManager.get(sessionId)).is.not.undefined;
 
@@ -91,7 +91,7 @@ describe('SessionManager', () => {
     await database.createSession({
       id: 'session-id',
       data: {
-        discordUser: user,
+        authUser: authUser,
       },
       expirationTimeMillis: 1001,
     });

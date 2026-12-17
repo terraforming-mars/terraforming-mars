@@ -40,15 +40,6 @@ export function toDiscordAuthUser(user: DiscordUser): AuthUser {
   return authUser;
 }
 
-// TODO(kberg): Remove this after 2027-02-01
-/** Reads the Discord user saved in a login session, which may be the whole `DiscordUser`. */
-export function parseStoredDiscordUser(stored: AuthUser | DiscordUser): AuthUser {
-  if ('name' in stored) {
-    return stored;
-  }
-  return toDiscordAuthUser(stored);
-}
-
 const URL_ROOT = process.env.URL_ROOT || DEFAULT_URL_ROOT;
 const REDIRECT_URI = `${URL_ROOT}/auth/discord/callback`;
 

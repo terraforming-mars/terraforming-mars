@@ -42,8 +42,8 @@ export class AuthDiscordCallback extends Handler {
     let sessionId: SessionId;
     try {
       const code = ctx.urlParams.get('code');
-      const discordUser = toDiscordAuthUser(await getDiscordUser(code));
-      sessionId = await ctx.sessionManager.create(discordUser);
+      const authUser = toDiscordAuthUser(await getDiscordUser(code));
+      sessionId = await ctx.sessionManager.create(authUser);
     } catch (e) {
       discordAuthMetrics.logins.inc({result: 'failure'});
       throw e;

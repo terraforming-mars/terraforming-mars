@@ -3,9 +3,15 @@ import {DiscordUser} from '@/server/server/auth/discord';
 
 export type SessionId = string;
 export type SessionData = {
-  /** The logged-in user. Sessions created before December 2026 hold the whole `DiscordUser`. */
-  discordUser: AuthUser | DiscordUser;
-}
+  /** The logged-in user. */
+  authUser: AuthUser;
+} | LegacySessionData;
+
+// TODO(kberg): Remove this after 2027-02-01
+/** Session data holding the whole Discord profile. */
+type LegacySessionData = {
+  discordUser: DiscordUser;
+};
 
 export type Session = {
   id: SessionId;

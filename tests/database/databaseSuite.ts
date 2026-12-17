@@ -418,19 +418,19 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
     });
 
     if (dtor.omit?.sessions !== true) {
-      const discordUser: AuthUser = {id: 'xyz', provider: 'discord', name: 'x'};
+      const authUser: AuthUser = {id: 'xyz', provider: 'discord', name: 'x'};
       it('createSession', async () => {
         const expirationTimeMillis = Date.now() + 100000;
-        await db.createSession({id: '123', expirationTimeMillis, data: {discordUser}});
+        await db.createSession({id: '123', expirationTimeMillis, data: {authUser}});
         const sessions = await db.getSessions();
-        expect(sessions).deep.eq([{id: '123', expirationTimeMillis, data: {discordUser}}]);
+        expect(sessions).deep.eq([{id: '123', expirationTimeMillis, data: {authUser}}]);
       });
 
       it('deleteSession', async () => {
         const expirationTimeMillis = Date.now() + 100000;
-        await db.createSession({id: '123', expirationTimeMillis, data: {discordUser}});
+        await db.createSession({id: '123', expirationTimeMillis, data: {authUser}});
         let sessions = await db.getSessions();
-        expect(sessions).deep.eq([{id: '123', expirationTimeMillis, data: {discordUser}}]);
+        expect(sessions).deep.eq([{id: '123', expirationTimeMillis, data: {authUser}}]);
         await db.deleteSession('123');
         sessions = await db.getSessions();
         expect(sessions).to.be.empty;
@@ -438,18 +438,18 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
 
       it('expiredSession', async () => {
         const expirationTimeMillis = Date.now() - 1;
-        await db.createSession({id: '123', expirationTimeMillis, data: {discordUser}});
+        await db.createSession({id: '123', expirationTimeMillis, data: {authUser}});
         const sessions = await db.getSessions();
         expect(sessions).to.be.empty;
       });
 
       it('deleteExpiredSessions', async () => {
         const live = Date.now() + 100000;
-        await db.createSession({id: 'live', expirationTimeMillis: live, data: {discordUser}});
-        await db.createSession({id: 'expired', expirationTimeMillis: Date.now() - 1, data: {discordUser}});
+        await db.createSession({id: 'live', expirationTimeMillis: live, data: {authUser}});
+        await db.createSession({id: 'expired', expirationTimeMillis: Date.now() - 1, data: {authUser}});
 
         expect(await db.deleteExpiredSessions()).eq(1);
-        expect(await db.getSessions()).deep.eq([{id: 'live', expirationTimeMillis: live, data: {discordUser}}]);
+        expect(await db.getSessions()).deep.eq([{id: 'live', expirationTimeMillis: live, data: {authUser}}]);
 
         // The live session survives a second pass, which has nothing left to remove.
         expect(await db.deleteExpiredSessions()).eq(0);

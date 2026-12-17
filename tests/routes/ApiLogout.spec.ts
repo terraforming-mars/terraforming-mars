@@ -32,7 +32,7 @@ describe('ApiLogout', () => {
   });
 
   it('valid session id', async () => {
-    const user: AuthUser = {id: 'hello', provider: 'discord', name: 'there'};
+    const user: AuthUser = {id: 'discord:hello', provider: 'discord', name: 'there'};
     const sessionManager = scaffolding.ctx.sessionManager;
     const sessionid = await sessionManager.create(user);
     expect(sessionManager.sessionIds()).deep.eq([sessionid]);

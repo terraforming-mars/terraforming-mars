@@ -4,6 +4,7 @@ import {IHandler, Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {DiscordId} from '../server/auth/discord';
+import {authUserId} from '@/server/server/auth/AuthUser';
 import {IPlayer} from '@/server/IPlayer';
 import {IGame} from '@/server/IGame';
 import {RouteError} from './RouteError';
@@ -34,12 +35,12 @@ export const handlerMetrics = {
       continue;
     }
     // Discord snowflakes are 64-bit, so they exceed Number.MAX_SAFE_INTEGER. They're
-    // validated as positive digit strings, which is also how `isUser` compares them.
+    // validated as positive digit strings.
     if (!/^[1-9][0-9]*$/.test(idString)) {
       console.error('invalid discord admin id ' + idString);
       continue;
     }
-    DISCORD_ADMIN_USER_IDS.push(idString);
+    DISCORD_ADMIN_USER_IDS.push(authUserId('discord', idString));
   }
 }
 

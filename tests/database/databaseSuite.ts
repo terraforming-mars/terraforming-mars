@@ -418,7 +418,7 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
     });
 
     if (dtor.omit?.sessions !== true) {
-      const authUser: AuthUser = {id: 'xyz', provider: 'discord', name: 'x'};
+      const authUser: AuthUser = {id: 'discord:xyz', provider: 'discord', name: 'x'};
       it('createSession', async () => {
         const expirationTimeMillis = Date.now() + 100000;
         await db.createSession({id: '123', expirationTimeMillis, data: {authUser}});

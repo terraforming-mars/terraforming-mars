@@ -1,5 +1,5 @@
 import {DEFAULT_URL_ROOT} from '../../../common/constants';
-import {AuthUser} from '@/server/server/auth/AuthUser';
+import {AuthUser, authUserId} from '@/server/server/auth/AuthUser';
 
 export type DiscordId = string;
 
@@ -30,7 +30,7 @@ export type DiscordUser = {
  */
 export function toDiscordAuthUser(user: DiscordUser): AuthUser {
   const authUser: AuthUser = {
-    id: user.id,
+    id: authUserId('discord', user.id),
     provider: 'discord',
     name: user.global_name ?? user.username,
   };

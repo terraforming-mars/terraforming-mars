@@ -13,6 +13,9 @@ export class ApiProfile extends Handler {
 
   public override get(_req: Request, res: Response, ctx: Context): Promise<void> {
     const response: ProfileResponse = {success: true, requireLoginEnabled: ctx.requireLoginEnabled};
+    if (ctx.user !== undefined) {
+      response.user = {name: ctx.user.name};
+    }
     responses.writeJson(res, ctx, response);
     return Promise.resolve();
   }

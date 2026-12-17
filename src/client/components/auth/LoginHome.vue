@@ -20,6 +20,7 @@
 import {defineComponent} from 'vue';
 import raw_settings from '@/genfiles/settings.json';
 import {paths} from '@/common/app/paths';
+import {ProfileResponse} from '@/common/app/ProfileResponse';
 import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
 
 type Data = {
@@ -48,15 +49,8 @@ export default defineComponent({
         }
         return resp.json();
       })
-      .then((data) => {
-        if (!data) {
-          return;
-        }
-        try {
-          this.user = data._user.userid;
-        } catch (e) {
-          console.log('Error processing fetch response: ' + e);
-        }
+      .then((data: ProfileResponse | null) => {
+        this.user = data?.user?.name;
       })
       .catch((err) => {
         alert('Error getting session profile data');

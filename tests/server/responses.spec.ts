@@ -51,10 +51,4 @@ describe('Route', () => {
     responses.badInputRequest(scaffolding.req, other, {internal: 'details'});
     expect(JSON.parse(other.content).message).eq('Invalid input');
   });
-
-  it('writeJson names the logged-in user', () => {
-    scaffolding.ctx.user = {id: '111', name: 'Alice'};
-    responses.writeJson(res, scaffolding.ctx, {});
-    expect(JSON.parse(res.content)._user.userid).eq('Alice');
-  });
 });

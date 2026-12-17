@@ -311,7 +311,7 @@ describe('CreateGameForm', () => {
       await wrapper.vm.$nextTick();
       expect(createGameButton()?.props('disabled')).is.true;
 
-      profile = {success: true, requireLoginEnabled: true, _user: {userid: 'alice'}};
+      profile = {success: true, requireLoginEnabled: true, user: {name: 'alice'}};
       await wrapper.vm.testLogin();
       await wrapper.vm.$nextTick();
       expect(wrapper.vm.loggedInUser).eq('alice');

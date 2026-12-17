@@ -46,7 +46,11 @@ describe('AuthDiscordCallback', () => {
       expect(res.statusCode).eq(statusCode.forbidden);
       expect(fetchCalls).eq(0);
       const values = (await loginMetrics.logins.get()).values;
-      expect(values.find((v) => v.labels.result === 'bad_state')?.value).eq(1);
+      const count = values.find((v) => {
+        const labels: Partial<Record<'provider' | 'result', string | number>> = v.labels;
+        return labels.provider === 'discord' && labels.result === 'bad_state';
+      });
+      expect(count?.value).eq(1);
     });
   }
 

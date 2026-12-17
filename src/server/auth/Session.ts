@@ -1,8 +1,9 @@
-import {DiscordUser} from '../server/auth/discord';
+import {DiscordAuthUser, DiscordUser} from '@/server/server/auth/discord';
 
 export type SessionId = string;
 export type SessionData = {
-  discordUser: DiscordUser;
+  /** The logged-in user. Sessions created before December 2026 hold the whole `DiscordUser`. */
+  discordUser: DiscordAuthUser | DiscordUser;
 }
 
 export type Session = {

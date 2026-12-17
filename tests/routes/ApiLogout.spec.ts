@@ -3,7 +3,7 @@ import {ApiLogout} from '../../src/server/routes/ApiLogout';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '../../src/common/http/statusCode';
-import {DiscordUser} from '../../src/server/server/auth/discord';
+import {DiscordAuthUser} from '@/server/server/auth/discord';
 
 describe('ApiLogout', () => {
   let scaffolding: RouteTestScaffolding;
@@ -32,7 +32,7 @@ describe('ApiLogout', () => {
   });
 
   it('valid session id', async () => {
-    const user: DiscordUser = {id: 'hello', username: 'there', discriminator: '333'};
+    const user: DiscordAuthUser = {id: 'hello', name: 'there'};
     const sessionManager = scaffolding.ctx.sessionManager;
     const sessionid = await sessionManager.create(user);
     expect(sessionManager.sessionIds()).deep.eq([sessionid]);

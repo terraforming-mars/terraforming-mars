@@ -66,7 +66,7 @@ export class ApiPlayer extends Handler {
     }
     const previousName = player.name;
     player.user = user.id;
-    player.name = user.global_name ?? user.username;
+    player.name = user.name;
     try {
       await ctx.gameLoader.saveGame(player.game);
     } catch (e) {

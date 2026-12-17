@@ -5,6 +5,7 @@ import {CardType} from '../../../common/cards/CardType';
 import {IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
+import {ViralEnhancers} from '@/server/cards/base/ViralEnhancers';
 
 export class Potatoes extends Card implements IProjectCard {
   constructor() {
@@ -36,7 +37,7 @@ export class Potatoes extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    player.plants -= 2;
+    ViralEnhancers.payPlantCost(player, 2);
     return undefined;
   }
 }

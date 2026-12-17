@@ -5,6 +5,7 @@ import {CardType} from '../../../common/cards/CardType';
 import {IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
+import {ViralEnhancers} from '@/server/cards/base/ViralEnhancers';
 
 export class Moss extends Card implements IProjectCard {
   constructor() {
@@ -36,7 +37,7 @@ export class Moss extends Card implements IProjectCard {
     return hasEnoughPlants;
   }
   public override bespokePlay(player: IPlayer) {
-    player.plants--;
+    ViralEnhancers.payPlantCost(player, 1);
     return undefined;
   }
 }

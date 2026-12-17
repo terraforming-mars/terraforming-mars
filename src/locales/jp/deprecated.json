@@ -55,5 +55,7 @@
   "${0} has no :cr:science: cards and gained 1 TR.": "${0}は:cr:science:を配置できるカードがないため、TR+1段階.",
   "${0} gained ${1} TR": "${0}のTR+${1}段階",
   "${0} lost ${1} TR": "${0}のTR-${1}段階",
-  "${0} had no events": "${0}はイベント未所持"
+  "${0} had no events": "${0}はイベント未所持",
+  "${0} used ${1} standard project": "${0}が標準プロジェクト：${1}を実行",
+  "${0} decreased temperature 1 step": "${0}が温度-1段階"
 }

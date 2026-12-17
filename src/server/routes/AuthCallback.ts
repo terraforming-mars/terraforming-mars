@@ -8,6 +8,7 @@ import {Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {AuthUser} from '@/server/server/auth/AuthUser';
+import {LoginProvider} from '@/common/app/LoginProvider';
 import {paths} from '../../common/app/paths';
 import {isDevelopment} from '@/server/utils/server';
 import {RouteError} from './RouteError';
@@ -21,14 +22,17 @@ const DEV_CLIENT_ROOT = 'http://localhost:5173';
 export const loginMetrics = {
   logins: new prometheus.Counter({
     name: 'login_count',
-    help: 'Number of logins, by result: success, failure, or bad_state when the OAuth state didn\'t match',
-    labelNames: ['result'] as const,
+    help: 'Number of logins, by provider and result: success, failure, or bad_state when the OAuth state didn\'t match',
+    labelNames: ['provider', 'result'] as const,
     registers: [prometheus.register],
   }),
 };
 
 /** Receives a login provider's authentication response, and logs the user in. */
 export abstract class AuthCallback extends Handler {
+  /** The provider this route logs users in with. */
+  protected abstract readonly provider: LoginProvider;
+
   /** Exchanges the `code` the provider sent back for the user it identifies. */
   protected abstract fetchAuthUser(code: string): Promise<AuthUser>;
 
@@ -37,7 +41,7 @@ export abstract class AuthCallback extends Handler {
     responses.clearCookie(res, CookieName.oauthState);
     const redirect = AuthCookies.takeLoginRedirect(req, res);
     if (!AuthCallback.isSameState(ctx.urlParams.stringOrUndefined('state'), expectedState)) {
-      loginMetrics.logins.inc({result: 'bad_state'});
+      loginMetrics.logins.inc({provider: this.provider, result: 'bad_state'});
       throw RouteError.forbidden('Login could not be verified. Try logging in again.');
     }
     let sessionId: SessionId;
@@ -46,10 +50,10 @@ export abstract class AuthCallback extends Handler {
       const authUser = await this.fetchAuthUser(code);
       sessionId = await ctx.sessionManager.create(authUser);
     } catch (e) {
-      loginMetrics.logins.inc({result: 'failure'});
+      loginMetrics.logins.inc({provider: this.provider, result: 'failure'});
       throw e;
     }
-    loginMetrics.logins.inc({result: 'success'});
+    loginMetrics.logins.inc({provider: this.provider, result: 'success'});
 
     // Find or create user in your database
     // let user = await db.findUserByDiscordId(discordUser.id);

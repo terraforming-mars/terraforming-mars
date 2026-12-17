@@ -1,4 +1,5 @@
-import {DiscordAuthUser, parseStoredDiscordUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
+import {parseStoredDiscordUser} from '@/server/server/auth/discord';
 import {Session, SessionId} from '../../auth/Session';
 import {v4 as uuidv4} from 'uuid';
 import {Clock} from '../../../common/Timer';
@@ -8,8 +9,8 @@ import {durationToMilliseconds} from '../../utils/durations';
 
 export interface ISessionManager {
   initialize(): Promise<void>;
-  create(discordUser: DiscordAuthUser): Promise<SessionId>;
-  get(sessionid: SessionId): DiscordAuthUser | undefined;
+  create(discordUser: AuthUser): Promise<SessionId>;
+  get(sessionid: SessionId): AuthUser | undefined;
   expire(sessionid: SessionId): Promise<void>;
   sessionIds(): ReadonlyArray<SessionId>;
 }
@@ -62,7 +63,7 @@ export class SessionManager implements ISessionManager {
     }
   }
 
-  async create(discordUser: DiscordAuthUser): Promise<SessionId> {
+  async create(discordUser: AuthUser): Promise<SessionId> {
     const sessionid = uuidv4();
     const session: Session = {
       id: sessionid,
@@ -75,7 +76,7 @@ export class SessionManager implements ISessionManager {
     return Promise.resolve(sessionid);
   }
 
-  get(sessionid: SessionId): DiscordAuthUser | undefined {
+  get(sessionid: SessionId): AuthUser | undefined {
     const session = this.sessions.get(sessionid);
 
     if (session !== undefined) {

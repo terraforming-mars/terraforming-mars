@@ -1109,7 +1109,7 @@ export default defineComponent({
         }
         const data: ProfileResponse = await response.json();
         this.requireLoginEnabled = data.requireLoginEnabled === true;
-        this.loggedInUser = data._user === undefined ? undefined : (data._user.userid ?? '');
+        this.loggedInUser = data.user?.name;
       } catch (err) {
         console.error('Error getting session profile data', err);
       }

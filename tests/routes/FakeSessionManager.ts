@@ -7,9 +7,9 @@ export class FakeSessionManager implements ISessionManager {
   initialize(): Promise<void> {
     return Promise.resolve();
   }
-  create(discordUser: AuthUser): Promise<SessionId> {
+  create(authUser: AuthUser): Promise<SessionId> {
     const sessionId = '1234';
-    this.map.set(sessionId, discordUser);
+    this.map.set(sessionId, authUser);
     return Promise.resolve(sessionId);
   }
   get(sessionid: SessionId): AuthUser | undefined {

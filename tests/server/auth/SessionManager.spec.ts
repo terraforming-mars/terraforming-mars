@@ -3,12 +3,13 @@ import {fail, AssertionError} from 'assert';
 import {SessionManager} from '../../../src/server/server/auth/SessionManager';
 import {FakeClock} from '../../common/FakeClock';
 import {InMemoryDatabase} from '../../testing/InMemoryDatabase';
-import {DiscordAuthUser, DiscordUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
+import {DiscordUser} from '@/server/server/auth/discord';
 
 describe('SessionManager', () => {
   let fakeClock: FakeClock;
   let database: InMemoryDatabase;
-  let user: DiscordAuthUser;
+  let user: AuthUser;
 
   beforeEach(() => {
     fakeClock = new FakeClock();

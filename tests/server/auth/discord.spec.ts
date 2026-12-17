@@ -1,5 +1,6 @@
 import {expect} from 'chai';
-import {DiscordAuthUser, DiscordUser, parseStoredDiscordUser, toDiscordAuthUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
+import {DiscordUser, parseStoredDiscordUser, toDiscordAuthUser} from '@/server/server/auth/discord';
 
 describe('discord', () => {
   for (const run of [
@@ -21,7 +22,7 @@ describe('discord', () => {
   });
 
   it('parseStoredDiscordUser reads the trimmed user', () => {
-    const stored: DiscordAuthUser = {id: '111', provider: 'discord', name: 'Alice', avatar: 'hash'};
+    const stored: AuthUser = {id: '111', provider: 'discord', name: 'Alice', avatar: 'hash'};
 
     expect(parseStoredDiscordUser(stored)).deep.eq(stored);
   });

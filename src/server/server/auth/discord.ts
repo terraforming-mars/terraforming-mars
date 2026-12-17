@@ -1,4 +1,5 @@
 import {DEFAULT_URL_ROOT} from '../../../common/constants';
+import {AuthUser} from '@/server/server/auth/AuthUser';
 
 export type DiscordId = string;
 
@@ -22,19 +23,13 @@ export type DiscordUser = {
   avatar_decoration_data?: Record<string, unknown> // data for the user's avatar decoration
 };
 
-/** The parts of a Discord user kept in a login session. */
-export type DiscordAuthUser = {
-  id: DiscordId;
-  provider: 'discord';
-  /** The user's Discord display name, or their username when they have none. */
-  name: string;
-  /** The user's avatar hash, absent when they have no avatar. */
-  avatar?: string;
-};
-
-/** Keeps only the parts of `user` that a login session needs. */
-export function toDiscordAuthUser(user: DiscordUser): DiscordAuthUser {
-  const authUser: DiscordAuthUser = {
+/**
+ * Keeps only the parts of `user` that a login session needs.
+ *
+ * The name is the user's Discord display name, or their username when they have none.
+ */
+export function toDiscordAuthUser(user: DiscordUser): AuthUser {
+  const authUser: AuthUser = {
     id: user.id,
     provider: 'discord',
     name: user.global_name ?? user.username,
@@ -47,7 +42,7 @@ export function toDiscordAuthUser(user: DiscordUser): DiscordAuthUser {
 
 // TODO(kberg): Remove this after 2027-02-01
 /** Reads the Discord user saved in a login session, which may be the whole `DiscordUser`. */
-export function parseStoredDiscordUser(stored: DiscordAuthUser | DiscordUser): DiscordAuthUser {
+export function parseStoredDiscordUser(stored: AuthUser | DiscordUser): AuthUser {
   if ('name' in stored) {
     return stored;
   }

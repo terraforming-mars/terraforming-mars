@@ -39,7 +39,7 @@ import {newIpTracker} from './IPTracker';
 import {SessionManager} from './auth/SessionManager';
 import {AuthCookies} from '@/server/server/auth/authcookies';
 import {CookieName} from '@/server/server/auth/CookieName';
-import {DiscordAuthUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
 import {getHerokuIpAddress} from './heroku';
 import * as responses from './responses';
 import {EndGameLog} from '../routes/EndGameLog';
@@ -179,9 +179,9 @@ export function metricsPathOf(pathname: string): string {
 
 const AUTH_ENABLED = stringToBoolean(process.env.AUTH_ENABLED, false);
 
-function getAuthenticatedUser(req: Request): { user: DiscordAuthUser | undefined; sessionid: SessionId | undefined } {
+function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessionid: SessionId | undefined } {
   const sessionManager = SessionManager.getInstance();
-  let user: DiscordAuthUser | undefined = undefined;
+  let user: AuthUser | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
   try {
     sessionid = AuthCookies.extract(req, CookieName.sessionId);

@@ -4,7 +4,7 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {Clock} from '../../common/Timer';
 import {SessionId} from '../auth/Session';
-import {DiscordAuthUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
 import {ISessionManager} from '../server/auth/SessionManager';
 import {UrlParams} from './UrlParams';
 
@@ -38,7 +38,7 @@ export type Context = {
   // The session id from the inbound cookie
   sessionid?: SessionId;
   // The user associated with the session ID, if any.
-  user?: DiscordAuthUser;
+  user?: AuthUser;
   /** True when this server has Require Login turned on (`AUTH_ENABLED`). */
   requireLoginEnabled: boolean;
   urlParams: UrlParams,

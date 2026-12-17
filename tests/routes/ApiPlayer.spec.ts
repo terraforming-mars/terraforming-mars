@@ -6,7 +6,7 @@ import {MockResponse} from './HttpMocks';
 import {PlayerViewModel} from '../../src/common/models/PlayerModel';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '@/common/http/statusCode';
-import {DiscordAuthUser} from '@/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
 import {LoginRequiredResponse} from '@/common/app/LoginRequiredResponse';
 import {IGame} from '@/server/IGame';
 import {handlerMetrics} from '@/server/routes/Handler';
@@ -65,8 +65,8 @@ describe('ApiPlayer', () => {
     expect(res.statusCode).eq(statusCode.forbidden);
   });
 
-  const alice: DiscordAuthUser = {id: '111', provider: 'discord', name: 'alice'};
-  const bob: DiscordAuthUser = {id: '222', provider: 'discord', name: 'bob'};
+  const alice: AuthUser = {id: '111', provider: 'discord', name: 'alice'};
+  const bob: AuthUser = {id: '222', provider: 'discord', name: 'bob'};
 
   function loginRequiredGame(): [IGame, TestPlayer, TestPlayer] {
     const player = TestPlayer.BLUE.newPlayer();

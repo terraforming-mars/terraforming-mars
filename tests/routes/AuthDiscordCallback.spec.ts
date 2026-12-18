@@ -112,4 +112,27 @@ describe('AuthDiscordCallback', () => {
 
     expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq({id: 'discord:111', provider: 'discord', name: 'Alice', avatar: 'hash'});
   });
+
+  for (const run of [
+    {error: 'access_denied', expected: 'cancelled'},
+    {error: 'server_error', expected: 'failure'},
+  ] as const) {
+    it('returns to the login page when Discord sends an error ' + JSON.stringify(run), async () => {
+      loginMetrics.logins.reset();
+      scaffolding.req.headers.cookie = 'oauthState=abc; loginRedirect=%2Fplayer%3Fid%3Dp123';
+      scaffolding.url = '/auth/discord/callback?error=' + run.error + '&state=abc';
+
+      await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+      expect(res.statusCode).eq(statusCode.found);
+      expect(res.getHeader('Location')).eq('/login?redirect=%2Fplayer%3Fid%3Dp123');
+      expect(fetchCalls).eq(0);
+      const values = (await loginMetrics.logins.get()).values;
+      const count = values.find((v) => {
+        const labels: Partial<Record<'provider' | 'result', string | number>> = v.labels;
+        return labels.provider === 'discord' && labels.result === run.expected;
+      });
+      expect(count?.value).eq(1);
+    });
+  }
 });

@@ -22,7 +22,7 @@ const DEV_CLIENT_ROOT = 'http://localhost:5173';
 export const loginMetrics = {
   logins: new prometheus.Counter({
     name: 'login_count',
-    help: 'Number of logins, by provider and result: success, failure, or bad_state when the OAuth state didn\'t match',
+    help: 'Number of logins, by provider and result: success, failure, cancelled, or bad_state when the OAuth state didn\'t match',
     labelNames: ['provider', 'result'] as const,
     registers: [prometheus.register],
   }),
@@ -44,6 +44,18 @@ export abstract class AuthCallback extends Handler {
       loginMetrics.logins.inc({provider: this.provider, result: 'bad_state'});
       throw RouteError.forbidden('Login could not be verified. Try logging in again.');
     }
+    // The provider sends `error` instead of `code` when the user cancels, or the login fails at the provider.
+    const error = ctx.urlParams.stringOrUndefined('error');
+    if (error !== undefined) {
+      const cancelled = error === 'access_denied';
+      if (!cancelled) {
+        console.warn(`Login with ${this.provider} failed: ${error}`);
+      }
+      loginMetrics.logins.inc({provider: this.provider, result: cancelled ? 'cancelled' : 'failure'});
+      const loginPage = '/' + paths.LOGIN + (redirect === undefined ? '' : '?redirect=' + encodeURIComponent(redirect));
+      AuthCallback.sendTo(res, loginPage);
+      return;
+    }
     let sessionId: SessionId;
     try {
       const code = ctx.urlParams.get('code');
@@ -61,7 +73,11 @@ export abstract class AuthCallback extends Handler {
     //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
 
     responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
-    const destination = redirect ?? '/' + paths.LOGIN;
+    AuthCallback.sendTo(res, redirect ?? '/' + paths.LOGIN);
+  }
+
+  // Redirects to `destination`, a path on this server.
+  private static sendTo(res: Response, destination: string): void {
     // The provider returns to URL_ROOT (the server's port), so in dev send the browser back to Vite.
     responses.redirect(res, isDevelopment() ? DEV_CLIENT_ROOT + destination : destination);
   }

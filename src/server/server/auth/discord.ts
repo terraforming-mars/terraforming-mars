@@ -41,6 +41,8 @@ export function toDiscordAuthUser(user: DiscordUser): AuthUser {
 }
 
 const URL_ROOT = process.env.URL_ROOT || DEFAULT_URL_ROOT;
+/** How long to wait for each call to Discord. */
+const FETCH_TIMEOUT_MS = 10_000;
 const REDIRECT_URI = `${URL_ROOT}/auth/discord/callback`;
 
 /** Builds the URL of Discord's login page, which sends the user back to this server's callback with `state`. */
@@ -71,6 +73,7 @@ export async function getDiscordUser(code: string): Promise<DiscordUser> {
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   const tokenData: TokenData = await tokenResponse.json();
@@ -99,6 +102,7 @@ export async function getDiscordUser(code: string): Promise<DiscordUser> {
     headers: {
       authorization: `${tokenData.token_type} ${tokenData.access_token}`,
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (userResponse.ok === false) {

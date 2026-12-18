@@ -10,6 +10,9 @@ import {AuthUser} from '@/server/server/auth/AuthUser';
 import {LoginRequiredResponse} from '@/common/app/LoginRequiredResponse';
 import {IGame} from '@/server/IGame';
 import {handlerMetrics} from '@/server/routes/Handler';
+import {InMemoryAccountStore} from '../testing/InMemoryAccountStore';
+import {InMemoryDatabase} from '../testing/InMemoryDatabase';
+import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 
 describe('ApiPlayer', () => {
   let scaffolding: RouteTestScaffolding;
@@ -311,5 +314,26 @@ describe('ApiPlayer', () => {
 
     expectSpectatorRedirect();
     expect(player2.owner).is.undefined;
+  });
+
+  it('login required, an account records the seat it claims', async () => {
+    const database = new InMemoryDatabase();
+    const accounts = new InMemoryAccountStore();
+    database.accounts = accounts;
+    setTestDatabase(database);
+    try {
+      const [game, player] = loginRequiredGame();
+      await scaffolding.ctx.gameLoader.add(game);
+      scaffolding.ctx.user = alice;
+      scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice', createdTimeMillis: 0};
+      scaffolding.url = '/api/player?id=' + player.id;
+
+      await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+      const seats = await accounts.getAccountSeats('account:alice', 10);
+      expect(seats.map((s) => [s.gameId, s.playerId])).deep.eq([[game.id, player.id]]);
+    } finally {
+      restoreTestDatabase();
+    }
   });
 });

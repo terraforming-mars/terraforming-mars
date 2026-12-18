@@ -740,6 +740,7 @@ describe('Player', () => {
   for (const run of [
     {saved: '111', expected: 'discord:111'},
     {saved: 'discord:111', expected: 'discord:111'},
+    {saved: 'account:abc', expected: 'account:abc'},
   ]) {
     it('reads the seat owner ' + JSON.stringify(run), () => {
       const player = new Player('blue', 'blue', false, 0, 'p-blue');

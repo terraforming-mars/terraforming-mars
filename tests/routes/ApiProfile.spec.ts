@@ -38,4 +38,14 @@ describe('ApiProfile', () => {
     const response: ProfileResponse = JSON.parse(res.content);
     expect(response.loginProviders).deep.eq(['discord']);
   });
+
+  it('names the logged-in user by the account display name', async () => {
+    scaffolding.ctx.user = {id: 'discord:111', provider: 'discord', name: 'Alice'};
+    scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice A.', createdTimeMillis: 0};
+
+    await scaffolding.get(ApiProfile.INSTANCE, res);
+
+    const response: ProfileResponse = JSON.parse(res.content);
+    expect(response.user).deep.eq({name: 'Alice A.'});
+  });
 });

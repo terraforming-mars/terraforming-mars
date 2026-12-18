@@ -8,6 +8,7 @@ import {InMemoryDatabase} from '../testing/InMemoryDatabase';
 import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 import {testGame} from '../TestGame';
 import {MyGamesResponse} from '@/common/app/MyGamesResponse';
+import {SelectOption} from '@/server/inputs/SelectOption';
 
 describe('ApiMeGames', () => {
   let scaffolding: RouteTestScaffolding;
@@ -53,6 +54,7 @@ describe('ApiMeGames', () => {
       generation: game.generation,
       finished: false,
       createdTimeMillis: game.createdTime.getTime(),
+      yourTurn: player.getWaitingFor() !== undefined,
     }]);
   });
 
@@ -91,5 +93,36 @@ describe('ApiMeGames', () => {
 
     const response: MyGamesResponse = JSON.parse(res.content);
     expect(response.games).deep.eq([]);
+  });
+
+  for (const run of [
+    {waitingOnYou: true, expected: true},
+    {waitingOnYou: false, expected: false},
+  ]) {
+    it('marks a game in memory that is waiting on you ' + JSON.stringify(run), async () => {
+      const [game, player, player2] = testGame(2);
+      player.popWaitingFor();
+      player2.popWaitingFor();
+      (run.waitingOnYou ? player : player2).setWaitingFor(new SelectOption('Input'));
+      await scaffolding.ctx.gameLoader.add(game);
+      await accounts.addAccountSeat({accountId: 'account:alice', gameId: game.id, playerId: player.id, claimedTimeMillis: 1});
+
+      await scaffolding.get(ApiMeGames.INSTANCE, res);
+
+      const response: MyGamesResponse = JSON.parse(res.content);
+      expect(response.games[0].yourTurn).eq(run.expected);
+    });
+  }
+
+  it('does not know whether a game outside memory is waiting on you', async () => {
+    const [game, player] = testGame(2);
+    player.setWaitingFor(new SelectOption('Input'));
+    await database.saveGame(game);
+    await accounts.addAccountSeat({accountId: 'account:alice', gameId: game.id, playerId: player.id, claimedTimeMillis: 1});
+
+    await scaffolding.get(ApiMeGames.INSTANCE, res);
+
+    const response: MyGamesResponse = JSON.parse(res.content);
+    expect(response.games[0].yourTurn).is.false;
   });
 });

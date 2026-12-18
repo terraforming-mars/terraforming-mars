@@ -50,6 +50,7 @@ export class ApiMeGames extends Handler {
             generation: game.generation,
             finished: game.phase === Phase.END,
             createdTimeMillis: game.createdTime.getTime(),
+            yourTurn: game.players.some((p) => p.id === seat.playerId && p.getWaitingFor() !== undefined),
           };
         }
       }
@@ -61,6 +62,7 @@ export class ApiMeGames extends Handler {
         generation: saved.generation,
         finished: saved.phase === Phase.END,
         createdTimeMillis: saved.createdTimeMs,
+        yourTurn: false,
       };
     } catch (e) {
       console.warn(`Cannot describe game ${seat.gameId} for ${seat.accountId}`, e);

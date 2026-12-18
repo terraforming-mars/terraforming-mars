@@ -80,4 +80,24 @@ describe('LoginHome', () => {
       expect(wrapper.find('.login-home-unavailable').exists()).eq(run.expected);
     });
   }
+
+  for (const run of [
+    {user: {name: 'Alice', hasAccount: true}, expected: true},
+    {user: {name: 'Alice', hasAccount: false}, expected: false},
+    {user: undefined, expected: false},
+  ] as const) {
+    it('links to My games when the user has an account ' + JSON.stringify(run), () => {
+      const wrapper = shallowMount(LoginHome, {
+        ...globalConfig,
+        data() {
+          return {user: run.user, loaded: true};
+        },
+      });
+      const link = wrapper.find('a.login-home-button--my-games');
+      expect(link.exists()).eq(run.expected);
+      if (run.expected) {
+        expect(link.attributes('href')).eq('/me/games');
+      }
+    });
+  }
 });

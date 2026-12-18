@@ -27,7 +27,7 @@ describe('ApiProfile', () => {
     await scaffolding.get(ApiProfile.INSTANCE, res);
 
     const response: ProfileResponse = JSON.parse(res.content);
-    expect(response.user).deep.eq({name: 'Alice'});
+    expect(response.user).deep.eq({name: 'Alice', hasAccount: false});
   });
 
   it('lists the login providers', async () => {
@@ -46,6 +46,6 @@ describe('ApiProfile', () => {
     await scaffolding.get(ApiProfile.INSTANCE, res);
 
     const response: ProfileResponse = JSON.parse(res.content);
-    expect(response.user).deep.eq({name: 'Alice A.'});
+    expect(response.user).deep.eq({name: 'Alice A.', hasAccount: true});
   });
 });

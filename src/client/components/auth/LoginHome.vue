@@ -4,6 +4,7 @@
       <div class="login-home-title">TERRAFORMING MARS</div>
       <template v-if="user !== undefined">
         <div class="login-home-user">You are <strong>{{ user.name }}</strong></div>
+        <a v-if="user.hasAccount" class="login-home-button login-home-button--my-games" :href="myGamesURL">My games</a>
         <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
       </template>
       <template v-else>
@@ -79,6 +80,9 @@ export default defineComponent({
   computed: {
     logoutURL(): string {
       return paths.API_LOGOUT;
+    },
+    myGamesURL(): string {
+      return '/' + paths.ME_GAMES;
     },
   },
   methods: {
@@ -176,6 +180,10 @@ export default defineComponent({
 
 .login-home-button--logout {
   background: #444;
+}
+
+.login-home-button--my-games {
+  background: #2e7d32;
 }
 
 .login-home-discord-logo {

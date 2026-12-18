@@ -20,7 +20,7 @@ export class AcquiredSpaceAgency extends PreludeCard {
           b.titanium(6, {digit}).br.br; // double break intentional
           b.cards(2, {secondaryTag: Tag.SPACE});
         }),
-        description: 'Gain 6 titanium. Reveal cards until you reveal two cards with Space Tags. Take them into your hand, discard the rest.',
+        description: 'Gain 6 titanium. Reveal cards until you reveal two cards with space tags. Take them into your hand, discard the rest.',
       },
     });
   }

@@ -62,7 +62,7 @@ describe('Musk', () => {
     runAllActions(player.game);
     expect(player.titanium).to.eq(9);
     expect(player.cardsInHand).has.length(3);
-    // Make sure all the drawn cards have Space tag
+    // Make sure all the drawn cards have space tag
     expect(player.cardsInHand.some((card) => !card.tags.includes(Tag.SPACE))).is.false;
   });
 
@@ -79,7 +79,7 @@ describe('Musk', () => {
     expect(player.cardsInHand).has.length(3);
     expect(player.cardsInHand[0].tags.includes(Tag.EARTH)).is.true;
     player.cardsInHand.shift(); // Drop the Earth card
-    // Make sure all the remaining/drawn cards have Space tag
+    // Make sure all the remaining/drawn cards have space tag
     expect(player.cardsInHand.some((card) => !card.tags.includes(Tag.SPACE))).is.false;
   });
 });

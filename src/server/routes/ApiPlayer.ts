@@ -52,21 +52,22 @@ export class ApiPlayer extends Handler {
   /**
    * Gives an unclaimed seat in a game that requires login to the logged-in caller.
    *
-   * The seat takes the caller's login name, `AuthUser.name`.
+   * The seat goes to the caller's account and takes its display name. Without an account, it goes to the caller's
+   * login and takes the login's name, `AuthUser.name`.
    *
    * A caller who already holds another seat in the game doesn't get this one, unless `allowMultipleSeats` is set.
    */
   private async maybeClaimSeat(player: IPlayer, ctx: Context): Promise<void> {
-    const user = ctx.user;
-    if (!this.requiresLogin(player.game, ctx) || player.owner !== undefined || user === undefined) {
+    const login = ctx.user;
+    if (!this.requiresLogin(player.game, ctx) || player.owner !== undefined || login === undefined) {
       return;
     }
-    if (!this.allowMultipleSeats && player.game.players.some((p) => p.owner === user.id)) {
+    if (!this.allowMultipleSeats && player.game.players.some((p) => this.isOwner(p.owner, ctx))) {
       return;
     }
     const previousName = player.name;
-    player.owner = user.id;
-    player.name = user.name;
+    player.owner = ctx.account?.id ?? login.id;
+    player.name = ctx.account?.displayName ?? login.name;
     try {
       await ctx.gameLoader.saveGame(player.game);
     } catch (e) {

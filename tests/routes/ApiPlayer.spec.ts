@@ -243,4 +243,73 @@ describe('ApiPlayer', () => {
     expectSpectatorRedirect();
     expect(player.owner).eq('discord:111');
   });
+
+  it('login required, an account claims an unclaimed seat with its display name', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = alice;
+    scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice A.', createdTimeMillis: 0};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.owner).eq('account:alice');
+    expect(player.name).eq('Alice A.');
+  });
+
+  it('login required, an account opens its own seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.owner = 'account:alice';
+    scaffolding.ctx.user = alice;
+    scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice', createdTimeMillis: 0};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+  });
+
+  it('login required, another account cannot open a seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.owner = 'account:alice';
+    scaffolding.ctx.user = bob;
+    scaffolding.ctx.account = {id: 'account:bob', displayName: 'Bob', createdTimeMillis: 0};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player.owner).eq('account:alice');
+  });
+
+  it('login required, an account still opens a seat its login claimed before accounts', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.owner = alice.id;
+    scaffolding.ctx.user = alice;
+    scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice', createdTimeMillis: 0};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.owner).eq(alice.id);
+  });
+
+  it('login required, an account cannot claim a second seat when its login claimed one before accounts', async () => {
+    const [game, player, player2] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.owner = alice.id;
+    scaffolding.ctx.user = alice;
+    scaffolding.ctx.account = {id: 'account:alice', displayName: 'Alice', createdTimeMillis: 0};
+    scaffolding.url = '/api/player?id=' + player2.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player2.owner).is.undefined;
+  });
 });

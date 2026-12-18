@@ -70,16 +70,15 @@ export abstract class Handler implements IHandler {
     if (userId === undefined) {
       return true;
     }
-    if (ctx.user?.id === undefined) {
-      return false;
-    }
-    if (ctx.user.id === userId) {
+    if (this.isOwner(userId, ctx)) {
       return true;
     }
-    if (DISCORD_ADMIN_USER_IDS.includes(ctx.user.id)) {
-      return true;
-    }
-    return false;
+    return ctx.user !== undefined && DISCORD_ADMIN_USER_IDS.includes(ctx.user.id);
+  }
+
+  /** True when `owner` is the caller, by their account or by their login. */
+  protected isOwner(owner: SeatOwner | undefined, ctx: Context): boolean {
+    return owner !== undefined && (owner === ctx.account?.id || owner === ctx.user?.id);
   }
 
   /** True when `game` requires login and this server has Require Login turned on. */

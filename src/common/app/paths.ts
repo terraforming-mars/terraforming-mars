@@ -29,6 +29,7 @@ export const paths = {
   LOAD: 'load',
   LOAD_GAME: 'load_game',
   LOGIN: 'login',
+  ME_GAMES: 'me/games',
   NEW_GAME: 'new-game',
   PLAYER: 'player',
   PLAYER_INPUT: 'player/input',

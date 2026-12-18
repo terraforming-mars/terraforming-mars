@@ -227,5 +227,20 @@ describe('GameCards', () => {
     const names = new GameCards(gameOptions).getPreludeCards().map(toName);
     expect(names).to.not.contain(CardName.DELTA_PROJECT);
   });
+
+  for (const deltaProject of [
+    true,
+    false,
+  ]) {
+    it(`includes the Delta Project project cards only with its expansion (enabled: ${deltaProject})`, () => {
+      const gameOptions: GameOptions = {
+        ...DEFAULT_GAME_OPTIONS,
+        expansions: {...DEFAULT_GAME_OPTIONS.expansions, deltaProject},
+      };
+      const names = new GameCards(gameOptions).getProjectCards().map(toName);
+      expect(names.includes(CardName.STORM_SURGE_BARRIER)).eq(deltaProject);
+      expect(names.includes(CardName.DYNAMIC_OCEAN_BARRIER)).eq(deltaProject);
+    });
+  }
 });
 

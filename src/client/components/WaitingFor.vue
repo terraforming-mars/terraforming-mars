@@ -213,7 +213,7 @@ export default defineComponent({
       const root = vueRoot(this);
       root.playerView = playerView;
       root.screen = 'player-home';
-      if (this.playerView.game.phase === 'end' && window.location.pathname !== paths.THE_END) {
+      if (this.playerView.game.phase === 'end' && window.location.pathname !== '/' + paths.THE_END) {
         window.location.reload();
       }
     },

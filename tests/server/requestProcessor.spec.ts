@@ -1,6 +1,12 @@
 import {expect} from 'chai';
 import {metricsPathOf, processRequest} from '../../src/server/server/requestProcessor';
 import {MockRequest, MockResponse} from '../routes/HttpMocks';
+import {ApiProfile} from '@/server/routes/ApiProfile';
+import {Context} from '@/server/routes/IHandler';
+import {SessionManager} from '@/server/server/auth/SessionManager';
+import {InMemoryAccountStore} from '../testing/InMemoryAccountStore';
+import {InMemoryDatabase} from '../testing/InMemoryDatabase';
+import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 
 describe('requestProcessor', () => {
   it('routes a request from an allowed IP to a handler', async () => {
@@ -33,5 +39,36 @@ describe('requestProcessor', () => {
 
     expect(res.content.length).greaterThan(0);
     expect(res.getHeader('Content-Length')).eq(res.content.length);
+  });
+
+  it('reads the logged-in account from the database on each request', async () => {
+    const accounts = new InMemoryAccountStore();
+    const database = new InMemoryDatabase();
+    database.accounts = accounts;
+    setTestDatabase(database);
+    const sessionManager = SessionManager.getInstance();
+    const sessionId = await sessionManager.create({id: 'discord:111', provider: 'discord', name: 'alice'}, 'account:abc');
+    const contexts: Array<Context> = [];
+    const processProfileRequest = ApiProfile.INSTANCE.processRequest;
+    ApiProfile.INSTANCE.processRequest = (_req, _res, ctx) => {
+      contexts.push(ctx);
+      return Promise.resolve();
+    };
+    try {
+      const req = new MockRequest();
+      req.url = '/api/profile';
+      req.headers.cookie = 'sessionId=' + sessionId;
+
+      await processRequest(req, new MockResponse());
+      await accounts.createAccount({id: 'account:abc', displayName: 'Alice', createdTimeMillis: 0}, 'discord:111');
+      await processRequest(req, new MockResponse());
+
+      expect(contexts.map((ctx) => ctx.user?.id)).deep.eq(['discord:111', 'discord:111']);
+      expect(contexts.map((ctx) => ctx.account?.displayName)).deep.eq([undefined, 'Alice']);
+    } finally {
+      ApiProfile.INSTANCE.processRequest = processProfileRequest;
+      await sessionManager.expire(sessionId);
+      restoreTestDatabase();
+    }
   });
 });

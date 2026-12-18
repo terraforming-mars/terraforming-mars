@@ -42,7 +42,7 @@ describe('AuthGoogleCallback', () => {
       name: 'Alice Smith',
       avatar: 'https://example.com/a.png',
     };
-    expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq(expected);
+    expect(scaffolding.ctx.sessionManager.get('1234')?.authUser).deep.eq(expected);
 
     const values = (await loginMetrics.logins.get()).values;
     const count = values.find((v) => {

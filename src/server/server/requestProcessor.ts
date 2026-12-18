@@ -191,7 +191,7 @@ function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessi
   try {
     sessionid = AuthCookies.extract(req, CookieName.sessionId);
     if (sessionid !== undefined) {
-      user = sessionManager.get(sessionid);
+      user = sessionManager.get(sessionid)?.authUser;
     }
   } catch (e) {
     console.error('While extracting cookies', e);

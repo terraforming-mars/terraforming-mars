@@ -1,6 +1,7 @@
 import {AuthUser} from '@/server/server/auth/AuthUser';
+import {AccountId} from '@/server/server/auth/Account';
 import {toDiscordAuthUser} from '@/server/server/auth/discord';
-import {Session, SessionId} from '../../auth/Session';
+import {Session, SessionData, SessionId} from '../../auth/Session';
 import {v4 as uuidv4} from 'uuid';
 import {Clock} from '../../../common/Timer';
 import {IDatabase} from '../../database/IDatabase';
@@ -9,8 +10,9 @@ import {durationToMilliseconds} from '../../utils/durations';
 
 export interface ISessionManager {
   initialize(): Promise<void>;
-  create(authUser: AuthUser): Promise<SessionId>;
-  get(sessionid: SessionId): AuthUser | undefined;
+  create(authUser: AuthUser, accountId?: AccountId): Promise<SessionId>;
+  /** Fetches who is logged in to the session `sessionid`, or undefined when there is none or it has expired. */
+  get(sessionid: SessionId): SessionData | undefined;
   expire(sessionid: SessionId): Promise<void>;
   sessionIds(): ReadonlyArray<SessionId>;
 }
@@ -63,11 +65,11 @@ export class SessionManager implements ISessionManager {
     }
   }
 
-  async create(authUser: AuthUser): Promise<SessionId> {
+  async create(authUser: AuthUser, accountId?: AccountId): Promise<SessionId> {
     const sessionid = uuidv4();
     const session: Session = {
       id: sessionid,
-      data: {authUser},
+      data: accountId === undefined ? {authUser} : {authUser, accountId},
       expirationTimeMillis: this.clock.now() + this.expirationTimeMillis,
     };
 
@@ -76,13 +78,13 @@ export class SessionManager implements ISessionManager {
     return Promise.resolve(sessionid);
   }
 
-  get(sessionid: SessionId): AuthUser | undefined {
+  get(sessionid: SessionId): SessionData | undefined {
     const session = this.sessions.get(sessionid);
 
     if (session !== undefined) {
       if (this.clock.now() < session.expirationTimeMillis) {
         const data = session.data;
-        return 'authUser' in data ? data.authUser : toDiscordAuthUser(data.discordUser);
+        return 'authUser' in data ? data : {authUser: toDiscordAuthUser(data.discordUser)};
       } else {
         // Not awaiting this since it doesn't need to be immediate.
         this.expire(sessionid);

@@ -442,7 +442,7 @@
                   <div>
                     <div :class="'form-group col6 create-game-player '+getPlayerContainerColorClass(newPlayer.color)">
                       <div v-if="!requiresLogin">
-                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" v-model="newPlayer.name">
+                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" :maxlength="constants.MAX_PLAYER_NAME_LENGTH" v-model="newPlayer.name">
                       </div>
                       <div class="create-game-page-color-row">
                         <template v-for="color in PLAYER_COLORS" :key="color">

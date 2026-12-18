@@ -48,12 +48,6 @@ export function toAuthUserId(value: string): AuthUserId {
   return authUserId(provider, value.slice(colon + 1));
 }
 
-/** The id `provider` uses for the user `id`, or undefined when `id` belongs to another provider. */
-export function providerId(id: AuthUserId, provider: LoginProvider): string | undefined {
-  const prefix = provider + ':';
-  return id.startsWith(prefix) ? id.slice(prefix.length) : undefined;
-}
-
 // TODO(kberg): Consider disabling no-undef in ESLint, and typing `env` as `NodeJS.ProcessEnv`.
 /** The login providers this server has both a client id and a client secret for, in `env`. */
 export function configuredLoginProviders(env: Readonly<Record<string, string | undefined>> = process.env): ReadonlyArray<LoginProvider> {

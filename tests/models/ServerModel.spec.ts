@@ -173,23 +173,6 @@ describe('ServerModel', () => {
     expect(model.globalEvents).deep.eq({drawPile: 29, discardPile: 0});
   });
 
-  it('sends the Discord ids of seat owners', () => {
-    [game, player, player2] = testGame(2, {experiment: {auth: true}});
-    player.user = 'discord:111';
-
-    const players = Server.getPlayerModel(player2).players;
-
-    expect(players.find((p) => p.color === player.color)?.discordId).eq('111');
-    expect(players.find((p) => p.color === player2.color)?.discordId).is.undefined;
-  });
-
-  it('hides Discord ids from spectators', () => {
-    [game, player, player2] = testGame(2, {experiment: {auth: true}});
-    player.user = 'discord:111';
-
-    expect(Server.getSpectatorModel(game).players.find((p) => p.color === player.color)?.discordId).is.undefined;
-  });
-
   it('sends MarsBot after the other players', () => {
     [game, player] = testGame(1, {automa: {enabled: true}, showVP: 'all'});
     const marsBot = game.marsBot!;

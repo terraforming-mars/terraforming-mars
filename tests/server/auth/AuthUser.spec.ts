@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {authUserId, configuredLoginProviders, providerId, toAuthUserId} from '@/server/server/auth/AuthUser';
+import {authUserId, configuredLoginProviders, toAuthUserId} from '@/server/server/auth/AuthUser';
 
 describe('AuthUser', () => {
   for (const run of [
@@ -17,11 +17,6 @@ describe('AuthUser', () => {
       expect(() => toAuthUserId(value)).to.throw(/Invalid user id/);
     });
   }
-
-  it('providerId', () => {
-    expect(providerId('discord:123', 'discord')).eq('123');
-    expect(providerId('google:123', 'discord')).is.undefined;
-  });
 
   it('authUserId', () => {
     expect(authUserId('discord', '123')).eq('discord:123');

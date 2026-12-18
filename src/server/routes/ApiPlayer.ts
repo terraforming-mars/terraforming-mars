@@ -7,6 +7,7 @@ import {Response} from '../Response';
 import {RouteError} from './RouteError';
 import {IPlayer} from '@/server/IPlayer';
 import {stringToBoolean} from '@/server/database/utils';
+import {Database} from '@/server/database/Database';
 
 export class ApiPlayer extends Handler {
   public static readonly INSTANCE = new ApiPlayer();
@@ -53,7 +54,7 @@ export class ApiPlayer extends Handler {
    * Gives an unclaimed seat in a game that requires login to the logged-in caller.
    *
    * The seat goes to the caller's account and takes its display name. Without an account, it goes to the caller's
-   * login and takes the login's name, `AuthUser.name`.
+   * login and takes the login's name, `AuthUser.name`. An account also records the seat among its seats.
    *
    * A caller who already holds another seat in the game doesn't get this one, unless `allowMultipleSeats` is set.
    */
@@ -74,6 +75,16 @@ export class ApiPlayer extends Handler {
       player.owner = undefined;
       player.name = previousName;
       throw e;
+    }
+    // TODO(kberg): Save the game and add the seat in one transaction. If adding the seat fails, the account holds a
+    // seat it has no record of.
+    if (ctx.account !== undefined) {
+      await Database.getInstance().accounts?.addAccountSeat({
+        accountId: ctx.account.id,
+        gameId: player.game.id,
+        playerId: player.id,
+        claimedTimeMillis: ctx.clock.now(),
+      });
     }
   }
 }

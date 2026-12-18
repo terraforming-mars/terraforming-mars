@@ -218,4 +218,29 @@ describe('ApiPlayer', () => {
     expect(player.user).is.undefined;
     expect(player.name).eq(name);
   });
+
+  it('login required, a Google user claims an unclaimed seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = {id: 'google:111', provider: 'google', name: 'alice'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.user).eq('google:111');
+  });
+
+  it('login required, the same id at another provider is someone else', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = 'discord:111';
+    scaffolding.ctx.user = {id: 'google:111', provider: 'google', name: 'alice'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player.user).eq('discord:111');
+  });
 });

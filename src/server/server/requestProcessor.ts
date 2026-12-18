@@ -131,6 +131,7 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.LOAD, Load.INSTANCE],
     [paths.LOAD_GAME, LoadGame.INSTANCE],
     [paths.LOGIN, Login.INSTANCE],
+    [paths.ME, ServeApp.INSTANCE],
     [paths.ME_GAMES, ServeApp.INSTANCE],
     [paths.NEW_GAME, ServeApp.INSTANCE],
     [paths.PLAYER, ServeApp.INSTANCE],

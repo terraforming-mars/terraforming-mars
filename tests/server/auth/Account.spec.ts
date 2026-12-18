@@ -1,5 +1,5 @@
 import {expect} from 'chai';
-import {isAccountId, newAccountId} from '@/server/server/auth/Account';
+import {isAccountId, newAccountId, toDisplayName} from '@/server/server/auth/Account';
 
 describe('Account', () => {
   it('newAccountId', () => {
@@ -17,6 +17,16 @@ describe('Account', () => {
   ]) {
     it('isAccountId ' + JSON.stringify(run), () => {
       expect(isAccountId(run.value)).eq(run.expected);
+    });
+  }
+
+  for (const run of [
+    {name: 'Alice', expected: 'Alice'},
+    {name: '  Alice  ', expected: 'Alice'},
+    {name: 'a'.repeat(25), expected: 'a'.repeat(20)},
+  ]) {
+    it('toDisplayName ' + JSON.stringify(run), () => {
+      expect(toDisplayName(run.name)).eq(run.expected);
     });
   }
 });

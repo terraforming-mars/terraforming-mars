@@ -9,6 +9,8 @@ import {GameIdLedger} from './IDatabase';
 export interface IGameLoader {
   add(game: IGame): Promise<void>;
   getIds(): Promise<Array<GameIdLedger>>;
+  /** True when the game `gameId` is loaded in memory. */
+  isCached(gameId: GameId): Promise<boolean>;
   /**
    * Fetches a game from the GameLoader cache.
    *

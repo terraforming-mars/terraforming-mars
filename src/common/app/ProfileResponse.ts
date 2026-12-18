@@ -4,6 +4,9 @@ import {LoginProvider} from '@/common/app/LoginProvider';
 export type ProfileUser = {
   /** The name to show for the user. Not an id. */
   name: string;
+  // TODO(kberg): Remove `hasAccount` once every database stores accounts and logins from before accounts have expired.
+  /** True when the user is logged in to an account. Always false on a server that doesn't store accounts. */
+  hasAccount: boolean;
 };
 
 /** The body of the `api/profile` response. */

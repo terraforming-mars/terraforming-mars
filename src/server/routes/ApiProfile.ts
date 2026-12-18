@@ -18,7 +18,10 @@ export class ApiProfile extends Handler {
       loginProviders: ctx.loginProviders,
     };
     if (ctx.user !== undefined) {
-      response.user = {name: ctx.account?.displayName ?? ctx.user.name};
+      response.user = {
+        name: ctx.account?.displayName ?? ctx.user.name,
+        hasAccount: ctx.account !== undefined,
+      };
     }
     responses.writeJson(res, response);
     return Promise.resolve();

@@ -5,6 +5,7 @@ import {Response} from '../Response';
 import {Clock} from '../../common/Timer';
 import {SessionId} from '../auth/Session';
 import {AuthUser} from '@/server/server/auth/AuthUser';
+import {Account} from '@/server/server/auth/Account';
 import {LoginProvider} from '@/common/app/LoginProvider';
 import {ISessionManager} from '../server/auth/SessionManager';
 import {UrlParams} from './UrlParams';
@@ -40,6 +41,8 @@ export type Context = {
   sessionid?: SessionId;
   // The user associated with the session ID, if any.
   user?: AuthUser;
+  /** The account of the logged-in user. Unset when not logged in, or when the database doesn't support accounts. */
+  account?: Account;
   /** True when this server has Require Login turned on (`AUTH_ENABLED`). */
   requireLoginEnabled: boolean;
   /** The services a user can log in with on this server. */

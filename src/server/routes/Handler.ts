@@ -4,6 +4,7 @@ import {IHandler, Context} from './IHandler';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {AuthUserId, authUserId} from '@/server/server/auth/AuthUser';
+import {SeatOwner} from '@/server/server/auth/Account';
 import {IPlayer} from '@/server/IPlayer';
 import {IGame} from '@/server/IGame';
 import {RouteError} from './RouteError';
@@ -64,7 +65,7 @@ export abstract class Handler implements IHandler {
    *
    * A false result doesn't say whether the caller isn't logged in (401) or is someone else (403).
    */
-  protected isUser(userId: AuthUserId | undefined, ctx: Context): boolean {
+  protected isUser(userId: SeatOwner | undefined, ctx: Context): boolean {
     // Nobody's data to protect
     if (userId === undefined) {
       return true;

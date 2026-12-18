@@ -12,6 +12,8 @@ export type MyGame = {
   finished: boolean;
   /** When the game was created, in milliseconds since the epoch. */
   createdTimeMillis: number;
+  /** True when the game is waiting on this seat. Only known for games in memory; false for the rest. */
+  yourTurn: boolean;
 };
 
 /** The body of the `api/me/games` response: the account's most recently claimed seats, newest first. */

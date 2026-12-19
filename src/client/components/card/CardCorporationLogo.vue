@@ -381,6 +381,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.ROBINSON_INDUSTRIES]: 'bespoke',
   [CardName.SAGITTA_FRONTIER_SERVICES]: 'bespoke',
   [CardName.SATURN_SYSTEMS]: 'bespoke',
+  [CardName.SECRET_SANTA_SOCIETY]: 'image',
   [CardName.SEPTUM_TRIBUS]: 'bespoke',
   [CardName.SOLBANK]: 'bespoke',
   [CardName.SOYLENT_SEEDLING_SYSTEMS]: 'image',

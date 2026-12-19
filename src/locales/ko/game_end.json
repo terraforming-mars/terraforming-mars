@@ -56,7 +56,7 @@
     "1st place for": "1등 수상: ",
     "2nd place for": "2등 수상: ",
     "1st place for ${0} award (funded by ${1})": "${0} 1등 수상 (후원: ${1})",
-    "2nd place for ${0} award (funded by ${1})": "${0} 1등 수상 (후원: ${1})",
+    "2nd place for ${0} award (funded by ${1})": "${0} 2등 수상 (후원: ${1})",
 
     "M": "업적",
     "Milestones points": "업적 점수",

@@ -28,7 +28,7 @@
 
     "INVENTRIX": "",
     "Inventrix": "インヴェントリクス",
-    "As your first action in the game, draw 3 cards. Start with 45 M€.": "初期資源：42MC. 1アクション目：3ドロー.",
+    "As your first action in the game, draw 3 cards. Start with 45 M€.": "初期資源：45MC. 1アクション目：3ドロー.",
     "Effect: Your temperature, oxygen, ocean, and Venus requirements are +2 or -2 steps, your choice in each case.": "効果：グローバルパラメーター参照時、それらの条件を+2 または -2段階してもよい.",
 
     "PHOBOLOG": "",
@@ -40,7 +40,7 @@
     "THARSIS": "",
     "REPUBLIC": "",
     "Tharsis Republic": "タルシス共和国",
-    "You start with 40 M€. As your first action in the game, place a city tile.": "初期資源：42MC. 1アクション目：都市タイル配置.",
+    "You start with 40 M€. As your first action in the game, place a city tile.": "初期資源：40MC. 1アクション目：都市タイル配置.",
     "Effect: When any city tile is placed ON MARS, increase your M€ production 1 step. When you place a city tile, gain 3 M€.": "効果：火星上への都市タイル1枚配置される毎に、MC産出+1. 火星外含む都市タイル1枚配置する毎に、3MC獲得.",
 
     "THORGATE": "",

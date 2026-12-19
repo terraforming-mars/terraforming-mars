@@ -19,10 +19,10 @@
 
   "PRISTAR": "",
   "Pristar": "プライスター",
-  "You start with 53 M€. Decrease your TR 2 steps. 1 VP per preservation resource here.": "初期資源：54MC. TR-2段階. このカード上の1保存の資源毎に1VP.",
+  "You start with 53 M€. Decrease your TR 2 steps. 1 VP per preservation resource here.": "初期資源：53MC. TR-2段階. このカード上の1保存の資源毎に1VP.",
   "Effect: During production phase, if you did not get TR so far this generation, add one preservation resource here and gain 6 M€.": "効果：この世代でTR増加していない場合、生産フェイズでこのカード上に1保存の資源獲得し、6MC獲得.",
 
   "Septem Tribus": "セプテン・トリブス",
-  "You start with 36 M€. When you perform an action, the wild tag counts as any tag of your choice.": "初期資源：40MC. プレイ後、ワイルドタグは任意のタグ1つとして扱う. ゲーム終了時にはカウントしない.",
+  "You start with 36 M€. When you perform an action, the wild tag counts as any tag of your choice.": "初期資源：36MC. プレイ後、ワイルドタグは任意のタグ1つとして扱う. ゲーム終了時にはカウントしない.",
   "Action: Gain 2 M€ for each party where you have at least 1 delegate.": "アクション：あなたの代議員のいる政党毎に2MC獲得"
 }

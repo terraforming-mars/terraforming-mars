@@ -43,7 +43,7 @@
   "Reduce TR 4 steps. Each influence prevents 1 step.": "각자 테라포밍 등급 4TR 하락. 보유한 영향력만큼 덜 하락.",
   "Draw 1 card for each party leader (max 5) and influence.": "각자 보유한[당대표 수 (최대5) - 영향력] 1마다 카드 1장 획득.",
   "Gain 2M€ for each Mars tag you have (max 5) and influence.": "각자 보유한[화성 태그 수 (최대5) + 영향력]만큼 2M€ 획득.",
-  "Increase your M€ production 1 step for every special tile you own (max 5.) Gain 1 energy for every influence you have": "각자 보유한 특수 타일 수마다 메가크레딧 생산력 1 상승. 각자 영향력만큼 에너지 자원 획득.",
+  "Increase your M€ production 1 step for every special tile you own (max 5.) Gain 1 energy for every influence you have": "각자 보유한 특수 타일 수마다 메가크레딧 생산력 1 상승(최대 5). 각자 영향력만큼 에너지 자원 획득.",
   "Pay 10M€, reduced by 1M€ per influence. Raise every planetary track 2 steps. Nobody gains the \"rising player\" bonus.": "각자 10M€ 제거하되 보유한 영양력만큼 덜 제거. 모든 행성계 트랙 2단계 상승. 아무도 \"올린 플레이어\" 보너스를 획득하지 않음.",
   "Lose 1 plant for each Earth tag you own (max 5) then reduced by influence.": "각자 보유한[지구 태그 수 (최대5) - 영향력] 1마다 식물 자원 제거.",
   "Lower the temperature and oxygen 2 steps each. (-4C, -2% O2)": "기온과 산소 농도를 각각 2단계 하락. (기온 -4℃, 산소 농도 -2%)",

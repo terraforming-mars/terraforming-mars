@@ -1,7 +1,7 @@
 {
     "SPIRE": "",
     "Spire": "スパイア",
-    "You start with 50 M€. As your first action, draw 4 cards, then discard 3 cards from your hand.": "初期資源：44MC. 1アクション目：4ドロー. その後、手札から3枚捨てる",
+    "You start with 50 M€. As your first action, draw 4 cards, then discard 3 cards from your hand.": "初期資源：50MC. 1アクション目：4ドロー. その後、手札から3枚捨てる",
     "Effect: When you play a card with at least 2 tags. including this, add 1 science resource here.": "効果：2種類以上のタグがついたカードをプレイ時、このカード上に1科学リソース追加.",
     "Effect: When you pay for a standard project, science resources here may be used as 2 M€ each.": "効果：標準プロジェクト実行時、このカード上の科学リソースを2MCとして支払ってもよい.",
 
@@ -27,7 +27,7 @@
     "NIRGAL": "",
     "ENTERPRISES": "",
     "Nirgal Enterprises": "ニルガル・エンタープライズ",
-    "You start with 30 M€. Raise your energy, plant, and steel production 1 step each.": "初期資源：33MC. 初期産出：建材産出+1. 電力産出+1. 植物産出+1.",
+    "You start with 30 M€. Raise your energy, plant, and steel production 1 step each.": "初期資源：30MC. 初期産出：建材産出+1. 電力産出+1. 植物産出+1.",
     "Effect: AWARDS AND MILESTONES ALWAYS COST 0 M€ FOR YOU.": "効果：称号、褒賞の取得費用が0MC.",
 
     "Cheung Shing": "",

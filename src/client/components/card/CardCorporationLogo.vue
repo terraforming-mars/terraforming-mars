@@ -157,6 +157,9 @@
         <span class="card-manutech-logo"><span
           style="color:white;background:#e63900;text-shadow:none;padding-left:2px;">MA</span>NUTECH</span>
       </template>
+      <template v-else-if="title === CardName.MARS_COALITION">
+        <div class="card-mars-coalition-logo">Mars Coalition</div>
+      </template>
       <template v-else-if="title === CardName.MARS_MATHS">
         <div class="card-mars-maths-logo" style="font-family: Century Gothic, CenturyGothic, AppleGothic, sans-serif">
           <span style="color: rgb(0, 0, 0);">MARS</span>
@@ -359,6 +362,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.LUNA_TRADE_FEDERATION]: 'image',
   [CardName.MANUTECH]: 'bespoke',
   [CardName.MARABOUT_SHIRITORI]: 'image',
+  [CardName.MARS_COALITION]: 'bespoke',
   [CardName.MARS_DIRECT]: 'image',
   [CardName.MARS_FRONTIER_ALLIANCE]: 'image',
   [CardName.MARS_MATHS]: 'bespoke',

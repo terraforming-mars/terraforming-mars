@@ -54,6 +54,9 @@ export class PartyHooks {
     if (policyId === alliedPartyPolicy && player.alliedParty?.partyName !== PartyName.REDS) {
       return true;
     }
+    if (turmoil.marsCoalitionPolicy(player)?.id === policyId) {
+      return true;
+    }
     const currentPolicyId = PoliticalAgendas.currentAgenda(turmoil).policyId;
     return turmoil.rulingParty.name === partyName && currentPolicyId === policyId;
   }

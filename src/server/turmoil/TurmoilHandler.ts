@@ -23,12 +23,26 @@ import {agendaInfoById} from '@/common/turmoil/Types';
 export class TurmoilHandler {
   private constructor() {}
 
-  public static partyAction(player: IPlayer): PlayerInput | undefined {
+  /**
+   * Returns the policy actions `player` may take: the ruling party's, and the dominant party's through Mars Coalition.
+   */
+  public static partyActions(player: IPlayer): Array<PlayerInput> {
     const turmoil = player.game.turmoil;
     if (turmoil === undefined) {
-      return undefined;
+      return [];
     }
-    const policy: IPolicy = turmoil.rulingPolicy();
+    const policies = [turmoil.rulingPolicy(), turmoil.marsCoalitionPolicy(player)];
+    const actions: Array<PlayerInput> = [];
+    for (const policy of policies) {
+      const action = policy === undefined ? undefined : this.partyAction(player, policy);
+      if (action !== undefined) {
+        actions.push(action);
+      }
+    }
+    return actions;
+  }
+
+  private static partyAction(player: IPlayer, policy: IPolicy): PlayerInput | undefined {
     // kp03 is rendered in the Convert Heat slot by Player.getActions(); skip
     // here to avoid double-rendering.
     if (policy.id === KELVINISTS_POLICY_3.id) {

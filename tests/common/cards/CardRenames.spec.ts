@@ -11,6 +11,7 @@ describe('CardRenames', () => {
     expect(resolveCardName('EcoLine' as CardName)).to.equal(CardName.ECOLINE);
     expect(resolveCardName('Colony' as CardName)).to.equal(CardName.BUILD_COLONY_STANDARD_PROJECT);
     expect(resolveCardName('Sinus Irdium Road Network' as CardName)).to.equal(CardName.SINUS_IRIDUM_ROAD_NETWORK);
+    expect(resolveCardName('Nitrate Reducers' as CardName)).to.equal(CardName.CO2_REDUCERS);
   });
 
   it('resolveCardName returns the input unchanged for a canonical name', () => {

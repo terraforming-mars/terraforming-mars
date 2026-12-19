@@ -18,7 +18,6 @@ import {MartianLumberYard} from './MartianLumberYard';
 import {Midas} from './Midas';
 import {MiningImprovements} from './MiningImprovements';
 import {ModuleManifest} from '../ModuleManifest';
-import {NitrateReducers} from './NitrateReducers';
 import {Playwrights} from './Playwrights';
 import {PoliticalUprising} from './PoliticalUprising';
 import {ProjectWorkshop} from './ProjectWorkshop';
@@ -55,7 +54,6 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.POLITICAL_UPRISING]: {Factory: PoliticalUprising, compatibility: 'turmoil'},
     [CardName.BY_ELECTION]: {Factory: ByElection, compatibility: 'turmoil'},
     [CardName.EXECUTIVE_ORDER]: {Factory: ExecutiveOrder, compatibility: 'turmoil'},
-    [CardName.NITRATE_REDUCERS]: {Factory: NitrateReducers, compatibility: 'venus'},
     [CardName.MARTIAN_LUMBER_YARD]: {Factory: MartianLumberYard},
     [CardName.LASER_FACTORY]: {Factory: LaserFactory},
     [CardName.MINING_IMPROVEMENTS]: {Factory: MiningImprovements},

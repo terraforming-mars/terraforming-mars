@@ -27,6 +27,7 @@ const tileToSuffix: Partial<Record<TileType, Array<string>>> = {
   [TileType.OCEAN_FARM]: ['plant'],
   [TileType.OCEAN_SANCTUARY]: ['animal'],
   [TileType.OCEAN_CITY]: ['city'],
+  [TileType.PERSEVERANCE_LANDING]: ['megacredit'],
   [TileType.RESTRICTED_AREA]: ['card'],
   [TileType.SOLAR_FARM]: ['energy', 'energy'],
 };

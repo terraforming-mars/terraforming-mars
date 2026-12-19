@@ -606,6 +606,7 @@ export enum CardName {
   SECRET_SANTA_SOCIETY = 'Secret Santa Society',
   TEMPEST_INC = 'Tempest Inc',
   COLONIAL_ONE = 'Colonial One',
+  MARS_COALITION = 'Mars Coalition',
 
   // Community preludes
   VALUABLE_GASES = 'Valuable Gases',
@@ -634,6 +635,13 @@ export enum CardName {
   ECOLOGY_LAKE = 'Ecology Lake',
   GROUNDWATER_MOHOLE = 'Groundwater Mohole',
   NEW_MARS_RESEARCH_FACILITY = 'New Mars Research Facility',
+  HEAT_FIRST_INITIATIVE = 'Heat First Initiative',
+  MARTIAN_REPUBLIC = 'Martian Republic',
+  PRESERVATIONIST_CAMPAIGN = 'Preservationist Campaign',
+  CORPORATE_ALLIANCE = 'Corporate Alliance',
+  GREEN_MARS_INITIATIVE = 'Green Mars Initiative',
+  INTELLECTUALIST_MOVEMENT = 'Intellectualist Movement',
+  COMMITTEE_REPRESENTATIVE = 'Committee Representative',
   ALLIED_RESEARCH = 'Allied Research',
 
   // Community colonies

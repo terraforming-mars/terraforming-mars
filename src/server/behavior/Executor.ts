@@ -623,7 +623,12 @@ export class Executor implements BehaviorExecutor {
       if (behavior.turmoil.sendDelegates) {
         const sendDelegates = behavior.turmoil.sendDelegates;
         const count = ctx.count(sendDelegates.count);
-        if (sendDelegates.manyParties) {
+        if (sendDelegates.party !== undefined) {
+          for (let i = 0; i < count; i++) {
+            turmoil.sendDelegateToParty(player, sendDelegates.party, player.game);
+          }
+          player.totalDelegatesPlaced += count;
+        } else if (sendDelegates.manyParties) {
           for (let i = 0; i < count; i++) {
             player.game.defer(new SendDelegateToArea(player, 'Select where to send delegate'));
           }

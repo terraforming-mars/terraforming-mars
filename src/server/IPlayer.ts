@@ -188,6 +188,7 @@ export interface IPlayer {
   // Stats
   actionsTakenThisGame: number;
   victoryPointsByGeneration: Array<number>;
+  // TODO(kberg): This is added individually when it should probably be part of sendDelegateToArea.
   totalDelegatesPlaced: number;
 
   underworldData: UnderworldPlayerData;

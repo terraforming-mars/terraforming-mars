@@ -9,6 +9,8 @@ import {BotanicalHarvest} from './BotanicalHarvest';
 import {ByElection} from './ByElection';
 import {CardName} from '../../../common/cards/CardName';
 import {ColonialOne} from './ColonialOne';
+import {CommitteeRepresentative} from './CommitteeRepresentative';
+import {CorporateAlliance} from './CorporateAlliance';
 import {CuriosityII} from './CuriosityII';
 import {CyanobacteriaPods} from './CyanobacteriaPods';
 import {EcologyLake} from './EcologyLake';
@@ -18,14 +20,19 @@ import {ExecutiveOrder} from './ExecutiveOrder';
 import {GamblingHouse} from './GamblingHouse';
 import {GeothermalVent} from './GeothermalVent';
 import {GlobalEventName} from '../../../common/turmoil/globalEvents/GlobalEventName';
+import {GreenMarsInitiative} from './GreenMarsInitiative';
 import {GroundwaterMohole} from './GroundwaterMohole';
+import {HeatFirstInitiative} from './HeatFirstInitiative';
 import {Hotsprings} from './Hotsprings';
 import {Incite} from './Incite';
+import {IntellectualistMovement} from './IntellectualistMovement';
 import {JunkVentures} from './JunkVentures';
 import {LaserFactory} from './LaserFactory';
 import {LeadershipSummit} from './LeadershipSummit';
 import {MaraboutShiritori} from './MaraboutShiritori';
+import {MarsCoalition} from './MarsCoalition';
 import {MartianLumberYard} from './MartianLumberYard';
+import {MartianRepublic} from './MartianRepublic';
 import {Microalgae} from './Microalgae';
 import {Midas} from './Midas';
 import {MiningImprovements} from './MiningImprovements';
@@ -33,6 +40,7 @@ import {ModuleManifest} from '../ModuleManifest';
 import {NewMarsResearchFacility} from './NewMarsResearchFacility';
 import {Playwrights} from './Playwrights';
 import {PoliticalUprising} from './PoliticalUprising';
+import {PreservationistCampaign} from './PreservationistCampaign';
 import {ProjectTen} from './ProjectTen';
 import {ProjectWorkshop} from './ProjectWorkshop';
 import {ResearchGrant} from './ResearchGrant';
@@ -70,6 +78,7 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.SECRET_SANTA_SOCIETY]: {Factory: SecretSantaSociety},
     [CardName.TEMPEST_INC]: {Factory: TempestInc},
     [CardName.COLONIAL_ONE]: {Factory: ColonialOne, compatibility: 'colonies'},
+    [CardName.MARS_COALITION]: {Factory: MarsCoalition, compatibility: 'turmoil'},
   },
   preludeCards: {
     [CardName.RESEARCH_GRANT]: {Factory: ResearchGrant},
@@ -98,6 +107,13 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ECOLOGY_LAKE]: {Factory: EcologyLake},
     [CardName.GROUNDWATER_MOHOLE]: {Factory: GroundwaterMohole},
     [CardName.NEW_MARS_RESEARCH_FACILITY]: {Factory: NewMarsResearchFacility},
+    [CardName.HEAT_FIRST_INITIATIVE]: {Factory: HeatFirstInitiative, compatibility: 'turmoil'},
+    [CardName.MARTIAN_REPUBLIC]: {Factory: MartianRepublic, compatibility: 'turmoil'},
+    [CardName.PRESERVATIONIST_CAMPAIGN]: {Factory: PreservationistCampaign, compatibility: 'turmoil'},
+    [CardName.CORPORATE_ALLIANCE]: {Factory: CorporateAlliance, compatibility: 'turmoil'},
+    [CardName.GREEN_MARS_INITIATIVE]: {Factory: GreenMarsInitiative, compatibility: 'turmoil'},
+    [CardName.INTELLECTUALIST_MOVEMENT]: {Factory: IntellectualistMovement, compatibility: 'turmoil'},
+    [CardName.COMMITTEE_REPRESENTATIVE]: {Factory: CommitteeRepresentative, compatibility: 'turmoil'},
     [CardName.ALLIED_RESEARCH]: {Factory: AlliedResearch},
   },
   projectCards: {

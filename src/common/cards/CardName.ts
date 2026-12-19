@@ -610,7 +610,6 @@ export enum CardName {
   POLITICAL_UPRISING = 'Political Uprising',
   BY_ELECTION = 'By-Election',
   EXECUTIVE_ORDER = 'Executive Order',
-  NITRATE_REDUCERS = 'Nitrate Reducers',
   MARTIAN_LUMBER_YARD = 'Martian Lumber Yard',
   LASER_FACTORY = 'Laser Factory',
   MINING_IMPROVEMENTS = 'Mining Improvements',

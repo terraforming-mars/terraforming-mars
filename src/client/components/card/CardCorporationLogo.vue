@@ -62,6 +62,9 @@
           <div style="margin-left:10px"> ■■MARS■■ </div>
         </div>
       </template>
+      <template v-else-if="title === CardName.COLONIAL_ONE">
+        <div class="card-colonial-one-logo">Colonial One</div>
+      </template>
       <template v-else-if="title === CardName.CRESCENT_RESEARCH_ASSOCIATION">
         <div class="card-crescent-research-association-logo">
           <div class="crescent-research-association-image"></div>
@@ -322,6 +325,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.CHEUNG_SHING_MARS]: 'bespoke',
   [CardName.CHIMERA]: 'image',
   [CardName.COLLEGIUM_COPERNICUS]: 'image',
+  [CardName.COLONIAL_ONE]: 'bespoke',
   [CardName.CREDICOR]: 'css',
   [CardName.CRESCENT_RESEARCH_ASSOCIATION]: 'bespoke',
   [CardName.CURIOSITY_II]: 'bespoke',

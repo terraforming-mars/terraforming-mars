@@ -600,6 +600,7 @@ export enum CardName {
   JUNK_VENTURES = 'Junk Ventures',
   ERIS = 'Eris',
   ATHENA = 'Athena',
+  SPACEWAYS = 'Spaceways',
 
   // Community preludes
   VALUABLE_GASES = 'Valuable Gases',
@@ -609,6 +610,12 @@ export enum CardName {
   POLITICAL_UPRISING = 'Political Uprising',
   BY_ELECTION = 'By-Election',
   EXECUTIVE_ORDER = 'Executive Order',
+  NITRATE_REDUCERS = 'Nitrate Reducers',
+  MARTIAN_LUMBER_YARD = 'Martian Lumber Yard',
+  LASER_FACTORY = 'Laser Factory',
+  MINING_IMPROVEMENTS = 'Mining Improvements',
+  CYANOBACTERIA_PODS = 'Cyanobacteria Pods',
+  WILDLIFE_SPONSORS = 'Wildlife Sponsors',
 
   // Community colonies
   SCIENCE_TAG_BLANK_CARD = '',

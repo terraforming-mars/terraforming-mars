@@ -240,6 +240,9 @@
           <div class="stormcraft4">PORATED</div>
         </div>
       </template>
+      <template v-else-if="title === CardName.TEMPEST_INC">
+        <div class="card-tempest-inc-logo">Tempest Inc.</div>
+      </template>
       <template v-else-if="title === CardName.TERRALABS_RESEARCH">
         <div
           style="font-size: 13px;left:32px;top:10px;font-family:Prototype, sans-serif;color:#222;transform:scale(2,1);position:absolute;">
@@ -397,6 +400,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.STEELARIS]: 'image',
   [CardName.STORMCRAFT_INCORPORATED]: 'bespoke',
   [CardName.TEMPEST_CONSULTANCY]: 'image',
+  [CardName.TEMPEST_INC]: 'bespoke',
   [CardName.TERACTOR]: 'css',
   [CardName.TERRALABS_RESEARCH]: 'bespoke',
   [CardName.THARSIS_REPUBLIC]: 'bespoke',

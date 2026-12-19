@@ -5,16 +5,20 @@ import {Aerotech} from './Aerotech';
 import {AgricolaInc} from './AgricolaInc';
 import {AlliedResearch} from './AlliedResearch';
 import {Athena} from './Athena';
+import {BotanicalHarvest} from './BotanicalHarvest';
 import {ByElection} from './ByElection';
 import {CardName} from '../../../common/cards/CardName';
 import {ColonialOne} from './ColonialOne';
 import {CuriosityII} from './CuriosityII';
 import {CyanobacteriaPods} from './CyanobacteriaPods';
+import {EcologyLake} from './EcologyLake';
 import {EnergyBeam} from './EnergyBeam';
 import {Eris} from './Eris';
 import {ExecutiveOrder} from './ExecutiveOrder';
 import {GamblingHouse} from './GamblingHouse';
+import {GeothermalVent} from './GeothermalVent';
 import {GlobalEventName} from '../../../common/turmoil/globalEvents/GlobalEventName';
+import {GroundwaterMohole} from './GroundwaterMohole';
 import {Hotsprings} from './Hotsprings';
 import {Incite} from './Incite';
 import {JunkVentures} from './JunkVentures';
@@ -22,6 +26,7 @@ import {LaserFactory} from './LaserFactory';
 import {LeadershipSummit} from './LeadershipSummit';
 import {MaraboutShiritori} from './MaraboutShiritori';
 import {MartianLumberYard} from './MartianLumberYard';
+import {Microalgae} from './Microalgae';
 import {Midas} from './Midas';
 import {MiningImprovements} from './MiningImprovements';
 import {ModuleManifest} from '../ModuleManifest';
@@ -36,6 +41,8 @@ import {SolarBatteries} from './SolarBatteries';
 import {Spaceways} from './Spaceways';
 import {SpecialDesignProxy} from './SpecialDesignProxy';
 import {Stakeholders} from './Stakeholders';
+import {TempestInc} from './TempestInc';
+import {TerraformingMission} from './TerraformingMission';
 import {TradeAdvance} from './TradeAdvance';
 import {TradeInfrastructure} from './TradeInfrastructure';
 import {UnitedNationsMissionOne} from './UnitedNationsMissionOne';
@@ -61,6 +68,7 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.PROJECT_TEN]: {Factory: ProjectTen},
     [CardName.MARABOUT_SHIRITORI]: {Factory: MaraboutShiritori},
     [CardName.SECRET_SANTA_SOCIETY]: {Factory: SecretSantaSociety},
+    [CardName.TEMPEST_INC]: {Factory: TempestInc},
     [CardName.COLONIAL_ONE]: {Factory: ColonialOne, compatibility: 'colonies'},
   },
   preludeCards: {
@@ -71,7 +79,9 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.POLITICAL_UPRISING]: {Factory: PoliticalUprising, compatibility: 'turmoil'},
     [CardName.BY_ELECTION]: {Factory: ByElection, compatibility: 'turmoil'},
     [CardName.EXECUTIVE_ORDER]: {Factory: ExecutiveOrder, compatibility: 'turmoil'},
+    [CardName.GEOTHERMAL_VENT]: {Factory: GeothermalVent},
     [CardName.TRADE_INFRASTRUCTURE]: {Factory: TradeInfrastructure, compatibility: 'colonies'},
+    [CardName.BOTANICAL_HARVEST]: {Factory: BotanicalHarvest},
     [CardName.MARTIAN_LUMBER_YARD]: {Factory: MartianLumberYard},
     [CardName.LASER_FACTORY]: {Factory: LaserFactory},
     [CardName.SOLAR_BATTERIES]: {Factory: SolarBatteries},
@@ -82,7 +92,11 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ACCUMULATED_KNOWLEDGE]: {Factory: AccumulatedKnowledge},
     [CardName.GAMBLING_HOUSE]: {Factory: GamblingHouse},
     [CardName.ABANDONED_STEEL_FORGE]: {Factory: AbandonedSteelForge},
+    [CardName.MICROALGAE]: {Factory: Microalgae},
+    [CardName.TERRAFORMING_MISSION]: {Factory: TerraformingMission},
     [CardName.WILDLIFE_SPONSORS]: {Factory: WildlifeSponsors},
+    [CardName.ECOLOGY_LAKE]: {Factory: EcologyLake},
+    [CardName.GROUNDWATER_MOHOLE]: {Factory: GroundwaterMohole},
     [CardName.NEW_MARS_RESEARCH_FACILITY]: {Factory: NewMarsResearchFacility},
     [CardName.ALLIED_RESEARCH]: {Factory: AlliedResearch},
   },

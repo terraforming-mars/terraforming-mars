@@ -601,6 +601,8 @@ export enum CardName {
   ERIS = 'Eris',
   ATHENA = 'Athena',
   SPACEWAYS = 'Spaceways',
+  PROJECT_TEN = 'Project 10',
+  MARABOUT_SHIRITORI = 'Marabout Shiritori',
   SECRET_SANTA_SOCIETY = 'Secret Santa Society',
   COLONIAL_ONE = 'Colonial One',
 
@@ -621,9 +623,11 @@ export enum CardName {
   ENERGY_BEAM = 'Energy Beam',
   CYANOBACTERIA_PODS = 'Cyanobacteria Pods',
   ACCUMULATED_KNOWLEDGE = 'Accumulated Knowledge',
+  GAMBLING_HOUSE = 'Gambling House',
   ABANDONED_STEEL_FORGE = 'Abandoned Steel Forge',
   WILDLIFE_SPONSORS = 'Wildlife Sponsors',
   NEW_MARS_RESEARCH_FACILITY = 'New Mars Research Facility',
+  ALLIED_RESEARCH = 'Allied Research',
 
   // Community colonies
   SCIENCE_TAG_BLANK_CARD = '',

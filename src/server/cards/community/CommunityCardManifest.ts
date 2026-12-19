@@ -3,6 +3,7 @@ import {AccumulatedKnowledge} from './AccumulatedKnowledge';
 import {AerospaceMission} from './AerospaceMission';
 import {Aerotech} from './Aerotech';
 import {AgricolaInc} from './AgricolaInc';
+import {AlliedResearch} from './AlliedResearch';
 import {Athena} from './Athena';
 import {ByElection} from './ByElection';
 import {CardName} from '../../../common/cards/CardName';
@@ -12,12 +13,14 @@ import {CyanobacteriaPods} from './CyanobacteriaPods';
 import {EnergyBeam} from './EnergyBeam';
 import {Eris} from './Eris';
 import {ExecutiveOrder} from './ExecutiveOrder';
+import {GamblingHouse} from './GamblingHouse';
 import {GlobalEventName} from '../../../common/turmoil/globalEvents/GlobalEventName';
 import {Hotsprings} from './Hotsprings';
 import {Incite} from './Incite';
 import {JunkVentures} from './JunkVentures';
 import {LaserFactory} from './LaserFactory';
 import {LeadershipSummit} from './LeadershipSummit';
+import {MaraboutShiritori} from './MaraboutShiritori';
 import {MartianLumberYard} from './MartianLumberYard';
 import {Midas} from './Midas';
 import {MiningImprovements} from './MiningImprovements';
@@ -25,6 +28,7 @@ import {ModuleManifest} from '../ModuleManifest';
 import {NewMarsResearchFacility} from './NewMarsResearchFacility';
 import {Playwrights} from './Playwrights';
 import {PoliticalUprising} from './PoliticalUprising';
+import {ProjectTen} from './ProjectTen';
 import {ProjectWorkshop} from './ProjectWorkshop';
 import {ResearchGrant} from './ResearchGrant';
 import {SecretSantaSociety} from './SecretSantaSociety';
@@ -54,6 +58,8 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ERIS]: {Factory: Eris, compatibility: 'ares'},
     [CardName.ATHENA]: {Factory: Athena, compatibility: 'ares'},
     [CardName.SPACEWAYS]: {Factory: Spaceways},
+    [CardName.PROJECT_TEN]: {Factory: ProjectTen},
+    [CardName.MARABOUT_SHIRITORI]: {Factory: MaraboutShiritori},
     [CardName.SECRET_SANTA_SOCIETY]: {Factory: SecretSantaSociety},
     [CardName.COLONIAL_ONE]: {Factory: ColonialOne, compatibility: 'colonies'},
   },
@@ -74,9 +80,11 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ENERGY_BEAM]: {Factory: EnergyBeam},
     [CardName.CYANOBACTERIA_PODS]: {Factory: CyanobacteriaPods},
     [CardName.ACCUMULATED_KNOWLEDGE]: {Factory: AccumulatedKnowledge},
+    [CardName.GAMBLING_HOUSE]: {Factory: GamblingHouse},
     [CardName.ABANDONED_STEEL_FORGE]: {Factory: AbandonedSteelForge},
     [CardName.WILDLIFE_SPONSORS]: {Factory: WildlifeSponsors},
     [CardName.NEW_MARS_RESEARCH_FACILITY]: {Factory: NewMarsResearchFacility},
+    [CardName.ALLIED_RESEARCH]: {Factory: AlliedResearch},
   },
   projectCards: {
     [CardName.SPECIAL_DESIGN_PROXY]: {Factory: SpecialDesignProxy, instantiate: false},

@@ -6,8 +6,10 @@ import {AgricolaInc} from './AgricolaInc';
 import {Athena} from './Athena';
 import {ByElection} from './ByElection';
 import {CardName} from '../../../common/cards/CardName';
+import {ColonialOne} from './ColonialOne';
 import {CuriosityII} from './CuriosityII';
 import {CyanobacteriaPods} from './CyanobacteriaPods';
+import {EnergyBeam} from './EnergyBeam';
 import {Eris} from './Eris';
 import {ExecutiveOrder} from './ExecutiveOrder';
 import {GlobalEventName} from '../../../common/turmoil/globalEvents/GlobalEventName';
@@ -26,10 +28,12 @@ import {PoliticalUprising} from './PoliticalUprising';
 import {ProjectWorkshop} from './ProjectWorkshop';
 import {ResearchGrant} from './ResearchGrant';
 import {SecretSantaSociety} from './SecretSantaSociety';
+import {SolarBatteries} from './SolarBatteries';
 import {Spaceways} from './Spaceways';
 import {SpecialDesignProxy} from './SpecialDesignProxy';
 import {Stakeholders} from './Stakeholders';
 import {TradeAdvance} from './TradeAdvance';
+import {TradeInfrastructure} from './TradeInfrastructure';
 import {UnitedNationsMissionOne} from './UnitedNationsMissionOne';
 import {ValuableGases} from './ValuableGases';
 import {WildlifeSponsors} from './WildlifeSponsors';
@@ -51,6 +55,7 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.ATHENA]: {Factory: Athena, compatibility: 'ares'},
     [CardName.SPACEWAYS]: {Factory: Spaceways},
     [CardName.SECRET_SANTA_SOCIETY]: {Factory: SecretSantaSociety},
+    [CardName.COLONIAL_ONE]: {Factory: ColonialOne, compatibility: 'colonies'},
   },
   preludeCards: {
     [CardName.RESEARCH_GRANT]: {Factory: ResearchGrant},
@@ -60,10 +65,13 @@ export const COMMUNITY_CARD_MANIFEST = new ModuleManifest({
     [CardName.POLITICAL_UPRISING]: {Factory: PoliticalUprising, compatibility: 'turmoil'},
     [CardName.BY_ELECTION]: {Factory: ByElection, compatibility: 'turmoil'},
     [CardName.EXECUTIVE_ORDER]: {Factory: ExecutiveOrder, compatibility: 'turmoil'},
+    [CardName.TRADE_INFRASTRUCTURE]: {Factory: TradeInfrastructure, compatibility: 'colonies'},
     [CardName.MARTIAN_LUMBER_YARD]: {Factory: MartianLumberYard},
     [CardName.LASER_FACTORY]: {Factory: LaserFactory},
+    [CardName.SOLAR_BATTERIES]: {Factory: SolarBatteries},
     [CardName.MINING_IMPROVEMENTS]: {Factory: MiningImprovements},
     [CardName.STAKEHOLDERS]: {Factory: Stakeholders},
+    [CardName.ENERGY_BEAM]: {Factory: EnergyBeam},
     [CardName.CYANOBACTERIA_PODS]: {Factory: CyanobacteriaPods},
     [CardName.ACCUMULATED_KNOWLEDGE]: {Factory: AccumulatedKnowledge},
     [CardName.ABANDONED_STEEL_FORGE]: {Factory: AbandonedSteelForge},

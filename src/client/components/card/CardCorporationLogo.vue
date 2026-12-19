@@ -34,6 +34,9 @@
       <template v-else-if="title === CardName.ARCADIAN_COMMUNITIES">
         <span class="card-arcadian-logo"><span>Arcadian</span><br><span>Communities</span></span>
       </template>
+      <template v-else-if="title === CardName.ARISTARCHUS">
+        <div class="card-aristarchus-logo">Aristarchus</div>
+      </template>
       <template v-else-if="title === CardName.ASTRODRILL">
         <span class="card-astrodril-logo">AstroDrill</span>
       </template>
@@ -149,6 +152,9 @@
       </template>
       <template v-else-if="title === CardName.KUIPER_COOPERATIVE">
         <div class="card-kuiper-logo">Kuiper<br>Cooperative</div>
+      </template>
+      <template v-else-if="title === CardName.LABOUR_UNION">
+        <div class="card-labour-union-logo">Labour Union</div>
       </template>
       <template v-else-if="title === CardName.LAKEFRONT_RESORTS">
         <div class="card-lakefront-logo">LAKEFRONT <br> &nbsp;&nbsp;RESORTS</div>
@@ -322,6 +328,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.ARBORIST_COLLECTIVE]: 'bespoke',
   [CardName.ARCADIAN_COMMUNITIES]: 'bespoke',
   [CardName.ARIDOR]: 'css',
+  [CardName.ARISTARCHUS]: 'bespoke',
   [CardName.ARKLIGHT]: 'css',
   [CardName.ASTRODRILL]: 'bespoke',
   [CardName.ATHENA]: 'bespoke',
@@ -356,6 +363,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.KEPLERTEC]: 'bespoke',
   [CardName.KINGDOM_OF_TAURARO]: 'bespoke',
   [CardName.KUIPER_COOPERATIVE]: 'bespoke',
+  [CardName.LABOUR_UNION]: 'bespoke',
   [CardName.LAKEFRONT_RESORTS]: 'bespoke',
   [CardName.LUNA_FIRST_INCORPORATED]: 'image',
   [CardName.LUNA_HYPERLOOP_CORPORATION]: 'image',

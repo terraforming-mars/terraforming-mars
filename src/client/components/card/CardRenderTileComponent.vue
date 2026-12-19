@@ -150,6 +150,10 @@ const TILE_CLASSES: Record<TileType, Classes> = {
   [TileType.NEURAL_INSTANCE]: {
     tile: 'card-tile-neural-instance',
   },
+  [TileType.PERSEVERANCE_LANDING]: {
+    aresTile: 'card-tile-perseverance-landing-ares',
+    symbol: 'card-tile-symbol-perseverance-landing',
+  },
 };
 
 export default defineComponent({

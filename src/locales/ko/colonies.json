@@ -31,7 +31,7 @@
     "Gain 2 heat": "열 자원 2개 획득",
 
     "Luna": "달",
-    "Gain 2 M€ production": "메가크레딧 생산력 1 증가",
+    "Gain 2 M€ production": "메가크레딧 생산력 2 증가",
     "Gain n M€": "n M€ 획득",
     "Gain 2 M€": "2 M€ 획득",
 
@@ -85,7 +85,7 @@
     "Iapetus II": "이아페투스 II",
     "Add 3 data to ANY card": "아무 카드에 데이터 자원 3개 추가",
     "Add n data to ANY card": "아무 카드에 데이터 자원 n개 추가",
-    "Add 1 data to ANY card": "아무 카드에 데이터 자원 3개 추가",
+    "Add 1 data to ANY card": "아무 카드에 데이터 자원 1개 추가",
 
     "Deimos": "데이모스",
     "Place a hazard tile next to no other tile": "인접한 곳이 모두 비어있는 구역에 위험 타일 배치",

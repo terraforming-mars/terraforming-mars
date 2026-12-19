@@ -30,7 +30,7 @@
   "mons": "",
   "INSURANCE": "",
   "Mons Insurance": "モンス保険",
-  "You start with 48 M€. Increase your M€ production 4 steps. ALL OPPONENTS DECREASE THEIR M€ production 2 STEPS. THIS DOES NOT TRIGGER THE EFFECT BELOW.": "初期資源：48MC. 初期産出：MC産出+2. 他の全プレイヤーはMC産出-2. ※この効果に対して3MCの支払いは不要.",
+  "You start with 48 M€. Increase your M€ production 4 steps. ALL OPPONENTS DECREASE THEIR M€ production 2 STEPS. THIS DOES NOT TRIGGER THE EFFECT BELOW.": "初期資源：48MC. 初期産出：MC産出+4. 他の全プレイヤーはMC産出-2. ※この効果に対して3MCの支払いは不要.",
   "Effect: When a player causes another player to decrease production or lose resources, pay 3M€ to the victim, or as much as possible.": "効果：いずれかのプレイヤーが産出 または リソースを減少された時、そのプレイヤーに3MC渡す(不足している場合は可能なだけ渡す).",
 
   "Pharmacy": "",

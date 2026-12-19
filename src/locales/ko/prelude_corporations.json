@@ -1,13 +1,13 @@
 {
     "SPIRE": "",
     "Spire": "",
-    "You start with 50 M€. As your first action, draw 4 cards, then discard 3 cards from your hand.": "44 M€, 게임 시작시 첫 행동으로서 카드 4장을 획득. 그 후 카드 3장을 버림.",
+    "You start with 50 M€. As your first action, draw 4 cards, then discard 3 cards from your hand.": "50 M€, 게임 시작시 첫 행동으로서 카드 4장을 획득. 그 후 카드 3장을 버림.",
     "Effect: When you play a card with at least 2 tags. including this, add 1 science resource here.": "지속 효과: 이 카드를 포함해서 최소 2개 이상의 태그가 붙은 카드를 사용할 때마다, 이 카드 위에 과학 자원 1개 추가.",
     "Effect: When you pay for a standard project, science resources here may be used as 2 M€ each.": "지속 효과: 자신이 일반 프로젝트의 추진비용을 지불할 때, 이 카드 위의 과학 자원 1개당 2 M€로 사용 가능.",
 
     "SAGITTA FRONTIER SERVICES": "",
     "Sagitta Frontier Services": "",
-    "You start with 31 M€. Increase energy production 1 step and M€ production 2 steps. Draw a card that has no tag.": "28 M€, 에너지 생산력 1, 메가크레딧 생산력 2, 태그가 없는 카드 1장 획득.",
+    "You start with 31 M€. Increase energy production 1 step and M€ production 2 steps. Draw a card that has no tag.": "31 M€, 에너지 생산력 1, 메가크레딧 생산력 2, 태그가 없는 카드 1장 획득.",
     "Effect: When you play a card with no tags, including this, gain 4 M€.": "지속 효과: 태그가 없는 카드를 사용 할 때마다, 4 M€ 획득.",
     "Effect: When you play a card with EXACTLY 1 TAG, you gain 1 M€.": "지속 효과: 태그가 1개만 붙어 있는 카드를 사용할 때마다, 1 M€ 획득.",
 
@@ -24,7 +24,7 @@
 
     "NIGRAL ENTERPRISES": "",
     "Nigral Enterprises": "",
-    "You start with 30 M€. Increase your energy, plant, and steel production 1 step each.": "33 M€, 에너지 생산력 1, 식물 생산력 1, 강철 생산력 1.",
+    "You start with 30 M€. Increase your energy, plant, and steel production 1 step each.": "30 M€, 에너지 생산력 1, 식물 생산력 1, 강철 생산력 1.",
     "Effect: AWARDS AND MILESTONES ALWAYS COST 0 M€ FOR YOU.": "지속 효과: 자신의 업적 달성과 기업상 제정 행동의 비용은 항상 0 M€.",
     "Awards and Milestones": "업적 달성 및 기업상 제정",
 

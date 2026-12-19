@@ -54,7 +54,7 @@
   "Requires 3 science tags. Draw 2 cards.": "Requer 3 ícones de ciência. Compre 2 cartas.",
 
   "Rotator Impacts": "Impactos Rotatórios",
-  "Action: Spend 6 M€ to add an asteroid resource to this card [TITANIUM MAY BE USED].": "Ação: Gaste 5 M€ para adicionar um recurso de asteroide à esta carta (PODE USAR TITÂNIO).",
+  "Action: Spend 6 M€ to add an asteroid resource to this card [TITANIUM MAY BE USED].": "Ação: Gaste 6 M€ para adicionar um recurso de asteroide à esta carta (PODE USAR TITÂNIO).",
   "Action: Spend 1 resource from this card to increase Vênus 1 step.": "Ação: Gaste um recurso desta carta para aumentar a terraformação de Vênus em 1 nível.",
   "Venus must be 14% or lower": "A terraformação de Vênus deve estar em 14% ou inferior.",
 
@@ -139,7 +139,6 @@
 
   "Maxwell Base": "Base Maxwell",
   "Action: Add 1 resource to ANOTHER VENUS CARD.": "Ação: adicione 1 recurso à OUTRA CARTA DE VÊNUS.",
-  "Requires Venus 12%. Decrease your energy production 1 step. Place a city tile ON THE RESERVED AREA.": "Requer 2 ícones tipo ciencia. Aumente a sua produção de M€ em 2 níveis. Coloque uma cidade NA ÁREA RESERVADA. 1 PV para cada 3 flutuadores nesta carta.",
 
   "Sister Planet Support": "Suporte do Planeta Vizinho",
   "Venus Earth": "Vênus Terra",

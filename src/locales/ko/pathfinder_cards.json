@@ -132,7 +132,7 @@
   "(Requires ANY 2 Mars tags in play. 1 VP for every 2 data here.)": "(조건: 아무 화성 태그 2개 이상.) (이 카드에 놓인 데이터 자원 2개당 승점 1점.)",
 
   "Martian Dust Processing Plant": "화성 분진 처리 시설",
-  "Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.": "에너지 생산력 1 감소. 강철 생산력 1 증가. 테라포밍 등급 1 TR 증가.",
+  "Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.": "에너지 생산력 1 감소. 강철 생산력 2 증가. 테라포밍 등급 1 TR 증가.",
 
   "Martian Monuments": "화성 기념물",
   "Requires that you own a city ON MARS. Raise your M€ production 1 step for every Mars tag you own (including this.)": "조건: 화성에 보유한 도시 타일 1장 이상.) (이 카드를 포함해서 보유한 화성 태그당 메가크레딧 1 증가.",
@@ -240,7 +240,7 @@
   "Think Tank": "씽크 탱크",
   "(Action: Spend 2 M€ to place 1 data on any card.)": "(행동: 2 M€을 지불하여 아무 카드에 데이터 자원 1개 추가.)",
   "+/-1 global parameter": "±1 행성 지표",
-  "(Effect: When playing a card, you can remove data from this card to change the card's global requirement by 1 step for every 1 data removed.)": "(지속 효과: 카드 추진 시, 이 카드에 놓인 데이터 자원 2개를 제거하여 금성개척률을 포함한 행성 지표 조건을 +1단계 또는 -1단계 적용 가능.)",
+  "(Effect: When playing a card, you can remove data from this card to change the card's global requirement by 1 step for every 1 data removed.)": "(지속 효과: 카드 추진 시, 이 카드에 놓인 데이터 자원 1개를 제거하여 금성개척률을 포함한 행성 지표 조건을 +1단계 또는 -1단계 적용 가능.)",
 
   "Venera Base": "베네라 기지",
   "(Action: Add 1 floater to ANY Venus card)": "(행동: 아무 금성 카드에 부양체 자원 1개 추가.)",

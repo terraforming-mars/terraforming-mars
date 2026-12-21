@@ -132,7 +132,7 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     'Terraformer29': {Factory: Terraformer29, random: 'modular'},
     'Terran': {Factory: Terran, random: 'both'},
     'Thawer': {Factory: Thawer, random: 'modular'},
-    'Trader': {Factory: Trader, random: 'modular'},
+    'Trader': {Factory: Trader, random: 'both'},
     'Tropicalist': {Factory: Tropicalist},
     'Tunneler': {Factory: Tunneler, compatibility: 'underworld'},
     'Tycoon': {Factory: Tycoon},

@@ -36,7 +36,7 @@ export class TopsoilContract extends Card implements IProjectCard {
 
   public onResourceAdded(player: IPlayer, card: ICard, count: number) {
     if (card.resourceType === CardResource.MICROBE) {
-      player.stock.add(Resource.MEGACREDITS, count, {log: true});
+      player.defer(() => player.stock.add(Resource.MEGACREDITS, count, {log: true}));
     }
   }
 }

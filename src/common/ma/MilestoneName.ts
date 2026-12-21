@@ -55,7 +55,6 @@ export const milestoneNames = [
   // Vastitas Borealis
   'V. Electrician',
   'Smith',
-  'Tradesman',
   'Irrigator',
   'Capitalist',
 
@@ -113,6 +112,9 @@ const MILESTONE_RENAMES = new Map<string, MilestoneName>([
 
   // TODO(kberg): remove after 2027-01-25
   ['Terran5', 'Terran'],
+
+  // TODO(kberg): remove after 2027-01-25
+  ['Tradesman', 'Trader'],
 ]);
 
 export function maybeRenamedMilestone(name: string): MilestoneName {

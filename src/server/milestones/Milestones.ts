@@ -27,7 +27,6 @@ import {Capitalist} from './Capitalist';
 import {VElectrician} from './VElectrician';
 import {Coastguard, Irrigator} from './Irrigator';
 import {Smith} from './Smith';
-import {Tradesman} from './Tradesman';
 import {Minimalist} from './amazonisPlanitia/Minimalist';
 import {Tropicalist} from './amazonisPlanitia/Tropicalist';
 import {Collector} from './terraCimmeria/Collector';
@@ -134,7 +133,6 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     'Terran': {Factory: Terran, random: 'both'},
     'Thawer': {Factory: Thawer, random: 'modular'},
     'Trader': {Factory: Trader, random: 'modular'},
-    'Tradesman': {Factory: Tradesman},
     'Tropicalist': {Factory: Tropicalist},
     'Tunneler': {Factory: Tunneler, compatibility: 'underworld'},
     'Tycoon': {Factory: Tycoon},
@@ -149,8 +147,8 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     [BoardName.AMAZONIS_PLANITIA_FAN]: ['Pioneer', 'Forester', 'Minimalist', 'Terran', 'Tropicalist'],
     [BoardName.ARABIA_TERRA]: ['Economizer', 'Pioneer', 'Land Specialist', 'Martian', 'Terran'],
     [BoardName.TERRA_CIMMERIA_FAN]: ['T. Collector', 'Firestarter', 'Terra Pioneer', 'T. Spacefarer', 'Gambler'],
-    [BoardName.VASTITAS_BOREALIS_FAN]: ['V. Electrician', 'Smith', 'Tradesman', 'Irrigator', 'Capitalist'],
-    [BoardName.UTOPIA_PLANITIA]: ['Land Specialist', 'Pioneer', 'Tradesman', 'Smith', 'Researcher'],
+    [BoardName.VASTITAS_BOREALIS_FAN]: ['V. Electrician', 'Smith', 'Trader', 'Irrigator', 'Capitalist'],
+    [BoardName.UTOPIA_PLANITIA]: ['Land Specialist', 'Pioneer', 'Trader', 'Smith', 'Researcher'],
     [BoardName.VASTITAS_BOREALIS]: ['Agronomist', 'V. Spacefarer', 'Geologist', 'Engineer', 'Farmer'],
     [BoardName.TERRA_CIMMERIA]: ['Planetologist', 'Architect', 'Coastguard', 'C. Forester', 'Fundraiser'],
     [BoardName.HOLLANDIA]: [],

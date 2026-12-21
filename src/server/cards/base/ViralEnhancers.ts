@@ -34,6 +34,17 @@ export class ViralEnhancers extends Card implements IProjectCard {
     });
   }
 
+  /*
+   * Pays a card's plant cost, logging the loss.
+   *
+   * Viral Enhancers may refund the plants after this cost is applied, so this allows a
+   * temporary deficit that `Stock.deduct` would clamp.
+   */
+  public static payPlantCost(player: IPlayer, amount: number): void {
+    player.plants -= amount;
+    player.game.log('${0} lost ${1}${2}', (b) => b.player(player).number(amount).resource(Resource.PLANTS));
+  }
+
   private addPlant(player: IPlayer, count: number) {
     player.stock.add(Resource.PLANTS, count, {log: true, from: {card: this}});
   }

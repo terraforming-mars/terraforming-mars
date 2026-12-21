@@ -9,7 +9,7 @@ import {testGame} from '../../TestGame';
 import {CardName} from '../../../src/common/cards/CardName';
 import {fakeCard} from '../../TestingUtils';
 import {Tag} from '../../../src/common/cards/Tag';
-import {Terran} from '../../../src/server/milestones/amazonisPlanitia/Terran';
+import {Terran} from '@/server/milestones/modular/Terran';
 import {Scientist} from '../../../src/server/awards/Scientist';
 import {Ecologist} from '../../../src/server/milestones/Ecologist';
 import {Algae} from '../../../src/server/cards/base/Algae';
@@ -55,7 +55,7 @@ describe('Chimera', () => {
   });
 
   it('as milestone, single tag count', () => {
-    // Terran: Have at least 6 Earth tags in play
+    // Terran: Have at least 5 Earth tags in play
     const milestone = new Terran();
     player.playedCards.push(new BusinessNetwork(), new EarthCatapult(), new Cartel());
     expect(milestone.getScore(player)).eq(4);

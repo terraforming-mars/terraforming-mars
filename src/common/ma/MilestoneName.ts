@@ -94,7 +94,6 @@ export const milestoneNames = [
   'Sponsor',
   'Tactician4',
   'Terraformer29',
-  'Terran5',
   'Thawer',
   'Trader',
   'Tycoon10',
@@ -111,6 +110,9 @@ const MILESTONE_RENAMES = new Map<string, MilestoneName>([
 
   // TODO(kberg): remove after 2027-01-25
   ['Spacefarer4', 'Spacefarer'],
+
+  // TODO(kberg): remove after 2027-01-25
+  ['Terran5', 'Terran'],
 ]);
 
 export function maybeRenamedMilestone(name: string): MilestoneName {

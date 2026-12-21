@@ -29,7 +29,6 @@ import {Coastguard, Irrigator} from './Irrigator';
 import {Smith} from './Smith';
 import {Tradesman} from './Tradesman';
 import {Minimalist} from './amazonisPlanitia/Minimalist';
-import {Terran} from './amazonisPlanitia/Terran';
 import {Tropicalist} from './amazonisPlanitia/Tropicalist';
 import {Collector} from './terraCimmeria/Collector';
 import {Firestarter} from './terraCimmeria/Firestarter';
@@ -65,7 +64,7 @@ import {Legend4} from './modular/Legend4';
 import {Metallurgist} from './Metallurgist';
 import {Spacefarer} from './modular/Spacefarer';
 import {Terraformer29} from './modular/Terraformer29';
-import {Terran5} from './modular/Terran5';
+import {Terran} from './modular/Terran';
 import {Tycoon10} from './modular/Tycoon10';
 import {Trader} from './modular/Trader';
 import {Tactician4} from './modular/Tactician4';
@@ -133,7 +132,6 @@ export const milestoneManifest: MAManifest<MilestoneName, IMilestone> = {
     'Terraformer': {Factory: Terraformer},
     'Terraformer29': {Factory: Terraformer29, random: 'modular'},
     'Terran': {Factory: Terran, random: 'both'},
-    'Terran5': {Factory: Terran5, deprecated: true},
     'Thawer': {Factory: Thawer, random: 'modular'},
     'Trader': {Factory: Trader, random: 'modular'},
     'Tradesman': {Factory: Tradesman},

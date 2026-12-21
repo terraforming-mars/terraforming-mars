@@ -40,6 +40,7 @@ import {restoreTestDatabase, setTestDatabase} from './testing/setup';
 import {InMemoryDatabase} from './testing/InMemoryDatabase';
 import {Spacefarer} from '@/server/milestones/modular/Spacefarer';
 import {Terran} from '@/server/milestones/modular/Terran';
+import {Trader} from '@/server/milestones/modular/Trader';
 import {SpaceName} from '../src/common/boards/SpaceName';
 import {SpaceType} from '../src/common/boards/SpaceType';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
@@ -1183,6 +1184,33 @@ describe('Game', () => {
     expect(deserialized.milestones[0]).deep.eq(terran);
     expect(deserialized.claimedMilestones).has.length(1);
     expect(deserialized.claimedMilestones[0].milestone.name).eq('Terran');
+    expect(deserialized.claimedMilestones[0].player.id).eq('p-blue-id');
+  });
+
+  it('deserializing a game with renamed milestone Tradesman', () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const player2 = TestPlayer.RED.newPlayer();
+    const game = Game.newInstance('gameid', [player, player2], player.id, 'spectatorid');
+    const trader = new Trader();
+
+    game.milestones.unshift(trader);
+
+    game.claimedMilestones.push({
+      milestone: trader,
+      player: player,
+    });
+
+    const serialized = game.serialize();
+    expect(serialized.milestones[0]).eq('Trader');
+    expect(serialized.claimedMilestones[0].name).eq('Trader');
+
+    Reflect.set(serialized.milestones, 0, 'Tradesman');
+    Reflect.set(serialized.claimedMilestones[0], 'name', 'Tradesman');
+
+    const deserialized = Game.deserialize(serialized);
+    expect(deserialized.milestones[0]).deep.eq(trader);
+    expect(deserialized.claimedMilestones).has.length(1);
+    expect(deserialized.claimedMilestones[0].milestone.name).eq('Trader');
     expect(deserialized.claimedMilestones[0].player.id).eq('p-blue-id');
   });
 

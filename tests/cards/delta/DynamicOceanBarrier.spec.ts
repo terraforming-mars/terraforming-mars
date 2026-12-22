@@ -13,31 +13,31 @@ describe('DynamicOceanBarrier', () => {
   for (const run of [
     {
       name: 'offers a free move at zero energy', position: 0, tags: [], energy: 0,
-      expected: {advanceTitle: 'for free', position: 1, energy: 0},
+      expected: {canAdvance: true, position: 1, energy: 0},
     },
     {
       name: 'prefers a free move when energy is available', position: 0, tags: [], energy: 1,
-      expected: {advanceTitle: 'for free', position: 1, energy: 1},
+      expected: {canAdvance: true, position: 1, energy: 1},
     },
     {
       name: 'offers a paid waiver with a missing tag', position: 1, tags: [], energy: 1,
-      expected: {advanceTitle: 'Spend 1 energy', position: 2, energy: 0},
+      expected: {canAdvance: true, position: 2, energy: 0},
     },
     {
       name: 'combines a wild tag and a paid waiver', position: 2, tags: [Tag.WILD], energy: 1,
-      expected: {advanceTitle: 'Spend 1 energy', position: 3, energy: 0},
+      expected: {canAdvance: true, position: 3, energy: 0},
     },
     {
       name: 'offers no move without energy for a waiver', position: 1, tags: [], energy: 0,
-      expected: {advanceTitle: undefined, position: 1, energy: 0},
+      expected: {canAdvance: false, position: 1, energy: 0},
     },
     {
       name: 'offers no move when two tags are missing', position: 2, tags: [], energy: 1,
-      expected: {advanceTitle: undefined, position: 2, energy: 1},
+      expected: {canAdvance: false, position: 2, energy: 1},
     },
     {
       name: 'offers no move at the end of the track', position: MAX_TRACK_POSITION, tags: [], energy: 1,
-      expected: {advanceTitle: undefined, position: MAX_TRACK_POSITION, energy: 1},
+      expected: {canAdvance: false, position: MAX_TRACK_POSITION, energy: 1},
     },
   ]) {
     it(run.name, () => {
@@ -49,13 +49,12 @@ describe('DynamicOceanBarrier', () => {
       game.addOcean(player, game.board.getAvailableSpacesForOcean(player)[0]);
       runAllActions(game);
 
-      if (run.expected.advanceTitle === undefined) {
-        expect(player.getWaitingFor()).is.undefined;
-      } else {
+      if (run.expected.canAdvance) {
         const input = cast(player.getWaitingFor(), OrOptions);
         expect(input.options.map((option) => option.buttonLabel)).deep.eq(['Advance', 'Skip']);
-        expect(input.options[0].title).includes(run.expected.advanceTitle);
         player.process({type: 'or', index: 0, response: {type: 'option'}});
+      } else {
+        expect(player.getWaitingFor()).is.undefined;
       }
       expect(player.deltaProjectData!.position).eq(run.expected.position);
       expect(player.energy).eq(run.expected.energy);

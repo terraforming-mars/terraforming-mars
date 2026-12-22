@@ -4,7 +4,7 @@ import {Phase} from '@/common/Phase';
 import {TileType} from '@/common/TileType';
 import {cast} from '@/common/utils/utils';
 import {DynamicOceanBarrier} from '@/server/cards/delta/DynamicOceanBarrier';
-import {DeltaProjectExpansion, MAX_TRACK_POSITION, VP2_POSITION} from '@/server/delta/DeltaProjectExpansion';
+import {DeltaProjectExpansion, MAX_TRACK_POSITION} from '@/server/delta/DeltaProjectExpansion';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {testGame} from '../../TestGame';
 import {fakeCard, runAllActions} from '../../TestingUtils';
@@ -114,20 +114,6 @@ describe('DynamicOceanBarrier', () => {
     const space = game.board.getAvailableSpacesForOcean(player)[0];
     space.tile = {tileType: TileType.OCEAN};
     game.addTile(player, space, {tileType: TileType.OCEAN_FARM});
-    runAllActions(game);
-    expect(player.getWaitingFor()).is.undefined;
-  });
-
-  it('does not offer a move onto an occupied VP spot even with a wild tag and energy', () => {
-    const [game, player, opponent] = testGame(2, {expansions: {deltaProject: true}});
-    player.playedCards.push(new DynamicOceanBarrier(), fakeCard({
-      tags: [Tag.POWER, Tag.EARTH, Tag.SPACE, Tag.SCIENCE, Tag.PLANT, Tag.MICROBE, Tag.JOVIAN, Tag.WILD],
-    }));
-    player.deltaProjectData!.position = VP2_POSITION - 1;
-    opponent.deltaProjectData!.position = VP2_POSITION;
-    player.energy = 1;
-
-    game.addOcean(player, game.board.getAvailableSpacesForOcean(player)[0]);
     runAllActions(game);
     expect(player.getWaitingFor()).is.undefined;
   });

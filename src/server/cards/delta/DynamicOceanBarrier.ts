@@ -3,7 +3,6 @@ import {CardType} from '@/common/cards/CardType';
 import {Tag} from '@/common/cards/Tag';
 import {Phase} from '@/common/Phase';
 import {Board} from '@/server/boards/Board';
-import {BoardType} from '@/server/boards/BoardType';
 import {Space} from '@/server/boards/Space';
 import {Card} from '@/server/cards/Card';
 import {IProjectCard} from '@/server/cards/IProjectCard';
@@ -34,16 +33,15 @@ export class DynamicOceanBarrier extends Card implements IProjectCard {
     });
   }
 
-  public onTilePlaced(cardOwner: IPlayer, activePlayer: IPlayer, space: Space, boardType: BoardType): void {
-    if (cardOwner !== activePlayer || boardType !== BoardType.MARS ||
-      cardOwner.game.phase === Phase.SOLAR || !Board.isUncoveredOceanSpace(space)) {
+  public onTilePlaced(cardOwner: IPlayer, activePlayer: IPlayer, space: Space): void {
+    if (cardOwner !== activePlayer || cardOwner.game.phase === Phase.SOLAR || !Board.isUncoveredOceanSpace(space)) {
       return;
     }
 
     cardOwner.defer(() => {
       const free = DeltaProjectExpansion.canAdvance(cardOwner, 1, FREE_ADVANCE);
-      const move = free ? FREE_ADVANCE : ADVANCE_WITH_WAIVER;
-      if (!free && !DeltaProjectExpansion.canAdvance(cardOwner, 1, move)) {
+      const cost = free ? FREE_ADVANCE : ADVANCE_WITH_WAIVER;
+      if (!free && !DeltaProjectExpansion.canAdvance(cardOwner, 1, cost)) {
         return undefined;
       }
       const title = free ?
@@ -51,7 +49,7 @@ export class DynamicOceanBarrier extends Card implements IProjectCard {
         'Spend 1 energy to advance one step on the Delta Project track and waive one required tag';
       return new OrOptions(
         new SelectOption(title, 'Advance').andThen(() => {
-          DeltaProjectExpansion.advance(cardOwner, 1, move);
+          DeltaProjectExpansion.advance(cardOwner, 1, cost);
           return undefined;
         }),
         new SelectOption('Skip', 'Skip'),

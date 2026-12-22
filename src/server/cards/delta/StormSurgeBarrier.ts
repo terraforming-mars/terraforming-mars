@@ -36,15 +36,14 @@ export class StormSurgeBarrier extends Card implements IActionCard {
     });
   }
 
-  private coastalTiles(player: IPlayer): Array<Space> {
+  private tilesNextToOceans(player: IPlayer): Array<Space> {
     const board = player.game.board;
-    const ownedByPlayer = Board.ownedBy(player);
-    return board.spaces.filter((space) => Board.hasRealTile(space) && ownedByPlayer(space) &&
+    return board.spaces.filter((space) => Board.hasRealTile(space) && Board.spaceOwnedBy(space, player) &&
       board.getAdjacentSpaces(space).some(Board.isOceanSpace));
   }
 
   public override bespokeCanPlay(player: IPlayer): boolean {
-    return this.coastalTiles(player).some(Board.isCitySpace);
+    return this.tilesNextToOceans(player).some(Board.isCitySpace);
   }
 
   public canAct(): boolean {
@@ -54,7 +53,7 @@ export class StormSurgeBarrier extends Card implements IActionCard {
   public action(player: IPlayer) {
     const gainEnergy = new SelectOption('Gain 1 energy for each of your tiles adjacent to an ocean tile', 'Gain energy')
       .andThen(() => {
-        const energy = this.coastalTiles(player).length;
+        const energy = this.tilesNextToOceans(player).length;
         if (energy === 0) {
           player.game.log('${0} gained 0:r:energy: from ${1}', (b) => b.player(player).card(this));
         }

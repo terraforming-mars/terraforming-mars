@@ -91,28 +91,32 @@ describe('DynamicOceanBarrier', () => {
     expect(DeltaProjectExpansion.canAdvance(player, 1)).is.false;
   });
 
-  for (const placement of [
-    'opponent',
-    'World Government',
-    'ocean upgrade',
-  ] as const) {
-    it(`ignores a placement by way of ${placement}`, () => {
-      const [game, player, opponent] = testGame(2, {expansions: {deltaProject: true, ares: true}});
-      player.playedCards.push(new DynamicOceanBarrier());
-      const space = game.board.getAvailableSpacesForOcean(player)[0];
-      if (placement === 'opponent') {
-        game.addOcean(opponent, space);
-      } else if (placement === 'World Government') {
-        game.phase = Phase.SOLAR;
-        game.addOcean(player, space);
-      } else {
-        space.tile = {tileType: TileType.OCEAN};
-        game.addTile(player, space, {tileType: TileType.OCEAN_FARM});
-      }
-      runAllActions(game);
-      expect(player.getWaitingFor()).is.undefined;
-    });
-  }
+  it('ignores an ocean placed by an opponent', () => {
+    const [game, player, opponent] = testGame(2, {expansions: {deltaProject: true}});
+    player.playedCards.push(new DynamicOceanBarrier());
+    game.addOcean(opponent, game.board.getAvailableSpacesForOcean(opponent)[0]);
+    runAllActions(game);
+    expect(player.getWaitingFor()).is.undefined;
+  });
+
+  it('ignores an ocean placed by the World Government', () => {
+    const [game, player] = testGame(2, {expansions: {deltaProject: true}});
+    player.playedCards.push(new DynamicOceanBarrier());
+    game.phase = Phase.SOLAR;
+    game.addOcean(player, game.board.getAvailableSpacesForOcean(player)[0]);
+    runAllActions(game);
+    expect(player.getWaitingFor()).is.undefined;
+  });
+
+  it('ignores an ocean upgrade', () => {
+    const [game, player] = testGame(2, {expansions: {deltaProject: true, ares: true}});
+    player.playedCards.push(new DynamicOceanBarrier());
+    const space = game.board.getAvailableSpacesForOcean(player)[0];
+    space.tile = {tileType: TileType.OCEAN};
+    game.addTile(player, space, {tileType: TileType.OCEAN_FARM});
+    runAllActions(game);
+    expect(player.getWaitingFor()).is.undefined;
+  });
 
   it('does not offer a move onto an occupied VP spot even with a wild tag and energy', () => {
     const [game, player, opponent] = testGame(2, {expansions: {deltaProject: true}});

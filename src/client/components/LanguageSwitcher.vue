@@ -14,6 +14,7 @@
 import {defineComponent} from 'vue';
 import {ALL_LANGUAGES, LANGUAGES} from '@/common/constants';
 import {PreferencesManager} from '@/client/utils/PreferencesManager';
+import progress from '@/genfiles/translation_progress.json';
 
 export default defineComponent({
   name: 'LanguageSwitcher',
@@ -27,7 +28,9 @@ export default defineComponent({
     },
     title(key: keyof typeof LANGUAGES) {
       const lang = LANGUAGES[key];
-      return `${lang[0]} (${lang[1]})`;
+      const name = `${lang[0]} (${lang[1]})`;
+      const percent = progress[key];
+      return percent === undefined ? name : `${name} ${percent}%`;
     },
   },
   computed: {

@@ -1,4 +1,4 @@
-// Generates the files settings.json and translations.json, stored in src/genfiles
+// Generates the files settings.json, translations.json and translation_progress.json, stored in src/genfiles
 import '@/server/init';
 
 import fs from 'fs';
@@ -151,9 +151,46 @@ function generateTranslations() {
   });
 }
 
+function getDeprecatedPhrases(): Set<string> {
+  const phrases = new Set<string>();
+  for (const lang of constants.ALL_LANGUAGES) {
+    const filename = path.resolve('src/locales', lang, 'deprecated.json');
+    if (fs.existsSync(filename)) {
+      for (const phrase of Object.keys(JSON.parse(fs.readFileSync(filename, 'utf8')))) {
+        phrases.add(phrase);
+      }
+    }
+  }
+  return phrases;
+}
+
+/**
+ * The percentage of phrases each language translates, rounded down.
+ *
+ * There is no master list of English phrases, so this only counts phrases that at least
+ * `MIN_LANGUAGES` languages translate. That leaves out most phrases the game no longer uses.
+ */
+function getTranslationProgress(translations: {[phrase: string]: Translation}): Record<string, number> {
+  const MIN_LANGUAGES = 3;
+  const deprecated = getDeprecatedPhrases();
+  const counted = Object.entries(translations)
+    .filter(([phrase, translation]) => !deprecated.has(phrase) && Object.keys(translation).length >= MIN_LANGUAGES)
+    .map(([_phrase, translation]) => translation);
+
+  const progress: Record<string, number> = {};
+  for (const lang of constants.ALL_LANGUAGES) {
+    if (lang !== 'en') {
+      const translated = counted.filter((translation) => translation[lang] !== undefined).length;
+      progress[lang] = Math.floor(100 * translated / counted.length);
+    }
+  }
+  return progress;
+}
+
 function writeTranslations() {
   const translations = getAllTranslations();
   fs.writeFileSync('src/genfiles/translations.json', JSON.stringify(translations));
+  fs.writeFileSync('src/genfiles/translation_progress.json', JSON.stringify(getTranslationProgress(translations)));
 }
 
 mkdirQuietly('src/genfiles');

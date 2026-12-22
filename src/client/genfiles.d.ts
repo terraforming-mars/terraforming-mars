@@ -43,3 +43,9 @@ declare module '@/genfiles/settings.json' {
   };
   export default settings;
 }
+
+declare module '@/genfiles/translation_progress.json' {
+  /** The percentage of phrases each language translates. English is absent. */
+  const progress: Partial<Record<import('@/common/constants').LANGUAGE, number>>;
+  export default progress;
+}

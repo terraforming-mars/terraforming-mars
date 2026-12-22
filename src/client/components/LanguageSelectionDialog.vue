@@ -11,6 +11,7 @@
           ></div>
           <span class="language-text" @click="switchLanguageTo(lang)">
             &nbsp;({{ lang }}) {{ LANGUAGES[lang][0] }}
+            <span v-if="progress[lang] !== undefined" class="language-progress">{{ progress[lang] }}%</span>
           </span>
         </label>
       </div>
@@ -23,6 +24,7 @@ import {defineComponent} from 'vue';
 
 import {PreferencesManager} from '@/client/utils/PreferencesManager';
 import {ALL_LANGUAGES, LANGUAGES} from '@/common/constants';
+import progress from '@/genfiles/translation_progress.json';
 
 export default defineComponent({
   name: 'LanguageSelectionDialog',
@@ -44,6 +46,9 @@ export default defineComponent({
     },
     LANGUAGES(): typeof LANGUAGES {
       return LANGUAGES;
+    },
+    progress(): typeof progress {
+      return progress;
     },
   },
 });

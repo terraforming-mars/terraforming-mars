@@ -9,6 +9,7 @@ import {Helion} from '../../../src/server/cards/corporation/Helion';
 import {SelectPayment} from '../../../src/server/inputs/SelectPayment';
 import {Payment} from '../../../src/common/inputs/Payment';
 import {cast} from '../../../src/common/utils/utils';
+import {message} from '../../../src/server/logs/MessageBuilder';
 
 describe('RobinsonIndustries', () => {
   let card: RobinsonIndustries;
@@ -65,7 +66,7 @@ describe('RobinsonIndustries', () => {
     player.heat = 5;
 
     const selectResource = cast(card.action(player), OrOptions);
-    expect((selectResource.options[1].title as String).includes('steel')).is.true;
+    expect(selectResource.options[1].title).deep.eq(message('Increase ${0} production 1 step', (b) => b.string(Resource.STEEL)));
 
     selectResource.options[1].cb();
     runAllActions(game);

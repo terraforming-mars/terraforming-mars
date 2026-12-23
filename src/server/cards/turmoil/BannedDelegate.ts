@@ -10,6 +10,7 @@ import {CardRenderer} from '../render/CardRenderer';
 import {NeutralPlayer, Turmoil} from '../../turmoil/Turmoil';
 import {all} from '../Options';
 import {MultiSet} from 'mnemonist';
+import {message} from '../../logs/MessageBuilder';
 
 export class BannedDelegate extends Card implements IProjectCard {
   constructor() {
@@ -53,7 +54,7 @@ export class BannedDelegate extends Card implements IProjectCard {
         }
 
         if (players.length > 0) {
-          const selectDelegate = new SelectDelegate(players, 'Select player delegate to remove from ' + party.name + ' party')
+          const selectDelegate = new SelectDelegate(players, message('Select player delegate to remove from ${0} party', (b) => b.party(party)))
             .andThen((selectedPlayer) => {
               turmoil.removeDelegateFromParty(selectedPlayer, party.name, player.game);
               this.log(player, party, selectedPlayer);

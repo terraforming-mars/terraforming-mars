@@ -1070,7 +1070,7 @@ export default defineComponent({
             return response.text().then((res) => new Error(res));
           });
         if (gameData === undefined) {
-          alert(this.$t('Game id ' + this.clonedGameId + ' not found'));
+          alert(translateTextWithParams('Game id ${0} not found', [this.clonedGameId ?? '']));
           return undefined;
         }
         if (gameData instanceof Error) {

@@ -45,7 +45,7 @@ export class PalladinShippingMarsBot extends MarsBotCorp {
       marsBot.raiseTemperature(1);
       marsBot.game.log('MarsBot (${0}): paired cubes: temperature +1', (b) => b.cardName(this.name));
     } else {
-      marsBot.game.log('MarsBot (${0}): ${1} cube collected (W:${2}, B:${3})', (b) => b.cardName(this.name).rawString(cubeType).number(marsBot.getCorpState('whiteCubesOnCard')).number(marsBot.getCorpState('blackCubesOnCard')));
+      marsBot.game.log('MarsBot (${0}): ${1} cube collected (W:${2}, B:${3})', (b) => b.cardName(this.name).string(cubeType).number(marsBot.getCorpState('whiteCubesOnCard')).number(marsBot.getCorpState('blackCubesOnCard')));
     }
   }
 }

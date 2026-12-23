@@ -4,7 +4,7 @@ import {Random} from '../../common/utils/Random';
 import {ALL_COLONIES_TILES, BASE_COLONIES_TILES, COMMUNITY_COLONIES_TILES, PATHFINDERS_COLONIES_TILES} from './ColonyManifest';
 import {GameOptions} from '../game/GameOptions';
 import {comparing} from '../../common/utils/Ordering';
-import {toName} from '../../common/utils/utils';
+import {definedOrThrow, toName} from '../../common/utils/utils';
 
 // TODO(kberg): Add ability to hard-code chosen colonies, separate from customColoniesList, so as to not be
 // forced to rely on the RNG.
@@ -62,7 +62,10 @@ export class ColonyDealer {
   private colonyPool(): ReadonlyArray<IColony> {
     const customColonies = this.gameOptions.customColoniesList;
     if (customColonies.length > 0) {
-      return customColonies.filter((c) => ALL_COLONIES_TILES.includes(c.colonyName)).map((cf) => new cf.Factory());
+      return customColonies.map((name) => {
+        const {Factory} = definedOrThrow(ALL_COLONIES_TILES.find((c) => c.colonyName === name));
+        return new Factory();
+      });
     }
     return this.gameColonies;
   }

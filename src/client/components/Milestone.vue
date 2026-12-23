@@ -17,7 +17,7 @@
           <p
             :class="getClass(score)"
             data-test="player-score"
-          >{{ score.score }}{{ score.claimable ? '✓' : '✗' }}</p>
+          >{{ score.score }}<span v-if="score.claimable" class="claimable-mark"> ✓</span></p>
         </template>
       </div>
     </div>

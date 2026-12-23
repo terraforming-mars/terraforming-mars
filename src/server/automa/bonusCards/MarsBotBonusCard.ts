@@ -48,7 +48,7 @@ export abstract class MarsBotBonusCard {
       const card = tied.length > 1 ? pickByFlippedCard(game, tied) ?? tied[0] : tied[0];
       humanPlayer.removeResourceFrom(card, 1, {removingPlayer: marsBot.player, log: false});
       game.log('MarsBot (${0}): removed 1 ${1} from ${2}',
-        (b) => b.bonusCardName(this.name).rawString(card.resourceType ?? '').card(card));
+        (b) => b.bonusCardName(this.name).cardResource(card.resourceType).card(card));
       return true;
     }
     if (isProtected) {

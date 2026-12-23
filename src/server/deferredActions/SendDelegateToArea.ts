@@ -57,7 +57,11 @@ export class SendDelegateToArea extends DeferredAction {
     if (availableParties.length === 0) {
       return undefined;
     }
-    const numDelegateToSend = this.options.count ?? 1;
+    // Never sends, logs or counts more delegates than the reserve holds
+    const numDelegateToSend = Math.min(this.options.count ?? 1, this.turmoil.delegateReserve.get(this.player));
+    if (numDelegateToSend === 0) {
+      return undefined;
+    }
 
     const sendDelegate = new SelectParty(this.title, 'Send delegate', availableParties)
       .andThen((partyName) => {

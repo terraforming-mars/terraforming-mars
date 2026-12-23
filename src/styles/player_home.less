@@ -399,7 +399,9 @@ each(@players, {
     }
 
     .ma-score {
-      width: 24px;
+      min-width: 24px;
+      width: auto;
+      padding: 0 1px;
       height: 18px;
       line-height: 18px;
       border-radius: 2px;
@@ -446,6 +448,11 @@ each(@players, {
 
     .claimable {
       border: 1px solid #b0b040;
+    }
+    .claimable-mark {
+      font-size: 10px;
+      vertical-align: super;
+      line-height: 0;
     }
     .not-claimable {
       border: 0px solid;

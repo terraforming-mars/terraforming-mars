@@ -67,6 +67,18 @@ describe('Milestone', () => {
     expect(scoreWrapper.classes()).to.includes(`player-bg-color-${milestone.scores[0].color}`);
   });
 
+  for (const run of [
+    {claimable: true, expected: '2 ✓'},
+    {claimable: false, expected: '2'},
+  ] as const) {
+    it('marks whether the milestone can be claimed ' + JSON.stringify(run), () => {
+      const milestone = createMilestone({claimed: false, scores: [{color: 'red', score: 2, claimable: run.claimable}]});
+      const wrapper = mount(Milestone, {...globalConfig, props: {milestone}});
+
+      expect(wrapper.find('.ma-score').text()).eq(run.expected);
+    });
+  }
+
   it('shows sorted players scores', () => {
     const milestone = createMilestone({
       claimed: false,

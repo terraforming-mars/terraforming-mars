@@ -58,12 +58,17 @@ export class ColonyDealer {
     return deck;
   }
 
-  public drawColonies(players: number): void {
+  /** The tiles the game chooses from: the custom list if there is one, or else `gameColonies`. */
+  private colonyPool(): ReadonlyArray<IColony> {
     const customColonies = this.gameOptions.customColoniesList;
-    let colonies = this.gameColonies;
     if (customColonies.length > 0) {
-      colonies = ALL_COLONIES_TILES.filter((c) => customColonies.includes(c.colonyName)).map((cf) => new cf.Factory());
+      return ALL_COLONIES_TILES.filter((c) => customColonies.includes(c.colonyName)).map((cf) => new cf.Factory());
     }
+    return this.gameColonies;
+  }
+
+  public drawColonies(players: number): void {
+    const colonies = this.colonyPool();
 
     const count = (players + 2) +
       (players <= 2 ? 1 : 0); // Two-player games and solo games get one more colony.
@@ -88,8 +93,9 @@ export class ColonyDealer {
 
   public restore(activeColonies: Array<IColony>): void {
     this.colonies = [...activeColonies];
-    this.discardedColonies = this.gameColonies.filter((c) => {
+    this.discardedColonies = this.colonyPool().filter((c) => {
       return !activeColonies.some((ac) => ac.name === c.name);
     });
+    this.discardedColonies.sort(comparing(toName));
   }
 }

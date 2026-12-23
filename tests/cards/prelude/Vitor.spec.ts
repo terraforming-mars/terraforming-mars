@@ -45,7 +45,12 @@ describe('Vitor', () => {
       game.fundAward(player, award);
     }
 
-    const loadedPlayer = Game.deserialize(game.serialize()).getPlayerById(player.id);
+    const serialized = game.serialize();
+    player.takeAction();
+
+    expect(player.pendingInitialActions).is.empty;
+
+    const loadedPlayer = Game.deserialize(serialized).getPlayerById(player.id);
     loadedPlayer.takeAction();
 
     expect(loadedPlayer.pendingInitialActions).is.empty;

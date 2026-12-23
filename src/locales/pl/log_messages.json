@@ -118,7 +118,7 @@
   "${0} took the first action of ${1} corporation": "${0} wykonuje pierwszą akcję korporacji ${1}",
   "${0} had no action to take for Head Start": "${0} nie ma żadnej akcji do wykonania w ramach karty Start z Kopyta",
   "Resources from ${0} cannot be added to ${1}": "Zasobów z karty ${0} nie można umieścić na karcie ${1}",
-  "No available colony tiles for ${0} to choose from": "Brak dostępnych kafli ciał niebieskich do wyboru dla gracza ${0}",
+  "No available colony tiles for ${0} to choose from": "Brak dostępnych kafli obiektów do wyboru dla gracza ${0}",
   "${0} gained 2 Science tags": "${0} otrzymuje 2 symbole Nauki",
   "${0} bought no cards": "${0} nie kupuje żadnych kart",
   "${0} bought ${1}": "${0} kupuje: ${1}",

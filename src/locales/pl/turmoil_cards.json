@@ -6,7 +6,7 @@
     "Requires that you are Chairman. Remove any NON-LEADER delegate.": "Twój delegat musi być przewodniczącym. Przenieś do rezerwy dowolnego delegata niebędącego liderem partii.",
     
 	"Cultural Metropolis": "Metropolia kultury",
-    "Requires that Unity is ruling or that you have 2 delegates there. Decrease your energy production 1 step and increase your M€ production 3 steps. Place a city tile. Place 2 delegates in 1 party.": "Jedność musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Obniż swoją produkcję energii 1 poziom. Podnieś swoją produkcję M€ o 3 poziomy. Umieść na planszy obszar miasta. Umieść 2 znaczniki swoich delegatów w 1 partii.",
+    "Requires that Unity is ruling or that you have 2 delegates there. Decrease your energy production 1 step and increase your M€ production 3 steps. Place a city tile. Place 2 delegates in 1 party.": "Jedność musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 3 poziomy. Umieść na planszy obszar miasta. Umieść 2 znaczniki swoich delegatów w 1 partii.",
     
 	"Diaspora Movement": "Migracje diasporyczne",
     "Requires that Reds are ruling or that you have 2 delegates there. Gain 1M€ for each Jovian tag in play, including this.": "Czerwoni muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Otrzymujesz 1 M€ za każdy symbol Jowisza w grze (z tym włącznie).",
@@ -48,7 +48,7 @@
     "Requires that Greens are ruling or that you have 2 delegates there. Place a greenery tile and raise oxygen 1 step.": "Zieloni muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Umieść na planszy obszar zieleni i podnieś poziom tlenu o 1 poziom.",
     
 	"Vote Of No Confidence": "Wotum nieufności",
-    "Requires that you have a Party Leader in any party and that the sitting Chairman is neutral. Remove the NEUTRAL Chairman and move your own delegate (from the reserve) there instead. Gain 1 TR.": "Twój delegat musi być liderem dowolnej partii, a obecny przewodniczący musi być neutralny. Usuń znacznik neutralnego przewodniczącego i umieść na jego miejsce znacznik swojego delegata z rezerwy. Podnieś swój WT o 1 poziom.",
+    "Requires that you have a Party Leader in any party and that the sitting Chairman is neutral. Remove the NEUTRAL Chairman and move your own delegate (from the reserve) there instead. Gain 1 TR.": "Twój delegat musi być liderem dowolnej partii, a obecny przewodniczący musi być neutralny. Usuń znacznik neutralnego przewodniczącego i umieść w jego miejsce znacznik swojego delegata z rezerwy. Podnieś swój WT o 1 poziom.",
     
 	"Political Alliance": "Polityczne Przymierze",
     "Requires that you have 2 party leaders. Gain 1 TR.": "Twoi delegaci muszą być liderami co najmniej 2 partii. Podnieś swój WT o 1 poziom."

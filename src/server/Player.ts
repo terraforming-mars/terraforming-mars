@@ -1501,9 +1501,8 @@ export class Player implements IPlayer {
       //   all 3 Awards are claimed before starting your turn as Vitor), you can skip this and
       //   proceed with other actions instead.
       // This code just uses "must skip" instead of "can skip".
-      const vitor = this.tableau.get(CardName.VITOR);
-      if (vitor !== undefined && this.game.allAwardsFunded()) {
-        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card !== vitor);
+      if (this.game.allAwardsFunded()) {
+        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card.name !== CardName.VITOR);
       }
 
       if (this.pendingInitialActions.length > 0) {

@@ -34,13 +34,14 @@ export class MaraboutShiritori extends CorporationCard implements ICorporationCa
     });
   }
 
-  /** Tags of the last project card the owner played this generation. */
+  /** Tags of the last project card the owner played this generation. Empty if it was an event. */
   public data: {lastTags: Array<Tag>} = {lastTags: []};
 
-  // TODO(kberg): Ensure this works for Clone tags. Perhaps instead of saving
-  // the tags, just read lastCardPlayed.
   public override getCardDiscount(_player: IPlayer, card: IProjectCard): number {
     const lastTags = this.data.lastTags;
+    if (card.tags.length === 0) {
+      return 0;
+    }
     if (lastTags.includes(Tag.WILD) || card.tags.some((tag) => lastTags.includes(tag))) {
       return 3;
     }
@@ -49,7 +50,8 @@ export class MaraboutShiritori extends CorporationCard implements ICorporationCa
 
   public onCardPlayed(_player: IPlayer, card: ICard) {
     if (PROJECT_CARD_TYPES.includes(card.type)) {
-      this.data.lastTags = [...card.tags];
+      // An event's tags only apply while it is being played.
+      this.data.lastTags = card.type === CardType.EVENT ? [] : [...card.tags];
     }
   }
 

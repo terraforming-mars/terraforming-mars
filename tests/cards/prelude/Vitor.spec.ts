@@ -45,10 +45,10 @@ describe('Vitor', () => {
       game.fundAward(player, award);
     }
 
-    const loaded = Game.deserialize(game.serialize()).getPlayerById(player.id);
-    loaded.takeAction();
+    const loadedPlayer = Game.deserialize(game.serialize()).getPlayerById(player.id);
+    loadedPlayer.takeAction();
 
-    expect(loaded.pendingInitialActions).is.empty;
+    expect(loadedPlayer.pendingInitialActions).is.empty;
   });
 
   it('Give megacredits when card played', () => {

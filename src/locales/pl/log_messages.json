@@ -124,7 +124,7 @@
   "${0} bought ${1}": "${0} kupuje: ${1}",
   "You bought ${0}": "Kupujesz: ${0}",
   "Discarding ${0} as you could not play it.": "Karta ${0} zostaje odrzucona, ponieważ nie możesz jej zagrać.",
-  "${0} drew no playable CEO cards": "${0} nie dobiera żadnej karty CEO, którą można zagrać",
+  "${0} drew no playable CEO cards": "${0} nie dobiera żadnej karty prezesa, którą można zagrać",
   "${0} advanced on the Delta Project track for free": "${0} przesuwa za darmo swój znacznik na torze Projektu Delta",
   "${0} spent ${1}:r:energy: to advance on the Delta Project track": "${0} wydaje ${1}:r:energy:, aby przesunąć swój znacznik na torze Projektu Delta",
   "${0} reused ${1} action via ${2}": "${0} ponownie wykorzystuje akcję karty ${1} dzięki karcie ${2}",

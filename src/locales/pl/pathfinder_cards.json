@@ -15,6 +15,10 @@
 
   "Botanical Experience": "Doświadczenie Botaniczne",
   "EFFECT: Whenever a greenery tile is placed, add 1 data on this card.)": "Efekt trwały: Gdy którykolwiek z graczy umieści na planszy obszar zieleni umieść 1 jednostkę danych na tej karcie.",
+  "Botanical Experience has the following text: \"Players may remove your plants, but you only lose half, rounded up.\" It is not clear whether this means:": "Karta Doświadczenie Botaniczne ma następujący tekst: „Gracze mogą usuwać Twoją roślinność, ale tracisz tylko połowę, zaokrąglając w górę”. Nie jest jasne, czy oznacza to, że:",
+  "Half your plants are protected or": "Połowa Twojej roślinności jest chroniona, czy",
+  "The event does half of its damage.": "Wydarzenie zadaje tylko połowę strat.",
+  "The decision is to go with 2 - the effect is reduced by half.": "Przyjęto wariant 2 - efekt jest zmniejszony o połowę.",
   "EFFECT: Whenever this card has at least 3 data, automatically remove 3 data to raise your plant production 1 step.)": "Każde 3 jednostki danych zgromadzone na tej karcie są automatycznie wymieniane na podniesienie produkcji roślinności o 1 poziom.",
   "EFFECT: Players may remove your plants, but you only lose half, rounded up.": "Efekt trwały: Gdy inni gracze usuwają Twoje jednostki roślinności, tracisz tylko połowę z nich (zaokrąglając w górę).",
   "Requires one greenery tile on Mars.": "Na planszy musi znajdować się co najmniej 1 obszar zieleni.",

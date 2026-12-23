@@ -241,5 +241,9 @@
 
   "Wetlands": "Mokradła",
   "Requires 2 ocean tiles. Lose 4 plants. Place this tile on an UNRESERVED SPACE ADJACENT TO AT LEAST 2 OCEANS. Raise oxygen 1 step. Gain 1 TR.": "Na planszy muszą znajdować się co najmniej 2 obszary oceanów. Wydaj 4 jednostki roślinności. Umieść ten obszar specjalny na niezarezerwowanym polu sąsiadującym z co najmniej 2 obszarami oceanów. Podnieś poziom tlenu o 1 poziom. Podnieś swój WT o 1 poziom.",
-  "Effect: Wetlands counts as a greenery tile and an ocean tile, except it can't be covered and is not one of the 9 oceans required to end the game.": "Obszar mokradeł liczy się jako obszar zieleni i oceanu jednocześnie, jednak nie liczy się do limitu 9 oceanów i nie może zostać przykryty."
+  "Effect: Wetlands counts as a greenery tile and an ocean tile, except it can't be covered and is not one of the 9 oceans required to end the game.": "Obszar mokradeł liczy się jako obszar zieleni i oceanu jednocześnie, jednak nie liczy się do limitu 9 oceanów i nie może zostać przykryty.",
+  "Botanical Experience has the following text: \"Players may remove your plants, but you only lose half, rounded up.\" It is not clear whether this means:": "Karta Doświadczenie Botaniczne ma następujący tekst: „Gracze mogą usuwać Twoją roślinność, ale tracisz tylko połowę, zaokrąglając w górę”. Nie jest jasne, czy oznacza to, że:",
+  "Half your plants are protected or": "Połowa Twojej roślinności jest chroniona, czy",
+  "The event does half of its damage.": "Wydarzenie zadaje tylko połowę strat.",
+  "The decision is to go with 2 - the effect is reduced by half.": "Przyjęto wariant 2 - efekt jest zmniejszony o połowę."
 }

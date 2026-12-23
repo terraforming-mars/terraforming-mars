@@ -170,5 +170,7 @@
 
     "Saturn Surfing": "Saturniański surfing",
     "Action: Spend 1 floater from here to gain 1 M€ from each floater here, INCLUDING THE PAID FLOATER. Max 5.": "Akcja: Wydaj 1 jednostkę dryfowców z tej karty, aby otrzymać po 1 M€ za każdą znajdującą się na tej karcie jednostkę dryfowców, włączając usuniętą jednostkę (max 5).",
-    "Add 1 floater here for every Earth tag you have, including this.": "Umieść na tej karcie po 1 jednostce dryfowców za każdy posiadany symbol Ziemi (z tym włącznie)."
+    "Add 1 floater here for every Earth tag you have, including this.": "Umieść na tej karcie po 1 jednostce dryfowców za każdy posiadany symbol Ziemi (z tym włącznie).",
+  "Add 1 floater to ANY card": "Umieść 1 jednostkę dryfowców na dowolnej karcie",
+  "Action: Add 1 microbe to ANY Venus CARD, or remove 2 microbes to raise Venus 1 step.": "Akcja: Umieść 1 jednostkę mikrobów na dowolnej karcie z symbolem Wenus lub usuń 2 jednostki mikrobów z tej karty, aby podnieść Współczynnik Terraformacji Wenus o 1 poziom."
 }

@@ -51,5 +51,6 @@
     "Requires that you have a Party Leader in any party and that the sitting Chairman is neutral. Remove the NEUTRAL Chairman and move your own delegate (from the reserve) there instead. Gain 1 TR.": "Twój delegat musi być liderem dowolnej partii, a obecny przewodniczący musi być neutralny. Usuń znacznik neutralnego przewodniczącego i umieść w jego miejsce znacznik swojego delegata z rezerwy. Podnieś swój WT o 1 poziom.",
     
 	"Political Alliance": "Polityczne Przymierze",
-    "Requires that you have 2 party leaders. Gain 1 TR.": "Twoi delegaci muszą być liderami co najmniej 2 partii. Podnieś swój WT o 1 poziom."
+    "Requires that you have 2 party leaders. Gain 1 TR.": "Twoi delegaci muszą być liderami co najmniej 2 partii. Podnieś swój WT o 1 poziom.",
+  "Fan expansion note: This does not apply to The Moon.": "Uwaga dotycząca rozszerzenia fanowskiego: nie dotyczy to Księżyca."
 }

@@ -35,6 +35,7 @@
   "${0} converted ${1} units of energy to heat": "${0} a converti ${1} unités d'énergie en chaleur",
   "${0} converted ${1} units of steel to titanium.": "${0} a converti ${1} unités d'acier en titane.",
   "${0} spent 1 steel and 1 energy to gain 3 plants.": "${0} a dépensé 1 acier et 1 énergie pour gagner 3 plantes.",
+  "All unidentified underground resources have been shuffled back into the pile.": "Toutes les ressources souterraines non identifiées ont été mélangé de nouveau dans la pile.",
   "${0} spent ${1} energy": "${0} a dépensé ${1} énergie(s)",
   "${0} has no fighter resource cards and gained 1 titanium.": "${0} n'a pas de carte à ressource combattant et gagne 1 titane.",
   "Player spent ${0} steel and gained ${1} heat": "Le joueur a dépensé ${0} acier(s) et a gagné ${1} chaleur(s)",

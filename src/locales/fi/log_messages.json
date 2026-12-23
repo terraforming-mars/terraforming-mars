@@ -438,7 +438,7 @@
   "${0} has the most ${1} tags and earns 1VP": "${0} on pelannut eniten ${1}-ympyröitä ja ansaitsee 1VP",
   "${0} has the most ${1} tags and earns 2VP": "${0} on pelannut eniten ${1}-ympyröitä ja ansaitsee 2VP",
   "The discard pile has been shuffled to form a new deck.": "Hylätyt kortit on sekoitettu uudeksi pakaksi.",
-  "All unidentified underground resources have been shuffled back into the pile.": "Kaikki tunnistemattomat maanalaiset resurssit on sekoitettu takaisin pinoon.",
+  "All unclaimed underground resources have been shuffled back into the pile.": "Kaikki tunnistemattomat maanalaiset resurssit on sekoitettu takaisin pinoon.",
   "discarded every card without match": "hylkäsi kaikki kortit ilman osumaa",
   "that habitat space is the only available mining space.": "tuo habitaattitila on ainoa käytettävissä oleva kaivosmaa.",
   "${0} removed ${1}${2} from ${3} to ${4}": "${0} poisti ${1}${2} kortilta ${3} ${4}",

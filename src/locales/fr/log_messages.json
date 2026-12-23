@@ -404,7 +404,7 @@
   "${0} has the most ${1} tags and earns 1VP": "${0} a le plus de badges ${1} et gagne 1 PV",
   "${0} has the most ${1} tags and earns 2VP": "${0} a le plus de badges ${1} et gagne 2 PV",
   "The discard pile has been shuffled to form a new deck.": "La pile de défausse a été mélangée pour former une nouvelle pile.",
-  "All unidentified underground resources have been shuffled back into the pile.": "Toutes les ressources souterraines non identifiées ont été mélangé de nouveau dans la pile.",
+  "All unclaimed underground resources have been shuffled back into the pile.": "Toutes les ressources souterraines non identifiées ont été mélangé de nouveau dans la pile.",
   "discarded every card without match": "a défaussé toutes les cartes sans correspondance",
   "that habitat space is the only available mining space.": "l'espace habitat est le seul espace d'extraction disponible.",
   "${0} removed ${1}${2} from ${3} to ${4}": "${0} a déplacé ${1}${2} de ${3} vers ${4}",

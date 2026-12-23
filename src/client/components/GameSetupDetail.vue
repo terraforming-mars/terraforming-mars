@@ -58,7 +58,7 @@
         <span>{{ escapeVelocityDescription }}</span>
       </li>
 
-      <li v-if="gameOptions.expansions.venus && gameOptions.removeNegativeGlobalEvents">
+      <li v-if="gameOptions.expansions.turmoil && gameOptions.removeNegativeGlobalEvents">
         <div class="setup-item" v-i18n>Turmoil:</div>
         <div class="game-config generic" v-i18n>No negative Turmoil event</div>
       </li>

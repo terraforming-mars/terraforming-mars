@@ -109,54 +109,54 @@
     "Requires that Mars First is ruling or that you have 2 delegates there. Decrease your energy production one step. Place a city tile. GAIN THE PRINTED PLACEMENT BONUS 2 ADDITIONAL TIMES.": "Teraz Mars musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Obniż swoją produkcję energii o 1 poziom. Umieść na planszy obszar miasta. Premię z pola, na którym je umieszczasz, otrzymujesz dodatkowe 2 razy.",
 
   "Cloud Tourism": "Podniebna Turystyka",
-    "Increase your M€ production 1 step for each pair of Earth and Venus tags you own. 1 VP for every 3rd floater on this card.": "Podnieś swoją produkcję M€ o 1 poziom za każdą parę symboli Ziemi i Wenus, które posiadasz. Każde 3 dryfowce na tej karcie dają 1 PZ.",
+    "Increase your M€ production 1 step for each pair of Earth and Venus tags you own. 1 VP for every 3rd floater on this card.": "Podnieś swoją produkcję M€ o 1 poziom za każdą parę symboli Ziemi i Wenus, które posiadasz. Otrzymujesz 1 PZ za każde 3 jednostki dryfowców na tej karcie.",
 
   "Ceres Tech Market": "Rynek Technologii Ceres",
     "Action: Discard any number of cards from your hand to gain 2 M€ for each discarded card.": "Akcja: Odrzuć dowolną liczbę kart z ręki, aby otrzymać 2 M€ za każdą odrzuconą kartę.",
     "Gain 2 M€ per colony you own.": "Otrzymujesz 2 M€ za każdą posiadaną kolonię.",
 
   "WG Project": "Projekt WG",
-    "Requires that you are Chairman. DRAW 3 PRELUDE CARDS AND PLAY 1 OF THEM, Discard the other 2.": "Wymaga, abyś był Przewodniczącym. Dobierz 3 karty Preludium i zagraj jedną z nich. Pozostałe 2 odrzuć.",
+    "Requires that you are Chairman. DRAW 3 PRELUDE CARDS AND PLAY 1 OF THEM, Discard the other 2.": "Twój delegat musi być przewodniczącym. Dobierz 3 karty preludiów i zagraj jedną z nich. Pozostałe 2 odrzuć.",
 
   "Unexpected Application": "Niespodziewane Zastosowanie",
-    "Discard 1 card to terraform Venus 1 step.": "Odrzuć 1 kartę, aby terraformować Wenus o 1 poziom.",
+    "Discard 1 card to terraform Venus 1 step.": "Odrzuć 1 kartę, aby podnieść Współczynnik Terraformacji Wenus o 1 poziom.",
 
   "Venus Allies": "Sojusznicy z Wenus",
-    "Raise Venus 2 steps. Gain 4 M€ per colony you have.": "Podnieś poziom Wenus o 2 poziomy. Otrzymujesz 4 M€ za każdą posiadaną kolonię.",
+    "Raise Venus 2 steps. Gain 4 M€ per colony you have.": "Podnieś Współczynnik Terraformacji Wenus o 2 poziomy. Otrzymujesz 4 M€ za każdą posiadaną kolonię.",
 
   "Venus Trade Hub": "Centrum Handlu Wenus",
-    "Effect: When you trade, gain 3 M€.": "Efekt: Podczas handlu otrzymujesz 3 M€.",
-    "Requires 2 Venus tags.": "Wymaga 2 symboli Wenus.",
+    "Effect: When you trade, gain 3 M€.": "Efekt trwały: Gdy wykonujesz akcję handlu z obiektem, otrzymujesz 3 M€.",
+    "Requires 2 Venus tags.": "Musisz posiadać co najmniej 2 symbole Wenus.",
 
   "Venus Shuttles": "Promy Wenus",
-    "Action: Spend 12 M€ to raise Venus 1 step. This cost is REDUCED BY 1 FOR EACH VENUS TAG you have.": "Akcja: Wydaj 12 M€, aby podnieść poziom Wenus o 1 poziom. Koszt ten jest mniejszy o 1 za każdy posiadany symbol Wenus.",
-    "Add 2 floaters to ANY VENUS CARD.": "Dodaj 2 dryfowce do dowolnej karty Wenus.",
+    "Action: Spend 12 M€ to raise Venus 1 step. This cost is REDUCED BY 1 FOR EACH VENUS TAG you have.": "Akcja: Wydaj 12 M€, aby podnieść Współczynnik Terraformacji Wenus o 1 poziom. Koszt jest niższy o 1 M€ za każdy posiadany symbol Wenus.",
+    "Add 2 floaters to ANY VENUS CARD.": "Umieść 2 jednostki dryfowców na dowolnej karcie z symbolem Wenus.",
 
   "Venus Orbital Survey": "Orbitalne Badania Wenus",
-    "Action: Reveal the top 2 cards, take any venus cards to hand for free. Any other card you either buy or discard": "Akcja: Odkryj wierzchnie 2 karty, weź dowolne karty Wenus za darmo. Pozostałe karty możesz albo kupić albo odrzucić.",
+    "Action: Reveal the top 2 cards, take any venus cards to hand for free. Any other card you either buy or discard": "Akcja: Odkryj 2 wierzchnie karty z talii projektów. Karty z symbolem Wenus weź na rękę za darmo, a każdą z pozostałych kup lub odrzuć.",
 
   "Red Appeasement": "Czerwone Ustępstwo",
     "Requires that Reds are ruling or that you have 2 delegates there, AND THAT NO OTHER PLAYER HAS PASSED.": "Czerwoni muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Żaden inny gracz nie mógł jeszcze spasować w tym pokoleniu.",
     "PASS": "PAS",
-    "Increase M€ production 2 steps. This counts as passing. You get no other turns this generation.": "Podnieś produkcję M€ o 2 poziomy. To jest równoznaczne z spasowaniem w tej generacji. Nie masz już więcej tur.",
+    "Increase M€ production 2 steps. This counts as passing. You get no other turns this generation.": "Podnieś swoją produkcję M€ o 2 poziomy. Liczy się to jako spasowanie. Nie wykonujesz już żadnych tur w tym pokoleniu.",
 
   "Special Permit": "Specjalne Pozwolenie",
     "Requires that Greens are ruling or that you have 2 delegates there. Steal 4 plants from any player.": "Zieloni muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Ukradnij dowolnemu graczowi 4 jednostki roślinności.",
 
   "Soil Studies": "Studia Glebowe",
-    "Requires that temperature is -4 C or lower. Gain 1 plant per Venus tag, plant tag, and colony you have.": "Wymaga, aby temperatura była -4°C lub niższa. Otrzymujesz 1 jedn. roślinności za każdy symbol Wenus, symbol roślin i kolonie, które posiadasz.",
+    "Requires that temperature is -4 C or lower. Gain 1 plant per Venus tag, plant tag, and colony you have.": "Temperatura musi wynosić co najwyżej -4°C. Otrzymujesz po 1 jednostce roślinności za każdy posiadany symbol Wenus, symbol Roślinności i każdą posiadaną kolonię.",
 
   "GHG Shipment": "Dostawa GHG",
     "Requires that Kelvinists are in power or that you have 2 delegates there. Increase your heat production 1 step. Gain 1 heat for each floater you have.": "Kelwiniści muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Podnieś swoją produkcję ciepła o 1 poziom. Otrzymujesz po 1 jednostce ciepła za każdą posiadaną jednostkę dryfowców.",
 
   "Ishtar Expedition": "Ekspedycja Ishtar",
-    "Requires Venus 10%. Gain 3 titanium and draw 2 Venus cards.": "Wymaga minimum 10% terraformacji Wenus. Otrzymujesz 3 tytanu i dobierasz 2 karty Wenus",
+    "Requires Venus 10%. Gain 3 titanium and draw 2 Venus cards.": "Współczynnik Terraformacji Wenus musi wynosić co najmniej 10%. Otrzymujesz 3 jednostki tytanu. Dobierz 2 karty z symbolem Wenus.",
 
   "L1 Trade Terminal": "Terminal Handlowy L1",
-    "Effect: When you trade, you may first increase that colony tile track 2 steps.": "Efekt: Podczas handlu możesz najpierw podnieś postęp kolonii o 2 kroki.",
-    "Add a resource to 3 different cards that already have resources.": "Dodaj zasób do 3 różnych kart, które już mają zasoby.",
+    "Effect: When you trade, you may first increase that colony tile track 2 steps.": "Efekt trwały: Gdy wykonujesz akcję handlu z obiektem, możesz najpierw przesunąć biały znacznik obiektu o 2 pola w prawo na torze kolonii.",
+    "Add a resource to 3 different cards that already have resources.": "Umieść po 1 jednostce zasobów na 3 różnych kartach, na których znajdują się już zasoby.",
 
   "Floating Refinery": "Podniebna Rafineria",
-    "Action: Add 1 floater here, or remove 2 floaters from ANY CARD to gain 1 titanium and 2 M€.": "Akcja: Dodaj 1 dryfowiec na tę kartę lub usuń 2 dryfowce z DOWOLNEJ karty, aby otrzymać 1 tytan i 2 M€.",
-    "Add 1 floater here for each Venus tag you have.": "Dodaj 1 dryfowiec na tę kartę za każdy posiadany symbol Wenus."
+    "Action: Add 1 floater here, or remove 2 floaters from ANY CARD to gain 1 titanium and 2 M€.": "Akcja: Umieść na tej karcie 1 jednostkę dryfowców lub usuń 2 jednostki dryfowców z dowolnej karty, aby otrzymać 1 jednostkę tytanu i 2 M€.",
+    "Add 1 floater here for each Venus tag you have.": "Umieść na tej karcie po 1 jednostce dryfowców za każdy posiadany symbol Wenus."
 }

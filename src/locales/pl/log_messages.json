@@ -136,7 +136,7 @@
   "${0} cannot afford to use the ${1} effect": "${0} nie ma środków, aby użyć efektu karty ${1}",
   "${0} declined to use the ${1} effect": "${0} rezygnuje z użycia efektu karty ${1}",
   "${0} removed a:cr:science: from ${1} to draw a card": "${0} usuwa 1:cr:science: z karty ${1}, aby dobrać kartę",
-  "${0} revealed ${1}": "${0} odkrywa ${1}",
+  "${0} revealed ${1}": "${0} pokazuje ${1}",
   "${0} has no cards to show": "${0} nie ma kart do pokazania",
   "Reveal": "Odkryj",
   "${0} gained 0:r:mc: from ${1} action.": "${0} otrzymuje 0:r:mc: za akcję karty ${1}.",

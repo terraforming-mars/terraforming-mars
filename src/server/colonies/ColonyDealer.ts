@@ -62,7 +62,7 @@ export class ColonyDealer {
   private colonyPool(): ReadonlyArray<IColony> {
     const customColonies = this.gameOptions.customColoniesList;
     if (customColonies.length > 0) {
-      return ALL_COLONIES_TILES.filter((c) => customColonies.includes(c.colonyName)).map((cf) => new cf.Factory());
+      return customColonies.filter((c) => ALL_COLONIES_TILES.includes(c.colonyName)).map((cf) => new cf.Factory());
     }
     return this.gameColonies;
   }

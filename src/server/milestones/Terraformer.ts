@@ -6,7 +6,7 @@ export class Terraformer implements IMilestone {
   private terraformRating: number = 35;
   private terraformRatingTurmoil: number = 26;
   public readonly description;
-  public readonly automaDescription = 'TR ≥ 35';
+  public readonly automaDescription = 'TR ≥ 35 (26 with Turmoil)';
   constructor() {
     this.description = 'Have a terraform rating of 35 (or 26 with Turmoil.)';
   }

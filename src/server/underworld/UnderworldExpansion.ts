@@ -521,7 +521,7 @@ export class UnderworldExpansion {
       }
     }
     inplaceShuffle(game.underworldData.tokens, game.rng);
-    game.log('All unidentified underground resources have been shuffled back into the pile.');
+    game.log('All unclaimed underground resources have been shuffled back into the pile.');
   }
 
   static removeTokenFromSpace(game: IGame, space: Space) {

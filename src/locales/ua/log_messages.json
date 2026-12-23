@@ -386,7 +386,7 @@
   "${0} has the most ${1} tags and earns 1VP": "${0} має найбільше міток ${1} і отримує 1VP",
   "${0} has the most ${1} tags and earns 2VP": "${0} має найбільше міток ${1} і отримує 2VP",
   "The discard pile has been shuffled to form a new deck.": "Стопка відкинутих карт була перемішана, щоб утворити нову колоду.",
-  "All unidentified underground resources have been shuffled back into the pile.": "Усі невизначені підземні ресурси були перемішані назад у стопку.",
+  "All unclaimed underground resources have been shuffled back into the pile.": "Усі невизначені підземні ресурси були перемішані назад у стопку.",
   "discarded every card without match": "відкинув кожну карту без відповідності",
   "that habitat space is the only available mining space.": "це місце житла є єдиним доступним місцем видобутку.",
   "${0} removed ${1}${2} from ${3} to ${4}": "${0} видалив ${1}${2} з ${3}, щоб ${4}",

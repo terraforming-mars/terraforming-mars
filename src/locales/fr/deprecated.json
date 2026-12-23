@@ -73,5 +73,6 @@
   "${0} gained ${1} TR": "${0} a gagné ${1} NT",
   "${0} lost ${1} TR": "${0} a perdu ${1} NT",
   "${0} gained ${1} TR from ${2}": "${0} a gagné ${1} NT de ${2}",
-  "${0} had no events": "${0} n'a pas d'évènement"
+  "${0} had no events": "${0} n'a pas d'évènement",
+  "All unidentified underground resources have been shuffled back into the pile.": "Toutes les ressources souterraines non identifiées ont été mélangé de nouveau dans la pile."
 }

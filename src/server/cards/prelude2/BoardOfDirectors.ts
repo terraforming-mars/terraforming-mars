@@ -58,7 +58,7 @@ export class BoardOfDirectors extends PreludeCard implements IActionCard {
       }
 
       return new SelectCard(
-        message('Would you like pay 12 M€ and one Director to play ${0}', (b)=> b.card(prelude)),
+        message('Would you like to pay 12 M€ and one Director to play ${0}', (b)=> b.card(prelude)),
         'Buy', [prelude], {min: 0, max: 1}).andThen((selected) => {
         if (selected.length === 1) {
           const card = selected[0];

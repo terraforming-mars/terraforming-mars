@@ -77,5 +77,6 @@
   "${0} gained ${1} TR from ${2}": "${0} отримав(ла) ${1} РТ від ${2}",
   "${0} had no events": "${0} не мав подій",
   "Terran5": "Землянин-5",
-  "Tradesman": "Торговець"
+  "Tradesman": "Торговець",
+  "All unidentified underground resources have been shuffled back into the pile.": "Усі невизначені підземні ресурси були перемішані назад у стопку."
 }

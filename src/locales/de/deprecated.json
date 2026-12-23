@@ -76,5 +76,6 @@
   "${0} gained ${1} TR": "${0} erhielt ${1} TW",
   "${0} lost ${1} TR": "${0} verlor ${1} TW",
   "${0} had no events": "${0} hatte keine Ereignisse",
-  "Tradesman": "Händler"
+  "Tradesman": "Händler",
+  "All unidentified underground resources have been shuffled back into the pile.": "Alle nicht identifizierten unterirdischen Ressourcen wurden zurück in den Stapel gemischt."
 }

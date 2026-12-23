@@ -108,7 +108,7 @@
     "Steal 3 M€, plus 2 extra M€ for each corruption resource you have, from any player.": "望むならプレイヤー1人から3MCとさらに汚職の数分、2MC盗む.",
 
     "Hyperspace Drive Prototype": "超空間ドライブ試作機",
-    "Requires that 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "条件：科学タグ3つ以上. 1戦闘機獲得、配置できるカードがない場合は1チタン獲得. 1科学リソース獲得、配置できるカードがない場合はTR+1段階.",
+    "Requires 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "条件：科学タグ3つ以上. 1戦闘機獲得、配置できるカードがない場合は1チタン獲得. 1科学リソース獲得、配置できるカードがない場合はTR+1段階.",
 
     "Imported Heavy Machinery": "重機の輸入",
     "Excavate 2 underground resources.": "2回地下資源を採掘する.",
@@ -229,7 +229,7 @@
 
     "Search for Life Underground": "地下生命探査",
     "Action: Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here.": "アクション：1MC支払い、地下資源を調査する. そこに微生物があればこのカード上に1科学リソースを追加する.",
-    "Temperature must -18° C or colder.": "条件：気温-18℃以下.",
+    "Temperature must be -18° C or colder.": "条件：気温-18℃以下.",
 
     "Server Sabotage": "サーバー妨害",
     "// Gain 1 corruption. Remove up to 2 data from any player. Remove all unclaimed underground resources from the board back into the pile. Their spaces can be identified again.": "1汚職獲得. プレイヤー1人の2データ除去. 採掘されていない資源トークンを全て除去する. それらは再び調査できる.",

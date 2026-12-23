@@ -3,11 +3,11 @@ import {IPlayer} from '../../IPlayer';
 import {CardType} from '../../../common/cards/CardType';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 export class Philantropist extends BaseMilestone {
-  public readonly automaDescription = '5+ cards with non-negative VP';
+  public readonly automaDescription = '5+ cards with positive VP';
   constructor() {
     super(
       'Philantropist',
-      'Have 5 cards with non-negative VP',
+      'Have 5 cards with positive VP',
       5,
     );
   }

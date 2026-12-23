@@ -61,5 +61,6 @@
   "${0} for ${1} is blocking 1 TR": "${0} kapott ${1}-t, mert blokkolt 1 TR-t.",
   "${0} gained ${1} TR": "${0} szerzett ${1} TR-t.",
   "${0} lost ${1} TR": "${0} elveszített ${1} TR-t.",
-  "${0} had no events": "${0} nem volt esemény."
+  "${0} had no events": "${0} nem volt esemény.",
+  "All unidentified underground resources have been shuffled back into the pile.": "Minden nem azonosított földalatti erőforrás újra lett keverve."
 }

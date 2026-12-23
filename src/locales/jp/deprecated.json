@@ -55,5 +55,6 @@
   "${0} has no :cr:science: cards and gained 1 TR.": "${0}は:cr:science:を配置できるカードがないため、TR+1段階.",
   "${0} gained ${1} TR": "${0}のTR+${1}段階",
   "${0} lost ${1} TR": "${0}のTR-${1}段階",
-  "${0} had no events": "${0}はイベント未所持"
+  "${0} had no events": "${0}はイベント未所持",
+  "All unidentified underground resources have been shuffled back into the pile.": "未採掘の地下資源を全て山に戻した."
 }

@@ -20,6 +20,7 @@
     "Requires that Greens are ruling or that you have 2 delegates there.": "Zieloni muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii.",
     
 	"Martian Media Center": "Marsjańskie centrum informacyjne",
+	"Fan expansion note: This does not apply to The Moon.": "Uwaga dotycząca rozszerzenia fanowskiego: nie dotyczy to Księżyca.",
     "Action: Pay 3 M€ to add a delegate to any party.": "Akcja: Wydaj 3 M€, aby dodać znacznik swojego delegata do dowolnej partii.",
     "Requires that Mars First is ruling or that you have 2 delegates there. Increase your M€ production 2 steps.": "Teraz Mars musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Podnieś swoją produkcję M€ o 2 poziomy.",
     
@@ -51,6 +52,5 @@
     "Requires that you have a Party Leader in any party and that the sitting Chairman is neutral. Remove the NEUTRAL Chairman and move your own delegate (from the reserve) there instead. Gain 1 TR.": "Twój delegat musi być liderem dowolnej partii, a obecny przewodniczący musi być neutralny. Usuń znacznik neutralnego przewodniczącego i umieść w jego miejsce znacznik swojego delegata z rezerwy. Podnieś swój WT o 1 poziom.",
     
 	"Political Alliance": "Polityczne Przymierze",
-    "Requires that you have 2 party leaders. Gain 1 TR.": "Twoi delegaci muszą być liderami co najmniej 2 partii. Podnieś swój WT o 1 poziom.",
-  "Fan expansion note: This does not apply to The Moon.": "Uwaga dotycząca rozszerzenia fanowskiego: nie dotyczy to Księżyca."
+    "Requires that you have 2 party leaders. Gain 1 TR.": "Twoi delegaci muszą być liderami co najmniej 2 partii. Podnieś swój WT o 1 poziom."
 }

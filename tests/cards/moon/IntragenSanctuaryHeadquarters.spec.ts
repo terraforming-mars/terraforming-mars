@@ -76,9 +76,11 @@ describe('IntragenSanctuaryHeadquarters', () => {
     player.playedCards.push(meatIndustry);
     const pets = new Pets();
     player.playCard(pets);
+    runAllActions(player.game);
 
     expect(card.resourceCount).eq(1);
-    expect(player.megaCredits).eq(2);
+    expect(pets.resourceCount).eq(1);
+    expect(player.megaCredits).eq(4);
   });
 
   it('works when opponent plays Meat Industry #7329', () => {
@@ -87,6 +89,7 @@ describe('IntragenSanctuaryHeadquarters', () => {
     player.playedCards.push(meatIndustry);
     const pets = new Pets();
     player2.playCard(pets);
+    runAllActions(player.game);
 
     expect(card.resourceCount).eq(1);
     expect(player.megaCredits).eq(2);

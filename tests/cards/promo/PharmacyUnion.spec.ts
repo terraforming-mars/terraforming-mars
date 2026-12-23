@@ -22,6 +22,10 @@ import {Splice} from '../../../src/server/cards/promo/Splice';
 import {Merger} from '../../../src/server/cards/promo/Merger';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {ICorporationCard} from '../../../src/server/cards/corporation/ICorporationCard';
+import {Decomposers} from '../../../src/server/cards/base/Decomposers';
+import {MartianZoo} from '../../../src/server/cards/colonies/MartianZoo';
+import {MeatIndustry} from '../../../src/server/cards/promo/MeatIndustry';
+import {TopsoilContract} from '../../../src/server/cards/promo/TopsoilContract';
 import {GMOContract} from '../../../src/server/cards/turmoil/GMOContract';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {SymbioticFungus} from '../../../src/server/cards/base/SymbioticFungus';
@@ -294,6 +298,32 @@ describe('PharmacyUnion', () => {
     expect(game.deferredActions).has.length(0);
 
     expect(player.megaCredits).eq(4);
+  });
+
+  it('Loses M€ before Topsoil Contract pays for a microbe added to Decomposers', () => {
+    const decomposers = new Decomposers();
+    player.playedCards.push(pharmacyUnion, decomposers, new TopsoilContract());
+    player.megaCredits = 0;
+
+    player.playCard(new Tardigrades());
+    runAllActions(game);
+
+    expect(pharmacyUnion.resourceCount).eq(1);
+    expect(decomposers.resourceCount).eq(1);
+    expect(player.megaCredits).eq(1);
+  });
+
+  it('Loses M€ before Meat Industry pays for an animal added to Martian Zoo', () => {
+    const zoo = new MartianZoo();
+    player.playedCards.push(pharmacyUnion, zoo, new MeatIndustry());
+    player.megaCredits = 0;
+
+    player.playCard(new TopsoilContract());
+    runAllActions(game);
+
+    expect(pharmacyUnion.resourceCount).eq(1);
+    expect(zoo.resourceCount).eq(1);
+    expect(player.megaCredits).eq(2);
   });
 
   it('Compatible with GMO Contract', () => {

@@ -20,7 +20,9 @@ describe('SendDelegateToArea', () => {
       }
 
       const input = new SendDelegateToArea(player, undefined, {count: 2}).execute();
-      cast(input, run.expected === 0 ? undefined : SelectParty)?.cb(PartyName.GREENS);
+      if (input !== undefined) {
+        cast(input, SelectParty).cb(PartyName.GREENS);
+      }
 
       expect(player.totalDelegatesPlaced).eq(run.expected);
     });

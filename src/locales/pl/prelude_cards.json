@@ -19,10 +19,10 @@
   "Lava Tube Settlement": "Osadnictwo Jaskiń Lawowych",
     "Decrease your energy production 1 step and increase your M€ production 2 steps. Place a city tile on a VOLCANIC AREA regardless of adjacent cities.": "Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 2 poziomy. Umieść obszar miasta na obszarze wulkanicznym bez względu na ograniczenia umieszczania miast.",
   
-  "Industrial Complex": "Kompleks industrialny",
+  "Industrial Complex": "Kompleks Przemysłowy",
     "Lose 18 M€. INCREASE ALL YOUR PRODUCTIONS THAT ARE LOWER THAN 1, TO 1.": "Wydaj 18 M€. Podnieś do 1 poziomu każdą swoją produkcję, która jest niższa niż 1.",
   
-  "Soil Bacteria": "Bakteria glebowa",
+  "Soil Bacteria": "Bakterie Glebowe",
     "Effect: When playing a plant tag or a microbe tag, including this, gain 1 plant.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Roślinności lub Mikrobów (z tą włącznie), otrzymujesz 1 jednostkę roślinności.",
     "Draw 2 microbe cards and gain 3 plants.": "Dobierz 2 karty z symbolem Mikrobów. Otrzymujesz 3 jednostki roślinności.",
   
@@ -32,19 +32,19 @@
   
   "Venus L1 Shade": "Cień na Venus L1",
   
-  "Old Mining Colony": "Stara Kolonia Górnicza",
+  "Old Mining Colony": "Dawna Kolonia Górnicza",
     "Increase your titanium production 1 step. Place 1 colony. Discard 1 card.": "Podnieś swoją produkcję tytanu o 1 poziom. Umieść 1 kolonię na kaflu obiektu. Odrzuć 1 kartę.",
     
   "Colonial Representation": "Reprezentacja Kolonialna",
     "Gain 3 M€ per colony you have.": "Otrzymujesz 3 M€ za każdą posiadaną kolonię.",
     
-  "Envoys From Venus": "Poselstwo z Wenus",
+  "Envoys From Venus": "Wysłannicy z Wenus",
     "Requires 3 Venus tags. Place 2 delegates in 1 party.": "Musisz posiadać co najmniej 3 symbole Wenus. Umieść 2 delegatów w jednej partii.",
     
-  "Colonial Envoys": "Poselstwa kolonialne",
+  "Colonial Envoys": "Wysłannicy z Kolonii",
     "Requires that Unity is ruling or that you have 2 delegates there. Place 1 delegate for each colony you have. YOU MAY PLACE THEM IN SEPARATE PARTIES.": "Jedność musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Umieść 1 delegata za każdą posiadaną kolonię. Możesz ich umieścić w różnych partiach.",
     
-  "Jovian Envoys": "Poselstwo z Jowisza",
+  "Jovian Envoys": "Wysłannicy z Jowisza",
     "Requires 2 Jovian tags. Place 2 delegates in 1 party.": "Musisz posiadać co najmniej 2 symbole Jowisza. Umieść 2 delegatów w jednej partii.",
     
   "Microgravity Nutrition": "Odżywianie w Mikrograwitacji",
@@ -62,7 +62,7 @@
   "Terraforming Deal": "Umowa Terraformacyjna",
     "Effect: Each step your TR is raised, you gain 2 M€.": "Efekt trwały: Otrzymujesz 2 M€ za każdy podniesiony poziom Twojego WT.",
     
-  "Venus Contract": "Kontrakt Wenus",
+  "Venus Contract": "Kontrakt na Wenus",
     "Effect: Each step you raise Venus, gain 3 M€.": "Efekt trwały: Gdy podnosisz Współczynnik Terraformacji Wenus, otrzymujesz 3 M€ za każdy podniesiony poziom.",
     "Draw 1 Venus card. Raise your TR 1 step.": "Dobierz 1 kartę z symbolem Wenus. Podnieś swój WT o 1 poziom.",
   
@@ -81,7 +81,7 @@
   "Rise To Power": "Dojście do Władzy",
     "Increase your M€ production 3 steps and place 3 delegates. YOU MAY PLACE THEM IN SEPARATE PARTIES.": "Podnieś swoją produkcję M€ o 3 poziomy i umieść 3 delegatów. Możesz ich umieścić w różnych partiach.",
 
-  "Space Lanes": "Trasy Kosmiczne",
+  "Space Lanes": "Korytarze Kosmiczne",
     "Effect: When you play a Jovian, Earth, or Venus tag, you pay 2 M€ less for it.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Jowisza, Ziemi lub Wenus, płacisz za nią o 2 M€ mniej.",
     "Gain 3 titanium.": "Otrzymujesz 3 jednostki tytanu.",
   
@@ -94,7 +94,7 @@
     "Effect: When gaining an asteroid HERE, gain 1 titanium.": "Efekt trwały: Gdy umieszczasz jednostkę asteroid na tej karcie, otrzymujesz 1 jednostkę tytanu.",
     "Lose 5 M€. 1 VP per 2 asteroids here.": "Wydaj 5 M€. Otrzymujesz 1 PZ za każde 2 jednostki asteroid na tej karcie.",
 
-  "Colony Trade Hub": "Centrum Handlu Kolonialnego",
+  "Colony Trade Hub": "Węzeł Handlowy na Kolonii",
     "Effect: When any colony is placed, gain 2 M€.": "Efekt trwały: Gdy którykolwiek z graczy umieszcza kolonię na kaflu obiektu, otrzymujesz 2 M€.",
     "Increase your energy production 1 step. Gain 2 titanium": "Podnieś swoją produkcję energii o 1 poziom. Otrzymujesz 2 jednostki tytanu.",
     
@@ -102,7 +102,7 @@
     "Action: Remove 1 resource here to either add 1 resource to ANY CARD WITH A RESOURCE or gain 1 standard resource.": "Akcja: Usuń 1 jednostkę nauki z tej karty, aby umieścić 1 jednostkę zasobów na dowolnej karcie, na której znajdują się już zasoby, lub otrzymać 1 jednostkę wybranego zasobu standardowego.",
     "Add 6 science resources here.": "Umieść na tej karcie 6 jednostek nauki.",
  
-  "Atmospheric Enhancers": "Wzmacniacze Atmosferyczne",
+  "Atmospheric Enhancers": "Uzdatniacze Atmosfery",
     "Raise temperature 2 steps, or raise oxygen 2 steps, or raise Venus 2 steps. Draw 2 cards with floater icons.": "Podnieś temperaturę, poziom tlenu lub Współczynnik Terraformacji Wenus o 2 poziomy. Dobierz 2 karty z symbolem Dryfowców.",
 
   "Board of Directors": "Rada Dyrektorów",
@@ -110,7 +110,7 @@
     "DRAW 1 PRELUDE CARD: EITHER DISCARD IT, OR PAY 12 M€ AND REMOVE 1 DIRECTOR RESOURCE HERE TO PLAY IT.": "Dobierz 1 kartę preludium. Odrzuć ją albo wydaj 12 M€ i usuń z tej karty 1 jednostkę dyrektorów, aby ją zagrać.",
     "Add 4 director resources here.": "Umieść na tej karcie 4 jednostki dyrektorów.",
   
-  "Floating Trade Hub": "Podniebne Centrum Handlowe",
+  "Floating Trade Hub": "Dryfujący Węzeł Handlowy",
     "Action: Add 2 floaters to ANY card.": "Akcja: Umieść 2 jednostki dryfowców na dowolnej karcie.",
     "Action: Add 2 floaters to ANY card, or remove any number of floaters here to gain that many of one standard resource.": "Akcja: Umieść 2 jednostki dryfowców na dowolnej karcie lub usuń z tej karty dowolną liczbę jednostek dryfowców, aby otrzymać tyle samo jednostek jednego wybranego zasobu standardowego.",
   
@@ -118,7 +118,7 @@
     "INCREASE ALL COLONY TRACKS 2 STEPS": "Przesuń białe znaczniki wszystkich obiektów o 2 pola w prawo na torach kolonii.",
     "Place a colony. Gain 3 energy.": "Umieść 1 kolonię na kaflu obiektu. Otrzymujesz 3 jednostki energii.",
   
-  "Corridors of Power": "Korytarze Władzy",
+  "Corridors of Power": "Kuluary Władzy",
     "Effect: Each time you become party leader, draw 1 card.": "Efekt trwały: Za każdym razem, gdy Twój delegat zostaje liderem partii, dobierz 1 kartę.",
     "Raise your TR 1 step and gain 4 M€": "Podnieś swój WT o 1 poziom. Otrzymujesz 4 M€.",
   

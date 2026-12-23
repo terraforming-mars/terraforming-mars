@@ -16,7 +16,7 @@
   "Botanical Experience": "Doświadczenie Botaniczne",
   "EFFECT: Whenever a greenery tile is placed, add 1 data on this card.)": "Efekt trwały: Gdy którykolwiek z graczy umieści na planszy obszar zieleni umieść 1 jednostkę danych na tej karcie.",
   "EFFECT: Whenever this card has at least 3 data, automatically remove 3 data to raise your plant production 1 step.)": "Każde 3 jednostki danych zgromadzone na tej karcie są automatycznie wymieniane na podniesienie produkcji roślinności o 1 poziom.",
-  "EFFECT: Players may remove your plants, but you only lose half, rounded up.": "Wydaj o połowę mniej roślinności z negatywnych efektów wydarzeń (zaokrąglając w dół).",
+  "EFFECT: Players may remove your plants, but you only lose half, rounded up.": "Efekt trwały: Gdy inni gracze usuwają Twoje jednostki roślinności, tracisz tylko połowę z nich (zaokrąglając w górę).",
   "Requires one greenery tile on Mars.": "Na planszy musi znajdować się co najmniej 1 obszar zieleni.",
 
   "Breeding Farms": "Zakłady Hodowlane",
@@ -71,7 +71,7 @@
   "Raise the temperature 1 step. Draw a card. Place a city tile ON THE RESERVED AREA. Raise your energy and heat production 2 steps.": "Podnieś temperaturę o 1 poziom. Dobierz 1 kartę. Umieść obszar miasta na zarezerwowanym polu. Podnieś swoją produkcję energii i ciepła o 2 poziomy.",
 
   "Early Expedition": "Wczesna Ekspedycja",
-  "Temperature must be -18 C or lower. Decrease your energy production 1 step and Raise your M€ production 3 steps. Add 1 data to ANY card. Place a city tile on Mars NEXT TO NO OTHER TILE.": "Temperatura wynosi co najwyżej 18°C. Obniż swoją produkcję energii o 1 poziom i podnieś swoją produkcję M€ o 3 poziomy. Umieść 1 jednostkę danych na dowolnej karcie. Umieść obszar miasta na planszy na polu niesąsiadującym z żadnym innym obszarem.",
+  "Temperature must be -18 C or lower. Decrease your energy production 1 step and Raise your M€ production 3 steps. Add 1 data to ANY card. Place a city tile on Mars NEXT TO NO OTHER TILE.": "Temperatura musi wynosić co najwyżej -18°C. Obniż swoją produkcję energii o 1 poziom i podnieś swoją produkcję M€ o 3 poziomy. Umieść 1 jednostkę danych na dowolnej karcie. Umieść obszar miasta na planszy na polu niesąsiadującym z żadnym innym obszarem.",
 
   "Economic Espionage": "Szpiegostwo Gospodarcze",
   "Action: Spend 2 M€ to Add 1 data to ANY card.": "Akcja: Wydaj 2 M€ aby umieścić 1 jednostkę danych na dowolnej karcie.",
@@ -118,7 +118,7 @@
   "Increase your M€ production 2 steps. Place 1 delegate from reserve in any party.": "Podnieś swoją produkcję M€ o 2 poziomy. Umieść 1 delegata z rezerwy w wybranej partii",
 
   "Lunar Embassy": "Ambasada na Księżycu",
-  "Increase your M€ production 3 steps, and plant production 1 step for every 2 Earth tags (including this.) Draw a card. Place a city tile ON THE RESERVED AREA.": "Podnieś swoją produkcję M€ o 3 poziomy. Podnieś swoją produkcję roślinności o 1 poziom za każdy posiadany symbol Ziemi (z tym włącznie). Dobierz kartę. Umieść obszar miasta na zarezerwowanym polu.",
+  "Increase your M€ production 3 steps, and plant production 1 step for every 2 Earth tags (including this.) Draw a card. Place a city tile ON THE RESERVED AREA.": "Podnieś swoją produkcję M€ o 3 poziomy. Podnieś swoją produkcję roślinności o 1 poziom za każde 2 posiadane symbole Ziemi (z tym włącznie). Dobierz kartę. Umieść obszar miasta na zarezerwowanym polu.",
 
   "Luxury Estate": "Luksusowe Posiadłości",
   "Oxygen must be 7% or greater. Gain 1 titanium for each city tile and greenery tile you own.": "Poziom tlenu musi wynosić co najmniej 7%. Otrzymujesz 1 jednostkę tytanu za każdy posiadany obszar miasta i zieleni.",

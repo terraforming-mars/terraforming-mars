@@ -68,7 +68,7 @@
     "Solar Phase": "Faza Słoneczna",
     "i. Game end check": "i. Sprawdzenie warunków końca gry",
     "If temperature, oxygen, and oceans are maxed, skip the rest of solar phase to the end game phase.": "Jeśli temperatura, poziom tlenu oraz liczba oceanów na planszy osiągnęły maksymalny poziom pomiń dalszą część fazy słonecznej i przejdź do fazy końca gry.",
-    "If playing solo, the game ends after 14 generations.": "W trybie solo gra kończy się po 14 pokoleniu.",
+    "If playing solo, the game ends after 14 generations.": "W trybie solo gra kończy się po 14 pokoleniach.",
     "Solo mode adjustments for expansions:": "Dostosowanie trybu solo do rozszerzeń:",
     "• Prelude: The game ends 2 generations earlier.": "• Preludia - Gra kończy się 2 pokolenia wcześniej.",
     "• Venus Next: The Venus track must be completed for solo mode victory.": "• Wenus - Współczynnik Terraformacji Wenus musi osiągnąć maksymalny poziom, aby wygrać w trybie solo.",
@@ -96,7 +96,7 @@
     "End Game": "Faza końca gry",
     "In turn order, convert plants to greeneries.": "Zgodnie z kolejnością graczy, zamień jednostki roślinności na obszary zieleni.",
     "Assign awards": "Przypisz PZ za ufundowane nagrody.",
-    "Score: TR + tiles + card + milestones + awards + (1 VP per chairman and party leader": "Punktacja końcowa: WT + tytuły + karty + nagrody + (1 PZ za przewodniczącego i każdego lidera partii)",
+    "Score: TR + tiles + card + milestones + awards + (1 VP per chairman and party leader": "Punktacja końcowa: WT + obszary + karty + tytuły + nagrody + (1 PZ za przewodniczącego i każdego lidera partii)",
 
     "Game Iconology": "Symbole występujące w grze",
     "Game Phases": "Fazy gry",

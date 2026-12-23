@@ -86,7 +86,7 @@
     "Gain 3 titanium.": "Otrzymujesz 3 tytanu.",
   
   "World Government Advisor": "Doradca Rządu Światowego",
-    "Action: RAISE 1 GLOBAL PARAMETER WITHOUT GETTING ANY TR OR OTHER BONUSES.": "Akcja: Podnieś 1 parametr globalny bez otrzymywania jakichkolwiek bonusów.",
+    "Action: RAISE 1 GLOBAL PARAMETER WITHOUT GETTING ANY TR OR OTHER BONUSES.": "Akcja: Podnieś 1 wskaźnik globalny o 1 poziom. Nie otrzymujesz za to WT ani innych premii.",
     "Raise your TR 2 steps. Draw 1 card.": "Zwiększ swój Wskaźnik Terraformacji o 2 poziomy. Dobierz 1 kartę.",
   
   "Main Belt Asteroids": "Asteroidy z Pasa Głównego",
@@ -112,7 +112,7 @@
   
   "Floating Trade Hub": "Podniebne Centrum Handlowe",
     "Action: Add 2 floaters to ANY card.": "Akcja: Dodaj 2 dryfowce do dowolnej karty.",
-    "Action: Add 2 floaters to ANY card, or remove any number of floaters here to gain that many of one standard resource.": "Akcja: Dodaj 2 dryfowce do dowolnej karty lub usuń dowolną liczbę dryfowców z tej karty, aby otrzymać tyle standardowych zasobów.",
+    "Action: Add 2 floaters to ANY card, or remove any number of floaters here to gain that many of one standard resource.": "Akcja: Umieść 2 jednostki dryfowców na dowolnej karcie lub usuń z tej karty dowolną liczbę jednostek dryfowców, aby otrzymać tyle samo jednostek jednego wybranego zasobu standardowego.",
   
   "Early Colonization": "Wczesna Kolonizacja",
     "INCREASE ALL COLONY TRACKS 2 STEPS": "Przesuń postęp na wszystkich koloniach o 2 kroki",

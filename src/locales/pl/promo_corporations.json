@@ -14,13 +14,13 @@
 	"FACTORUM": "",
     "Factorum": "",
     "You start with 37 M€. Increase your steel production 1 step.": "Rozpoczynasz grę z 37 M€ i dodatkowym poziomem produkcji stali.",
-    "Action: Increase your energy production 1 step IF YOU HAVE NO ENERGY RESOURCES, or spend 3M€ to draw a building card.": "JEŚLI NIE POSIADASZ JEDNOSTEK ENERGII, podnieś swoją produkcję energii o 1 poziom ALBO wydaj 3 M€, aby dobrać pierwszą z odkrywanych kart z symbolem Budowli z talii projektów (pozostałe odrzuć).",
+    "Action: Increase your energy production 1 step IF YOU HAVE NO ENERGY RESOURCES, or spend 3M€ to draw a building card.": "Akcja: JEŚLI NIE POSIADASZ JEDNOSTEK ENERGII, podnieś swoją produkcję energii o 1 poziom ALBO wydaj 3 M€, aby dobrać pierwszą z odkrywanych kart z symbolem Budowli z talii projektów (pozostałe odrzuć).",
 
 	"mons": "",
     "INSURANCE": "",
     "Mons Insurance": "",
     "You start with 48 M€. Increase your M€ production 4 steps. ALL OPPONENTS DECREASE THEIR M€ production 2 STEPS. THIS DOES NOT TRIGGER THE EFFECT BELOW.": "Rozpoczynasz grę z 48 M€ i 4 dodatkowymi poziomami produkcji M€. Każdy przeciwnik obniża swoją produkcję m€ o 2 poziomy. Nie wywołuje to poniższego efektu trwałego.",
-    "Effect: When a player causes another player to decrease production or lose resources, pay 3M€ to the victim, or as much as possible.": "Efekt trwały: Gdy jakiś gracz spowoduje, że inny gracz musi obniżyć produkcję lub stracić zasoby, zapłać poszkodowanemu graczowi 3M€ (lub tyle, ile może).",
+    "Effect: When a player causes another player to decrease production or lose resources, pay 3M€ to the victim, or as much as possible.": "Efekt trwały: Gdy jakiś gracz spowoduje, że inny gracz musi obniżyć produkcję lub stracić zasoby, zapłać poszkodowanemu graczowi 3 M€ (lub tyle, ile możesz).",
 
 	"Pharmacy": "Farmaceutyczna",
     "Union": "Unia",
@@ -36,7 +36,7 @@
 
 	"Recyclon": "",
     "You start with 38 M€ and 1 steel production.": "Rozpoczynasz grę z 38 M€ i 1 dodatkowym poziomem produkcji stali.",
-    "Effect: When you play a building tag, including this, gain 1 microbe to this card, or remove 2 microbes here and raise your plant production 1 step.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Budowli (z tą włącznie), umieść na tej karcie 1 jednostkę mikrobów lub usuń z tej karty 2 jednostki mikrobów i podnieś swoją produkcję zieleni o 1 poziom za każdy symbol Budowli na zagranej karcie.",
+    "Effect: When you play a building tag, including this, gain 1 microbe to this card, or remove 2 microbes here and raise your plant production 1 step.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Budowli (z tą włącznie), umieść na tej karcie 1 jednostkę mikrobów lub usuń z tej karty 2 jednostki mikrobów i podnieś swoją produkcję roślinności o 1 poziom za każdy symbol Budowli na zagranej karcie.",
 
 	"SPLI": "",
     "C": "",

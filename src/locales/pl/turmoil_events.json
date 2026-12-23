@@ -54,7 +54,7 @@
 
  "Improved Energy Templates": "Ulepszone linie energetyczne",
  "Increase energy production 1 step per 2 power tags (no limit). Influence counts as power tags.": "Każdy gracz podnosi swoją produkcję energii o 1 poziom za każde posiadane 2 symbole Energii (bez limitu). Punkty wpływów uważane są za symbole Energii.",
- "Gain 2 M€ for each space tag (max 5) and influence.": "Każdy gracz otrzymuje po 2 M€ za każdy posiadany symboli Przestrzeni Kosmicznej (max 5) i punkt wpływów.",
+ "Gain 2 M€ for each space tag (max 5) and influence.": "Każdy gracz otrzymuje po 2 M€ za każdy posiadany symbol Przestrzeni Kosmicznej (max 5) i punkt wpływów.",
 
  "Jovian Tax Rights": "Prawa Podatkowe Jowisza",
  "Increase M€ production 1 step for each colony. Gain 1 titanium for each influence.": "Każdy gracz podnosi swoją produkcję M€ o 1 poziom za każdą posiadaną kolonię. Każdy gracz otrzymuje po 1 jednostce tytanu za każdy posiadany punkt wpływów.",
@@ -88,7 +88,7 @@
  "Decrease temperature 2 steps. Draw 1 card per influence.": "Obniż temperaturę o 2 poziomy. Każdy gracz dobiera po 1 karcie za każdy posiadany punkt wpływów.",
 
  "Solar Flare": "Rozbłysk Słoneczny",
- "Lose 3 M€ for each space tag (max 5, then reduced by influence).": "Każdy gracz traci po 3 M€ za każdy posiadany symboli Przestrzeni Kosmicznej (max 5, obniżone o posiadane punkty wpływów).",
+ "Lose 3 M€ for each space tag (max 5, then reduced by influence).": "Każdy gracz traci po 3 M€ za każdy posiadany symbol Przestrzeni Kosmicznej (max 5, obniżone o posiadane punkty wpływów).",
 
  "Solarnet Shutdown": "Wyłączenie Solarnetu",
  "Lose 3 M€ for each blue card (max 5, then reduced by influence).": "Każdy gracz traci po 3 M€ za każdą zagraną kartę aktywną (niebieską) (max 5, obniżone o posiadane punkty wpływów).",
@@ -112,23 +112,23 @@
  "Reduce TR 4 steps. Each influence prevents 1 step.": "Każdy gracz obniża swój poziom WT o 4. Każdy posiadany punkt wpływów zapobiega utracie 1 poziomu.",
 
  "Leadership Summit": "Szczyt Liderów",
- "Draw 1 card for each party leader (max 5) and influence.": "Każdy gracz dobiera 1 kartę za każdego lidera partii (max. 5) i za każdy posiadany punkt wpływu.",
+ "Draw 1 card for each party leader (max 5) and influence.": "Każdy gracz dobiera 1 kartę za każdego lidera partii (max. 5) i za każdy posiadany punkt wpływów.",
 
  "Balanced Development": "Zrównoważony rozwój",
- "Gain 2M€ for each Mars tag you have (max 5) and influence.": "Każdy gracz otrzymuje po 2 M€ za każdy symbol Marsa (max. 5) i za każdy posiadany punkt wpływu.",
+ "Gain 2M€ for each Mars tag you have (max 5) and influence.": "Każdy gracz otrzymuje po 2 M€ za każdy symbol Marsa (max. 5) i za każdy posiadany punkt wpływów.",
 
  "Space Race to Mars": "Wyścig na Marsa",
  "Increase your M€ production 1 step for every special tile you own (max 5.) Gain 1 energy for every influence you have": "Każdy gracz podnosi swoją produkcję M€ o 1 poziom za każdy posiadany obszar specjalny (max 5). Każdy gracz otrzymuje po 1 jednostce energii za każdy posiadany punkt wpływów.",
 
  "Constant Struggle": "Ciągłe Problemy",
- "Pay 10M€, reduced by 1M€ per influence. Raise every planetary track 2 steps. Nobody gains the \"rising player\" bonus.": "Każdy gracz płaci 10 M€, obniżone o 1 M€ za każdy posiadany punkt wpływów. Podnieś wszystkie tory rozwojów społeczeństw o 2 poziomy. Nikt nie dostaje bonusu za podnoszącego poziom.",
+ "Pay 10M€, reduced by 1M€ per influence. Raise every planetary track 2 steps. Nobody gains the \"rising player\" bonus.": "Każdy gracz płaci 10 M€, obniżone o 1 M€ za każdy posiadany punkt wpływów. Podnieś wszystkie tory planetarne o 2 poziomy. Nikt nie otrzymuje premii dla podnoszącego gracza.",
 
  "Tired Earth": "Zmęczona Ziemia",
  "Lose 1 plant for each Earth tag you own (max 5) then reduced by influence.": "Każdy gracz traci 1 jednostkę roślinności za każdy posiadany symbol Ziemi (max 5, obniżone o posiadane punkty wpływów).",
 
  "Magnetic Field Stimulation Delays": "Opóźnienia we Wzbudzaniu Pola Magnetycznego",
- "Lower the temperature and oxygen 2 steps each. (-4C, -2% O2)": "Obniż poziomy temperatury i tlenu o dwa poziomy każdy.",
+ "Lower the temperature and oxygen 2 steps each. (-4C, -2% O2)": "Obniż temperaturę i poziom tlenu o 2 poziomy (-4°C, -2% O2).",
 
  "Communication Boom": "Boom komunikacyjny",
- "Pay 10M€. Add 2 data to EVERY data card. Add 1 data to any data card for each influence you have.": "Każdy gracz płaci 10 M€. Może położyć 2 jednostki danych na każdą kartę z danymi. Może położyć 1 jednostkę danych na dowolnej karcie z symbolem danych za każdy posiadany punkt wpływu."
+ "Pay 10M€. Add 2 data to EVERY data card. Add 1 data to any data card for each influence you have.": "Każdy gracz płaci 10 M€. Każdy gracz umieszcza po 2 jednostki danych na każdej karcie, która zbiera dane. Dodatkowo każdy gracz umieszcza na wybranej karcie po 1 jednostce danych za każdy posiadany punkt wpływów."
 }

@@ -10,7 +10,7 @@
   "You start with 38 M€. As your first action, raise the Venus scale 2 steps.": "Rozpoczynasz grę z 38 M€. W ramach pierwszej akcji podnieś Współczynnik Terraformacji Wenus o 2 poziomy.",
 
   "AURORAI": "",
-  "(Effect: Whenever you increase your terraform rating, add 1 data per step to ANY card.)": "Efekt trwały: Gdy podnosisz swój WT umieść 1 jednostkę danych na dowolnej karcie.",
+  "(Effect: Whenever you increase your terraform rating, add 1 data per step to ANY card.)": "Efekt trwały: Gdy podnosisz swój WT, umieść 1 jednostkę danych na dowolnej karcie za każdy podniesiony poziom.",
   "(Effect: You can use data on this card as 3M€ each to pay for standard projects.)": "Gdy płacisz za projekt standardowy możesz użyć jednostek danych z tej karty. Każda jednostka jest warta 3 M€.",
   "You start with 33 M€. and 2 data on this card": "Rozpoczynasz grę z 33 M€. Umieść 2 jednostki danych na tej karcie.",
 
@@ -25,7 +25,7 @@
   "Collegium Copernicus": "",
   "(Effect: When you play a card with a science tag (including this) Add 1 data to ANY card.)": "Efekt trwały: Gdy zagrywasz kartę z symbolem Nauki (z tą włącznie) umieść 1 jednostkę danych na dowolnej karcie.",
   "(Action: Spend 3 data from this card to trade.)": "Akcja: Wydaj 3 jednostki danych z tej karty, aby wykonać akcję handlu z obiektem.",
-  "You start with 33 M€. As your first action, draw 2 cards with a science tag.": "Rozpoczynasz grę z  33 M€. W ramach pierwszej akcji dobierz 2 karty z symbolem Nauki.",
+  "You start with 33 M€. As your first action, draw 2 cards with a science tag.": "Rozpoczynasz grę z 33 M€. W ramach pierwszej akcji dobierz 2 karty z symbolem Nauki.",
 
   "Habitat Marte": "",
   "(Effect: Mars tags also count as science tags.)": "Efekt trwały: Zagrane przez Ciebie symbole Marsa możesz traktować jako symbole Nauki.",
@@ -68,7 +68,7 @@
   "You start with 42 M€.": "Rozpoczynasz grę z 42 M€.",
 
   "Odyssey": "",
-  "(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)": "Efekt trwały; Zagrane przez Ciebie karty wydarzeń pozostają odkryte i możesz korzystać z ich symboli.",
+  "(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)": "Efekt trwały: Zagrane przez Ciebie karty wydarzeń pozostają odkryte i możesz korzystać z ich symboli.",
   "(Action: Pay for and play an event card you have already played that has a base cost of 16M€ or less, after which discard that card.)": "Akcja: Zagraj ponownie już zagraną kartę wydarzenia o koszcie co najwyżej 16 M€ płacąc jej koszt, a następnie ją odrzuć.",
   "You start with 33 M€.": "Rozpoczynasz grę z 33 M€."
 }

@@ -15,7 +15,7 @@ import {ClaimedToken} from '../underworld/UnderworldPlayerData';
 export type BaseInputModel = {
   title: string | Message;
   warning?: string | Message;
-  buttonLabel: string;
+  buttonLabel: string | Message;
   optional?: boolean;
 }
 

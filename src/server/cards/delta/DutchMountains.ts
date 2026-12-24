@@ -1,0 +1,67 @@
+import {CardName} from '@/common/cards/CardName';
+import {CardType} from '@/common/cards/CardType';
+import {Tag} from '@/common/cards/Tag';
+import {Resource} from '@/common/Resource';
+import {Card} from '@/server/cards/Card';
+import {IActionCard} from '@/server/cards/ICard';
+import {CardRenderer} from '@/server/cards/render/CardRenderer';
+import {DELTA_TRACK_TAGS, DeltaProjectExpansion} from '@/server/delta/DeltaProjectExpansion';
+import {IPlayer} from '@/server/IPlayer';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectOption} from '@/server/inputs/SelectOption';
+
+const rewards: Partial<Record<Tag, string>> = {
+  [Tag.BUILDING]: 'Gain 2 steel or 2 plants',
+  [Tag.POWER]: 'Increase energy or heat production 1 step',
+  [Tag.EARTH]: 'Increase M€ production 2 steps',
+  [Tag.SPACE]: 'Increase titanium production 1 step',
+  [Tag.SCIENCE]: 'Keep 2 of the top 4 cards',
+  [Tag.PLANT]: 'Gain 1 plant per plant tag',
+  [Tag.MICROBE]: 'Reuse a card action used this generation',
+  [Tag.ANIMAL]: 'Add 2 animals to a card',
+};
+
+export class DutchMountains extends Card implements IActionCard {
+  constructor() {
+    super({
+      name: CardName.DUTCH_MOUNTAINS,
+      type: CardType.ACTIVE,
+      cost: 13,
+      tags: [Tag.EARTH],
+      metadata: {
+        cardNumber: 'DP04',
+        description: 'Requires you to have advanced at least 4 steps on the Delta Project track.',
+        renderData: CardRenderer.builder((b) => {
+          b.action('Spend 3 energy to gain the bonus from your current step or a step you have passed on the Delta Project track, excluding the Jovian and VP steps.', (ab) => {
+            ab.energy(3).startAction.plate('Delta bonus').asterix();
+          });
+        }),
+      },
+    });
+  }
+
+  public override bespokeCanPlay(player: IPlayer): boolean {
+    return (player.deltaProjectData?.position ?? 0) >= 4;
+  }
+
+  public canAct(player: IPlayer): boolean {
+    return player.energy >= 3 && player.deltaProjectData !== undefined;
+  }
+
+  public action(player: IPlayer) {
+    const position = player.deltaProjectData?.position ?? 0;
+    const options = new OrOptions().setTitle(this.name);
+    for (const [step, tag] of DELTA_TRACK_TAGS.slice(0, position + 1).entries()) {
+      const reward = tag && rewards[tag];
+      if (reward === undefined) {
+        continue;
+      }
+      options.options.push(new SelectOption(reward, 'Gain bonus').andThen(() => {
+        player.stock.deduct(Resource.ENERGY, 3);
+        DeltaProjectExpansion.resolveReward(player, step);
+        return undefined;
+      }));
+    }
+    return options;
+  }
+}

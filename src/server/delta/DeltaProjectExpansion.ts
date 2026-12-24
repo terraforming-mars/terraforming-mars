@@ -152,7 +152,7 @@ export class DeltaProjectExpansion {
     }
   }
 
-  private static resolveReward(player: IPlayer, position: number): void {
+  public static resolveReward(player: IPlayer, position: number): void {
     // Positions 10/11 (VP spots) have no additional reward beyond VP claiming.
     switch (DELTA_TRACK_TAGS[position]) {
     case Tag.BUILDING: // Choose 2 steel or 2 plants

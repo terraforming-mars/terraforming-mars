@@ -9,7 +9,6 @@ import {inplaceShuffle} from '@/server/utils/shuffle';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
-import {MarsBotBonusDeckCard} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/MarsBotCorp';
 
@@ -21,13 +20,16 @@ const SET_ASIDE_BONUS_CARDS: ReadonlySet<BonusCardName> = new Set([
   BonusCardName.PARTY_POLITICS,
 ]);
 
+/** A card in the action deck: a project card or a bonus card. */
+export type ActionDeckCard = IProjectCard | MarsBotBonusCard;
+
 /** The action deck as a save holds it: bonus cards and project cards by name. */
 export type SerializedActionDeck = {
   actionDeckCardNames: Array<BonusCardName | CardName>;
   destroyedBonusCards?: number;
 };
 
-function isProjectCard(card: MarsBotBonusDeckCard): card is IProjectCard {
+function isProjectCard(card: ActionDeckCard): card is IProjectCard {
   return !(card instanceof MarsBotBonusCard);
 }
 
@@ -37,7 +39,7 @@ function isProjectCard(card: MarsBotBonusDeckCard): card is IProjectCard {
  */
 export class MarsBotActionDeck {
   /** The cards left to play this generation, the next one first. */
-  public cards: Array<IProjectCard | MarsBotBonusCard> = [];
+  public cards: Array<ActionDeckCard> = [];
 
   /** Bonus cards destroyed while the bot resolved them (the Land Specialist milestone). */
   public destroyedBonusCards: number = 0;
@@ -55,7 +57,7 @@ export class MarsBotActionDeck {
   public buildInitial(): void {
     const game = this.marsBot.game;
     const numProjectCards = 3 + (game.gameOptions.expansions.prelude ? 3 : 0);
-    const deck: Array<IProjectCard | MarsBotBonusCard> = game.projectDeck.drawN(game, numProjectCards);
+    const deck: Array<ActionDeckCard> = game.projectDeck.drawN(game, numProjectCards);
     const bonusCard = this.marsBot.bonusDeck.draw(game);
     if (bonusCard) {
       deck.push(bonusCard);
@@ -67,14 +69,14 @@ export class MarsBotActionDeck {
   }
 
   /** Adds Government Intervention (B16) to `deck` when Venus Next is in play. */
-  private addGovernmentIntervention(deck: Array<IProjectCard | MarsBotBonusCard>): void {
+  private addGovernmentIntervention(deck: Array<ActionDeckCard>): void {
     if (this.marsBot.game.gameOptions.expansions.venus) {
       deck.push(MarsBotBonusCards.create(BonusCardName.GOVERNMENT_INTERVENTION));
     }
   }
 
   /** Adds Party Politics (B21) to `deck` with Turmoil, unless the corp puts its own card in its place (rulebook C, p.6). */
-  private addPartyPolitics(deck: Array<IProjectCard | MarsBotBonusCard>): void {
+  private addPartyPolitics(deck: Array<ActionDeckCard>): void {
     if (!this.marsBot.game.gameOptions.expansions.turmoil) {
       return;
     }
@@ -89,7 +91,7 @@ export class MarsBotActionDeck {
    *
    * Extended Shipping Lines (B20) comes with it once the 2nd Trade Fleet is unlocked (rulebook C, p.4 and p.6).
    */
-  private addShippingLines(deck: Array<IProjectCard | MarsBotBonusCard>): void {
+  private addShippingLines(deck: Array<ActionDeckCard>): void {
     if (!this.marsBot.game.gameOptions.expansions.colonies) {
       return;
     }
@@ -105,7 +107,7 @@ export class MarsBotActionDeck {
   /** Builds the action deck for a new generation, without the draft. */
   public buildResearch(): void {
     const game = this.marsBot.game;
-    const deck: Array<IProjectCard | MarsBotBonusCard> = game.projectDeck.drawN(game, 3);
+    const deck: Array<ActionDeckCard> = game.projectDeck.drawN(game, 3);
     const bonusCard = this.marsBot.bonusDeck.draw(game);
     if (bonusCard !== undefined) {
       deck.push(bonusCard);
@@ -137,7 +139,7 @@ export class MarsBotActionDeck {
     }
 
     const bonusCard = this.marsBot.bonusDeck.draw(game);
-    const deck: Array<IProjectCard | MarsBotBonusCard> = [...draftedCards];
+    const deck: Array<ActionDeckCard> = [...draftedCards];
     if (bonusCard !== undefined) {
       deck.push(bonusCard);
     }
@@ -173,7 +175,7 @@ export class MarsBotActionDeck {
    *
    * Returns true when the card was destroyed or went back into the bonus deck, so it isn't discarded.
    */
-  public playBonusCard(card: MarsBotBonusDeckCard): boolean {
+  public playBonusCard(card: ActionDeckCard): boolean {
     const marsBot = this.marsBot;
     if (isProjectCard(card)) {
       // A project card from the bonus deck is played, so it leaves the bonus deck
@@ -212,7 +214,7 @@ export class MarsBotActionDeck {
 
   /** Takes the setup bonus card out of the action deck and shuffles it back into the bonus deck. */
   public returnSetupBonusCardToBonusDeck(): void {
-    const kept: Array<IProjectCard | MarsBotBonusCard> = [];
+    const kept: Array<ActionDeckCard> = [];
     for (const card of this.cards) {
       if (isProjectCard(card) || this.returnsToActionDeck(card)) {
         kept.push(card);
@@ -252,12 +254,12 @@ export class MarsBotActionDeck {
   }
 
   /** Puts a card into the action deck at a random position. */
-  private shuffleIntoActionDeck(card: IProjectCard | MarsBotBonusCard): void {
+  private shuffleIntoActionDeck(card: ActionDeckCard): void {
     this.cards.splice(this.random.nextInt(this.cards.length + 1), 0, card);
   }
 
   /** True when a bonus card goes back into the action deck every generation, so it never belongs in the bonus deck. */
-  public returnsToActionDeck(card: MarsBotBonusDeckCard): boolean {
+  public returnsToActionDeck(card: ActionDeckCard): boolean {
     if (isProjectCard(card)) {
       return false;
     }

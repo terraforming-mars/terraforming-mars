@@ -3,7 +3,7 @@ import {BonusCardName} from '@/common/automa/BonusCardName';
 import {Tag} from '@/common/cards/Tag';
 import {ConstRandom, SeededRandom} from '@/common/utils/Random';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
+import {ActionDeckCard, MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTags} from '@/server/automa/MarsBotTags';
@@ -11,7 +11,6 @@ import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/MarsBotCorp';
 import {Algae} from '@/server/cards/base/Algae';
 import {Asteroid} from '@/server/cards/base/Asteroid';
 import {Mine} from '@/server/cards/base/Mine';
-import {IProjectCard} from '@/server/cards/IProjectCard';
 import {TestGameOptions, testGame} from '../TestGame';
 import {recordingMarsBot} from './corps/RecordingMarsBot';
 
@@ -54,11 +53,11 @@ function setup(options: Partial<TestGameOptions> = {}, fields: Partial<IMarsBot>
   return {game, marsBot, corpState, played, deck};
 }
 
-function bonusIds(cards: ReadonlyArray<IProjectCard | MarsBotBonusCard>): Array<BonusCardName> {
+function bonusIds(cards: ReadonlyArray<ActionDeckCard>): Array<BonusCardName> {
   return cards.flatMap((card) => card instanceof MarsBotBonusCard ? [card.name] : []);
 }
 
-function projectCardCount(cards: ReadonlyArray<IProjectCard | MarsBotBonusCard>): number {
+function projectCardCount(cards: ReadonlyArray<ActionDeckCard>): number {
   return cards.filter((card) => !(card instanceof MarsBotBonusCard)).length;
 }
 

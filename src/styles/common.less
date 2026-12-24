@@ -164,6 +164,9 @@ each(@players, {
     background-color: @@c;
   }
 })
+.player-bg-color-bronze {
+  background-color: @player_bronze;
+}
 
 // light text is unreadable on the clear background
 .player_bg_color_clear {
@@ -177,6 +180,9 @@ each(@players, {
     background: rgba(@@c, 0.7);
   }
 })
+.player-translucent-bg-color-bronze {
+  background: rgba(@player_bronze, 0.7);
+}
 
 .player_translucent_bg_color_clear {
   background: rgba(@player_clear, 0.6);
@@ -229,4 +235,5 @@ each(@players, {
 @import "./pathfinders.less";
 @import "./language_icon.less";
 @import "./underworld.less";
+@import "./marsbot_panel.less";
 @import "./debug.less";

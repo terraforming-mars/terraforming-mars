@@ -100,6 +100,7 @@ export class Server {
       turmoil: getTurmoilModel(game),
       undoCount: game.undoCount,
       venusScaleLevel: game.getVenusScaleLevel(),
+      marsBot: undefined,
     };
   }
 

@@ -35,6 +35,9 @@ function isProjectCard(card: ActionDeckCard): card is IProjectCard {
 /**
  * MarsBot's action deck: the cards it plays one per turn this generation, and the bonus cards it
  * draws from its bonus deck.
+ *
+ * It has no discard pile. A played project card goes to the bot's played pile, and a played bonus card
+ * goes back to the bonus deck.
  */
 export class MarsBotActionDeck {
   /** The cards left to play this generation, the next one first. */
@@ -212,7 +215,7 @@ export class MarsBotActionDeck {
     return true;
   }
 
-  /** Puts a card into the action deck at a random position. */
+  /** Puts a card into the action deck at a random position, which mixes it in as well as shuffling the whole deck would. */
   private shuffleIntoActionDeck(card: ActionDeckCard): void {
     this.cards.splice(this.marsBot.game.rng.nextInt(this.cards.length + 1), 0, card);
   }

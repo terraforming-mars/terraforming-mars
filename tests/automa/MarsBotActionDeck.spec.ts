@@ -65,7 +65,7 @@ describe('MarsBotActionDeck', () => {
       const {marsBot, deck} = setup({expansions: {prelude: run.prelude}});
       marsBot.bonusDeck.drawPile.push(new TestBonusCard(BonusCardName.METEOR_SHOWER));
 
-      deck.buildInitial();
+      deck.buildInitialDeck();
 
       const actual = {projectCards: projectCardCount(deck.cards), bonusCards: bonusIds(deck.cards)};
       expect(actual).deep.eq(run.expected);
@@ -80,7 +80,7 @@ describe('MarsBotActionDeck', () => {
     it("adds the expansions' cards to the first action deck: " + JSON.stringify(run), () => {
       const {deck} = setup(run.options, {replacesPartyPolitics: run.replacesPartyPolitics});
 
-      deck.buildInitial();
+      deck.buildInitialDeck();
 
       expect(bonusIds(deck.cards)).deep.eq(run.expected);
     });
@@ -90,7 +90,7 @@ describe('MarsBotActionDeck', () => {
     const {marsBot, deck} = setup();
     marsBot.bonusDeck.drawPile.push(new TestBonusCard(BonusCardName.METEOR_SHOWER));
 
-    deck.buildResearch();
+    deck.buildResearchDeck();
 
     const actual = {projectCards: projectCardCount(deck.cards), bonusCards: bonusIds(deck.cards)};
     expect(actual).deep.eq({projectCards: 3, bonusCards: [BonusCardName.METEOR_SHOWER]});
@@ -115,7 +115,7 @@ describe('MarsBotActionDeck', () => {
       game.generation = run.generation;
       marsBot.player.colonies.setFleetSize(run.fleetSize);
 
-      deck.buildResearch();
+      deck.buildResearchDeck();
 
       expect(bonusIds(deck.cards)).to.have.members(run.expected);
     });
@@ -129,7 +129,7 @@ describe('MarsBotActionDeck', () => {
       const {game, deck} = setup({expansions: {turmoil: true}});
       const discarded = game.projectDeck.discardPile.length;
 
-      deck.buildResearchFromDraft([new Mine(), new Algae(), new Asteroid(), new Mine()], run.skipDiscard);
+      deck.buildResearchDeckFromDraft([new Mine(), new Algae(), new Asteroid(), new Mine()], run.skipDiscard);
 
       const actual = {
         projectCards: projectCardCount(deck.cards),

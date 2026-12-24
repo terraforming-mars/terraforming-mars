@@ -206,7 +206,7 @@ describe('MarsBot', () => {
       marsBot.game.generation = 2;
       marsBot.bonusDeck.drawPile = [];
 
-      marsBot.actionDeck.buildResearch();
+      marsBot.actionDeck.buildResearchDeck();
 
       const bonusCards = marsBot.actionDeck.cards.filter((card) => card instanceof MarsBotBonusCard);
       expect(bonusCards).deep.eq([MarsBotBonusCards.create(run.expected)]);

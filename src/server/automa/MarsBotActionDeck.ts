@@ -50,7 +50,7 @@ export class MarsBotActionDeck {
    *
    * With Prelude MarsBot gets 3 more project cards, in place of Prelude cards.
    */
-  public buildInitial(): void {
+  public buildInitialDeck(): void {
     const game = this.marsBot.game;
     const numProjectCards = 3 + (game.gameOptions.expansions.prelude ? 3 : 0);
     this.build(game.projectDeck.drawN(game, numProjectCards));
@@ -86,7 +86,7 @@ export class MarsBotActionDeck {
   }
 
   /** Builds the action deck for a new generation, without the draft. */
-  public buildResearch(): void {
+  public buildResearchDeck(): void {
     const game = this.marsBot.game;
     this.build(game.projectDeck.drawN(game, 3));
     game.log('MarsBot builds action deck with ${0} cards', (b) => b.number(this.cards.length));
@@ -97,7 +97,7 @@ export class MarsBotActionDeck {
    *
    * One drafted card goes to the project discard pile, unless `skipDiscard`.
    */
-  public buildResearchFromDraft(draftedCards: Array<IProjectCard>, skipDiscard: boolean = false): void {
+  public buildResearchDeckFromDraft(draftedCards: Array<IProjectCard>, skipDiscard: boolean = false): void {
     const game = this.marsBot.game;
     inplaceShuffle(draftedCards, game.rng);
     if (!skipDiscard) {

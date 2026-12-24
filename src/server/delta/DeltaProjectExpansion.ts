@@ -200,7 +200,7 @@ export class DeltaProjectExpansion {
     }
 
     case Tag.MICROBE: { // Reuse a used blue card action
-      const actionCards = DeltaProjectExpansion.getUsedActionCards(player);
+      const actionCards = DeltaProjectExpansion.getUsableUsedActionCards(player);
       if (actionCards.length > 0) {
         player.defer(() => new SelectCard<IActionCard & ICard>(
           'Use a blue card action that has already been used this generation',
@@ -236,7 +236,7 @@ export class DeltaProjectExpansion {
     }
   }
 
-  public static getUsedActionCards(player: IPlayer): Array<IActionCard & ICard> {
+  public static getUsableUsedActionCards(player: IPlayer): Array<IActionCard & ICard> {
     const result: Array<IActionCard & ICard> = [];
     for (const playedCard of player.tableau) {
       if (!isIActionCard(playedCard)) {

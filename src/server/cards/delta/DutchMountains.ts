@@ -61,7 +61,7 @@ export class DutchMountains extends Card implements IActionCard {
     case Tag.PLANT:
       return player.tags.count(Tag.PLANT) > 0;
     case Tag.MICROBE:
-      return DeltaProjectExpansion.getUsedActionCards(player).length > 0;
+      return DeltaProjectExpansion.getUsableUsedActionCards(player).length > 0;
     case Tag.ANIMAL:
       return player.getResourceCards(CardResource.ANIMAL).length > 0;
     default:

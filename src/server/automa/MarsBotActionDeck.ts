@@ -95,7 +95,7 @@ export class MarsBotActionDeck {
       return;
     }
     deck.push(MarsBotBonusCards.create(BonusCardName.SHIPPING_LINES));
-    if (this.marsBot.hasSecondTradeFleet) {
+    if (this.marsBot.player.colonies.getFleetSize() > 1) {
       deck.push(MarsBotBonusCards.create(BonusCardName.EXTENDED_SHIPPING_LINES));
     }
   }

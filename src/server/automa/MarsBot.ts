@@ -58,8 +58,6 @@ export class MarsBot implements IMarsBot {
   /** Spaces holding one of the bot's player markers and no tile yet. */
   public markerSpaceIds: Array<SpaceId> = [];
   public corpSpecificState: Map<string, number> = new Map();
-  /** True once the bot has unlocked its 2nd Trade Fleet (Colonies, rulebook C, p.6). */
-  public hasSecondTradeFleet: boolean = false;
 
   constructor(
     public readonly game: IGame,

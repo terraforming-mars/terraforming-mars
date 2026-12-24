@@ -41,7 +41,6 @@ function setup(options: Partial<TestGameOptions> = {}, fields: Partial<IMarsBot>
     bonusDeck: new MarsBotBonusDeck([], [], new SeededRandom(0)),
     actionDeckBonusCard: undefined,
     replacesPartyPolitics: false,
-    hasSecondTradeFleet: false,
     resolveProjectCard: (card) => played.push(card.name),
     ...fields,
   });
@@ -98,21 +97,23 @@ describe('MarsBotActionDeck', () => {
   });
 
   for (const run of [
-    {options: {expansions: {venus: true}}, generation: 2, fields: {}, expected: [BonusCardName.GOVERNMENT_INTERVENTION]},
-    {options: {expansions: {turmoil: true}}, generation: 2, fields: {}, expected: [BonusCardName.PARTY_POLITICS]},
-    {options: {expansions: {turmoil: true}}, generation: 2, fields: {replacesPartyPolitics: true}, expected: []},
-    {options: {expansions: {colonies: true}}, generation: 1, fields: {}, expected: []},
-    {options: {expansions: {colonies: true}}, generation: 2, fields: {}, expected: [BonusCardName.SHIPPING_LINES]},
+    {options: {expansions: {venus: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.GOVERNMENT_INTERVENTION]},
+    {options: {expansions: {turmoil: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.PARTY_POLITICS]},
+    {options: {expansions: {turmoil: true}}, generation: 2, fields: {replacesPartyPolitics: true}, fleetSize: 1, expected: []},
+    {options: {expansions: {colonies: true}}, generation: 1, fields: {}, fleetSize: 1, expected: []},
+    {options: {expansions: {colonies: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.SHIPPING_LINES]},
     {
       options: {expansions: {colonies: true}},
       generation: 2,
-      fields: {hasSecondTradeFleet: true},
+      fields: {},
+      fleetSize: 2,
       expected: [BonusCardName.SHIPPING_LINES, BonusCardName.EXTENDED_SHIPPING_LINES],
     },
   ]) {
     it("adds the expansions' cards to the next action deck: " + JSON.stringify(run), () => {
-      const {game, deck} = setup(run.options, run.fields);
+      const {game, marsBot, deck} = setup(run.options, run.fields);
       game.generation = run.generation;
+      marsBot.player.colonies.setFleetSize(run.fleetSize);
 
       deck.buildResearch();
 

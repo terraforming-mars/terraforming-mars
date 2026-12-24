@@ -1,10 +1,12 @@
 import {CardResource} from '@/common/CardResource';
 import {CardName} from '@/common/cards/CardName';
 import {CardType} from '@/common/cards/CardType';
+import {Size} from '@/common/cards/render/Size';
 import {Tag} from '@/common/cards/Tag';
 import {Resource} from '@/common/Resource';
 import {Card} from '@/server/cards/Card';
 import {IActionCard} from '@/server/cards/ICard';
+import {digit} from '@/server/cards/Options';
 import {CardRenderer} from '@/server/cards/render/CardRenderer';
 import {DELTA_TRACK_TAGS, DeltaProjectExpansion} from '@/server/delta/DeltaProjectExpansion';
 import {IPlayer} from '@/server/IPlayer';
@@ -34,7 +36,7 @@ export class DutchMountains extends Card implements IActionCard {
         description: 'Requires you to have advanced at least 4 steps on the Delta Project track.',
         renderData: CardRenderer.builder((b) => {
           b.action('Spend 3 energy to gain the bonus from your current step or a step you have passed on the Delta Project track, excluding the Jovian and VP steps.', (ab) => {
-            ab.energy(3).startAction.plate('Delta bonus').asterix();
+            ab.energy(3, {digit}).startAction.plate('Delta bonus', {size: Size.SMALL}).asterix();
           });
         }),
       },

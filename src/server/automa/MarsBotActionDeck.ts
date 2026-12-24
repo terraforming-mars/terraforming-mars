@@ -36,8 +36,8 @@ function isProjectCard(card: ActionDeckCard): card is IProjectCard {
  * MarsBot's action deck: the cards it plays one per turn this generation, and the bonus cards it
  * draws from its bonus deck.
  *
- * It has no discard pile. A played project card goes to the bot's played pile, and a played bonus card
- * goes back to the bonus deck.
+ * It has no discard pile. A played project card goes to the bot's played pile. A played bonus card goes to
+ * the bonus deck's discard pile, unless it was destroyed or comes back to the action deck next generation.
  */
 export class MarsBotActionDeck {
   /** The cards left to play this generation, the next one first. */

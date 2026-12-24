@@ -205,6 +205,7 @@ export interface IMarsBot {
    * Discards the top project card and returns the option its cost counts to (rulebook A, p.9; rulebook C, p.4).
    *
    * The count starts at 1 on the first option and wraps around, so a card that costs 0 picks the last one.
+   * With no project card left anywhere, it picks at random.
    * `options` must not be empty.
    */
   breakTie<T>(options: ReadonlyArray<T>): T;

@@ -101,6 +101,11 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusDeckCard, BonusCardName |
     Deck.shuffle(this.drawPile, this.random);
   }
 
+  /** Puts a card at the bottom of the draw pile, to be drawn last. */
+  public addToBottom(card: MarsBotBonusDeckCard): void {
+    this.drawPile.unshift(card);
+  }
+
   public static deserialize(d: SerializedDeck<BonusCardName | CardName>, random: Random): MarsBotBonusDeck {
     const deck = d.drawPile.map(deserializeCard);
     const discarded = d.discardPile.map(deserializeCard);

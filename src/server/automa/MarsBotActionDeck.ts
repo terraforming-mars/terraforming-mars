@@ -266,8 +266,7 @@ export class MarsBotActionDeck {
 
   /** Puts a bonus card at the bottom of the bonus deck's draw pile. */
   public addBonusCardToBottomOfBonusDeck(bonusCardName: BonusCardName): void {
-    // The deck draws from the end of the draw pile
-    this.marsBot.bonusDeck.drawPile.unshift(MarsBotBonusCards.create(bonusCardName));
+    this.marsBot.bonusDeck.addToBottom(MarsBotBonusCards.create(bonusCardName));
   }
 
   /**

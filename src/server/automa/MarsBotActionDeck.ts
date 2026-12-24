@@ -201,7 +201,7 @@ export class MarsBotActionDeck {
    * Returns false, adding nothing, when the action deck already holds the card or the card has left the game.
    */
   public addBonusCard(bonusCardName: BonusCardName): boolean {
-    if (this.cards.some((card) => !isProjectCard(card) && card.name === bonusCardName)) {
+    if (this.cards.some((card) => card.name === bonusCardName)) {
       return false;
     }
     // The corp's own action deck card stays out of the game once it destroyed itself
@@ -234,7 +234,7 @@ export class MarsBotActionDeck {
    */
   public removeBonusCard(bonusCardName: BonusCardName): void {
     this.marsBot.bonusDeck.removeByName(bonusCardName);
-    const dealt = this.cards.find((card): card is MarsBotBonusCard => !isProjectCard(card) && card.name === bonusCardName);
+    const dealt = this.cards.find((card) => card.name === bonusCardName);
     if (dealt === undefined) {
       return;
     }

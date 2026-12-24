@@ -23,6 +23,10 @@
   "Player": "Gracz",
   "Corporation": "Korporacja",
   "TR": "WT",
+  "Turmoil Points": "Punkty za Niepokoje",
+  "Colony VP": "PZ za kolonie",
+  "${0} place for ${1} award (funded by ${2})": "${0} miejsce, nagroda ${1} (ufundowana przez gracza ${2})",
+  "Claimed ${0} milestone": "Zdobyty tytuł ${0}",
   "VP": "PZ",
   "Victory Points": "Punkty Zwycięstwa",
   "% completed": "% ukończenia",
@@ -41,5 +45,5 @@
   "Milestones points": "Punkty Zwycięstwa za tytuły",
   "Awards points": "Punkty Zwycięstwa za nagrody",
 
-  "Download game log": "Pobierz log gry"
+  "Download game log": "Pobierz dziennik gry"
 }

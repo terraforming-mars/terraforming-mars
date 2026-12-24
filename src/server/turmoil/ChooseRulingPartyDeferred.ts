@@ -21,6 +21,7 @@ export class ChooseRulingPartyDeferred extends DeferredAction<IParty> {
         this.turmoil.rulingParty = party;
         this.player.game.log('The ruling party is: ${0}', (b) => b.partyName(party.name));
         PoliticalAgendas.setNextAgenda(this.turmoil, this.player.game);
+        this.turmoil.updateMarsCoalitionPolicy(this.player.game);
         this.cb(party);
         return undefined;
       });

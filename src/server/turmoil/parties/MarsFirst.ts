@@ -64,7 +64,7 @@ class MarsFirstPolicy02 implements IPolicy {
 
   onCardPlayed(player: IPlayer, card: ICard) {
     if (card.tags.includes(Tag.BUILDING)) {
-      player.stock.add(Resource.MEGACREDITS, 2, {log: true, from: {partyName: PartyName.MARS}});
+      player.defer(() => player.stock.add(Resource.MEGACREDITS, 2, {log: true, from: {partyName: PartyName.MARS}}));
     }
   }
 }

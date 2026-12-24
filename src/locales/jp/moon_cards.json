@@ -148,7 +148,7 @@
   "Spend 2 titanium. Place this tile ON THE RESERVED AREA.": "2チタン支払う. 予定地に特殊タイルを配置.",
 
   "Luna Train Station": "ルナ・トレインステーション",
-  "Requires a logistic rate of 5 or higher. Spend 2 steel. Increase your M€ production 4 steps. Place this tile on The Moon and raise the logistic rate 1 step. 2 VP FOR EACH ROAD TILE ADJACENT TO THIS TILE.": "2建材支払う. MC産出+4. 月に特殊タイルを配置し、物流レート+1段階. このタイルに隣接する道路タイル1枚毎に2VP.",
+  "Requires a logistic rate of 5 or higher. Spend 2 steel. Increase your M€ production 4 steps. Place this tile on The Moon and raise the logistic rate 1 step. 2 VP FOR EACH ROAD TILE ADJACENT TO THIS TILE.": "条件：物流レート5以上. 2建材支払う. MC産出+4. 月に特殊タイルを配置し、物流レート+1段階. このタイルに隣接する道路タイル1枚毎に2VP.",
 
   "Lunar Dust Processing Plant": "ルナ・ゴミ処理場",
   "Effect: When you place a road tile on The Moon, you spend no steel on it.": "効果：月に道路タイルを配置する場合、建材は支払わない.",
@@ -233,14 +233,14 @@
   "Requires 3 logistic rate. Steal up to 6 steel or 4 titanium from other players. (Resources may be stolen from more than 1 opponent.)": "条件：物流レート3以上. 望むならプレイヤー1人から最大6建材 または 4チタン盗む.",
 
   "Rover Drivers Union": "ローバー操縦士組合",
-  "Requires 2 logistic rate. Raise the logistic rate 1 step. Increase your M€ production 1 step per logistic rate.": "物流レート+1段階. 物流レート1毎に、MC産出+1.",
+  "Requires 2 logistic rate. Raise the logistic rate 1 step. Increase your M€ production 1 step per logistic rate.": "条件：物流レート2以上. 物流レート+1段階. 物流レート1毎に、MC産出+1.",
 
   "Rust Eating Bacteria": "錆食金",
   "1 VP per 3 microbes here.": "このカード上の3微生物毎に1VP",
   "Action: Spend 1 steel to add 2 microbes here.": "アクション：1建材支払い、このカード上に2微生物追加.",
 
   "Sinus Iridum Road Network": "虹の入江・ロード",
-  "Decrease your energy production 1 step and increase your M€ production 3 steps. Spend 1 steel. Place a road tile on The Moon and raise the logistic rate 1 step.": "電力産出-1. MC産出+3. 月に道路タイルを配置し、物流レート+1段階.",
+  "Decrease your energy production 1 step and increase your M€ production 3 steps. Spend 1 steel. Place a road tile on The Moon and raise the logistic rate 1 step.": "電力産出-1. MC産出+3. 1建材支払う. 月に道路タイルを配置し、物流レート+1段階.",
 
   "Small Duty Rovers": "小型ローバー",
   "Spend 1 titanium. Raise the logistic rate 1 step. Gain 1 M€ per habitat tile, mine tile and road tile on The Moon.": "1チタン支払う. 物流レート+1段階. 生息地タイルと鉱山タイルと道路タイルの合計数分、1MC獲得.",

@@ -8,7 +8,7 @@ import {stringToBoolean} from './database/utils';
 
 export interface PlayerInput {
     type: PlayerInputType;
-    buttonLabel: string;
+    buttonLabel: string | Message;
     title: string | Message;
     warning?: string | Message;
 
@@ -46,7 +46,7 @@ const NULL_FUNCTION = () => undefined;
 
 export abstract class BasePlayerInput<T> implements PlayerInput {
   public readonly type: PlayerInputType;
-  public buttonLabel: string = 'Save';
+  public buttonLabel: string | Message = 'Save';
   public title: string | Message;
   public warning?: string | Message;
   public cb: (param: T) => PlayerInput | undefined = NULL_FUNCTION;
@@ -81,7 +81,7 @@ export abstract class BasePlayerInput<T> implements PlayerInput {
     return this;
   }
 
-  public setButtonLabel(buttonLabel: string) : this {
+  public setButtonLabel(buttonLabel: string | Message) : this {
     this.buttonLabel = buttonLabel;
     return this;
   }

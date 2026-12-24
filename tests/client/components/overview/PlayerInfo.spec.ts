@@ -53,4 +53,45 @@ describe('PlayerInfo', () => {
     const test = playerInfo.find('div[class*="played-cards-count"]');
     expect(test.text()).to.eq('3');
   });
+
+  for (const run of [
+    {discordId: undefined, expected: undefined},
+    {discordId: '111', expected: 'https://discord.com/users/111'},
+  ] as const) {
+    it('Discord profile link ' + JSON.stringify(run), () => {
+      const thisPlayer: RecursivePartial<PublicPlayerModel> = {
+        color: 'blue',
+        discordId: run.discordId,
+        tableau: [],
+        timer: fakeTimerModel(),
+        victoryPointsBreakdown: {total: 0},
+        tags: {},
+      };
+      const playerView: RecursivePartial<PlayerViewModel> = {
+        thisPlayer: thisPlayer,
+        id: 'playerid-foo',
+        game: {gameOptions: {showTimers: false}},
+        players: [thisPlayer],
+      };
+      const playerInfo = shallowMount(PlayerInfo, {
+        ...globalConfig,
+        global: {
+          ...globalConfig.global,
+          mocks: {
+            getVisibilityState: () => false,
+            setVisibilityState: () => {},
+            isServerSideRequestInProgress: false,
+          },
+        },
+        props: {
+          player: asComplete<PublicPlayerModel>(thisPlayer),
+          playerView: asComplete<PlayerViewModel>(playerView),
+          playerIndex: 0,
+          actionLabel: 'none',
+        },
+      });
+      const link = playerInfo.find('a.player-info-discord');
+      expect(link.exists() ? link.attributes('href') : undefined).eq(run.expected);
+    });
+  }
 });

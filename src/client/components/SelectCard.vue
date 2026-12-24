@@ -220,11 +220,12 @@ export default defineComponent({
       return Array.isArray(this.$data.cards) ? this.$data.cards.map((card) => card.name) : [this.$data.cards.name];
     },
     buttonLabel(): string | Message {
-      if (this.selectOnlyOneCard) {
-        return this.playerinput.buttonLabel;
+      const buttonLabel = this.playerinput.buttonLabel;
+      if (this.selectOnlyOneCard || typeof buttonLabel !== 'string') {
+        return buttonLabel;
       }
       return {
-        message: this.playerinput.buttonLabel + ' ${0}',
+        message: buttonLabel + ' ${0}',
         data: [{
           type: LogMessageDataType.RAW_STRING,
           value: String(this.cardsSelected),

@@ -128,7 +128,7 @@
 "Steal up to 4 M€, plus 1 extra M€ for each corruption resource you have, from any player.": "Varasta enintään 4 M€, plus 1 ylimääräinen M€ jokaista korruptioresurssiasi kohti, keneltä tahansa pelaajalta.",
 
 "Hyperspace Drive Prototype": "Hyperavaruusajurin prototyyppi",
-"Requires that 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Vaatii 3 tiedeympyrää. Aseta hävittäjäresurssi kortille jonka omistat, tai saat 1 titaanin jos sinulla ei ole sopivaa korttia. Aseta tiederesurssi kortille jonka omistat, tai nosta MKL:ääsi 1 askel, jos sinulla ei ole sopivaa korttia.",
+"Requires 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Vaatii 3 tiedeympyrää. Aseta hävittäjäresurssi kortille jonka omistat, tai saat 1 titaanin jos sinulla ei ole sopivaa korttia. Aseta tiederesurssi kortille jonka omistat, tai nosta MKL:ääsi 1 askel, jos sinulla ei ole sopivaa korttia.",
 
 "Imported Heavy Machinery": "Tuodut raskaat koneet",
 "Excavate 2 underground resources.": "Kaiva 2 maanalaista resurssia.",
@@ -163,7 +163,7 @@
 "Requires 1 city in play.": "Vaatii 1 kaupungin pelissä.",
 
 "Media Frenzy": "Mediakiihko",
-"Remove up to 1 corruption from another player. Reveal 2 cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Poista enintään 1 korruptio toiselta pelaajalta. Paljasta 2 korttia pakasta kunnes paljastat 2 tapahtumakorttia. Ota ne käteen ja hylkää loput.",
+"Remove up to 1 corruption from another player. Reveal cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Poista enintään 1 korruptio toiselta pelaajalta. Paljasta 2 korttia pakasta kunnes paljastat 2 tapahtumakorttia. Ota ne käteen ja hylkää loput.",
 
 "Mercenary Squad": "Palkkasotilasjoukkue",
 "Requires 1 corruption. Remove up to 2 resources from ANY card": "Vaatii 1 korruption. Poista enintään 2 resurssia MILTÄ TAHANSA kortilta",
@@ -173,7 +173,7 @@
 "Excavate an underground resource. Put 1 microbe on this card.": "Kaiva maanalainen resurssi. Aseta 1 mikrobi tälle kortille.",
 
 "Microgravimetry": "Mikrogravimetria",
-"Action: Spend 2 energy identify 3 underground resources. Then claim 1 of them.": "TOIMINTO: Käytä 2 energiaa tunnistaaksesi 3 maanalaista resurssia. Sitten lunasta 1 niistä.",
+"Action: Spend 2 energy to identify 3 underground resources. Then claim 1 of them.": "TOIMINTO: Käytä 2 energiaa tunnistaaksesi 3 maanalaista resurssia. Sitten lunasta 1 niistä.",
 
 "Microprobing Technology": "Mikrotunnusteluteknologia",
 "Requires 1 science tag. Gain 3 plants. Identify 2 underground resources. Claim 1 of them.": "Vaatii tiedeympyrän. Saat 3 kasvia. Tunnista 2 maanalaista resurssia. Lunasta 1 niistä.",
@@ -256,7 +256,7 @@
 
 "Search for Life Underground": "Maanalaisen elämän etsintä",
 "Action: Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here.": "TOIMINTO: Käytä 1 M€ tunnistaaksesi maanalaisen resurssin. Jos siinä on vähintään 1 mikrobi, lisää tiederesurssi tähän.",
-"Temperature must -18° C or colder.": "Lämpötilan täytyy olla -18° C tai kylmempi.",
+"Temperature must be -18° C or colder.": "Lämpötilan täytyy olla -18° C tai kylmempi.",
 
 "Server Sabotage": "Palvelinsabotaasi",
 "Gain 1 corruption. Draw a card. Remove all underground resources from the board.": "Saat 1 korruption. Nosta kortti. Poista kaikki maanalaiset resurssit laudalta.",

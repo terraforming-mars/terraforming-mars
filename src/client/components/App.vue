@@ -65,6 +65,8 @@ const SpectatorHome = defineAsyncComponent(() => import('@/client/components/Spe
 const StartScreen = defineAsyncComponent(() => import('@/client/components/StartScreen.vue'));
 import {$t, setTranslationContext} from '@/client/directives/i18n';
 import {paths} from '@/common/app/paths';
+import {LoginRequiredResponse} from '@/common/app/LoginRequiredResponse';
+import {statusCode} from '@/common/http/statusCode';
 import {PlayerViewModel, ViewModel} from '@/common/models/PlayerModel';
 import {SimpleGameModel} from '@/common/models/SimpleGameModel';
 import {SpectatorModel} from '@/common/models/SpectatorModel';
@@ -193,13 +195,36 @@ export default defineComponent({
       const url = 'api/' + path + window.location.search.replace('&noredirect', '');
 
       return fetch(url)
-        .then((resp) => {
+        .then(async (resp) => {
+          if (path === paths.PLAYER) {
+            switch (resp.status) {
+            // TODO(kberg): send any 401 to the login page, which needs a shared fetch helper.
+            case statusCode.unauthorized: {
+              // Access to this player page is denied because the player isn't logged in.
+              const redirect = window.location.pathname + window.location.search;
+              window.location.replace(`${paths.LOGIN}?redirect=${encodeURIComponent(redirect)}`);
+              return undefined;
+            }
+
+            case statusCode.forbidden:
+              if (resp.headers.get('Content-Type')?.startsWith('application/json')) {
+                // Access to this player page is denied because they don't own that player.
+                const refusal: LoginRequiredResponse = await resp.json();
+                window.location.replace(`${paths.SPECTATOR}?id=${refusal.spectatorId}`);
+                return undefined;
+              }
+            }
+          }
+
           if (!resp.ok) {
             throw new Error(`Error getting game data: ${resp.statusText}`);
           }
           return resp.json();
         })
-        .then((model: ViewModel) => {
+        .then((model: ViewModel | undefined) => {
+          if (model === undefined) {
+            return false;
+          }
           if (path === paths.PLAYER) {
             app.playerView = model as PlayerViewModel;
             setTranslationContext(app.playerView);

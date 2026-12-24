@@ -85,7 +85,7 @@ describe('MarsBotDraftResolver', () => {
       expect(picked).to.eq(buildingCard);
     });
 
-    // Asteroid is an event with a Space tag, so it shows two tags and Carbonate Processing shows one.
+    // Asteroid is an event with a space tag, so it shows two tags and Carbonate Processing shows one.
     const eventPriority: MarsBotDraftPriority = {type: 'tags', tags: [Tag.EVENT]};
     for (const run of [
       {priority: eventPriority, hand: [earthCard, spaceCard], expected: spaceCard},

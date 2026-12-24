@@ -15,14 +15,14 @@
     "Requires Venus, Earth and Jovian tags. Increase your steel production 2 steps.": "Musisz posiadać co najmniej po 1 symbolu Wenus, Ziemi i Jowisza. Podnieś swoją produkcję stali o 2 poziomy.",
 
     "Corroder Suits": "Pancerze Antykorozyjne",
-    "Increase your M€ production 2 steps. Add 1 resource to ANY Venus CARD.": "Podnieś swoją produkcję M€ o 2 poziomy. Umieść 1, wybraną jednostkę, na dowolnej karcie z symbolem Wenus.",
+    "Increase your M€ production 2 steps. Add 1 resource to ANY Venus CARD.": "Podnieś swoją produkcję M€ o 2 poziomy. Umieść 1 wybraną jednostkę zasobów na dowolnej karcie z symbolem Wenus.",
 
     "Venusian Insects": "Wenusjańskie Insekty",
     "Action: add 1 Microbe to this card.": "Akcja: Umieść na tej karcie 1 jednostkę mikrobów.",
     "1 VP for every 2nd Microbe on this card.": "Otrzymujesz 1 PZ za każde 2 jednostki mikrobów znajdujące się na tej karcie.",
     "Requires Venus 12%.": "Współczynnik Terraformacji Wenus musi wynosić co najmniej 12%.",
 
-    "Sulphur-Eating Bacteria": "Bakterie Siarkowe",
+    "Sulphur-Eating Bacteria": "Siarkożerne Bakterie",
     "Action: Add 1 microbe to this card, or spend any number of microbes here to gain triple amount of M€.": "Akcja: Umieść na tej karcie 1 jednostkę mikrobów lub wydaj dowolną liczbę jednostek mikrobów z tej karty. Otrzymujesz 3 M€ za każdą wydaną jednostkę.",
     "Requires Venus 6%": "Współczynnik Terraformacji Wenus musi wynosić co najmniej 6%.",
 
@@ -60,10 +60,10 @@
     "Jet Stream Microscrappers": "Mikrouzdatniacze Strumieniowe",
     "Action: Spend 1 titanium to add 2 floaters here, or spend 2 floaters here to raise Venus 1 step.": "Akcja: Wydaj 1 jednostkę tytanu, aby umieścić na tej karcie 2 jednostki dryfowców lub wydaj 2 jednostki dryfowców z tej karty, aby podnieść Współczynnik Terraformacji Wenus o 1 poziom.",
 
-    "Spin-Inducing Asteroid": "Ruch Asteroidy Wywołany Indukcją",
+    "Spin-Inducing Asteroid": "Indukcja Ruchu Obrotowego",
     "Venus must be 10% or lower. Raise Venus 2 steps.": "Współczynnik Terraformacji Wenus wynosi co najwyżej 10%. Podnieś Współczynnik Terraformacji Wenus o 2 poziomy.",
 
-    "Dirigibles": "Sterowce",
+    "Dirigibles": "Statki Powietrzne",
     "Action: Add 1 floater to ANY card": "Akcja: Umieść 1 jednostkę dryfowców na dowolnej karcie.",
     "Effect: When playing a Venus tag, Floaters here may be used as payment, and are worth 3M€ each.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Wenus, do pokrycia kosztu możesz wydać jednostki dryfowców znajdujące się na tej karcie. Każda jednostka dryfowców jest warta 3 M€.",
 
@@ -100,6 +100,8 @@
 
     "Deuterium Export": "Eksport Deuteru",
     "Action: Add 1 floater to this card.": "Akcja: Umieść na tej karcie 1 jednostkę dryfowców.",
+    "Add 1 floater to ANY card": "Umieść 1 jednostkę dryfowców na dowolnej karcie",
+    "Action: Add 1 microbe to ANY Venus CARD, or remove 2 microbes to raise Venus 1 step.": "Akcja: Umieść 1 jednostkę mikrobów na dowolnej karcie z symbolem Wenus lub usuń 2 jednostki mikrobów z tej karty, aby podnieść Współczynnik Terraformacji Wenus o 1 poziom.",
     "Action: Add 1 floater to this card, or spend 1 floater here to increase your energy production 1 step.": "Akcja: Umieść na tej karcie 1 jednostkę dryfowców lub wydaj 1 jednostkę dryfowców z tej karty, aby podnieść swoją produkcję energii o 1 poziom.",
     "Remove 1 floater to raise energy production 1 step": "Wydaj 1 jednostkę dryfowców. Podnieś produkcję energii o 1 poziom",
     "Remove floater": "Wydaj 1 jednostkę dryfowców",
@@ -135,7 +137,7 @@
     "Action: Add 1 floater to this card, or spend 1 floater here to raise your M€ production 1 step.": "Akcja: Umieść na tej karcie 1 jednostkę dryfowców lub wydaj 1 jednostkę dryfowców z tej karty, aby podnieść swoją produkcję M€ o 1 poziom.",
 
     "Maxwell Base": "Baza Maxwella",
-    "Action: Add 1 resource to ANOTHER VENUS CARD.": "Akcja: Umieść 1 wybraną jednostkę na innej karcie z symbolem Wenus.",
+    "Action: Add 1 resource to ANOTHER VENUS CARD.": "Akcja: Umieść 1 wybraną jednostkę zasobów na innej karcie z symbolem Wenus.",
     "Requires Venus 12%. Decrease your energy production 1 step. Place a city tile ON THE RESERVED AREA.": "Współczynnik Terraformacji Wenus musi wynosić co najmniej 12%. Obniż swoją produkcję energii o 1 poziom. Umieść obszar miasta na zarezerwowanym polu.",
 
     "Sister Planet Support": "Wsparcie Siostrzanej Planety",
@@ -168,7 +170,7 @@
     "Orbital Reflectors": "Reflektory Orbitalne",
     "Raise Venus 2 steps. Increase your heat production 2 steps.": "Podnieś Współczynnik Terraformacji Wenus o 2 poziomy. Podnieś swoją produkcję ciepła o 2 poziomy.",
 
-    "Saturn Surfing": "Saturniański surfing",
+    "Saturn Surfing": "Saturniański Cloudsurfing",
     "Action: Spend 1 floater from here to gain 1 M€ from each floater here, INCLUDING THE PAID FLOATER. Max 5.": "Akcja: Wydaj 1 jednostkę dryfowców z tej karty, aby otrzymać po 1 M€ za każdą znajdującą się na tej karcie jednostkę dryfowców, włączając usuniętą jednostkę (max 5).",
     "Add 1 floater here for every Earth tag you have, including this.": "Umieść na tej karcie po 1 jednostce dryfowców za każdy posiadany symbol Ziemi (z tym włącznie)."
 }

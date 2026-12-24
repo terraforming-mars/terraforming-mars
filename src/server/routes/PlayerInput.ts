@@ -36,8 +36,6 @@ export class PlayerInput extends Handler {
   public override async post(req: Request, res: Response, ctx: Context): Promise<void> {
     const playerId = ctx.urlParams.playerId('id');
 
-    ctx.ipTracker.addParticipant(playerId, ctx.ip);
-
     // This is the exact same code as in `ApiPlayer`. I bet it's not the only place.
     const game = await ctx.gameLoader.getGame(playerId);
     if (game === undefined) {
@@ -50,6 +48,10 @@ export class PlayerInput extends Handler {
       console.warn(`unable to find player ${playerId}`, err);
       throw RouteError.notFound();
     }
+    if (!this.isPlayerUser(player, ctx)) {
+      throw RouteError.forbidden();
+    }
+    ctx.ipTracker.addParticipant(playerId, ctx.ip);
     return this.processInput(req, res, ctx, player);
   }
 
@@ -80,7 +82,7 @@ export class PlayerInput extends Handler {
     } catch (err) {
       console.error(err);
     }
-    responses.writeJson(res, ctx, Server.getPlayerModel(player));
+    responses.writeJson(res, Server.getPlayerModel(player));
   }
 
   private async processInput(req: Request, res: Response, ctx: Context, player: IPlayer): Promise<void> {
@@ -101,7 +103,7 @@ export class PlayerInput extends Handler {
         await this.performUndo(req, res, ctx, player);
       } else {
         player.process(entity);
-        responses.writeJson(res, ctx, Server.getPlayerModel(player));
+        responses.writeJson(res, Server.getPlayerModel(player));
       }
     } catch (e) {
       if (!(e instanceof AppError || e instanceof InputError)) {

@@ -1,4 +1,5 @@
 import {DEFAULT_URL_ROOT} from '../../../common/constants';
+import {AuthUser, authUserId} from '@/server/server/auth/AuthUser';
 
 export type DiscordId = string;
 
@@ -6,8 +7,8 @@ export type DiscordUser = {
   id: DiscordId // the user's id identity
   username: string // the user's username, not unique across the platform identify
   discriminator: string // the user's Discord-tag identify
-  global_name?: string // the user's display name, if it is set. For bots, this is the application name identify
-  avatar?: string // the user's avatar hash identify
+  global_name?: string | null // the user's display name, if it is set. For bots, this is the application name identify
+  avatar?: string | null // the user's avatar hash identify
   bot?: boolean // whether the user belongs to an OAuth2 application identify
   system?: boolean // whether the user is an Official Discord System user (part of the urgent message system) identify
   mfa_enabled?: boolean // whether the user has two factor enabled on their account identify
@@ -22,7 +23,26 @@ export type DiscordUser = {
   avatar_decoration_data?: Record<string, unknown> // data for the user's avatar decoration
 };
 
+/**
+ * Keeps only the parts of `user` that a login session needs.
+ *
+ * The name is the user's Discord display name, or their username when they have none.
+ */
+export function toDiscordAuthUser(user: DiscordUser): AuthUser {
+  const authUser: AuthUser = {
+    id: authUserId('discord', user.id),
+    provider: 'discord',
+    name: user.global_name ?? user.username,
+  };
+  if (user.avatar) {
+    authUser.avatar = user.avatar;
+  }
+  return authUser;
+}
+
 const URL_ROOT = process.env.URL_ROOT || DEFAULT_URL_ROOT;
+/** How long to wait for each call to Discord. */
+const FETCH_TIMEOUT_MS = 10_000;
 const REDIRECT_URI = `${URL_ROOT}/auth/discord/callback`;
 
 /** Builds the URL of Discord's login page, which sends the user back to this server's callback with `state`. */
@@ -53,6 +73,7 @@ export async function getDiscordUser(code: string): Promise<DiscordUser> {
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   const tokenData: TokenData = await tokenResponse.json();
@@ -81,6 +102,7 @@ export async function getDiscordUser(code: string): Promise<DiscordUser> {
     headers: {
       authorization: `${tokenData.token_type} ${tokenData.access_token}`,
     },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
   if (userResponse.ok === false) {

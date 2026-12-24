@@ -130,7 +130,7 @@
 "Steal up to 4 M€, plus 1 extra M€ for each corruption resource you have, from any player.": "Klaue bis zu 4 M€, plus 1 zusätzliche M€ für jede Korruptionsressource, die du hast, von einem beliebigen Spieler.",
 
 "Hyperspace Drive Prototype": "Hyperraum-Antrieb Prototyp",
-"Requires that 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Benötigt 3 Wissenschafts-Symbole. Lege einen Jäger auf eine Karte, die du besitzt, oder erhalte 1 Titan, wenn du keine passende Karte hast. Lege eine Wissenschaftsressource auf eine Karte, die du besitzt, oder erhalte 1 TW, wenn du keine passende Karte hast.",
+"Requires 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Benötigt 3 Wissenschafts-Symbole. Lege einen Jäger auf eine Karte, die du besitzt, oder erhalte 1 Titan, wenn du keine passende Karte hast. Lege eine Wissenschaftsressource auf eine Karte, die du besitzt, oder erhalte 1 TW, wenn du keine passende Karte hast.",
 
 "Imported Heavy Machinery": "Importierte Spezialmaschinen",
 "Excavate 2 underground resources.": "Grabe 2 unterirdische Ressourcen aus.",
@@ -165,7 +165,7 @@
 "Requires 1 city in play.": "Benötigt 1 Stadt im Spiel.",
 
 "Media Frenzy": "Medienrausch",
-"Remove up to 1 corruption from another player. Reveal 2 cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Entferne bis zu 1 Korruption von einem anderen Spieler. Ziehe 2 Karten, bis du 2 Ereigniskarten aufdeckst. Nimm sie auf die Hand und wirf den Rest ab.",
+"Remove up to 1 corruption from another player. Reveal cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Entferne bis zu 1 Korruption von einem anderen Spieler. Ziehe 2 Karten, bis du 2 Ereigniskarten aufdeckst. Nimm sie auf die Hand und wirf den Rest ab.",
 
 "Mercenary Squad": "Söldnertruppe",
 "Requires 1 corruption. Remove up to 2 resources from ANY card": "Benötigt 1 Korruption. Entferne bis zu 2 Ressourcen von einer beliebigen Karte",
@@ -175,7 +175,7 @@
 "Excavate an underground resource. Put 1 microbe on this card.": "Grabe eine unterirdische Ressource aus. Lege 1 Mikrobe auf diese Karte.",
 
 "Microgravimetry": "Mikrogravimetrie",
-"Action: Spend 2 energy identify 3 underground resources. Then claim 1 of them.": "AKTION: Bezahle 2 Energie, um 3 unterirdische Ressourcen zu identifizieren. Beanspruche 1 davon.",
+"Action: Spend 2 energy to identify 3 underground resources. Then claim 1 of them.": "AKTION: Bezahle 2 Energie, um 3 unterirdische Ressourcen zu identifizieren. Beanspruche 1 davon.",
 
 "Microprobing Technology": "Mikroskopische Technologie",
 "Requires 1 science tag. Gain 3 plants. Identify 2 underground resources. Claim 1 of them.": "Benötigt 1 Wissenschafts-Symbol. Erhalte 3 Pflanzen. Identifiziere 2 unterirdische Ressourcen. Beanspruche 1 davon.",
@@ -259,7 +259,7 @@
 
 "Search for Life Underground": "Suche nach Leben im Untergrund",
 "Action: Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here.": "AKTION: Bezahle 1 M€, um eine unterirdische Ressource zu identifizieren. Wenn mindestens 1 Mikrobe abgebildet ist, füge hier eine wissenschaftliche Ressource hinzu.",
-"Temperature must -18° C or colder.": "Die Temperatur muss -18° C oder kälter sein.",
+"Temperature must be -18° C or colder.": "Die Temperatur muss -18° C oder kälter sein.",
 
 "Server Sabotage": "Serversabotage",
 "Gain 1 corruption. Draw a card. Remove all underground resources from the board.": "Erhalte 1 Korruption. Ziehe eine Karte. Entferne alle unterirdischen Ressourcen vom Spielbrett.",

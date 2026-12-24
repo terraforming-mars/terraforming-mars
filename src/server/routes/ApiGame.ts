@@ -22,6 +22,6 @@ export class ApiGame extends Handler {
       throw RouteError.notFound('game not found');
     }
     const model = Server.getSimpleGameModel(game);
-    responses.writeJson(res, ctx, model);
+    responses.writeJson(res, model);
   }
 }

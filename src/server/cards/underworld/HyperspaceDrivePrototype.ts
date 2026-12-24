@@ -25,7 +25,7 @@ export class HyperspaceDrivePrototype extends Card implements IProjectCard {
           b.resource(CardResource.FIGHTER).or().titanium(1).asterix().br;
           b.resource(CardResource.SCIENCE).or().tr(1).asterix().br;
         }),
-        description: 'Requires that 3 science tags. ' +
+        description: 'Requires 3 science tags. ' +
         'Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. ' +
         'Put a science resource on a card you own, or gain 1 TR if you have no suitable card.',
       },

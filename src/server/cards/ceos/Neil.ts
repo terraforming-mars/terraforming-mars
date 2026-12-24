@@ -28,7 +28,7 @@ export class Neil extends CeoCard {
   public onCardPlayedByAnyPlayer(thisCardOwner: IPlayer, card: ICard) {
     for (const tag of card.tags) {
       if (tag === Tag.MOON) {
-        thisCardOwner.game.getCardPlayerOrThrow(this.name).stock.add(Resource.MEGACREDITS, 1, {log: true});
+        thisCardOwner.defer(() => thisCardOwner.stock.add(Resource.MEGACREDITS, 1, {log: true}));
       }
     }
     return undefined;

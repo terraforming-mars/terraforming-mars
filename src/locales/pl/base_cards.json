@@ -95,7 +95,7 @@
     "Place an ocean tile. Decrease your M€ production 2 steps and increase your heat production 3 steps.": "Umieść na planszy obszar oceanu. Obniż swoją produkcję M€ o 2 poziomy. Podnieś swoją produkcję ciepła o 3 poziomy.",
 
 	"Arctic Algae": "Algi Arktyczne",
-    "(Effect: When anyone places an ocean tile, gain 2 plants.)": "Efekt trwały: Gdy którykolwiek z graczy umieszcza obszar oceanu na planszy, otrzymujesz 2 jednostki roślinności.",
+    "Effect: When anyone places an ocean tile, gain 2 plants.": "Efekt trwały: Gdy którykolwiek z graczy umieszcza obszar oceanu na planszy, otrzymujesz 2 jednostki roślinności.",
     "It must be -12 C or colder to play. Gain 1 plant.": "Temperatura musi wynosić co najwyżej -12°C. Otrzymujesz 1 jednostkę roślinności.",
 
 	"Predators": "Drapieżniki",
@@ -110,14 +110,14 @@
     "Requires -12 C or warmer. Add 1 animal TO ANY ANIMAL CARD. Gain 3 plants. Increase your M€ production 2 steps.": "Temperatura musi wynosić co najmniej -12°C. Umieść 1 jednostkę zwierząt na dowolnej karcie z symbolem Zwierząt. Otrzymujesz 3 jednostki roślinności. Podnieś swoją produkcję M€ o 2 poziomy.",
 
 	"Interstellar Colony Ship": "Międzygwiezdny Statek Kolonizacyjny",
-    "Requires that you have 5 science tags.": "Musisz posiadać 4 symboli Nauki.",
+    "Requires that you have 5 science tags.": "Musisz posiadać co najmniej 5 symboli Nauki.",
 
 	"Security Fleet": "Flota Obronna",
     "Action: Spend 1 titanium to add 1 fighter resource to this card.": "Akcja: Wydaj 1 jednostkę tytanu, aby umieścić na tej karcie 1 jednostkę myśliwców.",
     "1 VP for each fighter resource on this card.": "Otrzymujesz 1 PZ za każdą jednostkę myśliwców znajdującą się na tej karcie.",
 
 	"Cupola City": "Miasto pod Kopułą",
-    "Oxygen must be 9% or less. Place a city tile. Decrease your energy production 1 step and increase your M€ production 3 steps.": "Poziom tlenu musi wynosić co najwyżej 9%. Umieść na planszy obszar miasta. Obniż swoją produkcję energii o 1 poziom, Podnieś swoją produkcję M€ o 3 poziomy.",
+    "Oxygen must be 9% or less. Place a city tile. Decrease your energy production 1 step and increase your M€ production 3 steps.": "Poziom tlenu musi wynosić co najwyżej 9%. Umieść na planszy obszar miasta. Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 3 poziomy.",
 
 	"Lunar Beam": "Wiązka z Księżyca",
     "Decrease your M€ production 2 steps and increase your heat production and energy production 2 steps each.": "Obniż swoją produkcję M€ o 2 poziomy. Podnieś swoją produkcję ciepła i energii o 2 poziomy.",
@@ -136,7 +136,7 @@
     "Requires 4% oxygen.": "Poziom tlenu musi wynosić co najmniej 4%.",
 
 	"Ants": "Mrówki",
-    "Action: Remove 1 microbe from any card to add 1 to this card.": "Akcja: Usuń do 1 jednostkę mikrobów z innej karty dowolnego gracza i umieść ją na tej karcie.",
+    "Action: Remove 1 microbe from any card to add 1 to this card.": "Akcja: Usuń 1 jednostkę mikrobów z innej karty dowolnego gracza i umieść ją na tej karcie.",
     "1 VP per 2 microbes on this card.": "Otrzymujesz 1 PZ za każde 2 jednostki mikrobów znajdujące się na tej karcie.",
 
 	"Release of Inert Gases": "Wypuszczenie Gazów Obojętnych",
@@ -334,12 +334,13 @@
     "Reduce your heat production 2 steps and increase your M€ production 3 steps.": "Obniż swoją produkcję ciepła o 2 poziomy. Podnieś swoją produkcję M€ o 3 poziomy.",
 
 	"Toll Station": "Stacja Celna",
-    "Increase your M€ production 1 step for each space tag your OPPONENTS have.": "Podnieś swoją produkcję M€ o 1 poziom za każdy symboli Przestrzeni Kosmicznej posiadany przez Twoich przeciwników.",
+    "Increase your M€ production 1 step for each space tag your OPPONENTS have.": "Podnieś swoją produkcję M€ o 1 poziom za każdy symbol Przestrzeni Kosmicznej posiadany przez Twoich przeciwników.",
 
 	"Fueled Generators": "Generatory Paliwowe",
     "Decrease your M€ production 1 step and increase your energy production 1 steps.": "Obniż swoją produkcję M€ o 1 poziom. Podnieś swoją produkcję energii o 1 poziom.",
 
 	"Ironworks": "Huty",
+	"ArchaeBacteria": "Archeony",
     "Action: Spend 4 energy to gain 1 steel and raise oxygen 1 step.": "Akcja: Wydaj 4 jednostki energii, aby otrzymać 1 jednostkę stali i podnieść poziom tlenu o 1 poziom.",
 
 	"Power Grid": "Sieć Energetyczna",
@@ -406,7 +407,7 @@
     "Requires 3 ocean tiles and that you lose 1 plant. Increase your plant production 1 step.": "Na planszy muszą znajdować się co najmniej 3 obszary oceanów. Wydaj 1 jednostkę roślinności. Podnieś swoją produkcję roślinności o 1 poziom.",
 
 	"Industrial Center": "Ośrodek Przemysłowy",
-    "Action: Spend 7 M€ to increase your steel production 1 step.": "Akcja: Wydaj 7 M€, aby podnieś swoją produkcję stali o 1 poziom.",
+    "Action: Spend 7 M€ to increase your steel production 1 step.": "Akcja: Wydaj 7 M€, aby podnieść swoją produkcję stali o 1 poziom.",
     "Place this tile adjacent to a city tile.": "Umieść ten obszar na polu sąsiadującym z obszarem miasta.",
 
 	"Hired Raiders": "Wynajęci Łupieżcy",
@@ -466,7 +467,7 @@
     "Requires 3 ocean tiles. Increase your energy production 1 step.": "Na planszy muszą się znajdować co najmniej 3 obszary oceanów. Podnieś swoją produkcję energii o 1 poziom.",
 
 	"Lava Flows": "Strumienie Lawy",
-    "Raise temperature 2 steps and place this tile ON EITHER THARSIS THOLUS, ASCRAEUS MONS, PAVONIS MONS OR ARSIA MONS.": "Podnieś temperaturę o 2 poziomy. Umieść ten obszar specjalny na jednym z wymienionych obszarów: Tharsis Tolus, Ascraeus Mons, Pavonis Mons, Arsia Mons.",
+    "Raise temperature 2 steps and place this tile ON EITHER THARSIS THOLUS, ASCRAEUS MONS, PAVONIS MONS OR ARSIA MONS.": "Podnieś temperaturę o 2 poziomy. Umieść ten obszar specjalny na jednym z wymienionych obszarów: Tharsis Tholus, Ascraeus Mons, Pavonis Mons, Arsia Mons.",
 
 	"Power Plant": "Elektrownia",
     "Increase your energy production 1 step.": "Podnieś swoją produkcję energii o 1 poziom.",
@@ -486,7 +487,7 @@
 
 	"Herbivores": "Roślinożercy",
     "Effect: When you place a greenery tile, add an animal to this card.": "Efekt trwały: Gdy umieszczasz na planszy obszar zieleni, umieść na tej karcie 1 jednostkę zwierząt.",
-    "Requires 8% oxygen. +1 animal to this card. -1 any plant production": "Poziom tlenu musi wynosić co najmniej 8%. Umieść na tej karcie 1 jednostkę zwierząt. Obniż produkcję roślinności dowolnego gracza o 1 poziom.)",
+    "Requires 8% oxygen. +1 animal to this card. -1 any plant production": "Poziom tlenu musi wynosić co najmniej 8%. Umieść na tej karcie 1 jednostkę zwierząt. Obniż produkcję roślinności dowolnego gracza o 1 poziom.",
 
 	"Insects": "Insekty",
     "Requires 6% oxygen. Increase your plant production 1 step for each plant tag you have.": "Poziom tlenu musi wynosić co najmniej 6%. Podnieś swoją produkcję roślinności o 1 poziom za każdy posiadany symbol Roślinności.",
@@ -520,6 +521,21 @@
 	"Nitrite Reducing Bacteria": "Bakterie Rozkładające Azotany",
     "Action: Add 1 microbe to this card, or remove 3 microbes to increase your TR 1 step.": "Akcja: Umieść na tej karcie 1 jednostkę mikrobów, lub usuń 3 jednostki mikrobów z tej karty, aby podnieść swój WT o 1 poziom.",
     "Add 3 microbes to this card.": "Umieść 3 jednostki mikrobów na tej karcie.",
+    "Gain 1 plant": "Otrzymujesz 1 jednostkę roślinności",
+    "Mining Guild's effect does not trigger when tiles are placed on The Moon. This is an intentional decision to prevent it from being overpowered.": "Efekt Gildii Górniczej nie działa przy umieszczaniu obszarów na Księżycu. To celowa decyzja, która ma zapobiec zbytniej sile tej karty.",
+    "From the unofficial FAQ 1.7:": "Z nieoficjalnego FAQ 1.7:",
+    "This card cannot be played if you have no building cards in play with a production box that you can fully copy.": "Tej karty nie można zagrać, jeśli nie masz w grze żadnej karty z symbolem Budowli z polem produkcji, które możesz w całości skopiować.",
+    "This card cannot be used on an opponent's project card/Prelude card/corporation - only your own.": "Tej karty nie można użyć na karcie projektu, karcie preludium ani korporacji przeciwnika, a jedynie na własnych.",
+    "When copying \"Mining Rights\" or \"Mining Area\" (placed on a space with a steel or titaniumplacement bonus, granting the corresponding production) Robotic Workforce will copy the exact production that was obtained from the tile when it was placed (either titanium or steel).": "Przy kopiowaniu kart „Prawa Górnicze” lub „Obszar Górniczy” (umieszczonych na polu z premią stali lub tytanu, co dało odpowiednią produkcję) Zautomatyzowana Siła Robocza skopiuje dokładnie tę produkcję, którą uzyskano z pola przy umieszczaniu obszaru (tytanu albo stali).",
+    "When copying \"Medical Lab\" , you recount your current number of building tags when you play \"Robotic Workforce\" and increase your MC production accordingly (in which case you may gain more production than when you originally played \"Medical Lab\").": "Przy kopiowaniu karty „Laboratorium Medyczne” w chwili zagrywania karty „Zautomatyzowana Siła Robocza” ponownie liczysz swoje aktualne symbole Budowli i odpowiednio podnosisz produkcję M€ (możesz więc otrzymać więcej produkcji niż przy pierwotnym zagraniu karty „Laboratorium Medyczne”).",
+    "This card ONLY copies the production box (brown background) on the bottom of a building card, not other effects. Any decreases in production outlined in the box must still be performed.": "Ta karta kopiuje tylko pole produkcji (brązowe tło) u dołu karty z symbolem Budowli, a nie inne efekty. Nadal trzeba wykonać wszystkie obniżenia produkcji widoczne w tym polu.",
+    "For example, if playing this card on \"Immigrant City\", you would copy only the bottom production box (minus 1 energy production, minus 2 MC production) and not the top production box (1 MC production when a city is played).": "Przykładowo, zagrywając tę kartę na kartę „Miasto Imigrantów”, skopiujesz tylko dolne pole produkcji (obniżenie produkcji energii o 1 poziom i produkcji M€ o 2 poziomy), a nie górne pole produkcji (1 poziom produkcji M€, gdy umieszczane jest miasto).",
+    "This card can be used to duplicate production from a Prelude card with a building tag.": "Tej karty można użyć, aby skopiować produkcję z karty preludium z symbolem Budowli.",
+    "This card can be used to copy the Research Network prelude card to gain 1 MC production (by treating the Wild tag as a building tag for that action).": "Tej karty można użyć, aby skopiować kartę preludium „Sieć Badawcza” i otrzymać 1 poziom produkcji M€ (na potrzeby tej akcji symbol Uniwersalny liczy się jako symbol Budowli).",
+    "This card can also be used to duplicate production from a corporation with a building tag (e.g., Manutech).": "Tej karty można też użyć, aby skopiować produkcję z korporacji z symbolem Budowli (np. Manutech).",
+    "It cannot copy production boxes that are part of an effect or action in the upper panel of a blue card or on a corporation.": "Nie może ona kopiować pól produkcji będących częścią efektu lub akcji w górnym panelu niebieskiej karty albo na korporacji.",
+    "Only a production box on the lower panel (on a green or blue card) can be copied, or production on a corporation that is NOT part of an action or effect. For example, \"Robotic Workforce\" can copy the steel production from the Factorum corporation, but not the energyproduction.": "Można skopiować tylko pole produkcji z dolnego panelu (na zielonej lub niebieskiej karcie) albo taką produkcję z korporacji, która nie jest częścią akcji ani efektu. Przykładowo „Zautomatyzowana Siła Robocza” może skopiować produkcję stali z korporacji Factorum, ale nie produkcję energii.",
+    "If copying a card that reduces production of any player (e.g., \"Heat Trappers\") you once again can choose any player to reduce production from (even a different player than was chosen for the originally played card).": "Kopiując kartę, która obniża produkcję dowolnego gracza (np. „Pułapki Cieplne”), ponownie możesz wybrać dowolnego gracza, któremu obniżysz produkcję (nawet innego niż przy pierwotnym zagraniu tej karty).",
     "Remove 3 microbes to increase your terraform rating 1 step": "Usuń z tej karty 3 jednostki mikrobów, aby podnieść swój WT o 1 poziom.",
 	"Remove microbes": "Usuń jednostki mikrobów.",
     "Add 1 microbe to this card": "Umieść 1 jednostkę mikrobów na tej karcie.",
@@ -547,7 +563,7 @@
     "Increase your heat production 1 step.": "Podnieś swoją produkcję ciepła o 1 poziom.",
 
 	"Magnetic Field Generators": "Generatory Pola Magnetycznego",
-    "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps. Place this tile.": "Obniż swoją produkcję energii o 4 poziomy oraz podnieś swoją produkcję roślinności o 2 poziomy. Podnieś swój WT o 3 poziomy. Umieść ten kafelek.",
+    "Decrease your energy production 4 steps and increase your plant production 2 steps. Raise your TR 3 steps. Place this tile.": "Obniż swoją produkcję energii o 4 poziomy oraz podnieś swoją produkcję roślinności o 2 poziomy. Podnieś swój WT o 3 poziomy. Umieść ten obszar specjalny na planszy.",
 
 	"Shuttles": "Promy",
     "Requires 5% oxygen. Decrease your energy production 1 step and increase your M€ production 2 steps.": "Poziom tlenu musi wynosić co najmniej 5%. Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 2 poziomy.",
@@ -570,7 +586,7 @@
 	"Pets": "Zwierzęta Domowe",
     "Animals may not be removed from this card": "Z tej karty nie można usuwać jednostek zwierząt.",
     "Effect: When any city tile is placed, add an animal to this card.": "Efekt trwały: Gdy którykolwiek z graczy umieści na planszy obszar miasta, umieść na tej karcie 1 jednostkę zwierząt.",
-    "Add 1 animal to this card.": "Akcja: Umieść na tej karcie 1 jednostkę zwierząt.",
+    "Add 1 animal to this card.": "Umieść na tej karcie 1 jednostkę zwierząt.",
     "1 VP per 2 animals here.": "Otrzymujesz po 1 PZ za każde 2 jednostki zwierząt znajdujące się na tej karcie.",
 
 	"Protected Habitats": "Chronione Siedliska",
@@ -580,7 +596,7 @@
     "Increase your M€ production 2 steps. Place a greenery tile ON AN AREA RESERVED FOR OCEAN, disregarding normal placement restrictions, and increase oxygen 1 step.": "Podnieś swoją produkcję M€ o 2 poziomy. Umieść obszar zieleni na planszy, na polu zarezerwowanym dla obszaru oceanu.",
 
 	"Satellites": "Satelity",
-    "Increase your M€ production 1 step for each space tag you have, including this one.": "Podnieś swoją produkcję M€ o 1 poziom za każdy posiadany symboli Przestrzeni Kosmicznej (z tym włącznie).",
+    "Increase your M€ production 1 step for each space tag you have, including this one.": "Podnieś swoją produkcję M€ o 1 poziom za każdy posiadany symbol Przestrzeni Kosmicznej (z tym włącznie).",
 
 	"Noctis Farming": "Rolnictwo w Noctis Labyrinthus",
     "Requires -20 C or warmer. Increase your M€ production 1 step and gain 2 plants.": "Temperatura musi wynosić co najmniej -20°C. Podnieś swoją produkcję M€ o 1 poziom. Otrzymujesz 2 jednostki roślinności.",
@@ -684,6 +700,6 @@
 
 	"AI Central": "Centrala SI",
     "Action: Draw 2 cards.": "Akcja: Dobierz 2 karty.",
-    "Requires 3 science tags to play. Decrease your energy production 1 step.": "Wymaga 3 znaczników nauki. Obniż swoją produkcję energii o 1 poziom."
+    "Requires 3 science tags to play. Decrease your energy production 1 step.": "Musisz posiadać co najmniej 3 symbole Nauki. Obniż swoją produkcję energii o 1 poziom."
 
 }

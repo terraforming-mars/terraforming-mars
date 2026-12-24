@@ -45,7 +45,7 @@ export class DeepFoundations extends Card implements IActionCard {
     player.game.defer(new SelectPaymentDeferred(
       player, 20, {
         canUseSteel: true,
-        title: 'Spend 20 M€ for to excavate a space and place a city',
+        title: 'Spend 20 M€ to excavate a space and place a city',
       })
       .andThen(() => {
         player.defer(new SelectSpace('Select space for city', availableSpaces).andThen((space) => {

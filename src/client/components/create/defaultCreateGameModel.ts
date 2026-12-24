@@ -18,6 +18,7 @@ export function defaultCreateGameModel(): CreateGameModel {
       {name: '', color: 'pink', beginner: false, handicap: 0, first: false},
     ],
     expansions: {...DEFAULT_EXPANSIONS},
+    experiment: {},
     draftVariant: true,
     initialDraft: false,
     randomFirstPlayer: true,

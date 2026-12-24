@@ -7,14 +7,14 @@
     "Effect: Each time you become party leader, draw 1 card.": "効果：代議員が党首になった時、1ドロー.",
 
     "Atmospheric Enhancers": "大気エンハンサ",
-    "Raise temperature 2 steps, or raise oxygen 2 steps, or raise Venus 2 steps. Draw 2 cards with floater icons.": "温度+2段階 または 酸素+2段階. 浮遊体アイコンがあるカードを2枚入手.",
+    "Raise temperature 2 steps, or raise oxygen 2 steps, or raise Venus 2 steps. Draw 2 cards with floater icons.": "温度+2段階 または 酸素+2段階 または 金星+2段階. 浮遊体アイコンがあるカードを2枚入手.",
 
     "Applied Science": "応用科学",
     "Action: Remove 1 resource here to either add 1 resource to ANY CARD WITH A RESOURCE or gain 1 standard resource.": "アクション：このカード上から1科学リソース除去し、任意の1リソースを獲得.",
     "Add 6 science resources here.": "このカード上に6科学リソース追加.",
 
     "Colony Trade Hub": "コロニー交易拠点",
-    "Increase your energy production 1 step. Gain 2 titanium": "電力産出+1. 3チタン獲得.",
+    "Increase your energy production 1 step. Gain 2 titanium": "電力産出+1. 2チタン獲得.",
     "Effect: When any colony is placed, gain 2 M€.": "効果：コロニーが配置された時、2MC獲得.",
 
     "Focused Organization": "重点的な組織",
@@ -157,5 +157,5 @@
     "Increase your TR 3 steps. Draw a card.": "TR+3段階. 1ドロー.",
 
     "Acquired Space Agency": "宇宙局の私有化",
-    "Gain 6 titanium. Reveal cards until you reveal two cards with Space Tags. Take them into your hand, discard the rest.": "6チタン獲得. 宇宙タグカードを2枚入手."
+    "Gain 6 titanium. Reveal cards until you reveal two cards with space tags. Take them into your hand, discard the rest.": "6チタン獲得. 宇宙タグカードを2枚入手."
 }

@@ -63,7 +63,7 @@ export class ApiWaitingFor extends Handler {
     }
 
     if (isSpectatorId(id)) {
-      responses.writeJson(res, ctx, this.getSpectatorWaitingForModel(game, gameAge, undoCount));
+      responses.writeJson(res, this.getSpectatorWaitingForModel(game, gameAge, undoCount));
       return;
     }
 
@@ -76,10 +76,10 @@ export class ApiWaitingFor extends Handler {
       throw RouteError.notFound('player not found');
     }
 
-    if (!this.isUser(player.user, ctx)) {
+    if (!this.isPlayerUser(player, ctx)) {
       throw RouteError.forbidden();
     }
     ctx.ipTracker.addParticipant(id, ctx.ip);
-    responses.writeJson(res, ctx, this.getPlayerWaitingForModel(player, game, gameAge, undoCount));
+    responses.writeJson(res, this.getPlayerWaitingForModel(player, game, gameAge, undoCount));
   }
 }

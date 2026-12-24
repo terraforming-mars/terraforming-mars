@@ -399,7 +399,9 @@ each(@players, {
     }
 
     .ma-score {
-      width: 24px;
+      min-width: 24px;
+      width: auto;
+      padding: 0 1px;
       height: 18px;
       line-height: 18px;
       border-radius: 2px;
@@ -447,6 +449,11 @@ each(@players, {
     .claimable {
       border: 1px solid #b0b040;
     }
+    .claimable-mark {
+      font-size: 10px;
+      vertical-align: super;
+      line-height: 0;
+    }
     .not-claimable {
       border: 0px solid;
     }
@@ -470,7 +477,7 @@ each(@players, {
       economizer, land-specialist, martian,
       cosmic-settler, botanist, promoter, zoologist, a-manufacturer,
 
-      v-electrician, v-spacefarer, smith, tradesman, irrigator, capitalist,
+      v-electrician, v-spacefarer, smith, irrigator, capitalist,
       forecaster, visionary, naturalist, voyager,
 
       rugged, purifier,
@@ -495,7 +502,7 @@ each(@players, {
       architect, c-forester, coastguard,
 
       builder7, legend4, pioneer, metallurgist, spacefarer, tactician4,
-      terraformer29, terran5, trader, tycoon10, suburbian, briber, merchant,
+      terraformer29, trader, tycoon10, suburbian, briber, merchant,
 
       // Amazonis Planitia milestone/award additions.
       merchant3, innovator, physicist,

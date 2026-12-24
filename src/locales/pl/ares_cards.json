@@ -11,7 +11,7 @@
     "Increase your M€ production 1 step.": "Podnieś swoją produkcję M€ o 1 poziom.",
 
     "Bioengineering Enclosure": "Sektor Bioinżynierii",
-    "Action: Remove 1 animal from THIS card to add 1 animal to ANOTHER card.": "Akcja: Usuń 1 jednostkę zwierząt z tej karty, aby umieścić 1 jednostkę zwierząt na dowolnej karcie.",
+    "Action: Remove 1 animal from THIS card to add 1 animal to ANOTHER card.": "Akcja: Usuń 1 jednostkę zwierząt z tej karty, aby umieścić 1 jednostkę zwierząt na innej karcie.",
     "Requires 1 science tag to play. Add 2 animals to this card. OTHERS MAY NOT REMOVE ANIMALS FROM THIS CARD.": "Musisz posiadać co najmniej 1 symbol Nauki. Umieść na tej karcie 2 jednostki zwierząt. Przeciwnicy nie mogą usuwać jednostek zwierząt z tej karty.",
 
     "Butterfly Effect": "Efekt Motyla",
@@ -33,9 +33,9 @@
     "Oxygen must be 4% or less. Place this tile NEXT TO NO OTHER TILE. The tile grants an ADJACENCY BONUS of of 1 M€. Increase your M€ production 1 step.": "Poziom tlenu musi wynosić co najwyżej 4%. Umieść ten obszar specjalny na polu niesąsiadującym z innymi obszarami. Zapewnia on premię za sąsiedztwo dającą 1 M€. Podnieś swoją produkcję M€ o 1 poziom.",
 
     "Ocean Sanctuary": "Sanktuarium Oceaniczne",
-    "Requires 5 ocean tiles. Place this tile on top of an existing ocean tile. The tile grants an ADJACENCY BONUS of 1 animal. Add 1 animal to this card.": "Umieść ten obszar specjalny na istniejącym obszarze oceanu. Zapewnia on premię za sąsiedztwo dającą 1 jednostkę zwierząt. Umieść 1 jednostkę zwierząt na tej karcie.",
+    "Requires 5 ocean tiles. Place this tile on top of an existing ocean tile. The tile grants an ADJACENCY BONUS of 1 animal. Add 1 animal to this card.": "Na planszy musi znajdować się co najmniej 5 obszarów oceanów. Umieść ten obszar specjalny na istniejącym obszarze oceanu. Zapewnia on premię za sąsiedztwo dającą 1 jednostkę zwierząt. Umieść 1 jednostkę zwierząt na tej karcie.",
 
-    "Raise the temperature two steps. Place this tile. Players must pay an additional 2M€ when they place a tile with their player marker on it ADJACENT to the Nuclear Zone.": "Podnieś temperaturę o 2 poziomy. Umieść ten obszar specjalny na planszy. Gracze, stawiając swoje obszary ze znacznikiem gracza obok tego obszaru, muszą wydać 2 M€.",
+    "Raise the temperature two steps. Place this tile. Players must pay an additional 2M€ when they place a tile with their player marker on it ADJACENT to the Nuclear Zone.": "Podnieś temperaturę o 2 poziomy. Umieść ten obszar specjalny na planszy. Gracze, stawiając swoje obszary ze znacznikiem gracza obok tego obszaru, muszą wydać dodatkowe 2 M€.",
 
     "Place this tile which grants an ADJACENCY BONUS of 1 card.": "Umieść ten obszar specjalny na planszy. Zapewnia on premię za sąsiedztwo dającą 1 kartę.",
 
@@ -63,5 +63,5 @@
 
     "Increase your heat production 4 steps. Place this tile ON AN AREA RESERVED FOR OCEAN. The tile grants an ADJACENCY BONUS of 2 heat.": "Umieść ten obszar specjalny na polu zarezerwowanym dla oceanu. Zapewnia on premię za sąsiedztwo dającą 2 jednostki ciepła. Podnieś swoją produkcję ciepła o 4 poziomy.",
 
-    "Requires 4 ocean tiles. Place tile with ADJACENCY BONUS of 2 M€. Energy prod -2 and M€ prod +5.": "Umieść ten obszar specjalny na planszy. Umieszczony obszar zapewnia premię za sąsiedztwo dającą 2 M€."
+    "Requires 4 ocean tiles. Place tile with ADJACENCY BONUS of 2 M€. Energy prod -2 and M€ prod +5.": "Na planszy muszą znajdować się co najmniej 4 obszary oceanów. Umieść ten obszar specjalny na planszy. Umieszczony obszar zapewnia premię za sąsiedztwo dającą 2 M€. Obniż swoją produkcję energii o 2 poziomy i podnieś swoją produkcję M€ o 5 poziomów."
 }

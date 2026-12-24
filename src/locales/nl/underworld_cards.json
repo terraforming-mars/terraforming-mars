@@ -130,7 +130,7 @@
 "Steal up to 4 M€, plus 1 extra M€ for each corruption resource you have, from any player.": "Steel maximaal 4 M€, plus 1 extra M€ voor elke corruptiegrondstof die je hebt, van een willekeurige speler.",
 
 "Hyperspace Drive Prototype": "Prototype hyperruimteaandrijving",
-"Requires that 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Vereist 3 wetenschapslabels. Plaats een jager op een kaart die je bezit, of ontvang 1 titanium als je geen geschikte kaart hebt. Plaats een wetenschapsgrondstof op een kaart die je bezit, of verhoog je TN met 1 als je geen geschikte kaart hebt.",
+"Requires 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "Vereist 3 wetenschapslabels. Plaats een jager op een kaart die je bezit, of ontvang 1 titanium als je geen geschikte kaart hebt. Plaats een wetenschapsgrondstof op een kaart die je bezit, of verhoog je TN met 1 als je geen geschikte kaart hebt.",
 
 "Imported Heavy Machinery": "Geimporteerde zware machines",
 "Excavate 2 underground resources.": "Graaf 2 ondergrondse grondstoffen op.",
@@ -165,7 +165,7 @@
 "Requires 1 city in play.": "Vereist 1 stad in het spel.",
 
 "Media Frenzy": "Mediahype",
-"Remove up to 1 corruption from another player. Reveal 2 cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Verwijder maximaal 1 corruptie van een andere speler. Onthul kaarten van de stapel totdat je 2 gebeurteniskaarten hebt onthuld. Neem die op hand en leg de rest af.",
+"Remove up to 1 corruption from another player. Reveal cards from the deck until you reveal 2 event cards. Take them into hand and discard the rest.": "Verwijder maximaal 1 corruptie van een andere speler. Onthul kaarten van de stapel totdat je 2 gebeurteniskaarten hebt onthuld. Neem die op hand en leg de rest af.",
 
 "Mercenary Squad": "Huurlingeneenheid",
 "Requires 1 corruption. Remove up to 2 resources from ANY card": "Vereist 1 corruptie. Verwijder maximaal 2 grondstoffen van EEN WILLEKEURIGE kaart.",
@@ -175,7 +175,7 @@
 "Excavate an underground resource. Put 1 microbe on this card.": "Graaf een ondergrondse grondstof op. Plaats 1 microbe op deze kaart.",
 
 "Microgravimetry": "Microgravimetrie",
-"Action: Spend 2 energy identify 3 underground resources. Then claim 1 of them.": "ACTIE: Besteed 2 energie om 3 ondergrondse grondstoffen te identificeren. Claim er daarna 1.",
+"Action: Spend 2 energy to identify 3 underground resources. Then claim 1 of them.": "ACTIE: Besteed 2 energie om 3 ondergrondse grondstoffen te identificeren. Claim er daarna 1.",
 
 "Microprobing Technology": "Microsondetechnologie",
 "Requires 1 science tag. Gain 3 plants. Identify 2 underground resources. Claim 1 of them.": "Vereist 1 wetenschapslabel. Ontvang 3 planten. Identificeer 2 ondergrondse grondstoffen. Claim er 1.",
@@ -258,7 +258,7 @@
 
 "Search for Life Underground": "Zoek naar leven ondergronds",
 "Action: Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here.": "ACTIE: Besteed 1 M€ om een ondergrondse grondstof te identificeren. Als die minstens 1 microbe toont, voeg dan 1 wetenschapsgrondstof hier toe.",
-"Temperature must -18° C or colder.": "Temperatuur moet -18 °C of kouder zijn.",
+"Temperature must be -18° C or colder.": "Temperatuur moet -18 °C of kouder zijn.",
 
 "Server Sabotage": "Serversabotage",
 "Gain 1 corruption. Draw a card. Remove all underground resources from the board.": "Ontvang 1 corruptie. Trek een kaart. Verwijder alle ondergrondse grondstoffen van het bord.",

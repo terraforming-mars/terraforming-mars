@@ -73,4 +73,18 @@ describe('Autopass', () => {
     expect(res.statusCode).eq(statusCode.badRequest);
     expect(res.content).eq('Bad request: invalid player id');
   });
+
+  it('refuses a seat claimed by someone else', async () => {
+    const player = TestPlayer.BLACK.newPlayer();
+    const game = Game.newInstance('game-id', [player], player.id, 'spectatorid', {experiment: {auth: true}});
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = 'discord:111';
+    scaffolding.ctx.requireLoginEnabled = true;
+    scaffolding.ctx.user = {id: 'discord:222', provider: 'discord', name: 'bob'};
+
+    scaffolding.url = '/autopass?id=' + player.id + '&autopass=true';
+    await scaffolding.get(Autopass.INSTANCE, res);
+    expect(res.statusCode).eq(statusCode.forbidden);
+    expect(player.autopass).eq(false);
+  });
 });

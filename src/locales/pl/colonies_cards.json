@@ -73,6 +73,8 @@
 
     "Martian Zoo": "Marsjańskie Zoo",
     "Effect: When you play an Earth tag, place an animal here.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Ziemi, umieść na tej karcie 1 jednostkę zwierząt.",
+    "Air Raid requires removing 1 floater and stealing exactly 5 M€ from one opponent. These are treated as a package deal, so Air Raid cannot be played unless an opponent has at least 5 M€. If no opponent has 5 M€, the card is unavailable even if you have a floater.": "Podniebny Rajd wymaga usunięcia 1 jednostki dryfowców i kradzieży dokładnie 5 M€ od jednego przeciwnika. Oba te elementy są traktowane łącznie, więc karty Podniebny Rajd nie można zagrać, jeśli żaden przeciwnik nie ma co najmniej 5 M€. Jeśli żaden przeciwnik nie ma 5 M€, karta jest niedostępna, nawet jeśli masz jednostkę dryfowców.",
+    "Action: Spend 1 titanium to add 2 floaters here.": "Akcja: Wydaj 1 jednostkę tytanu, aby umieścić na tej karcie 2 jednostki dryfowców.",
     "Action: Gain 1M€ per animal here.": "Akcja: Otrzymujesz 1 M€ za każdą znajdującą się na tej karcie jednostkę zwierząt.",
     "Requires 2 city tiles in play.": "W grze muszą się znajdować co najmniej 2 obszary miast.",
 
@@ -89,7 +91,7 @@
     "Raise your TR 2 steps. Add 2 floaters to a JOVIAN CARD.": "Podnieś swój WT o 2 poziomy. Umieść 2 jednostki dryfowców na dowolnej karcie z symbolem Jowisza.",
 
     "Pioneer Settlement": "Osada Pionierów",
-    "Requires that you have no more than 1 colony. Decrease your M€ production 2 steps. Place a colony.": "Posiadasz co najwyżej 1 kolonię. Obniż swoją produkcję M€ o 2 poziomy i umieść 1 kolonię na kaflu obiektu.",
+    "Requires that you have no more than 1 colony. Decrease your M€ production 2 steps. Place a colony.": "Możesz posiadać co najwyżej 1 kolonię. Obniż swoją produkcję M€ o 2 poziomy i umieść 1 kolonię na kaflu obiektu.",
 
     "Productive Outpost": "Wydajna Placówka",
     "Gain all your colony bonuses.": "Otrzymujesz premię kolonialną za wszystkie swoje kolonie.",

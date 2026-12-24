@@ -109,6 +109,17 @@ a:active {
   src: url(./assets/Prototype-pl.ttf);
   unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+00D3, U+00F3, U+015A, U+015B, U+0179, U+017A-017C; /* Polish glyphs */
 }
+/*
+ * 🪭 (Emoji 15.0), which marks fan boards, drawn the same everywhere, including systems whose emoji font predates it, e.g. Windows 10.
+ *
+ * Subset of Noto Color Emoji (SIL OFL 1.1). Remove it once Windows 10 is no longer supported,
+ * or the fan boards use a symbol older systems can draw.
+ */
+@font-face {
+  font-family: FoldingHandFan;
+  src: url(./assets/folding-hand-fan.ttf);
+  unicode-range: U+1FAAD;
+}
 
 body {
   background: @bg_main;

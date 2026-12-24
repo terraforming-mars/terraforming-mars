@@ -10,7 +10,11 @@ import {Priority} from '../../deferredActions/Priority';
 import {uppercase} from '../Options';
 
 const HELP_TEXT = `
-Officially this requires 2 cards with production bonuses, but can't be predicted on this server, so the language here is changed to "up to 2 cards."
+Officially this requires 2 cards with production bonuses. That can't be predicted on this server yet, so the language here is changed to "up to 2 cards."
+
+The two copies resolve one after the other, so the first copy can make the second one possible. For instance, copying a card that raises energy production lets the second copy spend that energy production.
+
+However, this server only checks that you can copy at least one card right now. It does not check whether some order lets you copy two, so you may only get to copy one. The first choice also only lists cards you can copy right now, so pick the card that makes the other possible first.
 ` as const;
 
 export class CyberiaSystems extends RoboticWorkforceBase {
@@ -31,7 +35,7 @@ export class CyberiaSystems extends RoboticWorkforceBase {
             .production((pb) => pb.tag(Tag.BUILDING))
             .br;
         }),
-        description: 'Increase your steel production 1 step. Copy the PRODUCTION BOXES of 2 of your cards with building tags.',
+        description: 'Increase your steel production 1 step. Copy the PRODUCTION BOXES of UP TO 2 of your cards with building tags.',
         helpText: HELP_TEXT,
       },
     });

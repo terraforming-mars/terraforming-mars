@@ -19,61 +19,61 @@
   "Lava Tube Settlement": "Osadnictwo Jaskiń Lawowych",
     "Decrease your energy production 1 step and increase your M€ production 2 steps. Place a city tile on a VOLCANIC AREA regardless of adjacent cities.": "Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 2 poziomy. Umieść obszar miasta na obszarze wulkanicznym bez względu na ograniczenia umieszczania miast.",
   
-  "Industrial Complex": "Kompleks industrialny",
-    "Lose 18 M€. INCREASE ALL YOUR PRODUCTIONS THAT ARE LOWER THAN 1, TO 1.": "Zapłać 18 M€. Zwiększ wszystkie twoje produkcje mniejsze niż 1 do 1.",
+  "Industrial Complex": "Kompleks Przemysłowy",
+    "Lose 18 M€. INCREASE ALL YOUR PRODUCTIONS THAT ARE LOWER THAN 1, TO 1.": "Wydaj 18 M€. Podnieś do 1 poziomu każdą swoją produkcję, która jest niższa niż 1.",
   
-  "Soil Bacteria": "Bakteria glebowa",
-    "Effect: When playing a plant tag or a microbe tag, including this, gain 1 plant.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Roślinności lub Mikroby, w tym tę kartę, otrzymujesz 1 roślinę.",
-    "Draw 2 microbe cards and gain 3 plants.": "Dobierz 2 karty mikrobów i otrzymaj 3 rośliny.",
+  "Soil Bacteria": "Bakterie Glebowe",
+    "Effect: When playing a plant tag or a microbe tag, including this, gain 1 plant.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Roślinności lub Mikrobów (z tą włącznie), otrzymujesz 1 jednostkę roślinności.",
+    "Draw 2 microbe cards and gain 3 plants.": "Dobierz 2 karty z symbolem Mikrobów. Otrzymujesz 3 jednostki roślinności.",
   
   "Preservation Program": "Program Ochrony",
-    "Effect: SKIP THE FIRST TR YOU GAIN IN EACH GENERATION'S ACTION PHASE.": "Efekt trwały: pomiń pierwszy punkt terraformacji, który otrzymujesz w fazie akcji każdej generacji.",
-    "Raise your TR 5 steps.": "Zwiększ swój Wskaźnik Terraformacji o 5 poziomów.",
+    "Effect: SKIP THE FIRST TR YOU GAIN IN EACH GENERATION'S ACTION PHASE.": "Efekt trwały: W fazie akcji każdego pokolenia pomiń pierwszy poziom WT, który otrzymujesz.",
+    "Raise your TR 5 steps.": "Podnieś swój WT o 5 poziomów.",
   
   "Venus L1 Shade": "Cień na Venus L1",
   
-  "Old Mining Colony": "Stara Kolonia Górnicza",
-    "Increase your titanium production 1 step. Place 1 colony. Discard 1 card.": "Podnieś swoją produkcję tytanu o 1 poziom. Umieść 1 kolonię. Odrzuć 1 kartę.",
+  "Old Mining Colony": "Dawna Kolonia Górnicza",
+    "Increase your titanium production 1 step. Place 1 colony. Discard 1 card.": "Podnieś swoją produkcję tytanu o 1 poziom. Umieść 1 kolonię na kaflu obiektu. Odrzuć 1 kartę.",
     
   "Colonial Representation": "Reprezentacja Kolonialna",
-    "Gain 3 M€ per colony you have.": "Otrzymujesz 3 M€ za każdą twoją kolonię.",
+    "Gain 3 M€ per colony you have.": "Otrzymujesz 3 M€ za każdą posiadaną kolonię.",
     
-  "Envoys From Venus": "Poselstwo z Wenus",
+  "Envoys From Venus": "Wysłannicy z Wenus",
     "Requires 3 Venus tags. Place 2 delegates in 1 party.": "Musisz posiadać co najmniej 3 symbole Wenus. Umieść 2 delegatów w jednej partii.",
     
-  "Colonial Envoys": "Poselstwa kolonialne",
-    "Requires that Unity is ruling or that you have 2 delegates there. Place 1 delegate for each colony you have. YOU MAY PLACE THEM IN SEPARATE PARTIES.": "Wymaga Jedność jako partię rządzącą lub co najmniej 2 twoich delegatów w niej. Umieść 1 delegata za każdą swoją posiadaną kolonię. MOŻESZ UMIEŚCIĆ ICH W RÓŻNYCH PARTIACH.",
+  "Colonial Envoys": "Wysłannicy z Kolonii",
+    "Requires that Unity is ruling or that you have 2 delegates there. Place 1 delegate for each colony you have. YOU MAY PLACE THEM IN SEPARATE PARTIES.": "Jedność musi być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Umieść 1 delegata za każdą posiadaną kolonię. Możesz ich umieścić w różnych partiach.",
     
-  "Jovian Envoys": "Poselstwo z Jowisza",
-    "Requires 2 Jovian tags. Place 2 delegates in 1 party.": "Wymaga co najmniej 2 symboli Jowisza. Umieść 2 delegatów w jednej partii.",
+  "Jovian Envoys": "Wysłannicy z Jowisza",
+    "Requires 2 Jovian tags. Place 2 delegates in 1 party.": "Musisz posiadać co najmniej 2 symbole Jowisza. Umieść 2 delegatów w jednej partii.",
     
   "Microgravity Nutrition": "Odżywianie w Mikrograwitacji",
-    "Increase your M€ production 1 step for each colony you have.": "Podnieś swoją produkcję M€ o 1 poziom za każdą swoją kolonię.",
+    "Increase your M€ production 1 step for each colony you have.": "Podnieś swoją produkcję M€ o 1 poziom za każdą posiadaną kolonię.",
     
   "Sponsoring Nation": "Państwo Sponsorskie",
-    "Requires 4 Earth tags. Gain 3 TR. Place 2 delegates.": "Wymaga co najmniej 4 symboli Ziemi. Zwiększ swój Wskaźnik Terraformacji o 3 poziomy. Umieść 2 delegatów.",
+    "Requires 4 Earth tags. Gain 3 TR. Place 2 delegates.": "Musisz posiadać co najmniej 4 symbole Ziemi. Podnieś swój WT o 3 poziomy. Umieść 2 delegatów.",
     
   "Stratospheric Expedition": "Ekspedycja Stratosferyczna",
-    "Add two floaters to ANY CARD. Draw 2 Venus cards.": "Umieść 2 dryfowce na dowolnej karcie. Dobierz 2 karty Wenus.",
+    "Add two floaters to ANY CARD. Draw 2 Venus cards.": "Umieść 2 jednostki dryfowców na dowolnej karcie. Dobierz 2 karty z symbolem Wenus.",
     
   "Summit Logistics": "Logistyka Szczytowa",
-    "Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.": "Wymaga Naukowców jako partii rządzącej lub co najmniej 2 twoich delegatów w niej. Otrzymujesz 1 M€ za każdy symbol planety i kolonię, którą posiadasz. Dobierz 2 karty.",
+    "Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.": "Naukowcy muszą być partią rządzącą lub musisz mieć co najmniej 2 delegatów w tej partii. Otrzymujesz 1 M€ za każdy posiadany symbol planety i każdą posiadaną kolonię. Dobierz 2 karty.",
   
   "Terraforming Deal": "Umowa Terraformacyjna",
-    "Effect: Each step your TR is raised, you gain 2 M€.": "Efekt: Za każde podniesienie twojego Wskaźnika Terraformacji, otrzymujesz 2 M€.",
+    "Effect: Each step your TR is raised, you gain 2 M€.": "Efekt trwały: Otrzymujesz 2 M€ za każdy podniesiony poziom Twojego WT.",
     
-  "Venus Contract": "Kontrakt Wenus",
-    "Effect: Each step you raise Venus, gain 3 M€.": "Efekt: Za każde podniesienie Wenus, otrzymujesz 3 M€.",
-    "Draw 1 Venus card. Raise your TR 1 step.": "Dobierz 1 kartę Wenus. Zwiększ swój Wskaźnik Terraformacji o 1 poziom.",
+  "Venus Contract": "Kontrakt na Wenus",
+    "Effect: Each step you raise Venus, gain 3 M€.": "Efekt trwały: Gdy podnosisz Współczynnik Terraformacji Wenus, otrzymujesz 3 M€ za każdy podniesiony poziom.",
+    "Draw 1 Venus card. Raise your TR 1 step.": "Dobierz 1 kartę z symbolem Wenus. Podnieś swój WT o 1 poziom.",
   
   "Project Eden": "Projekt Eden",
-    "Place 1 ocean tile, 1 city tile, and 1 greenery tile. Discard 3 cards.": "Umieść 1 ocean, 1 miasto i 1 las na mapie. Odrzuć 3 karty.",
+    "Place 1 ocean tile, 1 city tile, and 1 greenery tile. Discard 3 cards.": "Umieść na planszy 1 obszar oceanu, 1 obszar miasta i 1 obszar zieleni. Odrzuć 3 karty.",
     
   "Planetary Alliance": "Sojusz Planetarny",
-    "Raise your TR 2 steps. Draw 1 Jovian card and 1 Venus card.": "Zwiększ swój Wskaźnik Terraformacji o 2 poziomy. Dobierz 1 kartę Jowisza i 1 kartę Wenus.",
+    "Raise your TR 2 steps. Draw 1 Jovian card and 1 Venus card.": "Podnieś swój WT o 2 poziomy. Dobierz 1 kartę z symbolem Jowisza i 1 kartę z symbolem Wenus.",
     
   "Recession": "Recesja",
-    "EACH OPPONENT loses 5 M€ and decreases their M€ production 1 step. You gain 10 M€.": "KAŻDY przeciwnik traci 5 M€ i obniża swoją produkcję M€ o 1 poziom. Otrzymujesz 10 M€.",
+    "EACH OPPONENT loses 5 M€ and decreases their M€ production 1 step. You gain 10 M€.": "Każdy przeciwnik traci 5 M€ i obniża swoją produkcję M€ o 1 poziom. Otrzymujesz 10 M€.",
 
   "Nobel Prize": "Nagroda Nobla",
     "Gain 5 M€. Draw 2 cards with requirements.": "Otrzymujesz 5 M€. Dobierz 2 karty z wymaganiami.",
@@ -81,54 +81,57 @@
   "Rise To Power": "Dojście do Władzy",
     "Increase your M€ production 3 steps and place 3 delegates. YOU MAY PLACE THEM IN SEPARATE PARTIES.": "Podnieś swoją produkcję M€ o 3 poziomy i umieść 3 delegatów. Możesz ich umieścić w różnych partiach.",
 
-  "Space Lanes": "Trasy Kosmiczne",
-    "Effect: When you play a Jovian, Earth, or Venus tag, you pay 2 M€ less for it.": "Efekt: Gdy zagrasz kartę z symbolem Jowisza, Ziemi lub Wenus, płacisz za nią o 2 M€ mniej.",
-    "Gain 3 titanium.": "Otrzymujesz 3 tytanu.",
+  "Space Lanes": "Korytarze Kosmiczne",
+    "Effect: When you play a Jovian, Earth, or Venus tag, you pay 2 M€ less for it.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Jowisza, Ziemi lub Wenus, płacisz za nią o 2 M€ mniej.",
+    "Gain 3 titanium.": "Otrzymujesz 3 jednostki tytanu.",
   
   "World Government Advisor": "Doradca Rządu Światowego",
-    "Action: RAISE 1 GLOBAL PARAMETER WITHOUT GETTING ANY TR OR OTHER BONUSES.": "Akcja: Podnieś 1 parametr globalny bez otrzymywania jakichkolwiek bonusów.",
-    "Raise your TR 2 steps. Draw 1 card.": "Zwiększ swój Wskaźnik Terraformacji o 2 poziomy. Dobierz 1 kartę.",
+    "Action: RAISE 1 GLOBAL PARAMETER WITHOUT GETTING ANY TR OR OTHER BONUSES.": "Akcja: Podnieś 1 wskaźnik globalny o 1 poziom. Nie otrzymujesz za to WT ani innych premii.",
+    "Raise your TR 2 steps. Draw 1 card.": "Podnieś swój WT o 2 poziomy. Dobierz 1 kartę.",
   
   "Main Belt Asteroids": "Asteroidy z Pasa Głównego",
-    "Action: Gain 1 asteroid to ANY CARD.": "Akcja: Dodaj 1 asteroidę do dowolnej karty.",
-    "Effect: When gaining an asteroid HERE, gain 1 titanium.": "Efekt: Gdy dodajesz asteroidę do tej karty, otrzymujesz 1 tytan.",
-    "Lose 5 M€. 1 VP per 2 asteroids here.": "Zapłać 5 M€. Każde 2 asteroidy na tej karcie są warte 1 Punkt Zwycięstwa.",
+    "Action: Gain 1 asteroid to ANY CARD.": "Akcja: Umieść 1 jednostkę asteroid na dowolnej karcie.",
+    "Effect: When gaining an asteroid HERE, gain 1 titanium.": "Efekt trwały: Gdy umieszczasz jednostkę asteroid na tej karcie, otrzymujesz 1 jednostkę tytanu.",
+    "Lose 5 M€. 1 VP per 2 asteroids here.": "Wydaj 5 M€. Otrzymujesz 1 PZ za każde 2 jednostki asteroid na tej karcie.",
 
-  "Colony Trade Hub": "Centrum Handlu Kolonialnego",
-    "Effect: When any colony is placed, gain 2 M€.": "Efekt: Gdy ktokolwiek zakłada kolonię, otrzymujesz 2 M€.",
-    "Increase your energy production 1 step. Gain 2 titanium": "Podnieś swoją produkcję energii o 1 poziom. Otrzymujesz 2 tytanu.",
+  "Colony Trade Hub": "Węzeł Handlowy na Kolonii",
+    "Effect: When any colony is placed, gain 2 M€.": "Efekt trwały: Gdy którykolwiek z graczy umieszcza kolonię na kaflu obiektu, otrzymujesz 2 M€.",
+    "Increase your energy production 1 step. Gain 2 titanium": "Podnieś swoją produkcję energii o 1 poziom. Otrzymujesz 2 jednostki tytanu.",
     
   "Applied Science": "Nauka Stosowana",
-    "Action: Remove 1 resource here to either add 1 resource to ANY CARD WITH A RESOURCE or gain 1 standard resource.": "Akcja: Usuń 1 zasób z tej karty, aby dodać 1 zasób do dowolnej karty z zasobem lub otrzymać 1 standardowy zasób.",
-    "Add 6 science resources here.": "Dodaj 6 zasobów nauki do tej karty.",
+    "Action: Remove 1 resource here to either add 1 resource to ANY CARD WITH A RESOURCE or gain 1 standard resource.": "Akcja: Usuń 1 jednostkę nauki z tej karty, aby umieścić 1 jednostkę zasobów na dowolnej karcie, na której znajdują się już zasoby, lub otrzymać 1 jednostkę wybranego zasobu standardowego.",
+    "Add 6 science resources here.": "Umieść na tej karcie 6 jednostek nauki.",
  
-  "Atmospheric Enhancers": "Wzmacniacze Atmosferyczne",
-    "Raise temperature 2 steps, or raise oxygen 2 steps, or raise Venus 2 steps. Draw 2 cards with floater icons.": "Zwiększ temperaturę o 2 poziomy, lub zwiększ tlen o 2 poziomy, lub zwiększ Wenus o 2 poziomy. Dobierz 2 karty z symbolem dryfowców.",
+  "Atmospheric Enhancers": "Uzdatniacze Atmosfery",
+    "Raise temperature 2 steps, or raise oxygen 2 steps, or raise Venus 2 steps. Draw 2 cards with floater icons.": "Podnieś temperaturę, poziom tlenu lub Współczynnik Terraformacji Wenus o 2 poziomy. Dobierz 2 karty z symbolem Dryfowców.",
 
   "Board of Directors": "Rada Dyrektorów",
     "ACTION:": "AKCJA: ",
-    "DRAW 1 PRELUDE CARD: EITHER DISCARD IT, OR PAY 12 M€ AND REMOVE 1 DIRECTOR RESOURCE HERE TO PLAY IT.": "Dobierz 1 kartę Preludium: albo odrzuć ją, albo zapłać 12 M€ i usuń 1 zasób dyrektora z tej karty, aby ją zagrać.",
-    "Add 4 director resources here.": "Dodaj 4 zasoby dyrektora do tej karty.",
+    "Event tags count as tags for Sagitta Frontier Services [ref](https://boardgamegeek.com/thread/3154781/article/42964845#42964845)": "Symbole Wydarzenia liczą się jako symbole dla karty Sagitta Frontier Services [ref](https://boardgamegeek.com/thread/3154781/article/42964845#42964845)",
+    "Wild tags do not count for Sagitta Frontier Services. [ref](https://boardgamegeek.com/thread/2031069/article/43202892#43202892)": "Symbole Uniwersalne nie liczą się dla karty Sagitta Frontier Services. [ref](https://boardgamegeek.com/thread/2031069/article/43202892#43202892)",
+    "(FAN EXPANSION NOTE: This includes Mars but not The Moon.)": "(Uwaga dotycząca rozszerzenia fanowskiego: obejmuje to Marsa, ale nie Księżyc.)",
+    "DRAW 1 PRELUDE CARD: EITHER DISCARD IT, OR PAY 12 M€ AND REMOVE 1 DIRECTOR RESOURCE HERE TO PLAY IT.": "Dobierz 1 kartę preludium. Odrzuć ją albo wydaj 12 M€ i usuń z tej karty 1 jednostkę dyrektorską, aby ją zagrać.",
+    "Add 4 director resources here.": "Umieść na tej karcie 4 jednostki dyrektorskie.",
   
-  "Floating Trade Hub": "Podniebne Centrum Handlowe",
-    "Action: Add 2 floaters to ANY card.": "Akcja: Dodaj 2 dryfowce do dowolnej karty.",
-    "Action: Add 2 floaters to ANY card, or remove any number of floaters here to gain that many of one standard resource.": "Akcja: Dodaj 2 dryfowce do dowolnej karty lub usuń dowolną liczbę dryfowców z tej karty, aby otrzymać tyle standardowych zasobów.",
+  "Floating Trade Hub": "Dryfujący Węzeł Handlowy",
+    "Action: Add 2 floaters to ANY card.": "Akcja: Umieść 2 jednostki dryfowców na dowolnej karcie.",
+    "Action: Add 2 floaters to ANY card, or remove any number of floaters here to gain that many of one standard resource.": "Akcja: Umieść 2 jednostki dryfowców na dowolnej karcie lub usuń z tej karty dowolną liczbę jednostek dryfowców, aby otrzymać tyle samo jednostek jednego wybranego zasobu standardowego.",
   
   "Early Colonization": "Wczesna Kolonizacja",
-    "INCREASE ALL COLONY TRACKS 2 STEPS": "Przesuń postęp na wszystkich koloniach o 2 kroki",
-    "Place a colony. Gain 3 energy.": "Załóż kolonię. Otrzymujesz 3 energii.",
+    "INCREASE ALL COLONY TRACKS 2 STEPS": "Przesuń białe znaczniki wszystkich obiektów o 2 pola w prawo na torach kolonii.",
+    "Place a colony. Gain 3 energy.": "Umieść 1 kolonię na kaflu obiektu. Otrzymujesz 3 jednostki energii.",
   
-  "Corridors of Power": "Korytarze Władzy",
-    "Effect: Each time you become party leader, draw 1 card.": "Efekt: Za każdym razem, gdy zostajesz liderem partii, dobierz 1 kartę.",
-    "Raise your TR 1 step and gain 4 M€": "Zwiększ swój Wskaźnik Terraformacji o 1 poziom i otrzymaj 4 M€",
+  "Corridors of Power": "Kuluary Władzy",
+    "Effect: Each time you become party leader, draw 1 card.": "Efekt trwały: Za każdym razem, gdy Twój delegat zostaje liderem partii, dobierz 1 kartę.",
+    "Raise your TR 1 step and gain 4 M€": "Podnieś swój WT o 1 poziom. Otrzymujesz 4 M€.",
   
   "Focused Organization": "Skoncentrowana Organizacja",
-    "Action: Discard 1 card and spend 1 standard resource to draw 1 card and gain 1 standard resource.": "Akcja: Odrzuć 1 kartę i wydaj 1 zasób standardowy, aby dobrać 1 kartę i otrzymać 1 zasób standardowy.",
-    "Draw 1 card and gain 1 standard resource.": "Dobierz 1 kartę i otrzymaj 1 zasób standardowy.",
+    "Action: Discard 1 card and spend 1 standard resource to draw 1 card and gain 1 standard resource.": "Akcja: Odrzuć 1 kartę i wydaj 1 jednostkę zasobu standardowego, aby dobrać 1 kartę i otrzymać 1 jednostkę zasobu standardowego.",
+    "Draw 1 card and gain 1 standard resource.": "Dobierz 1 kartę. Otrzymujesz 1 jednostkę wybranego zasobu standardowego.",
   
   "Suitable Infrastructure": "Odpowiednia Infrastruktura",
-    "Effect: Once per action you take, gain 2 M€ if you increase any productions.": "Efekt: Raz na wykonaną akcję, otrzymujesz 2 M€, jeśli zwiększasz jakąkolwiek produkcję.",
+    "Effect: Once per action you take, gain 2 M€ if you increase any productions.": "Efekt trwały: Raz na każdą wykonywaną akcję otrzymujesz 2 M€, jeśli podnosisz dowolną swoją produkcję.",
   
   "High Circles": "Wysokie Kręgi",
-    "Raise your TR 1 step and draw 1 card with PARTY REQUIREMENT. Place 2 delegates in one party.": "Zwiększ swój Wskaźnik Terraformacji o 1 poziom i dobierz 1 kartę z WYMAGANIEM PARTII. Umieść 2 delegatów w jednej partii."
+    "Raise your TR 1 step and draw 1 card with PARTY REQUIREMENT. Place 2 delegates in one party.": "Podnieś swój WT o 1 poziom. Dobierz 1 kartę wymagającą określonej partii rządzącej. Umieść 2 delegatów w jednej partii."
 }

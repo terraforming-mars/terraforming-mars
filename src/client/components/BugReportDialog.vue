@@ -51,6 +51,46 @@ function browser(): string {
   return match.join(' ');
 }
 
+/*
+ * Describes the operating system and its version, as reported by the user agent.
+ *
+ * Browsers freeze some of these values, e.g. Windows 11 reports itself as Windows NT 10.0, and macOS as 10.15.7.
+ */
+function os(): string {
+  const ua = navigator.userAgent;
+  const windowsVersions: Record<string, string> = {
+    '10.0': '10/11',
+    '6.3': '8.1',
+    '6.2': '8',
+    '6.1': '7',
+  };
+  const windows = ua.match(/Windows NT (\d+\.\d+)/);
+  if (windows) {
+    return 'Windows ' + (windowsVersions[windows[1]] ?? 'NT ' + windows[1]);
+  }
+  const android = ua.match(/Android ([\d.]+)/);
+  if (android) {
+    return 'Android ' + android[1];
+  }
+  // Must precede macOS, since iOS user agents also contain "like Mac OS X".
+  const ios = ua.match(/(?:iPhone|iPad|iPod).*? OS (\d+(?:_\d+)*)/);
+  if (ios) {
+    return 'iOS ' + ios[1].replace(/_/g, '.');
+  }
+  const mac = ua.match(/Mac OS X (\d+(?:[_.]\d+)*)/);
+  if (mac) {
+    return 'macOS ' + mac[1].replace(/_/g, '.');
+  }
+  const chromeOS = ua.match(/CrOS \S+ ([\d.]+)/);
+  if (chromeOS !== null) {
+    return 'ChromeOS ' + chromeOS[1];
+  }
+  if (/Linux/.test(ua)) {
+    return 'Linux';
+  }
+  return navigator.platform || 'Unknown';
+}
+
 type Refs = {
   dialog: HTMLDialogElement;
   textarea: HTMLTextAreaElement;
@@ -112,6 +152,7 @@ export default defineComponent({
           version: raw_settings.head,
           builtAt: raw_settings.builtAt,
           browser: browser(),
+          os: os(),
           language: getPreferences().lang,
           experimental_ui: getPreferences().experimental_ui,
         });

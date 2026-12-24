@@ -22,6 +22,7 @@ const NOT_DISPLAYED: ReadonlyArray<CardName> = [
   CardName.INDENTURED_WORKERS,
   CardName.CONSCRIPTION,
   CardName.ECCENTRIC_SPONSOR,
+  CardName.MARABOUT_SHIRITORI,
   // Only applies the generation its action is used.
   CardName.FLOYD,
   CardName.ROGERS,

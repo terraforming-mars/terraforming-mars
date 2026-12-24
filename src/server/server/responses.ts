@@ -6,6 +6,8 @@ import {statusCode} from '../../common/http/statusCode';
 import {AppError} from './AppError';
 import {AppErrorResponse} from '@/common/app/AppErrorId';
 import {asArray} from '@/common/utils/utils';
+import {LoginRequiredResponse} from '@/common/app/LoginRequiredResponse';
+import {SpectatorId} from '@/common/Types';
 import {CookieName} from '@/server/server/auth/CookieName';
 
 export function badRequest(req: Request, res: Response, err?: string): void {
@@ -106,6 +108,23 @@ export function forbidden(req: Request, res: Response, err?: string): void {
   res.end();
 }
 
+/** Refuses a request from a caller who isn't logged in, and might be allowed once they are. */
+export function unauthorized(req: Request, res: Response): void {
+  console.warn('Unauthorized', req.method, req.url);
+  res.writeHead(statusCode.unauthorized);
+  res.write('unauthorized');
+  res.end();
+}
+
+/** Refuses a player page in a game that requires login, naming the spectator page to show instead. */
+export function loginRequired(req: Request, res: Response, spectatorId: SpectatorId): void {
+  console.warn('Login required', req.method, req.url);
+  res.writeHead(statusCode.forbidden, {'Content-Type': 'application/json'});
+  const response: LoginRequiredResponse = {spectatorId};
+  res.write(JSON.stringify(response));
+  res.end();
+}
+
 export function unprocessableEntity(req: Request, res: Response, msg: string = 'Unprocessable Entity'): void {
   console.warn(msg, req.method, req.url);
   res.writeHead(statusCode.unprocessableEntity);
@@ -120,11 +139,8 @@ export function downgradeRedirect(_req: Request, res: Response, ctx: Context): v
   res.end();
 }
 
-export function writeJson(res: Response, ctx: Context, json: object, space?: string | number | undefined) {
+export function writeJson(res: Response, json: object, space?: string | number | undefined) {
   res.setHeader('Content-Type', 'application/json');
-  if (ctx.user) {
-    Object.assign(json, {_user: {userid: ctx.user.global_name}});
-  }
   const s = JSON.stringify(json, undefined, space);
   res.setHeader('Content-Length', Buffer.byteLength(s));
   res.end(s);

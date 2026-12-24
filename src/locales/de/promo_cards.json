@@ -1,4 +1,7 @@
 {
+  "Quantum Research": "Quantum-Forschung",
+  "Effect: When you buy a card to hand, you pay 1 M€ less for it.": "EFFEKT: Wenn du eine Karte auf die Hand kaufst, zahlst du 1 M€ weniger dafür.",
+  
   "Shipment to Earth": "Transport zur Erde",
   "Lose 3 plants and 3 steel. Raise TR 3 steps. Gain 2 M€ per Earth tag.": "Entferne 3 Pflanzen und 3 Stahl. Erhöhe deinen TW um 3. Erhalte 2 M€ pro Erdsymbol.",
   
@@ -88,7 +91,7 @@
   "1 VP per City with a Cathedral in it.": "1 SP je Kathedrale im Spiel.",
 
   "Cyberia Systems": "Cyberia-Systeme",
-  "Increase your steel production 1 step. Copy the PRODUCTION BOXES of 2 of your cards with building tags.": "Erhöhe deine Stahlproduktion um 1. Kopiere die braunen Produktionsfelder von 2 eigenen Karten mit Gebäudesymbolen.",
+  "Increase your steel production 1 step. Copy the PRODUCTION BOXES of UP TO 2 of your cards with building tags.": "Erhöhe deine Stahlproduktion um 1. Kopiere die braunen Produktionsfelder von bis zu 2 eigenen Karten mit Gebäudesymbolen.",
 
   "Carbon Nanosystems": "Karbon-Nanosysteme",
   "Effect: When you play a science tag, including this, add a graphene resource here.": "EFFEKT: Wenn du einen Wissenschafts-Symbol, einschließlich dieses, ausspielst, füge dieser Karte 1 Graphen hinzu.",

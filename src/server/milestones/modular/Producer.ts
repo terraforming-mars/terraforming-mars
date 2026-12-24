@@ -6,7 +6,7 @@ import {IMarsBot} from '@/server/automa/IMarsBot';
 import {Tag} from '../../../common/cards/Tag';
 
 export class Producer extends BaseMilestone {
-  public readonly automaDescription = '3+ tracks (except Venus) ≥ 16';
+  public readonly automaDescription = 'Three highest tracks combined ≥ 16 (except Venus)';
   constructor() {
     super(
       'Producer',

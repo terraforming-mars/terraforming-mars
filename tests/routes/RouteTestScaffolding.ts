@@ -21,6 +21,8 @@ export class RouteTestScaffolding {
       ipTracker: newIpTracker(),
       gameLoader: new FakeGameLoader(),
       sessionManager: new FakeSessionManager(),
+      requireLoginEnabled: false,
+      loginProviders: [],
       ids: {
         serverId: '1',
         statsId: '2',

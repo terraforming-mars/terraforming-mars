@@ -190,6 +190,7 @@
     "Action: Add 1 animal to this card.": "행동: 이 카드에 동물 자원 1개 추가.",
     "Requires +2 C° or warmer. Decrease any plant production 1 step.": "조건: 기온 +2 C° 이상.) (아무 1명의 식물 생산력 1 감소.",
     "1 VP for each animal on this card.": "이 카드의 동물 자원 1개당 승점 1점.",
+    "(1 VP for each animal on this card.)": "(이 카드의 동물 자원 1개당 승점 1점.)",
 
     "Lake Marineris": "마리네리스 호수",
     "Requires 0° C or warmer. Place 2 ocean tiles.": "조건: 기온 +0 C° 이상.) (해양 타일 2장 배치.",
@@ -249,7 +250,7 @@
 
     "Birds": "새",
     "Action: Add an animal to this card.": "행동: 이 카드에 동물 자원 1개 추가.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "조건: 산소 농도 13% 이상. 아무 1명의 식물 생산력 2 감소.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(조건: 산소 농도 13% 이상. 아무 1명의 식물 생산력 2 감소.)",
 
     "Mars University": "화성 대학교",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "지속 효과: 이 카드도 포함해서 카드 사용 시, 그 카드의 과학 태그 1개마다 손에 든 카드 1장 버리고, 새로운 카드 1장 획득.",

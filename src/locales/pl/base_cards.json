@@ -191,6 +191,7 @@
     "(Action: Add 1 animal to this card.)": "Akcja: Umieść na tej karcie 1 jednostkę zwierząt.",
     "Requires +2 C° or warmer. Decrease any plant production 1 step.": "Temperatura musi wynosić co najmniej 2°C. Obniż produkcję roślinności dowolnego gracza o 1 poziom.",
     "1 VP for each animal on this card.": "1 PZ za każdą jednostkę zwierząt na tej karcie.",
+    "(1 VP for each animal on this card.)": "(1 PZ za każdą jednostkę zwierząt na tej karcie.)",
 
 	"Lake Marineris": "Jezioro Marineris",
     "Requires 0° C or warmer. Place 2 ocean tiles.": "Temperatura musi wynosić co najmniej 0°C. Umieść na planszy 2 obszary oceanów.",
@@ -251,7 +252,7 @@
 
 	"Birds": "Ptaki",
     "Action: Add an animal to this card.": "Akcja: Umieść na tej karcie 1 jednostkę zwierząt.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "Poziom tlenu musi wynosić co najmniej 13%. Obniż produkcję roślinności dowolnego gracza o 2 poziomy.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Poziom tlenu musi wynosić co najmniej 13%. Obniż produkcję roślinności dowolnego gracza o 2 poziomy.)",
 
 	"Mars University": "Uniwersytet Marsjański",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Nauki (z tą włącznie), za każdy symbol Nauki na zagrywanej karcie możesz odrzucić kartę z ręki i dobrać nową kartę.",

@@ -32,7 +32,7 @@
     "Air scrapping (15 M€)": "金星+1段階(15 М€)",
     "Spend 15 M€ to raise Venus 1 step.": "15MC支払い、金星+1段階.",
     "Spend 15M€, less 1M€ per Venus tag you have, to raise Venus 1 step.": "15MC支払い、金星+1段階. この時、所持している金星タグに付きコスト-1MC.",
-    "max -5M€": "最大-5MCまで.",
+    "(max -5M€)": "(最大-5MCまで.)",
 
     "Aquifer": "海洋配置",
     "Aquifer (18 M€)": "海洋配置(18 M€)",

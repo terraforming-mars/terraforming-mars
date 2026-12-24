@@ -194,6 +194,7 @@
   "Action: Add 1 animal to this card.": "TOIMINTO: Lisää 1 eläin tälle kortille.",
   "Requires +2 C° or warmer. Decrease any plant production 1 step.": "Vaatii +2°C tai lämpimämmän. Vähennä mitä tahansa kasvituotantoa 1 askel.",
   "1 VP for each animal on this card.": "1 VP jokaista tällä kortilla olevaa eläintä kohden.",
+  "(1 VP for each animal on this card.)": "(1 VP jokaista tällä kortilla olevaa eläintä kohden.)",
 
   "Lake Marineris": "Marineris-järvi",
   "Requires 0° C or warmer. Place 2 ocean tiles.": "Vaatii 0°C tai lämpimämmän. Aseta 2 valtamerilaattaa.",
@@ -253,7 +254,7 @@
 
   "Birds": "Linnut",
   "Action: Add an animal to this card.": "TOIMINTO: Lisää eläin tälle kortille.",
-  "Requires 13% oxygen. Decrease any plant production 2 steps.": "Vaatii 13 % happea. Vähennä mitä tahansa kasvituotantoa 2 askelta.",
+  "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Vaatii 13 % happea. Vähennä mitä tahansa kasvituotantoa 2 askelta.)",
 
   "Mars University": "Mars-yliopisto",
   "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "VAIKUTUS: Kun pelaat tiedeympyrän, tämä mukaan lukien, saat hylätä kortin kädestäsi nostaaksesi kortin.",

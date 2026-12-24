@@ -164,6 +164,7 @@
     "Action: Add 1 animal to this card.": "アクション：このカード上に1動物追加.",
     "Requires +2 C° or warmer. Decrease any plant production 1 step.": "条件：温度+2℃以上. プレイヤー1人の植物産出-1.",
     "1 VP for each animal on this card.": "このカード上の1動物毎に1VP.",
+    "(1 VP for each animal on this card.)": "(このカード上の1動物毎に1VP.)",
 
     "Lake Marineris": "マリネリス湖",
     "Requires 0° C or warmer. Place 2 ocean tiles.": "条件：温度0℃以上. 海洋2枚配置.",
@@ -223,7 +224,7 @@
 
     "Birds": "鳥類",
     "Action: Add an animal to this card.": "アクション：このカード上に1動物追加.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "条件：酸素13%以上. プレイヤー1人の植物産出-2.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(条件：酸素13%以上. プレイヤー1人の植物産出-2.)",
 
     "Mars University": "火星大学",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "効果：科学タグをプレイ時、望むなら手札を1枚捨て1ドロー.",

@@ -9,7 +9,7 @@
   "Decrease heat production 2 steps. Increase energy production 2 steps.": "Senke deine Wärmeproduktion um 2. Erhöhe deine Energieproduktion um 2.",
   
   "Weather Balloons": "Wetterballons",
-  "Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.": "AKTION: Füge dieser Karte 1 Schweber hinzu oder entferne 1 Schweber von dieser Karte, um 1 M€ je Stadtplättchen auf dem Mars zu erhalten.",
+  "(Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.)": "(AKTION: Füge dieser Karte 1 Schweber hinzu oder entferne 1 Schweber von dieser Karte, um 1 M€ je Stadtplättchen auf dem Mars zu erhalten.)",
   
   "Static Harvesting": "Statische Ernte",
   "Requires 3 or fewer ocean tiles. Increase your energy production 1 step. Gain 1 M€ per building tag you have.": "Benötigt 3 oder weniger Ozeanplättchen. Erhöhe deine Energieproduktion um 1. Erhalte 1 M€ pro eigenes Gebäudesymbol.",
@@ -56,7 +56,7 @@
 
   "Martian Lumber Corp": "Mars-Holz-GmbH",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "EFFEKT: Beim Ausspielen von Gebäudesymbolen kannst du Pflanzen je als 3 M€ benutzen.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Benötigt 2 eigene Grünflächenplättchen. Erhöhe die Pflanzenproduktion um 1.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Benötigt 2 eigene Grünflächenplättchen. Erhöhe die Pflanzenproduktion um 1.)",
 
   "Solar Logistics": "Solar-Logistik",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "Effekt: Wenn du ein Erdsymbol ausspielst, bezahlst du 2 M€ weniger.",
@@ -70,7 +70,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "AKTION: Erhalte 1 M€ je Stadt- und Spezialplttchen, das an Ozeanplättchen grenzt, unabhängig des Besitzers.",
 
   "Neptunian Power Consultants": "Neptun-Energie-Berater",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "EFFEKT: Wenn ein Ozeanplättchen platziert wird, darfst du 5 M€ zahlen (Stahl darf genutzt werden), um deine Energieproduktion um 1 zu erhöhen und 1 Wasserkraft auf diese Karte zu legen.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(EFFEKT: Wenn ein Ozeanplättchen platziert wird, darfst du 5 M€ zahlen (Stahl darf genutzt werden), um deine Energieproduktion um 1 zu erhöhen und 1 Wasserkraft auf diese Karte zu legen.)",
   "1 VP per hydroelectric resource on this card": "1 SP pro Wasserkraft auf dieser Karte.",
 
   "Mars Nomads": "Mars-Nomaden",

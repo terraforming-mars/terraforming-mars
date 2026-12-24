@@ -200,6 +200,7 @@
     "Action: Add 1 animal to this card.": "Acción: añade 1 animal a esta carta.",
     "Requires +2 C° or warmer. Decrease any plant production 1 step.": "Requiere +2°C o más cálido. Reduce cualquier producción de plantas en 1.",
     "1 VP for each animal on this card.": "1 PV por cada animal en esta carta.",
+    "(1 VP for each animal on this card.)": "(1 PV por cada animal en esta carta.)",
 
 
     "Lake Marineris": "Lago Marineris",
@@ -263,7 +264,7 @@
 
     "Birds": "Aves",
     "Action: Add an animal to this card.": "Acción: añade 1 animal a esta carta.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "Requiere 13% de oxígeno. Reduce cualquier producción de plantas 2 niveles.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Requiere 13% de oxígeno. Reduce cualquier producción de plantas 2 niveles.)",
 
     "Mars University": "Universidad de Marte",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Efecto: por cada símbolo de ciencia que juegues, incluyendo este, puedes descartar 1 carta de tu mano para coger otra.",

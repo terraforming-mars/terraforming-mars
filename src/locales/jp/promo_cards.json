@@ -17,7 +17,7 @@
 
   "Martian Lumber Corp": "火星木材",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "効果：土建タグをプレイ時、植物を3MCとして支払ってもよい.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "条件：緑地タイルを2枚以上所持. 植物産出+1.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(条件：緑地タイルを2枚以上所持. 植物産出+1.)",
 
   "Solar Logistics": "太陽物流",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "効果：地球タグカードのプレイコスト-2MC.",
@@ -31,7 +31,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "アクション：海洋に隣接する都市と特殊タイルの合計数分、1MC獲得.",
 
   "Neptunian Power Consultants": "海王星電力コンサルタント",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "効果：海洋1枚配置された時、5MC支払っても良い. ※建材での支払い可能. 支払った場合、電力産出+1し、このカード上に1ハイドロリソース追加.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(効果：海洋1枚配置された時、5MC支払っても良い. ※建材での支払い可能. 支払った場合、電力産出+1し、このカード上に1ハイドロリソース追加.)",
   "1 VP per hydroelectric resource on this card": "このカード上の1ハイドロリソース毎に1VP.",
 
   "Mars Nomads": "火星遊牧民",

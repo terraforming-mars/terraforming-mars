@@ -170,7 +170,7 @@
   "Effect: Each steel you have is worth 1 M€ extra.": "Effet : Chaque acier en votre possession vaut 1 M€ supplémentaire.",
   "Birds": "Oiseaux",
   "Action: Add an animal to this card.": "Action : Ajoutez un animal sur cette carte.",
-  "Requires 13% oxygen. Decrease any plant production 2 steps.": "Nécessite au moins 13% d'oxygène. Diminuez n'importe quelle production de plantes de 2.",
+  "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Nécessite au moins 13% d'oxygène. Diminuez n'importe quelle production de plantes de 2.)",
   "Mars University": "Université de Mars",
   "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Effet : Lorsque vous jouez un badge Science, y compris celui-ci, vous pouvez défausser une carte de votre main pour piocher une carte.",
   "Viral Enhancers": "Améliorateurs de Virus",

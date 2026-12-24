@@ -113,7 +113,7 @@
 
   "Ceres Tech Market": "Rynek Technologii na Ceres",
     "Action: Discard any number of cards from your hand to gain 2 M€ for each discarded card.": "Akcja: Odrzuć dowolną liczbę kart z ręki, aby otrzymać 2 M€ za każdą odrzuconą kartę.",
-    "Gain 2 M€ per colony you own.": "Otrzymujesz 2 M€ za każdą posiadaną kolonię.",
+    "(Gain 2 M€ per colony you own.)": "(Otrzymujesz 2 M€ za każdą posiadaną kolonię.)",
 
   "WG Project": "Projekt Rządu Światowego",
     "Requires that you are Chairman. DRAW 3 PRELUDE CARDS AND PLAY 1 OF THEM, Discard the other 2.": "Twój delegat musi być przewodniczącym. Dobierz 3 karty preludiów i zagraj jedną z nich. Pozostałe 2 odrzuć.",
@@ -154,7 +154,7 @@
 
   "L1 Trade Terminal": "Terminal Handlowy L1",
     "Effect: When you trade, you may first increase that colony tile track 2 steps.": "Efekt trwały: Gdy wykonujesz akcję handlu z obiektem, możesz najpierw przesunąć biały znacznik obiektu o 2 pola w prawo na torze kolonii.",
-    "Add a resource to 3 different cards that already have resources.": "Umieść po 1 jednostce zasobów na 3 różnych kartach, na których znajdują się już zasoby.",
+    "(Add a resource to 3 different cards that already have resources.)": "(Umieść po 1 jednostce zasobów na 3 różnych kartach, na których znajdują się już zasoby.)",
 
   "Floating Refinery": "Dryfująca Rafineria",
     "Action: Add 1 floater here, or remove 2 floaters from ANY CARD to gain 1 titanium and 2 M€.": "Akcja: Umieść na tej karcie 1 jednostkę dryfowców lub usuń 2 jednostki dryfowców z dowolnej karty, aby otrzymać 1 jednostkę tytanu i 2 M€.",

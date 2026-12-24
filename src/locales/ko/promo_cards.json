@@ -17,7 +17,7 @@
 
   "Martian Lumber Corp": "",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "지속 효과: 건물 카드의 추진 비용을 지불할 때, 식물 자원을 1개당 3 M€ 가치로 지불할 수 있음.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "조건: 보유한 녹지 타일 2장 이상.) (식물 생산력 1 상승.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(조건: 보유한 녹지 타일 2장 이상.) (식물 생산력 1 상승.)",
 
   "Solar Logistics": "",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "지속 효과: 지구 카드를 사용 시, 그 카드의 지구 태그 1개당 추진비용 2 메가크레딧 할인.",
@@ -32,7 +32,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "행동: 해양 타일과 인접한 자신의 도시/특수 타일의 수만큼 M€ 획득.",
 
   "Neptunian Power Consultants": "",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "지속 효과: 해양 타일 1장이 배치될 때마다, 5 M€(강철 자원 사용 가능)을 제거하는 것으로 에너지 생산력 1 증가 및 이 카드 위에 수력발전 자원 1개 추가 가능.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(지속 효과: 해양 타일 1장이 배치될 때마다, 5 M€(강철 자원 사용 가능)을 제거하는 것으로 에너지 생산력 1 증가 및 이 카드 위에 수력발전 자원 1개 추가 가능.)",
   "1 VP per hydroelectric resource on this card": "이 카드 위의 수력발전 자원 1개당 승점 1점.",
 
   "Mars Nomads": "",

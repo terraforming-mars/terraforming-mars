@@ -123,7 +123,7 @@
 
   "Martian Lumber Corp": "火星木材公司",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "效果：打出建筑标志时，每个植物可抵3M€。",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "需要你拥有2个绿化板块。提升1点植物产能。",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(需要你拥有2个绿化板块。提升1点植物产能。)",
 
   "Meat Industry": "肉类工业",
   "Effect: When you gain an animal to ANY CARD, gain 2 M€.": "效果：当你在任意卡牌获得动物资源时，获得2M€。",
@@ -139,7 +139,7 @@
   "Gain 3 plants. Raise temperature 1 step, and place 1 ocean tile.": "获得3个植物。提升1级温度并放置1个海洋板块。",
 
   "Neptunian Power Consultants": "海王星能源顾问",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "效果：每当有海洋被放置时，可支付5M€（可用钢支付），提升1点电力产能并在此卡添加1个水电资源。",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(效果：每当有海洋被放置时，可支付5M€（可用钢支付），提升1点电力产能并在此卡添加1个水电资源。)",
   "1 VP per hydroelectric resource on this card": "本卡上每有1个水电资源，获得1分。",
 
   "Orbital Cleanup": "轨道清洁",

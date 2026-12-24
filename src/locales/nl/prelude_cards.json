@@ -1,7 +1,7 @@
 {
   "Ceres Tech Market": "Ceres-technologiemarkt",
   "Action: Discard any number of cards from your hand to gain 2 M€ for each discarded card.": "ACTIE: Leg een willekeurig aantal kaarten uit je hand af om 2 M€ te ontvangen per afgelegde kaart.",
-  "Gain 2 M€ per colony you own.": "Ontvang 2 M€ per kolonie die je bezit.",
+  "(Gain 2 M€ per colony you own.)": "(Ontvang 2 M€ per kolonie die je bezit.)",
 
   "Cloud Tourism": "Wolktoerisme",
   "Increase your M€ production 1 step for each pair of Earth and Venus tags you own. 1 VP for every 3rd floater on this card.": "Verhoog je M€-productie met 1 voor elk paar Aarde- en Venus-labels dat je bezit. 1 OP voor elke 3e zwever op deze kaart.",
@@ -33,7 +33,7 @@
 
   "L1 Trade Terminal": "L1-handelsterminal",
   "Effect: When you trade, you may first increase that colony tile track 2 steps.": "EFFECT: Wanneer je handelt, mag je eerst dat kolonietegelspoor met 2 stappen verhogen.",
-  "Add a resource to 3 different cards that already have resources.": "Voeg een grondstof toe aan 3 verschillende kaarten die al grondstoffen hebben.",
+  "(Add a resource to 3 different cards that already have resources.)": "(Voeg een grondstof toe aan 3 verschillende kaarten die al grondstoffen hebben.)",
 
   "Microgravity Nutrition": "Microzwaartekrachtvoeding",
   "Increase your M€ production 1 step for each colony you have.": "Verhoog je M€-productie met 1 voor elke kolonie die je hebt.",
@@ -56,8 +56,8 @@
   "Add two floaters to ANY CARD. Draw 2 Venus cards.": "Voeg 2 zwevers toe aan EEN WILLEKEURIGE KAART. Trek 2 Venuskaarten.",
 
   "Summit Logistics": "Toplogistiek",
-  "Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.": "Vereist dat Wetenschappers regeren of dat je daar 2 afgevaardigden hebt. Ontvang 1 M€ per planeet-label en kolonie die je hebt. Trek 2 kaarten.",
-  "FAN EXPANSION NOTE: This includes Mars but not The Moon.": "FAN-UITBREIDINGSNOTITIE: Dit bevat Mars maar niet de Maan.",
+  "(Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.)": "(Vereist dat Wetenschappers regeren of dat je daar 2 afgevaardigden hebt. Ontvang 1 M€ per planeet-label en kolonie die je hebt. Trek 2 kaarten.)",
+  "(FAN EXPANSION NOTE: This includes Mars but not The Moon.)": "(FAN-UITBREIDINGSNOTITIE: Dit bevat Mars maar niet de Maan.)",
 
   "Unexpected Application": "Onverwachte toepassing",
   "Discard 1 card to terraform Venus 1 step.": "Leg 1 kaart af om Venus 1 stap te terraformen.",

@@ -3,7 +3,7 @@
   "Decrease heat production 2 steps. Increase energy production 2 steps.": "Verlaag je warmteproductie met 2 stappen. Verhoog je energieproductie met 2 stappen.",
 
   "Weather Balloons": "Weerballonnen",
-  "Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.": "Actie: Voeg hier 1 zwever toe, of besteed hier 1 zwever om 1 M€ te ontvangen per stad OP MARS.",
+  "(Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.)": "(Actie: Voeg hier 1 zwever toe, of besteed hier 1 zwever om 1 M€ te ontvangen per stad OP MARS.)",
 
   "Static Harvesting": "Statische oogst",
   "Requires 3 or fewer ocean tiles. Increase your energy production 1 step. Gain 1 M€ per building tag you have.": "Vereist 3 of minder oceaantegels. Verhoog je energieproductie met 1 stap. Ontvang 1 M€ per bouwlabel dat je hebt.",
@@ -50,7 +50,7 @@
 
   "Martian Lumber Corp": "",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "Effect: Bij het spelen van een bouwlabel mogen planten als 3 M€ per stuk worden gebruikt.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Vereist dat je 2 groentegels hebt. Verhoog je plantproductie met 1 stap.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Vereist dat je 2 groentegels hebt. Verhoog je plantproductie met 1 stap.)",
 
   "Solar Logistics": "Zonnelogistiek",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "Effect: Wanneer je een Aardelabel speelt, betaal je 2 M€ minder.",
@@ -64,7 +64,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "Actie: Ontvang 1 M€ voor elke STAD EN SPECIALE TEGEL aangrenzend aan een oceaan.",
 
   "Neptunian Power Consultants": "Neptuniaanse energieconsultants",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "Effect: Wanneer een oceaantegel wordt geplaatst, MAG je 5 M€ betalen (staal mag worden gebruikt) om je energieproductie met 1 stap te verhogen en 1 hydro-elektrische grondstof aan deze kaart toe te voegen.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(Effect: Wanneer een oceaantegel wordt geplaatst, MAG je 5 M€ betalen (staal mag worden gebruikt) om je energieproductie met 1 stap te verhogen en 1 hydro-elektrische grondstof aan deze kaart toe te voegen.)",
   "1 VP per hydroelectric resource on this card": "1 OP per hydro-elektrische grondstof op deze kaart",
 
   "Mars Nomads": "Marsnomaden",

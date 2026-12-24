@@ -1,7 +1,7 @@
 {
   "Ceres Tech Market": "Ceres-Technikmarkt",
   "Action: Discard any number of cards from your hand to gain 2 M€ for each discarded card.": "AKTION: Wirf Karten deiner Wahl von deiner Hand ab, um 2 M€ für jede abgeworfene Karte zu erhalten.",
-  "Gain 2 M€ per colony you own.": "Erhalte 2 M€ je eigene Kolonie.",
+  "(Gain 2 M€ per colony you own.)": "(Erhalte 2 M€ je eigene Kolonie.)",
 
   "Cloud Tourism": "Wolkentourismus",
   "Increase your M€ production 1 step for each pair of Earth and Venus tags you own. 1 VP for every 3rd floater on this card.": "Erhöhe deine M€-Produktion um 1 je eigenen Satz aus Erde- und Venussymbol. 1 SP für je 3 Schweber auf dieser Karte.",
@@ -33,7 +33,7 @@
 
   "L1 Trade Terminal": "L1 Handelsstation",
   "Effect: When you trade, you may first increase that colony tile track 2 steps.": "EFFEKT: Beim Handeln darfst du zuerst die Kolonieleiste um 2 erhöhen.",
-  "Add a resource to 3 different cards that already have resources.": "Füge bis zu 3 verschiedenen Karten je 1 weitere Ressource hinzu, auf denen sich bereits welche befinden.",
+  "(Add a resource to 3 different cards that already have resources.)": "(Füge bis zu 3 verschiedenen Karten je 1 weitere Ressource hinzu, auf denen sich bereits welche befinden.)",
 
   "Microgravity Nutrition": "Schwerelosigkeits-Nahrung",
   "Increase your M€ production 1 step for each colony you have.": "Erhöhe deine M€-Produktion um 1 je eigene Kolonie.",
@@ -56,8 +56,8 @@
   "Add two floaters to ANY CARD. Draw 2 Venus cards.": "Füge einer Karte 2 Schweber hinzu. Ziehe 2 Venuskarten.",
 
   "Summit Logistics": "Gipfellogistik",
-  "Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.": "Benötigt Regierungspartei: FORSCHUNG oder 2+ eigene Delegierte dort. Erhalte 1 M€ je eigenes Planetensymbol und Kolonie. Ziehe 2 Karten.",
-  "FAN EXPANSION NOTE: This includes Mars but not The Moon.": "ANMERKUNG ZUR FANERWEITERUNG: Dies beinhaltet den Mars, aber nicht den Mond.",
+  "(Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.)": "(Benötigt Regierungspartei: FORSCHUNG oder 2+ eigene Delegierte dort. Erhalte 1 M€ je eigenes Planetensymbol und Kolonie. Ziehe 2 Karten.)",
+  "(FAN EXPANSION NOTE: This includes Mars but not The Moon.)": "(ANMERKUNG ZUR FANERWEITERUNG: Dies beinhaltet den Mars, aber nicht den Mond.)",
 
   "Unexpected Application": "Unerwartete Anwendung",
   "Discard 1 card to terraform Venus 1 step.": "Wirf 1 Karte ab, um die Venuswertung um 2% zu erhöhen.",

@@ -1,7 +1,7 @@
 {
   "Ceres Tech Market": "Ceres-teknologiamarkkinat",
   "Action: Discard any number of cards from your hand to gain 2 M€ for each discarded card.": "TOIMINTO: Hylkää mikä tahansa määrä kortteja kädestäsi saadaksesi 2 M€ per hylätty kortti.",
-  "Gain 2 M€ per colony you own.": "Saat 2 M€ jokaista omistamaasi siirtokuntaa kohti.",
+  "(Gain 2 M€ per colony you own.)": "(Saat 2 M€ jokaista omistamaasi siirtokuntaa kohti.)",
 
   "Cloud Tourism": "Pilviturismi",
   "Increase your M€ production 1 step for each pair of Earth and Venus tags you own. 1 VP for every 3rd floater on this card.": "Lisää M€-tuotantoasi 1 askel jokaisesta Maa- ja Venus-ympyräparistasi. 1 VP per 3. kelluke tällä kortilla.",
@@ -33,7 +33,7 @@
 
   "L1 Trade Terminal": "L1-kauppaterminaali",
   "Effect: When you trade, you may first increase that colony tile track 2 steps.": "VAIKUTUS: Kun käyt kauppaa, saat ensin nostaa kyseisen siirtokunnan laattaraidetta 2 askelta.",
-  "Add a resource to 3 different cards that already have resources.": "Lisää resurssi 3 eri kortille, joilla on jo resursseja.",
+  "(Add a resource to 3 different cards that already have resources.)": "(Lisää resurssi 3 eri kortille, joilla on jo resursseja.)",
 
   "Microgravity Nutrition": "Mikropainovoimaravinto",
   "Increase your M€ production 1 step for each colony you have.": "Lisää M€-tuotantoasi 1 askel jokaista siirtokuntaasi kohti.",
@@ -56,8 +56,8 @@
   "Add two floaters to ANY CARD. Draw 2 Venus cards.": "Lisää kaksi kelluketta MILLE TAHANSA KORTILLE. Nosta 2 Venus-korttia.",
 
   "Summit Logistics": "Huippulogistiikka",
-  "Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.": "Vaatii että Tutkijat hallitsevat tai että sinulla on 2 edustajaa siellä. Saat 1 M€ jokaista planeettaympyrää ja siirtokuntasi kohti. Nosta 2 korttia.",
-  "FAN EXPANSION NOTE: This includes Mars but not The Moon.": "FANILAAJENNUKSEN HUOMIO: Tämä sisältää Marsin mutta ei Kuuta.",
+  "(Requires that Scientists are ruling or that you have 2 delegates there. Gain 1 M€ per planet tag and colony you have. Draw 2 cards.)": "(Vaatii että Tutkijat hallitsevat tai että sinulla on 2 edustajaa siellä. Saat 1 M€ jokaista planeettaympyrää ja siirtokuntasi kohti. Nosta 2 korttia.)",
+  "(FAN EXPANSION NOTE: This includes Mars but not The Moon.)": "(FANILAAJENNUKSEN HUOMIO: Tämä sisältää Marsin mutta ei Kuuta.)",
 
   "Unexpected Application": "Odottamaton sovellus",
   "Discard 1 card to terraform Venus 1 step.": "Hylkää 1 kortti terraformoidaksesi Venusta 1 askel.",

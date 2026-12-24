@@ -22,7 +22,7 @@
   "Effect: When a player causes another player to decrease production or lose resources, pay 3M€ to the victim, or as much as possible.": "效果：当玩家导致其他玩家降低产能或失去资源时，需向受害者支付3M€（若不足则支付全部）。",
 
   "Pharmacy Union": "制药联盟",
-  "You start with 54 M€. Draw a Science card.": "起始获得54M€。抽取1张科学卡。",
+  "(You start with 54 M€. Draw a Science card.)": "(起始获得54M€。抽取1张科学卡。)",
   "Effect: When ANY microbe tag is played, add a disease here and lose 4 M€ or as much as possible. When you play a science tag, remove a disease here and gain 1 TR OR if there are no diseases here, you MAY put this card face down in your EVENTS PILE to gain 3 TR.": "效果：任何微生物标志被使用时，在此卡添加1个疾病标记并失去4M€（若不足则失去全部）。使用科学标志时，移除此卡1个疾病标记提升1点改造度；若无疾病标记，可将此卡放入事件牌堆提升3点改造度。",
 
   "Philares": "",

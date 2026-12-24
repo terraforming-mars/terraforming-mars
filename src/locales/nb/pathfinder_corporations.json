@@ -1,6 +1,6 @@
 {
   "Adhai High Orbit Constructions": "Adhai High Orbit Byggfirma",
-  "Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.": "Effekt: Når du spiller et kort med et rom-symbol, MEN UTEN ET JORD-SYMBOL (inkludert dette), legg til 1 orbital på dette kortet.",
+  "(Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.)": "(Effekt: Når du spiller et kort med et rom-symbol, MEN UTEN ET JORD-SYMBOL (inkludert dette), legg til 1 orbital på dette kortet.)",
   "Effect: For every 2 orbitals on this card, cards with a space tag but with no planetary tag or the STANDARD COLONY PROJECT or TRADE ACTION costs 1 M€ less.": "Effekt: Kort med et rom-symbol og ingen planetsymboler, STANDARDPROSJEKTET 'Bygg koloni' og å handle med en koloni koster 1 M€ mindre for hver 2. orbital på dette kortet",
   "You start with 43 M€.": "Du starter med 43 M€.",
 
@@ -45,9 +45,9 @@
   "You start with 42 M€ and 1 M€ production.": "Du starter med 42 M€ og 1 M€-produksjon.",
 
   "MindSet Mars": "Tankesett Mars",
-  "Action: When you play a card with a building tag, add 1 agenda on this card.": "Effekt: Når du spiller et kort med et bygning-symbol, legg til 1 agenda på dette kortet.",
-  "Action: Spend 2 agenda resources to place 1 delegate in any party.": "Handling: Bruk 2 agendaer for å plassere 1 delegat i et valgfritt parti.",
-  "Action: Spend 5 agenda resources to place a city tile on Mars.": "Handling: Bruk 5 agendaer for å plassere en by-brikke på Mars.",
+  "(Action: When you play a card with a building tag, add 1 agenda on this card.)": "(Effekt: Når du spiller et kort med et bygning-symbol, legg til 1 agenda på dette kortet.)",
+  "(Action: Spend 2 agenda resources to place 1 delegate in any party.)": "(Handling: Bruk 2 agendaer for å plassere 1 delegat i et valgfritt parti.)",
+  "(Action: Spend 5 agenda resources to place a city tile on Mars.)": "(Handling: Bruk 5 agendaer for å plassere en by-brikke på Mars.)",
   "You start with 44 M€ and 1 agenda resource to this card.": "Du starter med 44 M€ og 1 agenda-ressurs på dette kortet.",
 
   "GAGARIN MOBILE BASE": "Gagarin Mobil Base",
@@ -83,7 +83,7 @@
   "You start with 42 M€.": "Du starter med 42 M€.",
 
   "Odyssey": "",
-  "Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.": "Effekt: Dine hendelseskort forblir åpne, og deres symboler er i bruk som om de var automatiserte (grønne) kort.",
+  "(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)": "(Effekt: Dine hendelseskort forblir åpne, og deres symboler er i bruk som om de var automatiserte (grønne) kort.)",
   "Action: Pay for and play an event card you have already played that has a base cost of 16M€ or less (INCLUDING events that place special tiles,) after which discard that card.": "Handling: Betal for og spill et hendelseskort du allerede har spilt som har en grunnkostnad på 16M€ eller mindre (INKLUDERT hendelser som plasserer spesialbrikker). Etterpå kaster du kortet.",
   "You start with 33 M€.": "Du starter med 33 M€."
 }

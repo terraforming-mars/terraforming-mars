@@ -28,7 +28,7 @@
     "Requires 3 or fewer ocean tiles. Increase your energy production 1 step. Gain 1 M€ per building tag you have.": "Требует не более 3 выложенных тайлов океана. Увеличьте ваше производство энергии на 1 шаг. Получите 1 М€ за каждую вашу метку здания.",
 
     "Pharmacy Union": "",
-    "You start with 54 M€. Draw a Science card.": "Вы начинаете с 54М€. доберите карту с меткой Науки.",
+    "(You start with 54 M€. Draw a Science card.)": "(Вы начинаете с 54М€. доберите карту с меткой Науки.)",
     "Effect: When ANY microbe tag is played, add a disease here and lose 4 M€ or as much as possible. When you play a science tag, remove a disease here and gain 1 TR OR if there are no diseases here, you MAY put this card face down in your EVENTS PILE to gain 3 TR.": "Эффект: Когда разыгрывается любая метка Микроб, добавьте сюда болезнь. Когда вы разыгрываете метку Науки удалите болезнь отсюда и получите 1 РТ ИЛИ если на этой карте нет болезней можете однократно получить 3 РТ",
     "You start with 54 M€ . When this corporation is revealed, draw a Science card.": "Вы начинаете с 54М€. Когда корпорация входит в игру доберите карту с меткой Науки",
     "Effect: When ANY microbe tag is played, add a disease here and lose 4 M€. When you play a science tag, remove a disease here and gain 1 TR OR if there are no diseases here, you may turn this card face down to gain 3 TR": "Эффект: Когда разыгрывается любая метка Микроб, добавьте сюда болезнь. Когда вы разыгрываете метку Науки удалите болезнь отсюда и получите 1 РТ ИЛИ если на этой карте нет болезней можете однократно получить 3 РТ",
@@ -208,7 +208,7 @@
     "Requires two cities in play. Increase your M€ production 2 steps.": "Требуется наличие 2 городов в игре. Увеличьте производство M€ на 2.",
 
     "Weather Balloons": "Метеозонды",
-    "Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.": "Действие: Добавьте 1 аэростат на эту карту или потратьте 1 аэростат с этой карты, чтобы получить 1 М€ за каждый город на Марсе.",
+    "(Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.)": "(Действие: Добавьте 1 аэростат на эту карту или потратьте 1 аэростат с этой карты, чтобы получить 1 М€ за каждый город на Марсе.)",
 
     "Albedo Plants": "Альбедо растения",
     "(Effect: When you play a plant tag, including this, gain 3 heat.)": "(Эффект: Каждый раз, когда вы разыгрываете метку растений (включая эту), получите 3 тепла.)",

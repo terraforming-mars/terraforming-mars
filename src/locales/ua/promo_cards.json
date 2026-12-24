@@ -13,7 +13,7 @@
 
   "Martian Lumber Corp": "Марсіанська Деревообробна Корпорація",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "Ефект: При грі з міткою будівництва, рослини можна використовувати по 3 M€ кожна.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Вимагає наявності 2 тайлів лісу. Збільшити виробництво рослин на 1.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Вимагає наявності 2 тайлів лісу. Збільшити виробництво рослин на 1.)",
 
   "Solar Logistics": "Сонячна логістика",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "Ефект: Коли ви граєте карту з міткою Землі, ви платите на 2 M€ менше.",
@@ -27,7 +27,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "Дія: Отримайте 1 M€ за кожне МІСТО І СПЕЦІАЛЬНИЙ ТАЙЛ, прилеглі до океану.",
 
   "Neptunian Power Consultants": "Нептунійські енергетичні консультанти",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "Ефект: Коли будь-який океан розміщується, ВИ МОЖЕТЕ заплатити 5 M€ (можна використовувати сталь), щоб підвищити виробництво енергії на 1 і додати 1 гідроелектричний ресурс на цю карту.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(Ефект: Коли будь-який океан розміщується, ВИ МОЖЕТЕ заплатити 5 M€ (можна використовувати сталь), щоб підвищити виробництво енергії на 1 і додати 1 гідроелектричний ресурс на цю карту.)",
   "1 VP per hydroelectric resource on this card": "1 ПО за кожен гідроелектричний ресурс на цій карті",
 
   "Mars Nomads": "Марсіанські кочівники",
@@ -202,7 +202,7 @@
   "Requires any city adjacent to an ocean. Increase your M€ production 2 steps.": "Вимагає будь-яке місто, що прилягає до океану. Збільшити виробництво M€ на 2.",
 
   "Weather Balloons": "Метеозонди",
-  "Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.": "Дія: Додайте 1 аеростат сюди або витратьте 1 аеростат тут, щоб отримати 1 M€ за кожне місто НА МАРСІ.",
+  "(Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.)": "(Дія: Додайте 1 аеростат сюди або витратьте 1 аеростат тут, щоб отримати 1 M€ за кожне місто НА МАРСІ.)",
 
   "Hospitals": "Лікарні",
   "Effect: Each time a city is placed, gain a disease here.": "Ефект: Кожного разу, коли розміщується тайл міста, отримайте хворобу тут.",

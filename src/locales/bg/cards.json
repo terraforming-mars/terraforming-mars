@@ -159,7 +159,7 @@
   "Effect: Each steel you have is worth 1 M€ extra.": "Свойство: Всяка една стомана, която имате, струва допълнително 1 M€.",
   "Birds": "Птици",
   "Action: Add an animal to this card.": "Действие: Добавете животно към тази карта.",
-  "Requires 13% oxygen. Decrease any plant production 2 steps.": "Изисква 13% кислород. Намалете производството на растения на когото и да е с 2 стъпки.",
+  "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Изисква 13% кислород. Намалете производството на растения на когото и да е с 2 стъпки.)",
   "Mars University": "Университет на Марс",
   "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Свойство: Когато играете карта със символ на наука, включително тази, можете да изхвърлите карта от ръка, за да изтеглите нова.",
   "Viral Enhancers": "Вирусни усилватели",

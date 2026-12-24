@@ -1,6 +1,6 @@
 {
   "Adhai High Orbit Constructions": "",
-  "Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.": "EFFECT: Wanneer je een kaart speelt met een ruimteLABEL MAAR ZONDER PLANEETLABEL (inclusief deze), voeg je 1 orbitaal toe aan deze kaart.",
+  "(Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.)": "(EFFECT: Wanneer je een kaart speelt met een ruimteLABEL MAAR ZONDER PLANEETLABEL (inclusief deze), voeg je 1 orbitaal toe aan deze kaart.)",
   "Effect: For every 2 orbitals on this card, cards with a space tag but with no planetary tag or the STANDARD COLONY PROJECT or TRADE ACTION costs 1 M€ less.": "EFFECT: Voor elke 2 orbitalen op deze kaart kosten kaarten met een ruimtelabel maar zonder planeetlabel, of het STANDAARD KOLONIEPROJECT of de HANDELSACTIE, 1 M€ minder.",
   "You start with 43 M€.": "Je begint met 43 M€.",
 
@@ -50,9 +50,9 @@
   "You start with 42 M€ and 1 M€ production.": "Je begint met 42 M€ en 1 M€-productie.",
 
   "Mind Set Mars": "",
-  "Action: When you play a card with a building tag, add 1 agenda on this card.": "ACTIE: Wanneer je een kaart met een gebouwlabel speelt, voeg je 1 agenda toe aan deze kaart.",
-  "Action: Spend 2 agenda resources to place 1 delegate in any party.": "ACTIE: Besteed 2 agendagrondstoffen om 1 afgevaardigde in een willekeurige partij te plaatsen.",
-  "Action: Spend 5 agenda resources to place a city tile on Mars.": "ACTIE: Besteed 5 agendagrondstoffen om een stadstegel op Mars te plaatsen.",
+  "(Action: When you play a card with a building tag, add 1 agenda on this card.)": "(ACTIE: Wanneer je een kaart met een gebouwlabel speelt, voeg je 1 agenda toe aan deze kaart.)",
+  "(Action: Spend 2 agenda resources to place 1 delegate in any party.)": "(ACTIE: Besteed 2 agendagrondstoffen om 1 afgevaardigde in een willekeurige partij te plaatsen.)",
+  "(Action: Spend 5 agenda resources to place a city tile on Mars.)": "(ACTIE: Besteed 5 agendagrondstoffen om een stadstegel op Mars te plaatsen.)",
   "You start with 44 M€ and 1 agenda resource to this card.": "Je begint met 44 M€ en 1 agendagrondstof op deze kaart.",
 
   "move": "verplaatsen",
@@ -90,7 +90,7 @@
   "You start with 42 M€.": "Je begint met 42 M€.",
 
   "Odyssey": "",
-  "Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.": "EFFECT: Je evenementenkaarten blijven open liggen, en hun labels tellen mee alsof het geautomatiseerde (groene) kaarten zijn.",
+  "(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)": "(EFFECT: Je evenementenkaarten blijven open liggen, en hun labels tellen mee alsof het geautomatiseerde (groene) kaarten zijn.)",
   "Action: Pay for and play an event card you have already played that has a base cost of 16M€ or less (INCLUDING events that place special tiles,) after which discard that card.": "ACTIE: Betaal voor en speel een evenementenkaart die je al hebt gespeeld met een basiskost van 16 M€ of minder (INCLUSIEF evenementen die speciale tegels plaatsen), en leg die kaart daarna af.",
   "You start with 33 M€.": "Je begint met 33 M€."
 }

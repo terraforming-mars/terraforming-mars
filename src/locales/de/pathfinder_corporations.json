@@ -1,6 +1,6 @@
 {
   "Adhai High Orbit Constructions": "Adhai High Orbit Konstruktionen",
-  "Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.": "EFFEKT: Wenn du eine Karte mit Weltraumsymbol aber ohne Planetensymbol ausspielst (einschließlich dieser), füge dieser Karte 1 Orbital hinzu.",
+  "(Effect: Whenever you play a card with a space tag BUT NO PLANETARY TAG (including this) add 1 orbital on this card.)": "(EFFEKT: Wenn du eine Karte mit Weltraumsymbol aber ohne Planetensymbol ausspielst (einschließlich dieser), füge dieser Karte 1 Orbital hinzu.)",
   "Effect: For every 2 orbitals on this card, cards with a space tag but with no planetary tag or the STANDARD COLONY PROJECT or TRADE ACTION costs 1 M€ less.": "EFFEKT: Wenn du eine Karte mit Weltraumsymbol aber ohne Planetensymbol ausspielst, das Kolonie-Standardprojekt nutzt oder handelst, bezahlst du je 2 Orbitale auf dieser Karte 1 M€ weniger.",
   "You start with 43 M€.": "Du beginnst mit 43 M€.",
 
@@ -50,9 +50,9 @@
   "You start with 42 M€ and 1 M€ production.": "Du beginnst mit 42 M€. Erhöhe deine M€-Produktion um 1.",
 
   "Mind Set Mars": "Denkweise Mars",
-  "Action: When you play a card with a building tag, add 1 agenda on this card.": "EFFEKT: Wenn du ein Gebäudesymbol ausspielst, füge dieser Karte 1 Agenda hinzu.",
-  "Action: Spend 2 agenda resources to place 1 delegate in any party.": "AKTION: Entferne 2 Agenden von dieser Karte, um 1 Delegierten in eine Partei zu platzieren.",
-  "Action: Spend 5 agenda resources to place a city tile on Mars.": "AKTION: Entferne 5 Agenden von dieser Karte, um ein Stadtplättchen zu platzieren.",
+  "(Action: When you play a card with a building tag, add 1 agenda on this card.)": "(EFFEKT: Wenn du ein Gebäudesymbol ausspielst, füge dieser Karte 1 Agenda hinzu.)",
+  "(Action: Spend 2 agenda resources to place 1 delegate in any party.)": "(AKTION: Entferne 2 Agenden von dieser Karte, um 1 Delegierten in eine Partei zu platzieren.)",
+  "(Action: Spend 5 agenda resources to place a city tile on Mars.)": "(AKTION: Entferne 5 Agenden von dieser Karte, um ein Stadtplättchen zu platzieren.)",
   "You start with 44 M€ and 1 agenda resource to this card.": "Du beginnst mit 44 M€. Füge dieser Karte 1 Agenda hinzu.",
 
   "move": "bewege",
@@ -90,7 +90,7 @@
   "You start with 42 M€.": "Du beginnst mit 42 M€.",
 
   "Odyssey": "Odyssee",
-  "Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.": "EFFEKT: Deine Ereigniskarten bleiben offen bis zum Spielende. Du kannst deren Symbole normal nutzen.",
+  "(Effect: Your event cards stay face up, and their tags are in use as if those were automated (green) cards.)": "(EFFEKT: Deine Ereigniskarten bleiben offen bis zum Spielende. Du kannst deren Symbole normal nutzen.)",
   "Action: Pay for and play an event card you have already played that has a base cost of 16M€ or less (INCLUDING events that place special tiles,) after which discard that card.": "AKTION: Du kannst eine bereits gespielte (offene) Ereigniskarte mit Kosten 16M€ oder weniger erneut spielen (inklusive Ereigniskarten, die Spezialplättchen legen). Danach wirfst du diese Karte ab.",
   "You start with 33 M€.": "Du beginnst mit 33 M€."
 }

@@ -194,6 +194,7 @@
 	"Add 1 animal to this card.": "Legg til 1 dyr på dette kortet.",
 	"Requires +2 C° or warmer. Decrease any plant production 1 step.": "Krever en temperatur på +2 °C eller varmere. Senk en valgfri spillers planteproduksjon med 1 trinn.",
 	"1 VP for each animal on this card.": "1 SP per dyr på dette kortet.",
+	"(1 VP for each animal on this card.)": "(1 SP per dyr på dette kortet.)",
 
 	"Lake Marineris": "Marineris-sjøen",
 	"Requires 0° C or warmer. Place 2 ocean tiles.": "Krever en temperatur på 0 °C eller varmere. Plasser 2 havbrikker.",
@@ -253,7 +254,7 @@
 
 	"Birds": "Fugler",
 	"Add an animal to this card.": "Legg til et dyr på dette kortet.",
-	"Requires 13% oxygen. Decrease any plant production 2 steps.": "Krever 13% oksygen. Senk en valgfri spillers planteproduksjon med 2 trinn.",
+	"(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Krever 13% oksygen. Senk en valgfri spillers planteproduksjon med 2 trinn.)",
 
 	"Mars University": "Mars-universitet",
 	"Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Effekt: Når du spiller et vitenskapssymbol, inkludert dette, kan du kaste et kort fra hånden for å trekke et kort.",

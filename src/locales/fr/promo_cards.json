@@ -23,7 +23,7 @@
   "Action: Gain 3 M€ per completed terraforming parameter.": "Action : Gagnez 3 M€ par paramètre global complété.",
   "Martian Lumber Corp": "Négociant en bois martien",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "Effet : Lorsque vous jouez un badge Construction, vous pouvez réduire son coût de 3 M€ par plante dépensée.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Nécessite que vous possiédiez 2 tuiles Forêt. Augmentez votre production de plantes de 1.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Nécessite que vous possiédiez 2 tuiles Forêt. Augmentez votre production de plantes de 1.)",
   "Solar Logistics": "Logistique solaire",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "Effet : Vos badge Terre coûtent 2 M de moins.",
   "Effect: When any player plays a space event, draw a card.": "Effet : Lorsqu'un joueur joue un Évènement Espace, piochez une carte.",
@@ -33,7 +33,7 @@
   "Red Ships": "Vaisseaux rouges",
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "Action : Gagnez 1 M€ pour chaque TUILE SPÉCIALE OU CITÉ adjacente à un Océan.",
   "Neptunian Power Consultants": "Consultants en énergie Neptunienne",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "Effet : Lorsqu'une tuile Océan est placée, vous POUVEZ payer 5 M€ (vous pouvez utiliser l'acier) pour augmenter votre production d'énergie de 1 et ajouter une ressource hydroélectrique sur cette carte.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(Effet : Lorsqu'une tuile Océan est placée, vous POUVEZ payer 5 M€ (vous pouvez utiliser l'acier) pour augmenter votre production d'énergie de 1 et ajouter une ressource hydroélectrique sur cette carte.)",
   "1 VP per hydroelectric resource on this card": "1 PV par ressource hydroélectrique sur cette carte.",
   "Mars Nomads": "Nomades de Mars",
   "Action: MOVE THE NOMADS to an adjacent, non-reserved empty area and collect THE PLACEMENT BONUS as if placing a special tile there. No tiles may be placed on the Nomad area.": "Action : DÉPLACEZ LES NOMADES à une tuile adjacente vide et non réservée et collectez le BONUS DE PLACEMENT comme si vous y placiez une tuile spéciale. Aucune tuile ne peut être placée sur les Nomades.",
@@ -161,5 +161,5 @@
   "Action: Add 1 animal here or 1 microbe to ANOTHER card.": "Action : Ajoutez 1 animal ou 1 microbe sur une AUTRE carte.",
   "Each player, including you, gets -1 VP per city they have IF THERE ARE AT LEAST 10 ANIMALS HERE.": "Chaque joueur, y compris vous, perd 1 PV par Cité possédée S'IL Y A AU MOINS 10 ANIMAUX SUR CETTE CARTE.",
   "Weather Balloons": "Ballons météo",
-  "Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.": "Action : Ajoutez 1 flotteur sur cette carte, ou dépensez 1 flotteur de cette carte pour gagner 1 M€ par Cité SUR MARS."
+  "(Action: Add 1 floater here, or spend 1 floater here to gain 1 M€ per city ON MARS.)": "(Action : Ajoutez 1 flotteur sur cette carte, ou dépensez 1 flotteur de cette carte pour gagner 1 M€ par Cité SUR MARS.)"
 }

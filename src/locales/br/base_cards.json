@@ -191,6 +191,7 @@
   "Fish": "Peixes",
   "Requires +2 C° or warmer. Decrease any plant production 1 step.": "Requer +2°C ou mais. Diminua qualquer produção de plantas em 1 nível.",
   "1 VP for each animal on this card.": "1 PV por cada animal nesta carta.",
+  "(1 VP for each animal on this card.)": "(1 PV por cada animal nesta carta.)",
 
   "Lake Marineris": "Lago Marineris",
   "Requires 0° C or warmer. Place 2 ocean tiles.": "Requer 0°C ou mais. Coloque 2 tiles de oceano.",
@@ -253,7 +254,7 @@
 
   "Birds": "Pássaros",
   "Action: Add an animal to this card.": "Ação: adicione 1 animal a esta carta.",
-  "Requires 13% oxygen. Decrease any plant production 2 steps.": "Requer 13% de oxigênio. Diminua qualquer produção de plantas 2 níveis.",
+  "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Requer 13% de oxigênio. Diminua qualquer produção de plantas 2 níveis.)",
 
   "Mars University": "Universidade de Marte",
   "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Efeito: quando você joga um ícone de ciência, incluindo este, você pode descartar 1 carta de sua mão para pegar outra.",

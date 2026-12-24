@@ -44,7 +44,7 @@
 
   "Martian Lumber Corp": "Marsilainen puunjalostus",
   "Effect: When playing a building tag, plants may be used as 3 M€ each.": "VAIKUTUS: Kun pelaat rakennusympyrän, kasveja voi käyttää 3 M€ kutakin.",
-  "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Vaatii että sinulla on 2 viherlaattaa. Lisää kasvatuotantoa 1 askel.",
+  "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Vaatii että sinulla on 2 viherlaattaa. Lisää kasvatuotantoa 1 askel.)",
 
   "Solar Logistics": "Aurinkologistiikka",
   "Effect: When you play an Earth tag, you pay 2 M€ less.": "VAIKUTUS: Kun pelaat Maa-ympyrän, maksat 2 M€ vähemmän.",
@@ -58,7 +58,7 @@
   "Action: Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.": "TOIMINTO: Saat 1 M€ jokaisesta KAUPUNKI- JA ERIKOISLAATASTA jotka ovat valtameren vieressä.",
 
   "Neptunian Power Consultants": "Neptunuksen energiakonsultit",
-  "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "VAIKUTUS: Kun valtameri asetetaan, VOIT maksaa 5 M€ (terästä voi käyttää) lisätäksesi energiatuotantoa 1 askel ja lisätäksesi 1 vesivoimaresurssin tälle kortille.",
+  "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(VAIKUTUS: Kun valtameri asetetaan, VOIT maksaa 5 M€ (terästä voi käyttää) lisätäksesi energiatuotantoa 1 askel ja lisätäksesi 1 vesivoimaresurssin tälle kortille.)",
   "1 VP per hydroelectric resource on this card": "1 VP jokaista vesivoimaresurssia kohti tällä kortilla.",
 
   "Mars Nomads": "Marsin paimentolaiset",

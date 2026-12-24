@@ -231,10 +231,10 @@
 
   "Martian Lumber Corp": "Marsjańskie Lasy Corp",
     "Effect: When playing a building tag, plants may be used as 3 M€ each.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Budowli, możesz wydać jednostki roślinności. Każda z nich jest warta 3 M€.",
-    "Requires that you have 2 greenery tiles. Increase plant production 1 step.": "Musisz posiadać co najmniej 2 obszary zieleni. Podnieś swoją produkcję roślinności o 1 poziom.",
+    "(Requires that you have 2 greenery tiles. Increase plant production 1 step.)": "(Musisz posiadać co najmniej 2 obszary zieleni. Podnieś swoją produkcję roślinności o 1 poziom.)",
 
   "Neptunian Power Consultants": "Doradcy Energetyczni z Neptuna",
-    "Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.": "Efekt trwały: Gdy którykolwiek z graczy umieszcza na planszy obszar oceanu, możesz wydać 5 M€ (można użyć stali), aby podnieść swoją produkcję energii o 1 poziom i umieścić na tej karcie 1 jednostkę hydroenergii.",
+    "(Effect: When any ocean is placed, you MAY pay 5 M€ (steel may be used), to raise energy production 1 step and add 1 hydroelectric resource to this card.)": "(Efekt trwały: Gdy którykolwiek z graczy umieszcza na planszy obszar oceanu, możesz wydać 5 M€ (można użyć stali), aby podnieść swoją produkcję energii o 1 poziom i umieścić na tej karcie 1 jednostkę hydroenergii.)",
     "1 VP per hydroelectric resource on this card": "Otrzymujesz 1 PZ za każdą jednostkę hydroenergii na tej karcie.",
 
   "Red Ships": "Czerwone Statki",

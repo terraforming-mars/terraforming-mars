@@ -227,8 +227,9 @@
 
     "Birds": "Птицы",
     "Action: Add an animal to this card.": "Действие: положите жетон животных на эту карту.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "Уровень кислорода должен быть 13%. Снизьте у любого игрока производство растений на 2.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Уровень кислорода должен быть 13%. Снизьте у любого игрока производство растений на 2.)",
     "1 VP for each animal on this card.": "1 ПО за каждый жетон животных на этой карте.",
+    "(1 VP for each animal on this card.)": "(1 ПО за каждый жетон животных на этой карте.)",
 
     "Mars University": "Марсианский университет",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "Свойство: когда вы играете карту с символом науки, включая эту, можете сбросить карту с руки, чтобы взять карту.",

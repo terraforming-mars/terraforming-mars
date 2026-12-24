@@ -196,6 +196,7 @@
     "(Action: Add 1 animal to this card.)": "ACTIE: Voeg 1 dier toe aan deze kaart.",
     "Requires +2 C° or warmer. Decrease any plant production 1 step.": "Vereist een temperatuur van +2 °C of warmer. Verlaag de plantproductie van een speler met 1.",
     "1 VP for each animal on this card.": "1 OP per dier op deze kaart.",
+    "(1 VP for each animal on this card.)": "(1 OP per dier op deze kaart.)",
 
     "Lake Marineris": "Marineris-meer",
     "Requires 0° C or warmer. Place 2 ocean tiles.": "Vereist een temperatuur van 0 °C of warmer. Plaats 2 oceaantegels.",
@@ -257,7 +258,7 @@
 
     "Birds": "Vogels",
     "Action: Add an animal to this card.": "ACTIE: Voeg 1 dier toe aan deze kaart.",
-    "Requires 13% oxygen. Decrease any plant production 2 steps.": "Vereist een zuurstofniveau van 13% of meer. Verminder de plantproductie van een speler met 2.",
+    "(Requires 13% oxygen. Decrease any plant production 2 steps.)": "(Vereist een zuurstofniveau van 13% of meer. Verminder de plantproductie van een speler met 2.)",
 
     "Mars University": "Mars Universiteit",
     "Effect: When you play a science tag, including this, you may discard a card from hand to draw a card.": "EFFECT: Elke keer dat je een wetenschaps-label speelt (inclusief deze), mag je 1 kaart uit je hand afleggen om 1 nieuwe te trekken.",

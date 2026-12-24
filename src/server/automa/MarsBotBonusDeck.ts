@@ -68,6 +68,16 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusCard, BonusCardName> {
     return deck;
   }
 
+  /**
+   * Adds a card to the draw pile and shuffles the draw pile.
+   *
+   * The discard pile stays as it is.
+   */
+  public addAndShuffle(...cards: Array<MarsBotBonusCard>): void {
+    this.drawPile.push(...cards);
+    Deck.shuffle(this.drawPile, this.random);
+  }
+
   public static deserialize(d: SerializedDeck<BonusCardName>, random: Random): MarsBotBonusDeck {
     const deck = d.drawPile.map(createBonusCard);
     const discarded = d.discardPile.map(createBonusCard);

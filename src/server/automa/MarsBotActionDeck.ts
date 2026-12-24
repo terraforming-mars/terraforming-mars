@@ -198,19 +198,18 @@ export class MarsBotActionDeck {
   /**
    * Shuffles a bonus card into the action deck, pulling it from the bonus deck when present.
    *
-   * Returns the card, or undefined when the action deck already holds it, or when it is the corp's
-   * own action deck card and has destroyed itself.
+   * Returns false, adding nothing, when the action deck already holds the card or the card has left the game.
    */
-  public addBonusCard(bonusCardName: BonusCardName): MarsBotBonusCard | undefined {
+  public addBonusCard(bonusCardName: BonusCardName): boolean {
     if (this.cards.some((card) => !isProjectCard(card) && card.name === bonusCardName)) {
-      return undefined;
+      return false;
     }
+    // The corp's own action deck card stays out of the game once it destroyed itself
     if (bonusCardName === this.marsBot.actionDeckBonusCard && this.marsBot.getCorpState(ACTION_DECK_BONUS_CARD_REMOVED) > 0) {
-      return undefined;
+      return false;
     }
-    const card = this.marsBot.bonusDeck.findAndRemove(bonusCardName) ?? MarsBotBonusCards.create(bonusCardName);
-    this.shuffleIntoActionDeck(card);
-    return card;
+    this.shuffleIntoActionDeck(this.marsBot.bonusDeck.findAndRemove(bonusCardName) ?? MarsBotBonusCards.create(bonusCardName));
+    return true;
   }
 
   /** Puts a card into the action deck at a random position. */

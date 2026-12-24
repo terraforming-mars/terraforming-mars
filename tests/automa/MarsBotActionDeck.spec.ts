@@ -291,31 +291,31 @@ describe('MarsBotActionDeck', () => {
       name: 'in the bonus draw pile',
       where: 'draw',
       removed: 0,
-      expected: {added: true, fromBonusDeck: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+      expected: {added: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
     },
     {
       name: 'in the bonus discard pile',
       where: 'discard',
       removed: 0,
-      expected: {added: true, fromBonusDeck: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+      expected: {added: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
     },
     {
       name: 'nowhere',
       where: 'none',
       removed: 0,
-      expected: {added: true, fromBonusDeck: false, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+      expected: {added: true, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
     },
     {
       name: 'in the action deck',
       where: 'action',
       removed: 0,
-      expected: {added: false, fromBonusDeck: false, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
+      expected: {added: false, inDeck: [BonusCardName.METEOR_SHOWER], bonusDeck: 0},
     },
     {
       name: 'removed from the game',
       where: 'none',
       removed: 1,
-      expected: {added: false, fromBonusDeck: false, inDeck: [], bonusDeck: 0},
+      expected: {added: false, inDeck: [], bonusDeck: 0},
     },
   ]) {
     it('shuffles a bonus card into the action deck once: ' + JSON.stringify(run), () => {
@@ -333,8 +333,7 @@ describe('MarsBotActionDeck', () => {
       const added = deck.addBonusCard(BonusCardName.METEOR_SHOWER);
 
       const actual = {
-        added: added !== undefined,
-        fromBonusDeck: added === card,
+        added,
         inDeck: bonusIds(deck.cards),
         bonusDeck: marsBot.bonusDeck.drawPile.length + marsBot.bonusDeck.discardPile.length,
       };

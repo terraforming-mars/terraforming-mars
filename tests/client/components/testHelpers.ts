@@ -9,6 +9,7 @@ import {BoardName} from '@/common/boards/BoardName';
 import {Color} from '@/common/Color';
 import {Resource} from '@/common/Resource';
 import {Tag} from '@/common/cards/Tag';
+import {VictoryPointsBreakdown} from '@/common/game/VictoryPointsBreakdown';
 import {Protection} from '@/common/models/PlayerModel';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 import {PoliticalAgendasModel} from '@/common/models/TurmoilModel';
@@ -188,6 +189,29 @@ export function fakePublicPlayerModel(overrides?: RecursivePartial<PublicPlayerM
     globalParameterSteps: {},
     ...overrides,
   } as PublicPlayerModel;
+}
+
+export function fakeVictoryPointsBreakdown(overrides?: Partial<VictoryPointsBreakdown>): VictoryPointsBreakdown {
+  return {
+    terraformRating: 0,
+    milestones: 0,
+    awards: 0,
+    greenery: 0,
+    city: 0,
+    escapeVelocity: 0,
+    moonHabitats: 0,
+    moonMines: 0,
+    moonRoads: 0,
+    planetaryTracks: 0,
+    victoryPoints: 0,
+    total: 0,
+    detailsCards: [],
+    detailsMilestones: [],
+    detailsAwards: [],
+    detailsPlanetaryTracks: [],
+    negativeVP: 0,
+    ...overrides,
+  };
 }
 
 export function fakePlayerViewModel(overrides?: RecursivePartial<PlayerViewModel>): PlayerViewModel {

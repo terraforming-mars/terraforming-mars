@@ -77,7 +77,7 @@
     "Economizer": "节能专家",
     "Have 5 heat production": "需要你拥有至少5点热能产量",
     "Forester": "农民",
-    "Have 4 plant production": "需要你拥有至少5点植物产量",
+    "Have 4 plant production": "需要你拥有至少4点植物产量",
     "Firestarter": "引火者",
     "Have 20 heat": "拥有至少20点热能",
     "Gambler": "赌徒",
@@ -106,8 +106,7 @@
     "Have 5 Earth tags in play": "拥有至少5个地球标志",
     "Terra Pioneer": "改造先驱",
     "Own 5 tiles on Mars": "在火星上有至少5个板块",
-    "Tradesman": "贸易天才",
-    "Have 3 different types of non-standard resources": "拥有至少3中非标准资源",
+    "Trader": "贸易天才",
     "Tropicalist": "热带主义者",
     "Own 3 tiles in the middle 3 equatorial rows": "在版图中间3排中拥有至少3个板块.",
 

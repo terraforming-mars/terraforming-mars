@@ -47,7 +47,7 @@
 </template>
 
 <script lang="ts">
-import {defineComponent} from 'vue';
+import {defineComponent, PropType} from 'vue';
 import {Payment} from '@/common/inputs/Payment';
 import {SpendableResource} from '@/common/inputs/Spendable';
 import {getPreferences} from '@/client/utils/PreferencesManager';
@@ -117,7 +117,7 @@ export default defineComponent({
       default: false,
     },
     buttonLabel: {
-      type: String,
+      type: [String, Object] as PropType<string | Message>,
       required: true,
     },
   },

@@ -4,6 +4,7 @@ import {LavaFlows} from '../../../src/server/cards/base/LavaFlows';
 import {DustSeals} from '../../../src/server/cards/base/DustSeals';
 import {Vitor} from '../../../src/server/cards/prelude/Vitor';
 import {AncientShipyards} from '../../../src/server/cards/moon/AncientShipyards';
+import {Game} from '../../../src/server/Game';
 import {IGame} from '../../../src/server/IGame';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {TestPlayer} from '../../TestPlayer';
@@ -35,6 +36,24 @@ describe('Vitor', () => {
     testGame(1);
     const action = player.defer(card.initialAction(player));
     cast(action, undefined);
+  });
+
+  it('Skips the initial action in a loaded game when all awards are funded', () => {
+    player.playedCards.push(card);
+    player.pendingInitialActions.push(card);
+    for (const award of game.awards.slice(0, 3)) {
+      game.fundAward(player, award);
+    }
+
+    const serialized = game.serialize();
+    player.takeAction();
+
+    expect(player.pendingInitialActions).is.empty;
+
+    const loadedPlayer = Game.deserialize(serialized).getPlayerById(player.id);
+    loadedPlayer.takeAction();
+
+    expect(loadedPlayer.pendingInitialActions).is.empty;
   });
 
   it('Give megacredits when card played', () => {

@@ -36,6 +36,7 @@
   "${0} sued ${1} who had 0 MC.": "${0} beklagt ${1}, der 0 M€ hatte.",
   "${0} converted ${1} units of energy to heat": "${0} hat ${1} Energieressource(n) in Wärme umgewandelt",
   "${0} converted ${1} units of steel to titanium.": "${0} hat ${1} Stahlressource(n) in Titan umgewandelt",
+  "All unidentified underground resources have been shuffled back into the pile.": "Alle nicht identifizierten unterirdischen Ressourcen wurden zurück in den Stapel gemischt.",
   "${0} spent 1 steel and 1 energy to gain 3 plants.": "${0} bezahlte 1 Stahl und 1 Energie, um 3 Pflanzen zu erhalten.",
   "${0} spent ${1} energy": "${0} bezahlte ${1} Energie",
   "${0} has no fighter resource cards and gained 1 titanium.": "${0} hat keine Jäger-Ressourcen Karten und erhielt 1 Titan.",
@@ -75,5 +76,6 @@
   "${0} gained ${1} TR from ${2}": "${0} erhielt ${1} TW von ${2}",
   "${0} gained ${1} TR": "${0} erhielt ${1} TW",
   "${0} lost ${1} TR": "${0} verlor ${1} TW",
-  "${0} had no events": "${0} hatte keine Ereignisse"
+  "${0} had no events": "${0} hatte keine Ereignisse",
+  "Tradesman": "Händler"
 }

@@ -36,6 +36,7 @@
   "${0} sued ${1} who had 0 MC.": "${0} подав(ла) до суду на ${1}, який мав 0 M€.",
   "${0} converted ${1} units of energy to heat": "${0} перетворив(ла) ${1} одиниць енергії на тепло",
   "${0} converted ${1} units of steel to titanium.": "${0} перетворив(ла) ${1} одиниць сталі на титан",
+  "All unidentified underground resources have been shuffled back into the pile.": "Усі невизначені підземні ресурси були перемішані назад у стопку.",
   "${0} spent 1 steel and 1 energy to gain 3 plants.": "${0} витратив 1 одиницю сталі та 1 одиницю енергії, щоб отримати 3 рослини.",
   "${0} spent ${1} energy": "${0} витратив ${1} одиниць енергії",
   "${0} has no fighter resource cards and gained 1 titanium.": "${0} не має карт ресурсів бійця і отримав 1 титану.",
@@ -75,5 +76,7 @@
   "All players lose 1 TR.": "Усі гравці втрачають 1 РТ.",
   "${0} for ${1} is blocking 1 TR": "${0} для ${1} блокує 1 РТ",
   "${0} gained ${1} TR from ${2}": "${0} отримав(ла) ${1} РТ від ${2}",
-  "${0} had no events": "${0} не мав подій"
+  "${0} had no events": "${0} не мав подій",
+  "Terran5": "Землянин-5",
+  "Tradesman": "Торговець"
 }

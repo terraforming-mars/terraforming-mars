@@ -28,6 +28,7 @@
   "${0} spent ${1} energy": "${0} 플레이어는 에너지 자원을 ${1}만큼 소비",
   "${0} has no fighter resource cards and gained 1 titanium.": "",
   "${0} decreased energy production 1 step to gain 8 M€": "",
+  "All unidentified underground resources have been shuffled back into the pile.": "",
   "${0} gained 1 M€ production from ${1} for the ${2} tag": "",
   "${0} removed ${1} floaters to gain ${2} titanium": "${0} 플레이어는 ${1} 부양체를 소비하고 ${2} 만큼의 티타늄 자원을 획득했습니다.",
   "${0} removed 1 microbe from ${1} to gain 5 plants": "",

@@ -17,6 +17,8 @@ export const paths = {
   API_WAITING_FOR: 'api/waitingfor',
   AUTH_DISCORD_CALLBACK: 'auth/discord/callback',
   AUTH_DISCORD_START: 'auth/discord/start',
+  AUTH_GOOGLE_CALLBACK: 'auth/google/callback',
+  AUTH_GOOGLE_START: 'auth/google/start',
   AUTOPASS: 'autopass',
   CARDS: 'cards',
   END_GAME_LOG: 'end_game_log',

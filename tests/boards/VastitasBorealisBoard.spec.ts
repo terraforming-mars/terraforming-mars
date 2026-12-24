@@ -10,6 +10,8 @@ import {SeededRandom} from '../../src/common/utils/Random';
 import {TileType} from '../../src/common/TileType';
 import {toID} from '../../src/common/utils/utils';
 import {cast} from '../../src/common/utils/utils';
+import {KaguyaTech} from '../../src/server/cards/promo/KaguyaTech';
+import {Turmoil} from '../../src/server/turmoil/Turmoil';
 
 describe('VastitasBorealisBoard', () => {
   it('sanity test', () => {
@@ -103,6 +105,30 @@ describe('VastitasBorealisBoard', () => {
     runAllActions(game);
     cast(player.popWaitingFor(), SelectParty);
   });
+
+  for (const run of [
+    {reserve: 0, bonusMultiplier: 1, expected: {land: false, kaguyaTech: false}},
+    {reserve: 1, bonusMultiplier: 1, expected: {land: true, kaguyaTech: true}},
+    {reserve: 2, bonusMultiplier: 3, expected: {land: false, kaguyaTech: true}},
+    {reserve: 3, bonusMultiplier: 3, expected: {land: true, kaguyaTech: true}},
+  ] as const) {
+    it('Delegate spaces need the delegates in reserve ' + JSON.stringify(run), () => {
+      const [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS, expansions: {turmoil: true}});
+      const board = cast(game.board, VastitasBorealisBoard);
+      const [emptySpace, greenerySpace] = board.spaces.filter((space) => space.bonus.includes(SpaceBonus.DELEGATE));
+      addGreenery(player, greenerySpace.id);
+      const turmoil = Turmoil.getTurmoil(game);
+      while (turmoil.delegateReserve.get(player) > run.reserve) {
+        turmoil.delegateReserve.remove(player);
+      }
+      player.megaCredits = 10;
+
+      const land = board.getAvailableSpacesOnLand(player, {cost: 0, bonusMultiplier: run.bonusMultiplier});
+
+      expect(land.includes(emptySpace)).eq(run.expected.land);
+      expect(new KaguyaTech().canPlay(player) !== false).eq(run.expected.kaguyaTech);
+    });
+  }
 
   it('Grants temperature bonus', () => {
     const [game, player] = testGame(2, {boardName: BoardName.VASTITAS_BOREALIS});

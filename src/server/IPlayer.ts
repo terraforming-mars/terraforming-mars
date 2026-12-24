@@ -32,7 +32,7 @@ import {AlliedParty} from '../common/turmoil/Types';
 import {IParty} from './turmoil/parties/IParty';
 import {Message} from '../common/logs/Message';
 import {SelectOption} from '@/server/inputs/SelectOption';
-import {DiscordId} from './server/auth/discord';
+import {AuthUserId} from '@/server/server/auth/AuthUser';
 import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
 import {Tag} from '../common/cards/Tag';
@@ -188,14 +188,22 @@ export interface IPlayer {
   // Stats
   actionsTakenThisGame: number;
   victoryPointsByGeneration: Array<number>;
+  // TODO(kberg): This is added individually when it should probably be part of sendDelegateToArea.
   totalDelegatesPlaced: number;
 
   underworldData: UnderworldPlayerData;
   deltaProjectData?: DeltaProjectPlayerModel;
   readonly alliedParty?: AlliedParty;
 
-  // When set, this player can only be accessed by the user.
-  user?: DiscordId;
+  /**
+   * The user controlling this player, if set.
+   *
+   * When this server has Require Login turned on, only they (or an admin) may act as this player.
+   *
+   * If this is not set, anybody may act as this player, except in a game that requires login, where a logged-in user
+   * must claim the seat first.
+   */
+  user?: AuthUserId;
 
   /**
    * When this player was given their current input request. Used to throttle bots.

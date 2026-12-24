@@ -1,5 +1,6 @@
+import fs from 'node:fs';
 import path from 'node:path';
-import {defineConfig, type Plugin} from 'vite';
+import {defineConfig, type Plugin, type ProxyOptions, type ViteDevServer} from 'vite';
 import vue from '@vitejs/plugin-vue';
 import checker from 'vite-plugin-checker';
 
@@ -20,6 +21,9 @@ function serviceWorker(): Plugin {
   };
 }
 
+// The Node server, which Vite forwards server routes to in development.
+const SERVER_TARGET = 'http://localhost:8080';
+
 // Server routes that must reach the Node server while Vite serves the app in development.
 // Client-side routes (/, /player, /cards, /new-game, ...) fall through to Vite's SPA fallback.
 const SERVER_PATHS = [
@@ -32,21 +36,60 @@ const SERVER_PATHS = [
   '/end_game_log',
   '/load_game',
   '/player/input',
-  // Server-checked pages: their redirects and validations must also run in dev.
+];
+
+// Pages whose redirects and validations must also run in dev. The server answers them with
+// the built page, so serverCheckedPages() swaps in Vite's page when the server allows one.
+const SERVER_CHECKED_PAGES = [
   '/game',
   '/load',
   '/games-overview',
 ];
 
+// Serves Vite's development page in place of the built page the server sends for SERVER_CHECKED_PAGES.
+// Any other response, such as a redirect or an error, passes through as the server sent it.
+function serverCheckedPages(): Plugin {
+  let devServer: ViteDevServer | undefined;
+  const options: ProxyOptions = {
+    target: SERVER_TARGET,
+    changeOrigin: false,
+    selfHandleResponse: true,
+    configure: (proxy) => {
+      proxy.on('proxyRes', async (proxyRes, req, res) => {
+        const isPage = proxyRes.statusCode === 200 && proxyRes.headers['content-type']?.startsWith('text/html');
+        if (!isPage || devServer === undefined) {
+          res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);
+          proxyRes.pipe(res);
+          return;
+        }
+        proxyRes.resume();
+        const html = await devServer.transformIndexHtml(req.url ?? '/', fs.readFileSync('index.html', 'utf8'));
+        res.writeHead(200, {'Content-Type': 'text/html'});
+        res.end(html);
+      });
+    },
+  };
+  return {
+    name: 'terraforming-mars-server-checked-pages',
+    config() {
+      return {server: {proxy: Object.fromEntries(SERVER_CHECKED_PAGES.map((prefix) => [prefix, options]))}};
+    },
+    configureServer(server) {
+      devServer = server;
+    },
+  };
+}
+
 const proxy = Object.fromEntries(SERVER_PATHS.map((prefix) => [
   prefix,
-  {target: 'http://localhost:8080', changeOrigin: false},
+  {target: SERVER_TARGET, changeOrigin: false},
 ]));
 
 export default defineConfig({
   plugins: [
     vue({template: {transformAssetUrls: false}}),
     serviceWorker(),
+    serverCheckedPages(),
     // Type checks in dev only; builds rely on `npm run lint:client`, which CI runs.
     checker({vueTsc: {tsconfigPath: 'tsconfig.vue-tsc.json'}, enableBuild: false}),
   ],

@@ -440,7 +440,7 @@
     "Titanium Mine": "チタン鉱山",
 
     "Tectonic Stress Power": "地殻応力発電",
-    "Requires 2 science tags. Increase your energy production 3 steps.": "条件：科学タグ2つ以上. 電力産出+2.",
+    "Requires 2 science tags. Increase your energy production 3 steps.": "条件：科学タグ2つ以上. 電力産出+3.",
 
     "Nitrophilic Moss": "好窒素苔類",
     "Requires 3 ocean tiles and that you lose 2 plants. Increase your plant production 2 steps.": "条件：海洋3枚以上. 2植物を支払う. 植物産出+2.",
@@ -625,7 +625,7 @@
     "Decrease any energy production 1 step and increase your own 1 step.": "プレイヤー1人の電力産出-1. 電力産出+1.",
 
     "Underground Detonations": "地下核実験場",
-    "Action: Spend 10M€ to increase your heat production 2 steps.": "アクション：6MC支払い、温熱産出+2.",
+    "Action: Spend 10M€ to increase your heat production 2 steps.": "アクション：10MC支払い、温熱産出+2.",
 
     "Soletta": "ソレッタ",
     "Increase your heat production 7 steps.": "温熱産出+7.",
@@ -634,7 +634,7 @@
     "Draw two cards.": "2ドロー.",
 
     "Rad-Chem Factory": "放射線化学工場",
-    "Decrease your energy production 1 step. Raise your TR 2 steps.": "電力産出-2し、TR+2段階.",
+    "Decrease your energy production 1 step. Raise your TR 2 steps.": "電力産出-1し、TR+2段階.",
 
     "Special Design": "特化デザイン",
     "The next card you play this generation is +2 or -2 steps in global requirements, your choice.": "次にプレイするカードのグローバルパラメーター参照の条件を+2 または -2段階してもよい.",

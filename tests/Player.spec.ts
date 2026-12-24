@@ -736,4 +736,17 @@ describe('Player', () => {
     expect(player.cardsInHand).to.have.members([cards[0], cards[2]]);
     expect(player.megaCredits).eq(14);
   });
+
+  for (const run of [
+    {saved: '111', expected: 'discord:111'},
+    {saved: 'discord:111', expected: 'discord:111'},
+  ]) {
+    it('reads the seat owner ' + JSON.stringify(run), () => {
+      const player = new Player('blue', 'blue', false, 0, 'p-blue');
+      const json = player.serialize();
+      json.user = run.saved;
+
+      expect(Player.deserialize(json).user).eq(run.expected);
+    });
+  }
 });

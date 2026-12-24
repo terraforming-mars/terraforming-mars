@@ -408,7 +408,7 @@
   "${0} has the most ${1} tags and earns 1VP": "${0} rendelkezik a legtöbb ${1} ikonnal és kapott 1 GyP-t.",
   "${0} has the most ${1} tags and earns 2VP": "${0} rendelkezik a legtöbb ${1} ikonnal és kapott 2 GyP-t.",
   "The discard pile has been shuffled to form a new deck.": "A dobópakli meglett keverve és egy új húzópakli lett letéve.",
-  "All unidentified underground resources have been shuffled back into the pile.": "Minden nem azonosított földalatti erőforrás újra lett keverve.",
+  "All unclaimed underground resources have been shuffled back into the pile.": "Minden nem azonosított földalatti erőforrás újra lett keverve.",
   "discarded every card without match": "eldobott minden kártyát egyezés nélkül.",
   "that habitat space is the only available mining space.": "ez az élőhely csak bányászatra alkalmas.",
   "${0} removed ${1}${2} from ${3} to ${4}": "${0} eltávolított ${1}${2} a(z) ${3} kártyáról ${4}.",

@@ -1,22 +1,26 @@
 {
   "Advanced Power Grid": "Zaawansowana Sieć Energetyczna",
-  "Increase your energy production 2 steps. Increase your M€ production 1 step per power tag you have, including this.": "Podnieś swoją produkcję energii o 2 poziomy. Podnieś swoja produkcję M€ o 1 poziom za każdy posiadany symbol Energii (z tym włącznie)",
+  "Increase your energy production 2 steps. Increase your M€ production 1 step per power tag you have, including this.": "Podnieś swoją produkcję energii o 2 poziomy. Podnieś swoją produkcję M€ o 1 poziom za każdy posiadany symbol Energii (z tym włącznie)",
 
-  "Agro-Drones": "Gro-Drony",
+  "Agro-Drones": "Agrodrony",
   "Action: Spend 1 steel and 1 energy to gain 3 plants.": "Akcja: Wydaj po 1 jednostce stali i energii, aby otrzymać 3 jednostki roślinności.",
   "Requires -18° C or warmer.": "Temperatura musi wynosić co najmniej -18°C.",
 
   "Anthozoa": "Koralowce",
   "Action: Spend 1 plant to add an animal to this card.": "Akcja: Wydaj 1 jednostkę roślinności, aby umieścić 1 jednostkę zwierząt na tej karcie.",
-  "Requires 3 oceans on Mars.": "Na planszy muszą znajdować sie co najmniej 3 obszary oceanów.",
+  "Requires 3 oceans on Mars.": "Na planszy muszą znajdować się co najmniej 3 obszary oceanów.",
 
   "Asteroid Resources": "Górnictwo Kosmiczne",
-  "Spend 3 energy. Either increase your steel and titanium production one step, OR place an ocean, and gain 2 steel and one titanium.": "Wydaj 3 jednostki energii. Podnieś swoją produkcję stali i tytanu o 1 poziom lub umieść na planszy obszar oceanu i otrzymujesz 2 jednostki stali i 1 jednostkę tytanu.",
+  "Spend 3 energy. Either increase your steel and titanium production one step, OR place an ocean, and gain 2 steel and one titanium.": "Wydaj 3 jednostki energii. Podnieś swoją produkcję stali i tytanu o 1 poziom lub umieść na planszy obszar oceanu i otrzymaj 2 jednostki stali i 1 jednostkę tytanu.",
 
   "Botanical Experience": "Doświadczenie Botaniczne",
   "EFFECT: Whenever a greenery tile is placed, add 1 data on this card.)": "Efekt trwały: Gdy którykolwiek z graczy umieści na planszy obszar zieleni umieść 1 jednostkę danych na tej karcie.",
+  "Botanical Experience has the following text: \"Players may remove your plants, but you only lose half, rounded up.\" It is not clear whether this means:": "Karta Doświadczenie Botaniczne ma następujący tekst: „Gracze mogą usuwać Twoją roślinność, ale tracisz tylko połowę, zaokrąglając w górę”. Nie jest jasne, czy oznacza to, że:",
+  "Half your plants are protected or": "Połowa Twojej roślinności jest chroniona, czy",
+  "The event does half of its damage.": "Wydarzenie zadaje tylko połowę strat.",
+  "The decision is to go with 2 - the effect is reduced by half.": "Przyjęto wariant 2 - efekt jest zmniejszony o połowę.",
   "EFFECT: Whenever this card has at least 3 data, automatically remove 3 data to raise your plant production 1 step.)": "Każde 3 jednostki danych zgromadzone na tej karcie są automatycznie wymieniane na podniesienie produkcji roślinności o 1 poziom.",
-  "EFFECT: Players may remove your plants, but you only lose half, rounded up.": "Wydaj o połowę mniej roślinności z negatywnych efektów wydarzeń (zaokrąglając w dół).",
+  "EFFECT: Players may remove your plants, but you only lose half, rounded up.": "Efekt trwały: Gdy inni gracze usuwają Twoje jednostki roślinności, tracisz tylko połowę z nich (zaokrąglając w górę).",
   "Requires one greenery tile on Mars.": "Na planszy musi znajdować się co najmniej 1 obszar zieleni.",
 
   "Breeding Farms": "Zakłady Hodowlane",
@@ -57,7 +61,7 @@
   "Data Leak": "Wyciek Bazy Danych",
   "Add 5 data to ANY card.": "Umieść 5 jednostek danych na dowolnej karcie.",
 
-  "Declaration of Independence": "Deklaracje Niepodległości",
+  "Declaration of Independence": "Deklaracja Niepodległości",
   "Requires that you have at least 6 Mars tags in play. Place 2 delegates in any party.": "Musisz posiadać co najmniej 6 symboli Marsa. Umieść 2 delegatów z rezerwy w dowolnej partii.",
 
   "Designed Organisms": "Zaprojektowane Organizmy",
@@ -71,7 +75,7 @@
   "Raise the temperature 1 step. Draw a card. Place a city tile ON THE RESERVED AREA. Raise your energy and heat production 2 steps.": "Podnieś temperaturę o 1 poziom. Dobierz 1 kartę. Umieść obszar miasta na zarezerwowanym polu. Podnieś swoją produkcję energii i ciepła o 2 poziomy.",
 
   "Early Expedition": "Wczesna Ekspedycja",
-  "Temperature must be -18 C or lower. Decrease your energy production 1 step and Raise your M€ production 3 steps. Add 1 data to ANY card. Place a city tile on Mars NEXT TO NO OTHER TILE.": "Temperatura wynosi co najwyżej 18°C. Obniż swoją produkcję energii o 1 poziom i podnieś swoją produkcję M€ o 3 poziomy. Umieść 1 jednostkę danych na dowolnej karcie. Umieść obszar miasta na planszy na polu niesąsiadującym z żadnym innym obszarem.",
+  "Temperature must be -18 C or lower. Decrease your energy production 1 step and Raise your M€ production 3 steps. Add 1 data to ANY card. Place a city tile on Mars NEXT TO NO OTHER TILE.": "Temperatura musi wynosić co najwyżej -18°C. Obniż swoją produkcję energii o 1 poziom i podnieś swoją produkcję M€ o 3 poziomy. Umieść 1 jednostkę danych na dowolnej karcie. Umieść obszar miasta na planszy na polu niesąsiadującym z żadnym innym obszarem.",
 
   "Economic Espionage": "Szpiegostwo Gospodarcze",
   "Action: Spend 2 M€ to Add 1 data to ANY card.": "Akcja: Wydaj 2 M€ aby umieścić 1 jednostkę danych na dowolnej karcie.",
@@ -96,7 +100,7 @@
   "Effect: When you place a tile ON MARS gain 1 additional resource on the space. If the space has no bonus, gain 1 steel.": "Efekt trwały: Gdy umieszczasz kafelek obszaru na planszy Marsa na polu z premią zasobów otrzymujesz 1 dodatkową jednostkę jednego z zasobów premiowych. Jeśli pole nie zawiera zasobów premiowych otrzymujesz 1 jednostkę stali.",
 
   "High Temp. Superconductors": "Nadprzewodniki Wysokotemperaturowe",
-  "Effect: When playing a power card, THE STANDARD PROJECT POWER PLANT, OR THE KELVINIST RULING POLICY ACTION, pay 3M€ less.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Energii, płacisz za projekt standardowy Elektrowni lub projekt Kelwinistów płacisz o 3 M€ mniej.",
+  "Effect: When playing a power card, THE STANDARD PROJECT POWER PLANT, OR THE KELVINIST RULING POLICY ACTION, pay 3M€ less.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Energii, płacisz za projekt standardowy Elektrownia lub korzystasz z akcji programu politycznego Kelwinistów, płacisz o 3 M€ mniej.",
   "Requires Kelvinists are ruling or you have 2 delegates there. Increase your energy production 2 steps.": "Kelwiniści muszą być partią rządzącą lub musisz posiadać co najmniej 2 delegatów w tej partii. Podnieś swoją produkcję energii o 2 poziomy.",
 
   "Huygens Observatory": "Obserwatorium Huygensa",
@@ -112,13 +116,13 @@
   "Choose a planetary track and raise it 3 steps. This card counts as a card with a tag of the chosen planet.": "Podnieś poziom rozwoju wybranego społeczeństwa o 3 poziomy. Symbol tej karty liczy się jako symbol wybranego społeczeństwa.",
 
   "Last Resort Ingenuity": "Potrzeba Matką Wynalazków",
-  "The next card you play this generation can be paid for with steel or titanium despite its tags.": "Następna karta, która zagrasz podczas tego pokolenia może zostać opłacona jednostkami stali i tytanu, niezależnie od posiadanych symboli.",
+  "The next card you play this generation can be paid for with steel or titanium despite its tags.": "Następna karta, którą zagrasz podczas tego pokolenia, może zostać opłacona jednostkami stali i tytanu, niezależnie od posiadanych symboli.",
 
   "Lobby Halls": "Placówka Dyplomatyczna",
   "Increase your M€ production 2 steps. Place 1 delegate from reserve in any party.": "Podnieś swoją produkcję M€ o 2 poziomy. Umieść 1 delegata z rezerwy w wybranej partii",
 
   "Lunar Embassy": "Ambasada na Księżycu",
-  "Increase your M€ production 3 steps, and plant production 1 step for every 2 Earth tags (including this.) Draw a card. Place a city tile ON THE RESERVED AREA.": "Podnieś swoją produkcję M€ o 3 poziomy. Podnieś swoją produkcję roślinności o 1 poziom za każdy posiadany symbol Ziemi (z tym włącznie). Dobierz kartę. Umieść obszar miasta na zarezerwowanym polu.",
+  "Increase your M€ production 3 steps, and plant production 1 step for every 2 Earth tags (including this.) Draw a card. Place a city tile ON THE RESERVED AREA.": "Podnieś swoją produkcję M€ o 3 poziomy. Podnieś swoją produkcję roślinności o 1 poziom za każde 2 posiadane symbole Ziemi (z tym włącznie). Dobierz kartę. Umieść obszar miasta na zarezerwowanym polu.",
 
   "Luxury Estate": "Luksusowe Posiadłości",
   "Oxygen must be 7% or greater. Gain 1 titanium for each city tile and greenery tile you own.": "Poziom tlenu musi wynosić co najmniej 7%. Otrzymujesz 1 jednostkę tytanu za każdy posiadany obszar miasta i zieleni.",
@@ -127,7 +131,7 @@
   "Action: Add 1 data to ANY card.": "Akcja: Umieść 1 jednostkę danych na dowolnej karcie.",
   "Requires ANY 2 Mars tags in play. 1 VP for every 2 data here.": "W grze muszą znajdować się co najmniej 2 symbole Marsa. Otrzymujesz 1 PZ za każde 2 jednostki danych na tej karcie.",
 
-  "Martian Dust Processing Plant": "Przetwórnia Pyłu Marsjańskiego.",
+  "Martian Dust Processing Plant": "Przetwórnia Pyłu Marsjańskiego",
   "Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.": "Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję stali o 2 poziomy. Podnieś swój WT o 1 poziom.",
 
   "Martian Monuments": "Monument Nacji Marsjańskiej",
@@ -137,7 +141,7 @@
   "Place a neutral player cube on a non-reserved space. No tile can be placed on that space this game. Gather any bonus on that space, but no bonuses from adjacent spaces. Add 2 data to ANY card.": "Umieść znacznik neutralnego gracza na dowolnym niezarezerwowanym polu na planszy Marsa. Otrzymujesz wszystkie bonusy z tego pola, ale nie bonusy za sąsiedztwo. Do końca gry żaden obszar nie może być umieszczony na tym polu. Umieść 2 jednostki danych na dowolnej karcie.",
 
   "Martian Repository": "Repozytorium Marsjańskie",
-  "Effect: For every science or Mars tag you play (including these) add 1 data to this card.": "Efekt trwały: za każdym razem, gdy zagrywasz kartę z symbolem Nauki lub Marsa (z tymi włącznie) umieść 1 jednostkę danych na tej karcie.",
+  "Effect: For every science or Mars tag you play (including these) add 1 data to this card.": "Efekt trwały: Za każdym razem, gdy zagrywasz kartę z symbolem Nauki lub Marsa (z tymi włącznie), umieść 1 jednostkę danych na tej karcie.",
   "Decrease your energy production 1 step. 1 VP for every 3 data here.": "Obniż swoją produkcję energii o 1 poziom. Otrzymujesz 1 PZ za każde 3 jednostki danych na tej karcie.",
 
   "Microbiology Patents": "Patenty Mikrobiologiczne",
@@ -157,7 +161,7 @@
   "Increase your plant production 2 steps. Gain 1 plant.": "Podnieś swoją produkcję roślinności o 2 poziomy. Otrzymujesz 1 jednostkę roślinności.",
 
   "Oumuamua Type Object Survey": "Przechwycenie Obiektu Typu Oumuamua",
-  "Draw 2 cards face up. If the first has a science or microbe tag (and is playable), play it outright, ignoring requirements and cost. If not, and it has a space tag, gain 3 energy prod. Otherwise, apply the check to the second card.": "Dobierz 2 odkryte karty. Jeśli pierwsza z nich posiada symbol Nauki lub Mikrobów zagraj ją za darmo ignorując wymagania. Jeśli nie, ale posiada symboli Przestrzeni Kosmicznej, podnieś swoją produkcję energii o 3 poziomy. Jeśli pierwsza karta nie posiada żadnego z wymienionych symboli zastosuj tą zasadę do drugiej karty.",
+  "Draw 2 cards face up. If the first has a science or microbe tag (and is playable), play it outright, ignoring requirements and cost. If not, and it has a space tag, gain 3 energy prod. Otherwise, apply the check to the second card.": "Dobierz 2 odkryte karty. Jeśli pierwsza z nich posiada symbol Nauki lub Mikrobów, zagraj ją za darmo, ignorując wymagania. Jeśli nie, ale posiada symbol Przestrzeni Kosmicznej, podnieś swoją produkcję energii o 3 poziomy. Jeśli pierwsza karta nie posiada żadnego z wymienionych symboli, zastosuj tę zasadę do drugiej karty.",
   "Requires 1 space tag and 1 science tag. Add 2 data to ANY card.": "Musisz posiadać co najmniej 1 symbol Nauki i Przestrzeni Kosmicznej. Umieść 2 jednostki danych na dowolnej karcie.",
 
   "Ozone Generators": "Generatory Ozonu",
@@ -224,7 +228,7 @@
   "Erhöhe deine M€-Produktion um 1 Schritt.": "Podnieś swoją produkcję M€ o 1 poziom.",
 
   "Specialized Settlement": "Wyspecjalizowana Osada",
-  "Decrease your energy production 1 step and increase your M€ production 3 steps. Place a city tile on Mars. Increase your production by 1 of a resource on the map gained by placement bonus.": "Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 3 poziomy. Umieść obszar miasta na planszy. JeŚli na polu tego miasta znajduje się premia do zasobów podnieś produkcję jednego z tych zasobów o 1 poziom.",
+  "Decrease your energy production 1 step and increase your M€ production 3 steps. Place a city tile on Mars. Increase your production by 1 of a resource on the map gained by placement bonus.": "Obniż swoją produkcję energii o 1 poziom. Podnieś swoją produkcję M€ o 3 poziomy. Umieść obszar miasta na planszy. Jeśli na polu tego miasta znajduje się premia w postaci zasobów, podnieś produkcję jednego z tych zasobów o 1 poziom.",
 
   "Terraforming Control Station": "Stacja Kontroli Terraformacji",
   "Effect: When you play a Venus or Mars tag, pay 2 M€ less.": "Efekt trwały: Gdy zagrywasz kartę z symbolem Wenus lub Marsa płacisz o 2 M€ mniej za każdy z tych symboli.",

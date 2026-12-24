@@ -25,7 +25,7 @@
   "Increase your energy production 1 step for every colony in play. Add 2 floaters to ANY card OR add 3 data to ANY card.": "아무 개척기지마다 에너지 생산력 증가. 아무 카드에 부양체 자원 2개 또는 데이터 자원 3개 추가.",
 
   "Ceres Spaceport": "세레스 우주 공항",
-  "Increase your M€ production 2 steps, and titanium production 1 step for every 2 Jovian tags (including these.) Draw a card. Place an ocean tile. Place a city tile ON THE RESERVED AREA.": "메가크레딧 생산력 2 증가. 이 카드도 포함해서 보유한 목성 태그 2개당 타티늄 생산력 1 증가. 세레스 우주 공항 전용 구역에 도시 타일 배치.",
+  "Increase your M€ production 2 steps, and titanium production 1 step for every 2 Jovian tags (including these.) Draw a card. Place an ocean tile. Place a city tile ON THE RESERVED AREA.": "메가크레딧 생산력 2 증가. 이 카드도 포함해서 보유한 목성 태그 2개당 티타늄 생산력 1 증가. 카드 1장 획득. 해양 타일 1장 배치. 세레스 우주 공항 전용 구역에 도시 타일 배치.",
 
   "Charity Donation": "자선 기부",
   "Reveal cards from the deck equal to the player count plus 1.": "플레이어 수 +1만큼 더미에서 카드를 공개.",
@@ -132,7 +132,7 @@
   "(Requires ANY 2 Mars tags in play. 1 VP for every 2 data here.)": "(조건: 아무 화성 태그 2개 이상.) (이 카드에 놓인 데이터 자원 2개당 승점 1점.)",
 
   "Martian Dust Processing Plant": "화성 분진 처리 시설",
-  "Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.": "에너지 생산력 1 감소. 강철 생산력 1 증가. 테라포밍 등급 1 TR 증가.",
+  "Decrease your energy production 1 step, and raise your steel production 2 steps. Gain 1 TR.": "에너지 생산력 1 감소. 강철 생산력 2 증가. 테라포밍 등급 1 TR 증가.",
 
   "Martian Monuments": "화성 기념물",
   "Requires that you own a city ON MARS. Raise your M€ production 1 step for every Mars tag you own (including this.)": "조건: 화성에 보유한 도시 타일 1장 이상.) (이 카드를 포함해서 보유한 화성 태그당 메가크레딧 1 증가.",
@@ -231,7 +231,7 @@
   "Decrease your energy production 1 step and increase your M€ production 3 steps. Place a city tile on Mars. Increase your production by 1 of a resource on the map gained by placement bonus.": "에너지 생산력 1 감소. 메가크레딧 3 증가. 화성에 도시 타일 1장 배치. 배치 보너스로 얻는 자원에 대한 생산력 1 증가.",
 
   "Terraforming Control Station": "테라포밍 관리 정거장",
-  "(Effect: When you play a Venus or Mars tag, pay 2 M€ less.)": "(지속 효과: 목성/화성 태그의 프로젝트 추진 비용 2 M€ 할인.)",
+  "(Effect: When you play a Venus or Mars tag, pay 2 M€ less.)": "(지속 효과: 금성/화성 태그의 프로젝트 추진 비용 2 M€ 할인.)",
 
   "Terraforming Robots": "테라포밍 로봇",
   "(Effect: When you play a Mars tag, add 1 specialized robot on this card.)": "(지속 효과: 화성 태그가 있는 카드를 추진할 때마다, 이 카드에 특화 로봇 자원 1개 추가.)",
@@ -240,7 +240,7 @@
   "Think Tank": "씽크 탱크",
   "(Action: Spend 2 M€ to place 1 data on any card.)": "(행동: 2 M€을 지불하여 아무 카드에 데이터 자원 1개 추가.)",
   "+/-1 global parameter": "±1 행성 지표",
-  "(Effect: When playing a card, you can remove data from this card to change the card's global requirement by 1 step for every 1 data removed.)": "(지속 효과: 카드 추진 시, 이 카드에 놓인 데이터 자원 2개를 제거하여 금성개척률을 포함한 행성 지표 조건을 +1단계 또는 -1단계 적용 가능.)",
+  "(Effect: When playing a card, you can remove data from this card to change the card's global requirement by 1 step for every 1 data removed.)": "(지속 효과: 카드 추진 시, 이 카드에 놓인 데이터 자원 1개를 제거하여 금성개척률을 포함한 행성 지표 조건을 +1단계 또는 -1단계 적용 가능.)",
 
   "Venera Base": "베네라 기지",
   "(Action: Add 1 floater to ANY Venus card)": "(행동: 아무 금성 카드에 부양체 자원 1개 추가.)",

@@ -373,6 +373,16 @@ describe('DeltaProjectExpansion', () => {
   });
 
   describe('VP spot contention', () => {
+    it('rejects free advances and advances with a tag waiver onto an occupied VP spot', () => {
+      playAllDeltaTrackTags(player);
+      player.energy = 1;
+      player.deltaProjectData!.position = VP2_POSITION - 1;
+      player2.deltaProjectData!.position = VP2_POSITION;
+
+      expect(DeltaProjectExpansion.canAdvance(player, 1, {energyCost: 0})).is.false;
+      expect(DeltaProjectExpansion.canAdvance(player, 1, {energyCost: 1, tagWaivers: 1})).is.false;
+    });
+
     it('rejects advance onto position 10 while another player occupies it', () => {
       playAllDeltaTrackTags(player);
       playAllDeltaTrackTags(player2);
@@ -560,6 +570,20 @@ describe('DeltaProjectExpansion', () => {
 
       expect(player.deltaProjectData!.position).eq(2);
       expect(player.energy).eq(1);
+    });
+
+    it('action resolves the chosen destination reward', () => {
+      const card = new DeltaProject();
+      setupPlayerForThreeStepsFromStart(player);
+
+      player.defer(card.action(player));
+      runAllActions(game);
+      player.process({type: 'deltaProject', amount: 2});
+
+      const reward = cast(player.getWaitingFor(), OrOptions);
+      expect(reward.options[1].title).eq('Increase heat production 1 step');
+      player.process({type: 'or', index: 1, response: {type: 'option'}});
+      expect(player.production.heat).eq(1);
     });
   });
 

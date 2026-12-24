@@ -6,8 +6,9 @@
   "Effect: When you play a card with at least 2 tags. including this, add 1 science resource here.": "EFFEKT: Wenn du eine Karte mit mindestens 2 Symbolen ausspielst, einschließlich dieser, füge dieser Karte 1 Wissenschaft hinzu.",
   "Effect: When you pay for a standard project, science resources here may be used as 2 M€ each.": "EFFEKT: Beim Bezahlen eines Standardprojekt darfst du Wissenschaft von dieser Karte als je 2 M€ benutzen.",
 
-  "SAGITTA FRONTIER SERVICES": "SAGITTA GRENZDIENSTE",
-  "Sagitta Frontier Services": "Sagitta Grenzdienste",
+  "Sagitta": "",
+  "SAGITTA FRONTIER SERVICES": "SAGITTA GRENZLAND-SERVICE",
+  "Sagitta Frontier Services": "Sagitta Grenzland-Service",
   "You start with 31 M€. Increase energy production 1 step and M€ production 2 steps. Draw a card that has no tag.": "Du beginnst mit 31 M€. Erhöhe die Energieproduktion um 1 und die M€-Produktion um 2. Ziehe 1 Karte ohne Symbol.",
   "Effect: When you play a card with no tags, including this, gain 4 M€.": "EFFEKT: Wenn du eine Karte ohne Symbol ausspielst, einschließlich dieser, erhalte 4 M€.",
   "Effect: When you play a card with EXACTLY 1 TAG, you gain 1 M€.": "EFFEKT: Wenn du eine Karte mit GENAU 1 Symbol ausspielst, erhalte 1 M€.",
@@ -26,6 +27,8 @@
 
   "NIRGAL ENTERPRISES": "NIRGAL UNTERNEHMEN",
   "Nirgal Enterprises": "Nirgal Unternehmen",
+  "NIRGAL": "Nirgal",
+  "ENTERPRISES": "Unternehmen",
   "You start with 30 M€. Increase your energy, plant, and steel production 1 step each.": "Du beginnst mit 30 M€. Erhöhe deine Energie-, Pflanzen- und Stahl-Produktion von 1.",
   "Effect: AWARDS AND MILESTONES ALWAYS COST 0 M€ FOR YOU.": "EFFEKT: Auszeichnungen und Meilensteine kosten dich immer 0 M€.",
 

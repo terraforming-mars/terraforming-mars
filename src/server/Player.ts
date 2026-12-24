@@ -75,7 +75,7 @@ import {TRSource} from '../common/cards/TRSource';
 import {IParty} from './turmoil/parties/IParty';
 import {newStandardDraft} from './Draft';
 import {Message} from '../common/logs/Message';
-import {DiscordId} from './server/auth/discord';
+import {AuthUserId, toAuthUserId} from '@/server/server/auth/AuthUser';
 import {AlliedParty} from '../common/turmoil/Types';
 import {PlayedCards} from './cards/PlayedCards';
 import {From} from './logs/From';
@@ -186,7 +186,7 @@ export class Player implements IPlayer {
   public totalDelegatesPlaced: number = 0;
   public globalParameterSteps: Record<GlobalParameter, number> = {...DEFAULT_GLOBAL_PARAMETER_STEPS};
 
-  public user?: DiscordId;
+  public user?: AuthUserId;
   public inputRequestedAt?: number;
   public requestId?: string;
   public clock: Clock = new Clock();
@@ -1145,7 +1145,7 @@ export class Player implements IPlayer {
   }
 
   private fundAward(award: IAward): PlayerInput {
-    return new SelectOption(award.name, 'Fund - ' + '(' + award.name + ')').andThen(() => {
+    return new SelectOption(award.name, message('Fund - (${0})', (b) => b.award(award))).andThen(() => {
       this.game.defer(new SelectPaymentDeferred(this, this.awardFundingCost(), {title: 'Select how to pay for award'}));
       this.game.fundAward(this, award);
       return undefined;
@@ -1501,9 +1501,8 @@ export class Player implements IPlayer {
       //   all 3 Awards are claimed before starting your turn as Vitor), you can skip this and
       //   proceed with other actions instead.
       // This code just uses "must skip" instead of "can skip".
-      const vitor = this.tableau.get(CardName.VITOR);
-      if (vitor !== undefined && this.game.allAwardsFunded()) {
-        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card !== vitor);
+      if (this.game.allAwardsFunded()) {
+        this.pendingInitialActions = this.pendingInitialActions.filter((card) => card.name !== CardName.VITOR);
       }
 
       if (this.pendingInitialActions.length > 0) {
@@ -1588,7 +1587,7 @@ export class Player implements IPlayer {
     if (claimableMilestones.length > 0) {
       const milestoneOption = new OrOptions().setTitle('Claim a milestone');
       milestoneOption.options = claimableMilestones.map(
-        (milestone) => new SelectOption(milestone.name, 'Claim - ' + '('+ milestone.name + ')').andThen(() => {
+        (milestone) => new SelectOption(milestone.name, message('Claim - (${0})', (b) => b.milestone(milestone))).andThen(() => {
           this.claimMilestone(milestone);
           return undefined;
         }));
@@ -1623,10 +1622,7 @@ export class Player implements IPlayer {
     }
 
     // Turmoil
-    const turmoilInput = TurmoilHandler.partyAction(this);
-    if (turmoilInput !== undefined) {
-      action.options.push(turmoilInput);
-    }
+    action.options.push(...TurmoilHandler.partyActions(this));
 
     // Action cards
     const playableActionCards = this.getPlayableActionCards();
@@ -1951,7 +1947,7 @@ export class Player implements IPlayer {
     player.colonies.usedTradeFleets = d.tradesThisGeneration;
     player.turmoilPolicyActionUsed = d.turmoilPolicyActionUsed;
     player.politicalAgendasActionUsedCount = d.politicalAgendasActionUsedCount;
-    player.user = d.user;
+    player.user = d.user === undefined ? undefined : toAuthUserId(d.user);
 
     // Rebuild removed from play cards (Playwrights, Odyssey)
     player.removedFromPlayCards = cardsFromJSON(d.removedFromPlayCards);

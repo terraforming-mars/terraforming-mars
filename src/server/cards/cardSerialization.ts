@@ -79,11 +79,14 @@ export function deserializeProjectCard(element: SerializedCard): IProjectCard {
 }
 
 export function serializeCorporationCard(card: ICorporationCard): SerializedCard {
-  const serialized = {
+  const serialized: SerializedCard = {
     name: card.name,
     resourceCount: card.resourceCount,
     isDisabled: false,
   };
+  if (card.data !== undefined) {
+    serialized.data = card.data;
+  }
   card.serialize?.(serialized);
   return serialized;
 }
@@ -95,6 +98,11 @@ export function deserializeCorporationCard(element: SerializedCard): ICorporatio
   }
   if (element.resourceCount !== undefined) {
     card.resourceCount = element.resourceCount;
+  }
+  // TODO(kberg): After 2027-01-20, drop this guard (it protects Hotsprings saves from before corporation
+  // `data` was serialized), then merge the corporation and project card serialize/deserialize functions.
+  if (element.data !== undefined) {
+    card.data = element.data;
   }
   card.deserialize?.(element);
   return card;

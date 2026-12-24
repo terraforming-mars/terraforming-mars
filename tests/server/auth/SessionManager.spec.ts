@@ -3,20 +3,21 @@ import {fail, AssertionError} from 'assert';
 import {SessionManager} from '../../../src/server/server/auth/SessionManager';
 import {FakeClock} from '../../common/FakeClock';
 import {InMemoryDatabase} from '../../testing/InMemoryDatabase';
-import {DiscordUser} from '../../../src/server/server/auth/discord';
+import {AuthUser} from '@/server/server/auth/AuthUser';
+import {DiscordUser} from '@/server/server/auth/discord';
 
 describe('SessionManager', () => {
   let fakeClock: FakeClock;
   let database: InMemoryDatabase;
-  let user: DiscordUser;
+  let authUser: AuthUser;
 
   beforeEach(() => {
     fakeClock = new FakeClock();
     database = new InMemoryDatabase(fakeClock);
-    user = {
-      id: 'theid',
-      username: 'thename',
-      discriminator: 'discord-tag',
+    authUser = {
+      id: 'discord:theid',
+      provider: 'discord',
+      name: 'thename',
     };
   });
 
@@ -28,10 +29,10 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
     const actual = sessionManager.get(sessionId);
 
-    expect(actual).deep.eq(user);
+    expect(actual).deep.eq(authUser);
   });
 
   it('cannot initialize twice', async () => {
@@ -60,7 +61,7 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
 
     expect(sessionManager.get(sessionId)).is.not.undefined;
 
@@ -77,7 +78,7 @@ describe('SessionManager', () => {
     );
     await sessionManager.initialize();
 
-    const sessionId = await sessionManager.create(user);
+    const sessionId = await sessionManager.create(authUser);
 
     expect(sessionManager.get(sessionId)).is.not.undefined;
 
@@ -90,7 +91,7 @@ describe('SessionManager', () => {
     await database.createSession({
       id: 'session-id',
       data: {
-        discordUser: user,
+        authUser: authUser,
       },
       expirationTimeMillis: 1001,
     });
@@ -105,5 +106,15 @@ describe('SessionManager', () => {
     await sessionManager.initialize();
 
     expect(sessionManager.get('session-id')).is.not.undefined;
+  });
+
+  it('reads a session that holds the whole Discord profile', async () => {
+    const profile: DiscordUser = {id: 'theid', username: 'thename', discriminator: '0', global_name: 'The Name', avatar: 'hash', locale: 'en-US'};
+    await database.createSession({id: 'session-id', data: {discordUser: profile}, expirationTimeMillis: 1001});
+    fakeClock.millis = 1000;
+    const sessionManager = new SessionManager(fakeClock, database, /* expiration_time_millis= */1_000);
+    await sessionManager.initialize();
+
+    expect(sessionManager.get('session-id')).deep.eq({id: 'discord:theid', provider: 'discord', name: 'The Name', avatar: 'hash'});
   });
 });

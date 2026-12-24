@@ -2,6 +2,8 @@ import {EventEmitter} from 'events';
 import http from 'http';
 import {Request} from '../../src/server/Request';
 import {Response} from '../../src/server/Response';
+import {CookieName} from '@/server/server/auth/CookieName';
+import {asArray} from '@/common/utils/utils';
 
 export class MockRequest implements Request {
   public headers: {[x: string]: string} = {};
@@ -83,6 +85,18 @@ export class MockResponse implements Response {
   }
   public getHeader(name: string): number | string | string[] | undefined {
     return this.headers.get(name);
+  }
+  /* The value this response sets for the cookie `name`, or undefined when it doesn't set that cookie. */
+  public cookie(name: CookieName): string | undefined {
+    const header = this.getHeader('Set-Cookie');
+    for (const entry of header === undefined ? [] : asArray(header)) {
+      const [pair] = String(entry).split(';');
+      const separator = pair.indexOf('=');
+      if (pair.slice(0, separator) === name) {
+        return pair.slice(separator + 1);
+      }
+    }
+    return undefined;
   }
 
   private assertOpen(action: string): void {

@@ -6,6 +6,10 @@ import {MockResponse} from './HttpMocks';
 import {PlayerViewModel} from '../../src/common/models/PlayerModel';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '@/common/http/statusCode';
+import {AuthUser} from '@/server/server/auth/AuthUser';
+import {LoginRequiredResponse} from '@/common/app/LoginRequiredResponse';
+import {IGame} from '@/server/IGame';
+import {handlerMetrics} from '@/server/routes/Handler';
 
 describe('ApiPlayer', () => {
   let scaffolding: RouteTestScaffolding;
@@ -45,5 +49,198 @@ describe('ApiPlayer', () => {
     await scaffolding.get(ApiPlayer.INSTANCE, res);
     const response: PlayerViewModel = JSON.parse(res.content);
     expect(response.id).eq(player.id);
+  });
+
+  it('refuses a seat claimed by someone else', async () => {
+    const player = TestPlayer.BLACK.newPlayer();
+    const game = Game.newInstance('game-id', [player], player.id, 'spectatorid');
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = 'discord:111';
+    scaffolding.ctx.requireLoginEnabled = true;
+    scaffolding.ctx.user = {id: 'discord:222', provider: 'discord', name: 'bob'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.forbidden);
+  });
+
+  const alice: AuthUser = {id: 'discord:111', provider: 'discord', name: 'alice'};
+  const bob: AuthUser = {id: 'discord:222', provider: 'discord', name: 'bob'};
+
+  function loginRequiredGame(): [IGame, TestPlayer, TestPlayer] {
+    const player = TestPlayer.BLUE.newPlayer();
+    const player2 = TestPlayer.RED.newPlayer();
+    const game = Game.newInstance('gameid', [player, player2], player.id, 'spectatorid', {experiment: {auth: true}});
+    scaffolding.ctx.requireLoginEnabled = true;
+    return [game, player, player2];
+  }
+
+  function expectSpectatorRedirect() {
+    expect(res.statusCode).eq(statusCode.forbidden);
+    const response: LoginRequiredResponse = JSON.parse(res.content);
+    expect(response.spectatorId).eq('spectatorid');
+  }
+
+  it('login required, not logged in', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.unauthorized);
+    expect(player.user).is.undefined;
+  });
+
+  it('login required, claims an unclaimed seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    let saves = 0;
+    scaffolding.ctx.gameLoader.saveGame = () => {
+      saves++;
+      return Promise.resolve();
+    };
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.user).eq(alice.id);
+    expect(saves).eq(1);
+  });
+
+  it('login required, seat claimed by someone else', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = alice.id;
+    scaffolding.ctx.user = bob;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player.user).eq(alice.id);
+  });
+
+  it('login required, cannot claim a second seat', async () => {
+    const [game, player, player2] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = alice.id;
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player2.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player2.user).is.undefined;
+  });
+
+  it('login required, claims a second seat when multiple seats are allowed', async () => {
+    const [game, player, player2] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = alice.id;
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player2.id;
+
+    await scaffolding.get(new ApiPlayer(true), res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player2.user).eq(alice.id);
+  });
+
+  it('login required, turned off for the server', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.requireLoginEnabled = false;
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.user).is.undefined;
+  });
+
+  it('login required, turned off for the server, ignores a claimed seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.requireLoginEnabled = false;
+    player.user = alice.id;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+  });
+
+  it('login required, counts seat checks', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = alice.id;
+    handlerMetrics.seatChecks.reset();
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    scaffolding.ctx.user = bob;
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+    res = new MockResponse();
+    scaffolding.ctx.user = alice;
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    const values = (await handlerMetrics.seatChecks.get()).values;
+    expect(values.find((v) => v.labels.result === 'authorized')?.value).eq(1);
+    expect(values.find((v) => v.labels.result === 'unauthorized')?.value).eq(1);
+  });
+
+  it('login required, a claimed seat takes the display name', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = {...alice, name: 'Alice A.'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(player.name).eq('Alice A.');
+  });
+
+  it('login required, a claim that fails to save is undone', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.gameLoader.saveGame = () => Promise.reject(new Error('disk full'));
+    const name = player.name;
+    scaffolding.ctx.user = alice;
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.internalServerError);
+    expect(player.user).is.undefined;
+    expect(player.name).eq(name);
+  });
+
+  it('login required, a Google user claims an unclaimed seat', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    scaffolding.ctx.user = {id: 'google:111', provider: 'google', name: 'alice'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.user).eq('google:111');
+  });
+
+  it('login required, the same id at another provider is someone else', async () => {
+    const [game, player] = loginRequiredGame();
+    await scaffolding.ctx.gameLoader.add(game);
+    player.user = 'discord:111';
+    scaffolding.ctx.user = {id: 'google:111', provider: 'google', name: 'alice'};
+    scaffolding.url = '/api/player?id=' + player.id;
+
+    await scaffolding.get(ApiPlayer.INSTANCE, res);
+
+    expectSpectatorRedirect();
+    expect(player.user).eq('discord:111');
   });
 });

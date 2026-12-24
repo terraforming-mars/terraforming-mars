@@ -46,6 +46,8 @@ export type PublicPlayerModel = {
   coloniesCount: number;
   color: Color;
   deltaProject?: DeltaProjectPlayerModel;
+  /** The Discord id of the user holding this seat, when it is claimed. Not sent to spectators. */
+  discordId?: string;
   energy: number;
   energyProduction: number;
   fleetSize: number;

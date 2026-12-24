@@ -89,7 +89,7 @@
 "Steal 3 M€, plus 2 extra M€ for each corruption resource you have, from any player.": "",
 
 "Hyperspace Drive Prototype": "",
-"Requires that 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "",
+"Requires 3 science tags. Put a fighter resource on a card you own, or gain 1 titanium if you have no suitable card. Put a science resource on a card you own, or gain 1 TR if you have no suitable card.": "",
 
 "Imported Heavy Machinery": "",
 "Excavate 2 underground resources.": "",
@@ -198,7 +198,7 @@
 
 "Search for Life Underground": "",
 "Action: Spend 1 M€ to identify an underground resource. If it depicts at least 1 microbe, add a science resource here.": "",
-"Temperature must -18° C or colder.": "",
+"Temperature must be -18° C or colder.": "",
 
 "Server Sabotage": "",
 "Gain 1 corruption. Remove 2 data from any player. Remove all unclaimed underground resources from the board back into the pile. Their spaces can be identified again.": "",

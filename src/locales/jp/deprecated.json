@@ -26,6 +26,7 @@
   "${0} spent ${1} energy": "${0}が${1}電力支払った",
   "${0} has no fighter resource cards and gained 1 titanium.": "${0}は戦闘機を配置できるカードがないため、1チタン獲得",
   "${0} decreased energy production 1 step to gain 8 M€": "${0}が電力産出-1し、8MC獲得",
+  "All unidentified underground resources have been shuffled back into the pile.": "未採掘の地下資源を全て山に戻した.",
   "${0} gained 1 M€ production from ${1} for the ${2} tag": "${0}は${2}タグをプレイし、MC産出+1(${1}の効果).",
   "${0} removed ${1} floaters to gain ${2} titanium": "${0}が${1}浮遊体を除去し、${2}チタンを獲得",
   "${0} removed ${1} microbes from ${2} to gain ${3} M€": "${0}が${2}から${1}微生物を除去し、${3}MCを獲得",

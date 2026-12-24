@@ -14,6 +14,9 @@ describe('durations', () => {
     expect(durationToMilliseconds('2h1m')).eq(7_260_000);
     expect(durationToMilliseconds('2h1m40s')).eq(7_300_000);
     expect(durationToMilliseconds('2h1m33s')).eq(7_293_000);
+    expect(durationToMilliseconds('90d')).eq(7_776_000_000);
+    expect(durationToMilliseconds('1D')).eq(86_400_000);
+    expect(durationToMilliseconds('1d2h')).eq(93_600_000);
   });
 
   it('error cases', () => {
@@ -22,5 +25,6 @@ describe('durations', () => {
     expect(durationToMilliseconds('1234ss')).is.NaN;
     expect(durationToMilliseconds('1234q')).is.NaN;
     expect(durationToMilliseconds('2s1m33h')).is.NaN;
+    expect(durationToMilliseconds('2h1d')).is.NaN;
   });
 });

@@ -20,7 +20,7 @@
 
   "Nanotech Industries": "ナノテック工業",
   "Action: Add 1 science resource to ANY card [except those giving 2 or more VP per 1 science resource.]": "アクション：1科学リソース獲得、ただし1科学リソース毎に2VP以上のカードには追加できない.",
-  "You start with 42 M€. As your first action, draw 3 cards. Take 2 of them into hand, and discard the rest. 1 VP for every 2 science resources here.": "初期資源：42MC. 1アクション目：デッキの上から3枚を見る. その内、1枚を獲得し残りを捨て札にする. このカード上の2科学リソース毎に1VP",
+  "You start with 42 M€. As your first action, draw 3 cards. Take 2 of them into hand, and discard the rest. 1 VP for every 2 science resources here.": "初期資源：42MC. 1アクション目：デッキの上から3枚を見る. その内、2枚を獲得し残りを捨て札にする. このカード上の2科学リソース毎に1VP",
 
   "Tempest Consultancy": "テンペスト・コンサルティング",
   "Action: Place 1 delegate in any party for every 5 Moon tags you have [max 3.]": "アクション：月タグ5つ毎に、任意の政党に代議員を1名配置(最大3名).",
@@ -39,7 +39,7 @@
   "You start with 15 M€ and 10 titanium.": "初期資源：15MC. 10チタン.",
 
   "The Darkside of The Moon Syndicate": "暗闇側のムーン・シンジゲート",
-  "Action: Spend 1 titanium to add 1 syndicate fleet on this card OR remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.": "アクション：1チタンを支払い、このカード上に1シンジゲート艦追加. もしくは このカード上から2シンジゲート艦を除去し、他の全プレイヤーから2MCまで盗む.",
+  "Action: Spend 1 titanium to add 1 syndicate fleet on this card OR remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.": "アクション：1チタンを支払い、このカード上に1シンジゲート艦追加. もしくは このカード上から1シンジゲート艦を除去し、他の全プレイヤーから2MCまで盗む.",
   "You start with 40 M€ and 2 syndicate fleets on this card.": "初期資源：40MC. このカード上に2シンジゲート艦追加.",
   "Effect: When you place a tile on The Moon, steal up to 2 M€ from opponents for each of their tiles next to yours.": "効果：月にタイルを配置した時、隣接するタイルの他プレイヤーから2MCまで盗む.",
 

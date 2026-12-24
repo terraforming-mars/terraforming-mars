@@ -3,14 +3,19 @@
     <div class="login-home-panel">
       <div class="login-home-title">TERRAFORMING MARS</div>
       <template v-if="user !== undefined">
-        <div class="login-home-user">You are <strong>{{ user }}</strong></div>
+        <div class="login-home-user">You are <strong>{{ user.name }}</strong></div>
         <a class="login-home-button login-home-button--logout" :href="logoutURL">Log out</a>
       </template>
       <template v-else>
-        <a class="login-home-button login-home-button--discord" :href="loginUrl">
+        <a v-if="loginProviders.includes('discord')" class="login-home-button login-home-button--discord" :href="loginUrl('discord')">
           <DiscordLogo class="login-home-discord-logo" />
           Login with Discord
         </a>
+        <a v-if="loginProviders.includes('google')" class="login-home-button login-home-button--google" :href="loginUrl('google')">
+          <GoogleLogo class="login-home-google-logo" />
+          Login with Google
+        </a>
+        <div v-if="loaded && loginProviders.length === 0" class="login-home-unavailable">Login isn't available on this server.</div>
       </template>
     </div>
   </div>
@@ -18,24 +23,35 @@
 
 <script lang="ts">
 import {defineComponent} from 'vue';
-import raw_settings from '@/genfiles/settings.json';
 import {paths} from '@/common/app/paths';
+import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
+import {LoginProvider} from '@/common/app/LoginProvider';
 import DiscordLogo from '@/client/components/auth/DiscordLogo.vue';
+import GoogleLogo from '@/client/components/auth/GoogleLogo.vue';
+
+const START_PATHS: Readonly<Record<LoginProvider, string>> = {
+  discord: paths.AUTH_DISCORD_START,
+  google: paths.AUTH_GOOGLE_START,
+};
 
 type Data = {
-  user: string | undefined;
-  discordClientId: string;
+  user: ProfileUser | undefined;
+  loginProviders: ReadonlyArray<LoginProvider>;
+  /** True once `api/profile` has answered, or failed. */
+  loaded: boolean;
 };
 
 export default defineComponent({
   name: 'LoginHome',
   components: {
     DiscordLogo,
+    GoogleLogo,
   },
   data(): Data {
     return {
       user: undefined,
-      discordClientId: raw_settings.discordClientId,
+      loginProviders: [],
+      loaded: false,
     };
   },
   mounted() {
@@ -48,30 +64,33 @@ export default defineComponent({
         }
         return resp.json();
       })
-      .then((data) => {
-        if (!data) {
-          return;
-        }
-        try {
-          this.user = data._user.userid;
-        } catch (e) {
-          console.log('Error processing fetch response: ' + e);
-        }
+      .then((data: ProfileResponse | null) => {
+        this.user = data?.user;
+        this.loginProviders = data?.loginProviders ?? [];
       })
       .catch((err) => {
         alert('Error getting session profile data');
         console.error(err);
+      })
+      .finally(() => {
+        this.loaded = true;
       });
   },
   computed: {
-    loginUrl(): string {
-      if (!this.discordClientId) {
-        return '';
-      }
-      return '/' + paths.AUTH_DISCORD_START;
-    },
     logoutURL(): string {
       return paths.API_LOGOUT;
+    },
+  },
+  methods: {
+    /** The URL that starts a login with `provider`, and returns to the page in this page's `redirect` parameter. */
+    loginUrl(provider: LoginProvider): string {
+      const start = '/' + START_PATHS[provider];
+      const redirect = new URLSearchParams(window.location.search).get('redirect');
+      if (redirect === null) {
+        return start;
+      } else {
+        return start + '?redirect=' + encodeURIComponent(redirect);
+      }
     },
   },
 });
@@ -106,7 +125,8 @@ export default defineComponent({
   text-shadow: 0 0 2px black, 0 2px 2px black;
 }
 
-.login-home-user {
+.login-home-user,
+.login-home-unavailable {
   font-size: 18px;
   color: #eee;
 }
@@ -141,6 +161,19 @@ export default defineComponent({
   background: #5865f2;
 }
 
+.login-home-button--google {
+  background: white;
+  box-shadow: inset 0 0 0 1px #747775;
+
+  &,
+  &:hover,
+  &:visited,
+  &:active,
+  &:focus {
+    color: #1f1f1f;
+  }
+}
+
 .login-home-button--logout {
   background: #444;
 }
@@ -148,5 +181,10 @@ export default defineComponent({
 .login-home-discord-logo {
   width: 28px;
   height: 28px;
+}
+
+.login-home-google-logo {
+  width: 24px;
+  height: 24px;
 }
 </style>

@@ -46,6 +46,9 @@ export class Reset extends Handler {
     if (player === undefined) {
       throw RouteError.notFound();
     }
+    if (!this.isPlayerUser(player, ctx)) {
+      throw RouteError.forbidden();
+    }
     if (player.game.activePlayer.id !== player.id) {
       throw RouteError.badRequest('Not the active player');
     }
@@ -56,6 +59,6 @@ export class Reset extends Handler {
     }
     const reloadedPlayer = reloadedGame.getPlayerById(player.id);
     reloadedGame.inputsThisRound = 0;
-    responses.writeJson(res, ctx, Server.getPlayerModel(reloadedPlayer));
+    responses.writeJson(res, Server.getPlayerModel(reloadedPlayer));
   }
 }

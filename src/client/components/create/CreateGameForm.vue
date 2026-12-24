@@ -334,6 +334,24 @@
               </label>
             </template>
 
+            <template v-if="requireLoginEnabled">
+              <div class="create-game-subsection-label" v-i18n>Experiment</div>
+
+              <input type="checkbox" v-model="experiment.auth" id="requireLogin-checkbox">
+              <label for="requireLogin-checkbox">
+                <span v-i18n>Require login</span>&nbsp;<a :href="wikiUrls.requireLogin" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+              </label>
+            </template>
+            <div v-if="requireLoginEnabled && experiment.auth">
+              <template v-if="loggedInUser !== undefined">
+                <span v-i18n>Logged in as</span>&nbsp;{{ loggedInUser.name }}
+              </template>
+              <template v-else>
+                <a :href="paths.LOGIN" target="_blank" v-i18n>Log in</a>
+                <AppButton title="Retry" size="small" @click="testLogin" />
+              </template>
+            </div>
+
           </div>
 
           <div class="create-game-page-column" v-if="playersCount > 1">
@@ -423,8 +441,8 @@
                 <template v-for="(newPlayer, index) in getPlayers" :key="index">
                   <div>
                     <div :class="'form-group col6 create-game-player '+getPlayerContainerColorClass(newPlayer.color)">
-                      <div>
-                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" v-model="newPlayer.name">
+                      <div v-if="!requiresLogin">
+                        <input class="form-input form-inline create-game-player-name" :placeholder="getPlayerNamePlaceholder(index)" :maxlength="constants.MAX_PLAYER_NAME_LENGTH" v-model="newPlayer.name">
                       </div>
                       <div class="create-game-page-color-row">
                         <template v-for="color in PLAYER_COLORS" :key="color">
@@ -443,7 +461,7 @@
                           <i class="form-icon"></i> <span v-i18n>Beginner?</span>&nbsp;<a :href="wikiUrls.beginnerCorporation" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
                         </label>
 
-                        <label class="form-label">
+                        <label class="form-label" v-if="!requiresLogin">
                           <input type="number" class="form-input form-inline player-handicap" value="0" min="0" :max="10" v-model.number="newPlayer.handicap">
                           <i class="form-icon"></i><span v-i18n>TR Boost</span>&nbsp;<a :href="wikiUrls.trBoost" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
                         </label>
@@ -475,7 +493,7 @@
           </label>
 
           <AppButton class="create-game-action-gap" title="Reset" size="big" @click="resetSettings" />
-          <AppButton class="create-game-action-gap" title="Create game" size="big" @click="createGame" :disabled="hasBlockingValidationErrors" />
+          <AppButton class="create-game-action-gap" title="Create game" size="big" @click="createGame" :disabled="hasBlockingValidationErrors || needsLogin" />
           <span v-if="hasBlockingValidationErrors" class="create-game-custom-preludes-warning create-game-validation-blocker" @click="showValidationErrors = true">&#9888;&#xFE0E;</span>
           <span v-else-if="hasValidationProblems" class="create-game-validation-warning" @click="showValidationErrors = true">&#9888;&#xFE0F;</span>
 
@@ -594,6 +612,7 @@ import {sanitizeEscapeVelocityOptions} from '@/common/game/escapeVelocity';
 import {validateNewGameConfig, validationDetails, ValidationErrors} from '@/common/game/validateNewGameConfig';
 import ValidationErrorsPopup from './ValidationErrorsPopup.vue';
 import {getPreferences, PreferencesManager} from '@/client/utils/PreferencesManager';
+import {ProfileResponse, ProfileUser} from '@/common/app/ProfileResponse';
 
 type Refs = {
   file: HTMLInputElement;
@@ -606,6 +625,10 @@ type FormModel = {
   previousViewport: string;
   /** True when the Fan-made expansions section is visible. */
   showFanExpansions: boolean;
+  /** The logged-in user, or undefined when not logged in or not yet checked. */
+  loggedInUser: ProfileUser | undefined;
+  /** True when this server has Require Login turned on. */
+  requireLoginEnabled: boolean;
 };
 
 const OFFICIAL_EXPANSIONS: ReadonlyArray<Expansion> = ['corpera', 'promo', 'venus', 'colonies', 'prelude', 'prelude2', 'turmoil'];
@@ -620,6 +643,8 @@ export default defineComponent({
       uploading: false,
       previousViewport: '',
       showFanExpansions: true,
+      loggedInUser: undefined,
+      requireLoginEnabled: false,
     };
   },
   components: {
@@ -677,10 +702,16 @@ export default defineComponent({
         this.expansions.corpera = true;
       }
     },
+    'experiment.auth': function(value: boolean) {
+      if (this.requireLoginEnabled && value === true && this.loggedInUser === undefined) {
+        this.testLogin();
+      }
+    },
   },
   mounted() {
     setDocumentTitle('Create New Game');
     this.restoreLastSettings();
+    this.testLogin();
 
     // Set the viewport width to width=device-width on the create game form so mobile browsers use their actual CSS viewport width.
     // The current global viewport is width=1260, which prevents the create game form from using the device width on phones.
@@ -762,6 +793,7 @@ export default defineComponent({
         twoCorpsVariant: this.twoCorpsVariant,
         startingCeos: this.startingCeos,
         startingPreludes: this.startingPreludes,
+        experiment: {...this.experiment},
       };
     },
     validationErrors(): ValidationErrors {
@@ -788,6 +820,17 @@ export default defineComponent({
     },
     constants(): typeof constants {
       return constants;
+    },
+    paths(): typeof paths {
+      return paths;
+    },
+    /** True when the server has Require Login turned on, the game requires it, and the creator isn't logged in. */
+    needsLogin(): boolean {
+      return this.requireLoginEnabled && this.experiment.auth === true && this.loggedInUser === undefined;
+    },
+    /** True when the game requires login, so players get their names from their logins and have no handicap. */
+    requiresLogin(): boolean {
+      return this.requireLoginEnabled && this.experiment.auth === true;
     },
     PLAYER_COLORS(): typeof PLAYER_COLORS {
       return PLAYER_COLORS;
@@ -1027,7 +1070,7 @@ export default defineComponent({
             return response.text().then((res) => new Error(res));
           });
         if (gameData === undefined) {
-          alert(this.$t('Game id ' + this.clonedGameId + ' not found'));
+          alert(translateTextWithParams('Game id ${0} not found', [this.clonedGameId ?? '']));
           return undefined;
         }
         if (gameData instanceof Error) {
@@ -1056,8 +1099,23 @@ export default defineComponent({
         escapeVelocity: config.escapeVelocity === undefined ? undefined : sanitizeEscapeVelocityOptions(config.escapeVelocity),
       };
     },
+    /** Checks whether the creator is logged in, and whether this server has Require Login turned on. */
+    async testLogin() {
+      try {
+        const response = await fetch(paths.API_PROFILE);
+        if (!response.ok) {
+          console.error('Unexpected server response: ' + response.statusText);
+          return;
+        }
+        const data: ProfileResponse = await response.json();
+        this.requireLoginEnabled = data.requireLoginEnabled === true;
+        this.loggedInUser = data.user;
+      } catch (err) {
+        console.error('Error getting session profile data', err);
+      }
+    },
     async createGame() {
-      if (this.hasBlockingValidationErrors) {
+      if (this.hasBlockingValidationErrors || this.needsLogin) {
         return;
       }
       const newGameConfig = await this.serializeSettings();

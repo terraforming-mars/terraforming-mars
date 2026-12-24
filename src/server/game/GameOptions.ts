@@ -6,7 +6,7 @@ import {GameId} from '../../common/Types';
 import {RandomMAOptionType} from '../../common/ma/RandomMAOptionType';
 import {AgendaStyle} from '../../common/turmoil/Types';
 import {DEFAULT_EXPANSIONS, Expansions} from '../../common/cards/GameModule';
-import {EscapeVelocityOptions} from '../../common/game/NewGameConfig';
+import {EscapeVelocityOptions, ExperimentOptions} from '../../common/game/NewGameConfig';
 import {CustomMA} from '../../common/ma/CustomMA';
 import {ShowVP} from '../../common/game/ShowVP';
 
@@ -65,6 +65,7 @@ export type GameOptions = {
   altVenusBoard: boolean;
   escapeVelocity?: EscapeVelocityOptions;
   twoCorpsVariant: boolean;
+  experiment?: ExperimentOptions;
 }
 
 export const DEFAULT_GAME_OPTIONS: GameOptions = {

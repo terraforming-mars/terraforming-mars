@@ -40,6 +40,9 @@
       <template v-else-if="title === CardName.ATHENA">
         <div class="card-athena-logo">Athena</div>
       </template>
+      <template v-else-if="title === CardName.HOTSPRINGS">
+        <div class="card-hotsprings-logo">Hotsprings</div>
+      </template>
       <template v-else-if="title === CardName.CELESTIC">
         <div class="card-celestic-logo">
           <span
@@ -58,6 +61,9 @@
           &nbsp;Cheung Shing <br>
           <div style="margin-left:10px"> ■■MARS■■ </div>
         </div>
+      </template>
+      <template v-else-if="title === CardName.COLONIAL_ONE">
+        <div class="card-colonial-one-logo">Colonial One</div>
       </template>
       <template v-else-if="title === CardName.CRESCENT_RESEARCH_ASSOCIATION">
         <div class="card-crescent-research-association-logo">
@@ -151,6 +157,9 @@
         <span class="card-manutech-logo"><span
           style="color:white;background:#e63900;text-shadow:none;padding-left:2px;">MA</span>NUTECH</span>
       </template>
+      <template v-else-if="title === CardName.MARS_COALITION">
+        <div class="card-mars-coalition-logo">Mars Coalition</div>
+      </template>
       <template v-else-if="title === CardName.MARS_MATHS">
         <div class="card-mars-maths-logo" style="font-family: Century Gothic, CenturyGothic, AppleGothic, sans-serif">
           <span style="color: rgb(0, 0, 0);">MARS</span>
@@ -233,6 +242,9 @@
           <div class="stormcraft3">INCOR</div>
           <div class="stormcraft4">PORATED</div>
         </div>
+      </template>
+      <template v-else-if="title === CardName.TEMPEST_INC">
+        <div class="card-tempest-inc-logo">Tempest Inc.</div>
       </template>
       <template v-else-if="title === CardName.TERRALABS_RESEARCH">
         <div
@@ -319,6 +331,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.CHEUNG_SHING_MARS]: 'bespoke',
   [CardName.CHIMERA]: 'image',
   [CardName.COLLEGIUM_COPERNICUS]: 'image',
+  [CardName.COLONIAL_ONE]: 'bespoke',
   [CardName.CREDICOR]: 'css',
   [CardName.CRESCENT_RESEARCH_ASSOCIATION]: 'bespoke',
   [CardName.CURIOSITY_II]: 'bespoke',
@@ -333,6 +346,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.HECATE_SPEDITIONS]: 'bespoke',
   [CardName.HELION]: 'css',
   [CardName.HENKEI_GENETICS]: 'bespoke',
+  [CardName.HOTSPRINGS]: 'bespoke',
   [CardName.INCITE]: 'bespoke',
   [CardName.INTERPLANETARY_CINEMATICS]: 'bespoke',
   [CardName.INTRAGEN_SANCTUARY_HEADQUARTERS]: 'image',
@@ -347,6 +361,8 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.LUNA_HYPERLOOP_CORPORATION]: 'image',
   [CardName.LUNA_TRADE_FEDERATION]: 'image',
   [CardName.MANUTECH]: 'bespoke',
+  [CardName.MARABOUT_SHIRITORI]: 'image',
+  [CardName.MARS_COALITION]: 'bespoke',
   [CardName.MARS_DIRECT]: 'image',
   [CardName.MARS_FRONTIER_ALLIANCE]: 'image',
   [CardName.MARS_MATHS]: 'bespoke',
@@ -370,6 +386,7 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.POLYPHEMOS]: 'css',
   [CardName.POSEIDON]: 'css',
   [CardName.PRISTAR]: 'css',
+  [CardName.PROJECT_TEN]: 'css',
   [CardName.PROJECT_WORKSHOP]: 'bespoke',
   [CardName.RECYCLON]: 'bespoke',
   [CardName.RINGCOM]: 'image',
@@ -377,14 +394,17 @@ const logos: Partial<Record<CardName, 'image' | 'css' | 'bespoke'>> = {
   [CardName.ROBINSON_INDUSTRIES]: 'bespoke',
   [CardName.SAGITTA_FRONTIER_SERVICES]: 'bespoke',
   [CardName.SATURN_SYSTEMS]: 'bespoke',
+  [CardName.SECRET_SANTA_SOCIETY]: 'image',
   [CardName.SEPTUM_TRIBUS]: 'bespoke',
   [CardName.SOLBANK]: 'bespoke',
   [CardName.SOYLENT_SEEDLING_SYSTEMS]: 'image',
+  [CardName.SPACEWAYS]: 'image',
   [CardName.SPIRE]: 'image',
   [CardName.SPLICE]: 'bespoke',
   [CardName.STEELARIS]: 'image',
   [CardName.STORMCRAFT_INCORPORATED]: 'bespoke',
   [CardName.TEMPEST_CONSULTANCY]: 'image',
+  [CardName.TEMPEST_INC]: 'bespoke',
   [CardName.TERACTOR]: 'css',
   [CardName.TERRALABS_RESEARCH]: 'bespoke',
   [CardName.THARSIS_REPUBLIC]: 'bespoke',

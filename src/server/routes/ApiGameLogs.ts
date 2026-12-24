@@ -5,6 +5,7 @@ import {GameLogs} from './GameLogs';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {RouteError} from './RouteError';
+import {isPlayerId} from '@/common/Types';
 
 export class ApiGameLogs extends Handler {
   public static readonly INSTANCE = new ApiGameLogs();
@@ -19,8 +20,11 @@ export class ApiGameLogs extends Handler {
     if (game === undefined) {
       throw RouteError.notFound('game not found');
     }
+    if (isPlayerId(id) && !this.isPlayerUser(game.getPlayerById(id), ctx)) {
+      throw RouteError.forbidden();
+    }
     const logs = this.gameLogs.getLogsForGameView(id, game, generation);
-    responses.writeJson(res, ctx, logs);
+    responses.writeJson(res, logs);
   }
 }
 

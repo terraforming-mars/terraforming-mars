@@ -13,7 +13,7 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
   protected readonly type: string;
   public drawPile: Array<T>;
   public discardPile: Array<T>;
-  private readonly random: Random;
+  protected readonly random: Random;
 
   // Exposing shuffle so it can be replaced in tests.
   public static shuffle(array: Array<unknown>, random: Random) {
@@ -99,16 +99,6 @@ export class Deck<T extends Named<N>, N extends string = CardName> {
    */
   public removeFromDiscardPile(name: N): T | undefined {
     return inplaceRemoveIf(this.discardPile, (card) => card.name === name);
-  }
-
-  /**
-   * Adds a card to the draw pile and shuffles the draw pile.
-   *
-   * The discard pile stays as it is.
-   */
-  public addAndShuffle(card: T): void {
-    this.drawPile.push(card);
-    Deck.shuffle(this.drawPile, this.random);
   }
 
   // For Junk Ventures

@@ -17,7 +17,7 @@ export class ApiGameHistory extends Handler {
     const gameId = ctx.urlParams.gameId('id');
     try {
       const saveIds = await Database.getInstance().getSaveIds(gameId);
-      responses.writeJson(res, ctx, saveIds.toSorted(numeric));
+      responses.writeJson(res, saveIds.toSorted(numeric));
     } catch (err) {
       console.error(err);
       throw RouteError.badRequest('could not load admin stats');

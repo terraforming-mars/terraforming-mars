@@ -66,4 +66,19 @@ describe('ColonyDealer', () => {
       'Enceladus',
     ]);
   });
+
+  for (const run of [
+    {community: false, customColoniesList: [ColonyName.IAPETUS_II, ColonyName.CALLISTO, ColonyName.CERES, ColonyName.ENCELADUS, ColonyName.EUROPA, ColonyName.IO]},
+    {community: true, customColoniesList: []},
+  ] as const) {
+    it('restore keeps the unused tiles ' + JSON.stringify(run), () => {
+      const gameOptions = {...options, expansions: {...options.expansions, community: run.community}, customColoniesList: run.customColoniesList};
+      const dealer = new ColonyDealer(new SeededRandom(1), gameOptions);
+      dealer.drawColonies(1);
+      const restored = new ColonyDealer(new SeededRandom(1), gameOptions);
+      restored.restore(dealer.colonies);
+
+      expect(restored.discardedColonies.map(toName)).deep.eq(dealer.discardedColonies.map(toName));
+    });
+  }
 });

@@ -17,7 +17,7 @@ import {QuotaConfig, QuotaHandler} from '../server/QuotaHandler';
 import {durationToMilliseconds} from '../utils/durations';
 import {readBody} from './readBody';
 import {RouteError} from './RouteError';
-import {CEO_CARDS_DEALT_PER_PLAYER} from '../../common/constants';
+import {CEO_CARDS_DEALT_PER_PLAYER, MAX_PLAYER_NAME_LENGTH} from '../../common/constants';
 import {hasNegativeEscapeVelocityOption, sanitizeEscapeVelocityOptions} from '../../common/game/escapeVelocity';
 import {isObject} from '@/common/utils/utils';
 import {StrongRandom} from '@/common/utils/Random';
@@ -101,16 +101,24 @@ function validate(config: NewGameConfig): void {
   if (config.boards.length === 0) {
     throw RouteError.badRequest('Must select at least one board');
   }
+  if (config.players.some((p) => typeof p.name === 'string' && p.name.length > MAX_PLAYER_NAME_LENGTH)) {
+    throw RouteError.badRequest(`Player names can have at most ${MAX_PLAYER_NAME_LENGTH} characters`);
+  }
 }
 
-/** Creates the players described in `gameReq`, each with a new random id. */
+/**
+ * Creates the players described in `gameReq`, each with a new random id.
+ *
+ * In a game that requires login, players are named for their colors and have no handicap.
+ */
 function toPlayers(config: NewGameConfig): Array<Player> {
+  const requireLogin = config.experiment?.auth === true;
   return config.players.map((p) => {
     return new Player(
-      p.name,
+      requireLogin ? p.color.charAt(0).toUpperCase() + p.color.slice(1) : p.name,
       p.color,
       p.beginner,
-      Number(p.handicap), // For some reason handicap is coming up a string.
+      requireLogin ? 0 : Number(p.handicap), // For some reason handicap is coming up a string.
       safeCast(generateRandomId('p'), isPlayerId),
     );
   });
@@ -127,6 +135,7 @@ function toGameOptions(config: NewGameConfig, boardName: BoardName): GameOptions
     boardName: boardName,
     clonedGamedId: config.clonedGamedId,
     expansions: config.expansions,
+    experiment: config.experiment?.auth === true ? {auth: true} : undefined,
     ceosDraftVariant: config.ceosDraftVariant,
     customCeos: config.customCeos,
     customColoniesList: config.customColoniesList,
@@ -172,6 +181,8 @@ async function createGame(config: NewGameConfig): Promise<IGame> {
 
   if (gameOptions.clonedGamedId !== undefined && !gameOptions.clonedGamedId.startsWith('#')) {
     const serialized = await Database.getInstance().getGameVersion(gameOptions.clonedGamedId, 0);
+    // Requiring login is a choice about the new game, not a part of the setup being cloned.
+    serialized.gameOptions.experiment = gameOptions.experiment;
     return Cloner.clone(gameId, spectatorId, players, firstPlayerId, serialized);
   } else {
     return Game.newInstance(gameId, players, firstPlayerId, spectatorId, gameOptions, StrongRandom.newInstance());
@@ -197,11 +208,18 @@ export class ApiCreateGame extends Handler {
     try {
       const config = JSON.parse(body) as NewGameConfig;
       validate(config);
+      if (config.experiment?.auth === true) {
+        if (!ctx.requireLoginEnabled) {
+          config.experiment = {...config.experiment, auth: undefined};
+        } else if (ctx.user === undefined) {
+          throw RouteError.forbidden('Log in to create a game that requires login.');
+        }
+      }
       const game = await createGame(config);
       ctx.gameLoader.add(game);
       // Only games that are actually created count against the quota.
       this.quotaHandlers.forEach((handler) => handler.record(ctx));
-      responses.writeJson(res, ctx, Server.getSimpleGameModel(game));
+      responses.writeJson(res, Server.getSimpleGameModel(game));
     } catch (error) {
       if (error instanceof RouteError) {
         throw error;

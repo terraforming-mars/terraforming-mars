@@ -4,5 +4,7 @@ export const CookieName = {
   sessionId: 'sessionId',
   /** The cookie holding the OAuth `state` for a login in progress. */
   oauthState: 'oauthState',
+  /** The cookie holding the page to return to when a login in progress finishes. */
+  loginRedirect: 'loginRedirect',
 } as const;
 export type CookieName = typeof CookieName[keyof typeof CookieName];

@@ -37,7 +37,8 @@ export class KaguyaTech extends Card implements IProjectCard {
 
   private availableSpaces(player: IPlayer, canAffordOptions?: CanAffordOptions) {
     const greeneries = player.game.board.getGreeneries(player);
-    const filtered = greeneries.filter((space) => player.game.board.canAfford(player, space, canAffordOptions));
+    const filtered = greeneries.filter((space) => player.game.board.hasDelegatesFor(player, space) &&
+      player.game.board.canAfford(player, space, canAffordOptions));
     return filtered;
   }
 

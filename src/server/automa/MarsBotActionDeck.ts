@@ -215,7 +215,7 @@ export class MarsBotActionDeck {
     return true;
   }
 
-  /** Puts a card into the action deck at a random position, which mixes it in as well as shuffling the whole deck would. */
+  /** Puts a card at a random position in the action deck. The rest is shuffled already, so this mixes the card in evenly. */
   private shuffleIntoActionDeck(card: ActionDeckCard): void {
     this.cards.splice(this.marsBot.game.rng.nextInt(this.cards.length + 1), 0, card);
   }

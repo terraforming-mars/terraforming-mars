@@ -97,23 +97,17 @@ describe('MarsBotActionDeck', () => {
   });
 
   for (const run of [
-    {options: {expansions: {venus: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.GOVERNMENT_INTERVENTION]},
-    {options: {expansions: {turmoil: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.PARTY_POLITICS]},
-    {options: {expansions: {turmoil: true}}, generation: 2, fields: {replacesPartyPolitics: true}, fleetSize: 1, expected: []},
-    {options: {expansions: {colonies: true}}, generation: 1, fields: {}, fleetSize: 1, expected: []},
-    {options: {expansions: {colonies: true}}, generation: 2, fields: {}, fleetSize: 1, expected: [BonusCardName.SHIPPING_LINES]},
-    {
-      options: {expansions: {colonies: true}},
-      generation: 2,
-      fields: {},
-      fleetSize: 2,
-      expected: [BonusCardName.SHIPPING_LINES, BonusCardName.EXTENDED_SHIPPING_LINES],
-    },
+    {expansions: {venus: true}, expected: [BonusCardName.GOVERNMENT_INTERVENTION]},
+    {expansions: {turmoil: true}, expected: [BonusCardName.PARTY_POLITICS]},
+    {expansions: {turmoil: true}, replacesPartyPolitics: true, expected: []},
+    {expansions: {colonies: true}, generation: 1, expected: []},
+    {expansions: {colonies: true}, expected: [BonusCardName.SHIPPING_LINES]},
+    {expansions: {colonies: true}, fleetSize: 2, expected: [BonusCardName.SHIPPING_LINES, BonusCardName.EXTENDED_SHIPPING_LINES]},
   ]) {
     it("adds the expansions' cards to the next action deck: " + JSON.stringify(run), () => {
-      const {game, marsBot, deck} = setup(run.options, run.fields);
-      game.generation = run.generation;
-      marsBot.player.colonies.setFleetSize(run.fleetSize);
+      const {game, marsBot, deck} = setup({expansions: run.expansions}, {replacesPartyPolitics: run.replacesPartyPolitics});
+      game.generation = run.generation ?? 2;
+      marsBot.player.colonies.setFleetSize(run.fleetSize ?? 1);
 
       deck.buildResearchDeck();
 

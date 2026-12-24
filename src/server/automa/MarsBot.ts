@@ -75,7 +75,7 @@ export class MarsBot implements IMarsBot {
       boardName: game.gameOptions.boardName,
       modularMA: game.gameOptions.modularMA,
     });
-    this.actionDeck = new MarsBotActionDeck(this, random);
+    this.actionDeck = new MarsBotActionDeck(this);
   }
 
   public get destroyedBonusCards(): number {

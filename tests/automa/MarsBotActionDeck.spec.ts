@@ -1,7 +1,7 @@
 import {expect} from 'chai';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {Tag} from '@/common/cards/Tag';
-import {ConstRandom, SeededRandom} from '@/common/utils/Random';
+import {SeededRandom} from '@/common/utils/Random';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {ActionDeckCard, MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
@@ -30,11 +30,7 @@ class TestBonusCard extends MarsBotBonusCard {
   }
 }
 
-/**
- * Builds an action deck on a bot with an empty bonus deck.
- *
- * A random insert goes on top, at index 0.
- */
+/** Builds an action deck on a bot with an empty bonus deck. */
 function setup(options: Partial<TestGameOptions> = {}, fields: Partial<IMarsBot> = {}) {
   const [game, human, botPlayer] = testGame(2, options);
   const played: Array<string> = [];
@@ -49,7 +45,7 @@ function setup(options: Partial<TestGameOptions> = {}, fields: Partial<IMarsBot>
     resolveProjectCard: (card) => played.push(card.name),
     ...fields,
   });
-  const deck = new MarsBotActionDeck(marsBot, new ConstRandom(0));
+  const deck = new MarsBotActionDeck(marsBot);
   return {game, marsBot, corpState, played, deck};
 }
 
@@ -258,7 +254,7 @@ describe('MarsBotActionDeck', () => {
     deck.maybeMoveBonusCardToActionDeck();
 
     const expected = [BonusCardName.INVASIVE_SPECIES, BonusCardName.METEOR_SHOWER];
-    expect(bonusIds(deck.cards)).deep.eq(expected);
+    expect(bonusIds(deck.cards)).to.have.members(expected);
     expect(projectCardCount(deck.cards)).eq(1);
   });
 
@@ -434,7 +430,7 @@ describe('MarsBotActionDeck', () => {
       const {deck, marsBot} = setup();
       deck.cards = [new Mine(), new TestBonusCard(BonusCardName.METEOR_SHOWER)];
       deck.destroyedBonusCards = run.destroyedBonusCards;
-      const restored = new MarsBotActionDeck(marsBot, new ConstRandom(0));
+      const restored = new MarsBotActionDeck(marsBot);
 
       restored.restore(deck.serialize());
 

@@ -1,7 +1,6 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
-import {Random} from '@/common/utils/Random';
 import {inplaceRemove} from '@/common/utils/utils';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 import {newProjectCard} from '@/server/createCard';
@@ -44,10 +43,7 @@ export class MarsBotActionDeck {
   /** Bonus cards destroyed while the bot resolved them (the Land Specialist milestone). */
   public destroyedBonusCards: number = 0;
 
-  constructor(
-    private readonly marsBot: IMarsBot,
-    private readonly random: Random,
-  ) {}
+  constructor(private readonly marsBot: IMarsBot) {}
 
   /**
    * Builds the first action deck: 3 project cards and 1 bonus card.
@@ -64,7 +60,7 @@ export class MarsBotActionDeck {
     }
     this.addGovernmentIntervention(deck);
     this.addPartyPolitics(deck);
-    inplaceShuffle(deck, this.random);
+    inplaceShuffle(deck, game.rng);
     this.cards = deck;
   }
 
@@ -116,7 +112,7 @@ export class MarsBotActionDeck {
     this.addPartyPolitics(deck);
     this.addShippingLines(deck);
 
-    inplaceShuffle(deck, this.random);
+    inplaceShuffle(deck, game.rng);
     this.cards = deck;
 
     game.log('MarsBot builds action deck with ${0} cards', (b) => b.number(this.cards.length));
@@ -129,7 +125,7 @@ export class MarsBotActionDeck {
    */
   public buildResearchFromDraft(draftedCards: Array<IProjectCard>, skipDiscard: boolean = false): void {
     const game = this.marsBot.game;
-    inplaceShuffle(draftedCards, this.random);
+    inplaceShuffle(draftedCards, game.rng);
     if (!skipDiscard) {
       const discarded = draftedCards.pop();
       if (discarded) {
@@ -147,7 +143,7 @@ export class MarsBotActionDeck {
     this.addPartyPolitics(deck);
     this.addShippingLines(deck);
 
-    inplaceShuffle(deck, this.random);
+    inplaceShuffle(deck, game.rng);
     this.cards = deck;
     game.log('MarsBot builds action deck from draft with ${0} cards', (b) => b.number(this.cards.length));
   }
@@ -255,7 +251,7 @@ export class MarsBotActionDeck {
 
   /** Puts a card into the action deck at a random position. */
   private shuffleIntoActionDeck(card: ActionDeckCard): void {
-    this.cards.splice(this.random.nextInt(this.cards.length + 1), 0, card);
+    this.cards.splice(this.marsBot.game.rng.nextInt(this.cards.length + 1), 0, card);
   }
 
   /** True when a bonus card goes back into the action deck every generation, so it never belongs in the bonus deck. */

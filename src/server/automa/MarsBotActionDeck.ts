@@ -256,10 +256,8 @@ export class MarsBotActionDeck {
   public addProjectCardsToBonusDeck(tag: Tag, count: number): void {
     const game = this.marsBot.game;
     const cards = game.projectDeck.drawByConditionOrThrow(game, count, (card) => MarsBotTags.cardTagsIncludingEvent(card).includes(tag));
-    for (const card of cards) {
-      this.marsBot.bonusDeck.addAndShuffle(card);
-      game.log('MarsBot adds ${0} to its bonus deck', (b) => b.card(card));
-    }
+    this.marsBot.bonusDeck.addAndShuffle(...cards);
+    game.log('MarsBot adds ${0} to its bonus deck', (b) => b.cards(cards));
   }
 
   /** Shuffles a bonus card into the bonus deck's draw pile. */

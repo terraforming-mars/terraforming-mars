@@ -113,6 +113,23 @@ describe('DutchMountains', () => {
     });
   }
 
+  it('offers Microbe as the last of seven rewards when the player is on the Jovian step', () => {
+    const [game, player] = testGame(2, {expansions: {deltaProject: true}});
+    const card = new DutchMountains();
+    const birds = new Birds();
+    player.playedCards.push(birds);
+    player.actionsThisGeneration.add(CardName.BIRDS);
+    player.deltaProjectData!.position = 8;
+    player.energy = 3;
+    card.action(player);
+    runAllActions(game);
+
+    expect(cast(player.getWaitingFor(), OrOptions).options).has.length(7);
+    player.process({type: 'or', index: 6, response: {type: 'option'}});
+    player.process({type: 'card', cards: [CardName.BIRDS]});
+    expect(birds.resourceCount).eq(1);
+  });
+
   it('does not offer the Jovian and both VP steps but offers the animal reward', () => {
     const [game, player] = testGame(2, {expansions: {deltaProject: true}});
     const card = new DutchMountains();

@@ -1,6 +1,7 @@
 import {Tag} from '@/common/cards/Tag';
 import {TrackDefinition} from '@/common/automa/AutomaTypes';
 import {IMarsBot} from '@/server/automa/IMarsBot';
+import {MarsBot} from '@/server/automa/MarsBot';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 
@@ -13,7 +14,12 @@ type FakeMarsBotOptions = Partial<IMarsBot & {tracks: ReadonlyArray<TrackDefinit
  */
 export function fakeMarsBot(options: FakeMarsBotOptions = {}): IMarsBot {
   const {tracks = THARSIS_MARSBOT_BOARD, ...fields} = options;
-  return {marsBotBoard: new MarsBotBoard(tracks), corpVictoryPoints: () => 0, ...fields} as unknown as IMarsBot;
+  return {
+    marsBotBoard: new MarsBotBoard(tracks),
+    breakTie: MarsBot.prototype.breakTie,
+    corpVictoryPoints: () => 0,
+    ...fields,
+  } as unknown as IMarsBot;
 }
 
 /** Moves the marker of the track that carries `tag` to space `position`. */

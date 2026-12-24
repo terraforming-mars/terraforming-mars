@@ -402,6 +402,11 @@ export class MarsBot implements IMarsBot {
     }
   }
 
+  public breakTie<T>(options: ReadonlyArray<T>): T {
+    const cost = this.game.discardForCost(1);
+    return options[(cost - 1 + options.length) % options.length];
+  }
+
   public maybePlaceRandomColony(): boolean {
     const colony = this.colonyPlacer.selectColony();
     if (colony === undefined) {

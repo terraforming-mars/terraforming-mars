@@ -38,7 +38,7 @@ describe('MarsBotTrader', () => {
       expected: ColonyName.CERES,
     },
   ] as const) {
-    it('trades with the tile furthest along its track, then with its colony, then by a flipped card: ' + JSON.stringify(run), () => {
+    it('trades with the tile furthest along its track, then with its colony, then by a revealed card: ' + JSON.stringify(run), () => {
       const {game, botPlayer, trader} = setup();
       game.colonies = run.tiles.map((tile) => {
         const colony = ColonyDeserializer.deserialize(tile.colonyName)!;

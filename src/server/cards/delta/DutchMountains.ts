@@ -1,3 +1,4 @@
+import {CardResource} from '@/common/CardResource';
 import {CardName} from '@/common/cards/CardName';
 import {CardType} from '@/common/cards/CardType';
 import {Tag} from '@/common/cards/Tag';
@@ -49,15 +50,38 @@ export class DutchMountains extends Card implements IActionCard {
   }
 
   public action(player: IPlayer) {
+    player.stock.deduct(Resource.ENERGY, 3);
+    // The Microbe step can reuse Dutch Mountains once the engine marks this action as used.
+    player.defer(() => this.chooseReward(player));
+    return undefined;
+  }
+
+  private rewardHasEffect(player: IPlayer, tag: Tag): boolean {
+    switch (tag) {
+    case Tag.PLANT:
+      return player.tags.count(Tag.PLANT) > 0;
+    case Tag.MICROBE:
+      return DeltaProjectExpansion.getUsedActionCards(player).length > 0;
+    case Tag.ANIMAL:
+      return player.getResourceCards(CardResource.ANIMAL).length > 0;
+    default:
+      return true;
+    }
+  }
+
+  private chooseReward(player: IPlayer) {
     const position = player.deltaProjectData?.position ?? 0;
     const options = new OrOptions().setTitle(this.name);
     for (const [step, tag] of DELTA_TRACK_TAGS.slice(0, position + 1).entries()) {
-      const reward = tag && rewardDescriptions[tag];
-      if (reward === undefined) {
+      if (tag === undefined || tag === Tag.JOVIAN) {
         continue;
       }
-      options.options.push(new SelectOption(reward, 'Gain bonus').andThen(() => {
-        player.stock.deduct(Resource.ENERGY, 3);
+      const description = rewardDescriptions[tag];
+      if (description === undefined) {
+        continue;
+      }
+      const option = new SelectOption(description, 'Gain bonus', this.rewardHasEffect(player, tag) ? undefined : ['noEffect']);
+      options.options.push(option.andThen(() => {
         DeltaProjectExpansion.resolveReward(player, step);
         return undefined;
       }));

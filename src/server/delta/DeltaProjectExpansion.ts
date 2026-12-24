@@ -236,7 +236,7 @@ export class DeltaProjectExpansion {
     }
   }
 
-  private static getUsedActionCards(player: IPlayer): Array<IActionCard & ICard> {
+  public static getUsedActionCards(player: IPlayer): Array<IActionCard & ICard> {
     const result: Array<IActionCard & ICard> = [];
     for (const playedCard of player.tableau) {
       if (!isIActionCard(playedCard)) {

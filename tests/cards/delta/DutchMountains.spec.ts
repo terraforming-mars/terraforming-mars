@@ -1,13 +1,16 @@
 import {expect} from 'chai';
 import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
 import {cast} from '@/common/utils/utils';
 import {Birds} from '@/server/cards/base/Birds';
+import {DevelopmentCenter} from '@/server/cards/base/DevelopmentCenter';
 import {DutchMountains} from '@/server/cards/delta/DutchMountains';
 import {VP5_POSITION} from '@/server/delta/DeltaProjectExpansion';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {SelectCard} from '@/server/inputs/SelectCard';
+import {SelectOption} from '@/server/inputs/SelectOption';
 import {testGame} from '../../TestGame';
-import {runAllActions} from '../../TestingUtils';
+import {fakeCard, runAllActions} from '../../TestingUtils';
 
 describe('DutchMountains', () => {
   for (const run of [
@@ -30,7 +33,7 @@ describe('DutchMountains', () => {
     expect(card.canAct(player)).is.false;
     player.energy = 3;
     expect(card.canAct(player)).is.true;
-    player.defer(card.action(player));
+    card.action(player);
     runAllActions(game);
 
     expect(cast(player.getWaitingFor(), OrOptions).options).has.length(4);
@@ -45,7 +48,7 @@ describe('DutchMountains', () => {
     const card = new DutchMountains();
     player.deltaProjectData!.position = 4;
     player.energy = 3;
-    player.defer(card.action(player));
+    card.action(player);
     runAllActions(game);
 
     player.process({type: 'or', index: 1, response: {type: 'option'}});
@@ -55,6 +58,61 @@ describe('DutchMountains', () => {
     expect(player.deltaProjectData!.position).eq(4);
   });
 
+  for (const run of [
+    {tag: Tag.PLANT, index: 5},
+    {tag: Tag.MICROBE, index: 6},
+    {tag: Tag.ANIMAL, index: 7},
+  ]) {
+    it('warns but still allows spending 3 energy on an ineffective ' + run.tag + ' reward', () => {
+      const [game, player] = testGame(2, {expansions: {deltaProject: true}});
+      const card = new DutchMountains();
+      player.deltaProjectData!.position = 9;
+      player.energy = 3;
+      card.action(player);
+      runAllActions(game);
+
+      const options = cast(player.getWaitingFor(), OrOptions).options;
+      expect(cast(options[run.index], SelectOption).warnings).deep.eq(['noEffect']);
+      player.process({type: 'or', index: run.index, response: {type: 'option'}});
+      expect(player.energy).eq(0);
+      expect(player.getWaitingFor()).is.undefined;
+    });
+  }
+
+  it('counts a wild tag toward the Plant reward', () => {
+    const [game, player] = testGame(2, {expansions: {deltaProject: true}});
+    const card = new DutchMountains();
+    player.playedCards.push(fakeCard({tags: [Tag.WILD]}));
+    player.deltaProjectData!.position = 6;
+    player.energy = 3;
+    card.action(player);
+    runAllActions(game);
+
+    const options = cast(player.getWaitingFor(), OrOptions).options;
+    expect(cast(options[5], SelectOption).warnings).is.undefined;
+    player.process({type: 'or', index: 5, response: {type: 'option'}});
+    expect(player.plants).eq(1);
+  });
+
+  for (const run of [
+    {energy: 3, expectedWarning: ['noEffect']},
+    {energy: 4, expectedWarning: undefined},
+  ]) {
+    it('checks whether Development Center can be reused after paying from ' + run.energy + ' energy', () => {
+      const [game, player] = testGame(2, {expansions: {deltaProject: true}});
+      const card = new DutchMountains();
+      player.playedCards.push(new DevelopmentCenter());
+      player.actionsThisGeneration.add(CardName.DEVELOPMENT_CENTER);
+      player.deltaProjectData!.position = 7;
+      player.energy = run.energy;
+      card.action(player);
+      runAllActions(game);
+
+      const options = cast(player.getWaitingFor(), OrOptions).options;
+      expect(cast(options[6], SelectOption).warnings).deep.eq(run.expectedWarning);
+    });
+  }
+
   it('does not offer the Jovian and both VP steps but offers the animal reward', () => {
     const [game, player] = testGame(2, {expansions: {deltaProject: true}});
     const card = new DutchMountains();
@@ -62,10 +120,12 @@ describe('DutchMountains', () => {
     player.playedCards.push(birds);
     player.deltaProjectData!.position = VP5_POSITION;
     player.energy = 3;
-    player.defer(card.action(player));
+    card.action(player);
     runAllActions(game);
 
-    expect(cast(player.getWaitingFor(), OrOptions).options).has.length(8);
+    const options = cast(player.getWaitingFor(), OrOptions).options;
+    expect(options).has.length(8);
+    expect(cast(options[7], SelectOption).warnings).is.undefined;
     player.process({type: 'or', index: 7, response: {type: 'option'}});
     expect(birds.resourceCount).eq(2);
     expect(player.deltaProjectData!.position).eq(VP5_POSITION);
@@ -82,9 +142,13 @@ describe('DutchMountains', () => {
     player.setWaitingFor(actions, () => runAllActions(game));
     player.process({type: 'or', index, response: {type: 'card', cards: [CardName.DUTCH_MOUNTAINS]}});
 
-    player.process({type: 'or', index: 6, response: {type: 'option'}});
+    const first = cast(player.getWaitingFor(), OrOptions);
+    expect(cast(first.options[6], SelectOption).warnings).is.undefined;
     expect(player.energy).eq(3);
+    player.process({type: 'or', index: 6, response: {type: 'option'}});
     player.process({type: 'card', cards: [CardName.DUTCH_MOUNTAINS]});
+    const second = cast(player.getWaitingFor(), OrOptions);
+    expect(cast(second.options[6], SelectOption).warnings).deep.eq(['noEffect']);
     player.process({type: 'or', index: 6, response: {type: 'option'}});
     expect(player.energy).eq(0);
     expect(player.getWaitingFor()).is.undefined;

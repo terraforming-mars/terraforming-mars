@@ -15,7 +15,7 @@ describe('DutchMountains', () => {
     {position: 4, canPlay: true},
     {position: 5, canPlay: true},
   ]) {
-    it('checks the four-step requirement at position ' + run.position, () => {
+    it('checks the requirement to be at step four on the Delta Track at position ' + run.position, () => {
       const [, player] = testGame(2, {expansions: {deltaProject: true}});
       player.deltaProjectData!.position = run.position;
       expect(new DutchMountains().canPlay(player)).eq(run.canPlay);
@@ -40,7 +40,7 @@ describe('DutchMountains', () => {
     expect(player.deltaProjectData!.position).eq(4);
   });
 
-  it('resolves the production choice on a passed step', () => {
+  it('lets the player choose heat production from the Power step after passing it', () => {
     const [game, player] = testGame(2, {expansions: {deltaProject: true}});
     const card = new DutchMountains();
     player.deltaProjectData!.position = 4;
@@ -55,7 +55,7 @@ describe('DutchMountains', () => {
     expect(player.deltaProjectData!.position).eq(4);
   });
 
-  it('skips the Jovian and both VP steps while retaining the animal reward', () => {
+  it('does not offer the Jovian and both VP steps but offers the animal reward', () => {
     const [game, player] = testGame(2, {expansions: {deltaProject: true}});
     const card = new DutchMountains();
     const birds = new Birds();

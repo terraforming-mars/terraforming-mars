@@ -10,7 +10,7 @@ import {IPlayer} from '@/server/IPlayer';
 import {OrOptions} from '@/server/inputs/OrOptions';
 import {SelectOption} from '@/server/inputs/SelectOption';
 
-const rewards: Partial<Record<Tag, string>> = {
+const rewardDescriptions: Partial<Record<Tag, string>> = {
   [Tag.BUILDING]: 'Gain 2 steel or 2 plants',
   [Tag.POWER]: 'Increase energy or heat production 1 step',
   [Tag.EARTH]: 'Increase M€ production 2 steps',
@@ -52,7 +52,7 @@ export class DutchMountains extends Card implements IActionCard {
     const position = player.deltaProjectData?.position ?? 0;
     const options = new OrOptions().setTitle(this.name);
     for (const [step, tag] of DELTA_TRACK_TAGS.slice(0, position + 1).entries()) {
-      const reward = tag && rewards[tag];
+      const reward = tag && rewardDescriptions[tag];
       if (reward === undefined) {
         continue;
       }

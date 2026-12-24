@@ -1,7 +1,6 @@
 import {expect} from 'chai';
 import {Resource} from '@/common/Resource';
 import {Units} from '@/common/Units';
-import {SeededRandom} from '@/common/utils/Random';
 import {IGame} from '@/server/IGame';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {MarsBotStock} from '@/server/automa/MarsBotStock';
@@ -17,7 +16,7 @@ describe('MarsBotStock', () => {
 
   beforeEach(() => {
     [game, player] = testGame(1, {automa: true});
-    marsBot = new MarsBot(game, THARSIS_MARSBOT_BOARD, new SeededRandom(0));
+    marsBot = new MarsBot(game, THARSIS_MARSBOT_BOARD);
     marsBot.megacredits = 10;
     stock = new MarsBotStock(marsBot);
   });

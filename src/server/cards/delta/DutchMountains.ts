@@ -48,7 +48,7 @@ export class DutchMountains extends Card implements IActionCard {
   }
 
   public canAct(player: IPlayer): boolean {
-    return player.energy >= 3 && player.deltaProjectData !== undefined;
+    return player.energy >= 3;
   }
 
   public action(player: IPlayer) {

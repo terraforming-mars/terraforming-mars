@@ -30,6 +30,8 @@ export class DutchMountains extends Card implements IActionCard {
       type: CardType.ACTIVE,
       cost: 13,
       tags: [Tag.EARTH],
+
+      requirements: {deltaProjectLevel: 4},
       metadata: {
         cardNumber: 'DP04',
         description: 'Requires you to have advanced at least 4 steps on the Delta Project track.',
@@ -40,10 +42,6 @@ export class DutchMountains extends Card implements IActionCard {
         }),
       },
     });
-  }
-
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    return (player.deltaProjectData?.position ?? 0) >= 4;
   }
 
   public canAct(player: IPlayer): boolean {

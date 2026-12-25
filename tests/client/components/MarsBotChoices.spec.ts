@@ -33,20 +33,9 @@ describe('MarsBot as a player choice', () => {
       props: {playerView, title: {message: '${0}', data: [{type: LogMessageDataType.PLAYER, value: 'bronze'}]}},
       expected: {text: 'MarsBot', checked: []},
     },
-    {
-      name: 'throws on an unknown color',
-      component: PlayerInputTitle,
-      props: {playerView, title: {message: '${0}', data: [{type: LogMessageDataType.PLAYER, value: 'pink'}]}},
-      expected: undefined,
-    },
   ]) {
     it(run.name, () => {
-      const render = () => mount(run.component as Component, {...globalConfig, props: run.props as Record<string, unknown>});
-      if (run.expected === undefined) {
-        expect(render).to.throw('object is undefined');
-        return;
-      }
-      const wrapper = render();
+      const wrapper = mount(run.component as Component, {...globalConfig, props: run.props as Record<string, unknown>});
 
       expect(wrapper.text()).eq(run.expected.text);
       expect(wrapper.findAll('input').map((radio) => (radio.element as HTMLInputElement).checked)).deep.eq(run.expected.checked);

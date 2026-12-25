@@ -32,8 +32,8 @@ describe('AridorMarsBot', () => {
   }
 
   it('adds a colony tile to the game at setup, active, and builds no colony', () => {
-    const [game] = testGame(1, {expansions: {colonies: true}});
-    const {marsBot, calls} = recordingMarsBot({game});
+    const [game] = testGame(1, {automa: true, expansions: {colonies: true}});
+    const {marsBot, calls} = recordingMarsBot({game, player: game.marsBotPlayer});
     Object.assign(marsBot, {colonyPlacer: new MarsBotColonyPlacer(marsBot)});
     const titan = new Titan();
     game.discardedColonies = [titan];

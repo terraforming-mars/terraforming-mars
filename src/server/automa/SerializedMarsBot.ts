@@ -13,7 +13,7 @@ export type SerializedMarsBot = {
   megacredits: number;
   floaters: number;
   actionDeckCardNames: Array<BonusCardName | CardName>;
-  destroyedBonusCards?: number;
+  destroyedBonusCards: number;
   bonusDeck: SerializedDeck<BonusCardName | CardName>;
   playedProjectCardNames: Array<CardName>;
   /** The terraform rating of MarsBot's player, which isn't serialized with the other players. */

@@ -21,7 +21,7 @@ const SET_ASIDE_BONUS_CARDS: ReadonlySet<BonusCardName | CardName> = new Set([
 /** The action deck as a save holds it: bonus cards and project cards by name. */
 export type SerializedActionDeck = {
   actionDeckCardNames: Array<BonusCardName | CardName>;
-  destroyedBonusCards?: number;
+  destroyedBonusCards: number;
 };
 
 function isProjectCard(card: MarsBotDeckCard): card is IProjectCard {
@@ -275,19 +275,16 @@ export class MarsBotActionDeck {
   }
 
   public serialize(): SerializedActionDeck {
-    const state: SerializedActionDeck = {
+    return {
       actionDeckCardNames: this.cards.map((card) => card.name),
+      destroyedBonusCards: this.destroyedBonusCards,
     };
-    if (this.destroyedBonusCards > 0) {
-      state.destroyedBonusCards = this.destroyedBonusCards;
-    }
-    return state;
   }
 
   public static deserialize(d: SerializedActionDeck, marsBot: IMarsBot): MarsBotActionDeck {
     const deck = new MarsBotActionDeck(marsBot);
     deck.cards = d.actionDeckCardNames.map(MarsBotBonusCards.deserialize);
-    deck.destroyedBonusCards = d.destroyedBonusCards ?? 0;
+    deck.destroyedBonusCards = d.destroyedBonusCards;
     return deck;
   }
 }

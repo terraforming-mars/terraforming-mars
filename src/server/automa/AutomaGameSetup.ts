@@ -17,6 +17,9 @@ export class AutomaGameSetup {
 
   /** Gives MarsBot its delegates in a new automa game when Turmoil is on. */
   public static setup(game: IGame, marsBotPlayer: IPlayer): void {
-    game.turmoil?.delegateReserve.add(marsBotPlayer, DELEGATES_PER_PLAYER);
+    if (game.turmoil !== undefined) {
+      game.turmoil.delegateReserve.add(marsBotPlayer, DELEGATES_PER_PLAYER);
+      game.log('MarsBot: 7 delegates placed in reserve (Turmoil)');
+    }
   }
 }

@@ -6,8 +6,8 @@ import {ColonyName} from '@/common/colonies/ColonyName';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {Phase} from '@/common/Phase';
 import {definedOrThrow, toName} from '@/common/utils/utils';
-import {SerializedAutomaState} from '@/server/SerializedGame';
 import {MarsBot} from '@/server/automa/MarsBot';
+import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
@@ -91,7 +91,7 @@ describe('MarsBot', () => {
   });
 
   it('restores what it saved', () => {
-    const saved: SerializedAutomaState = {
+    const saved: SerializedMarsBot = {
       trackPositions: [1, 2, 3, 4, 5, 6, 7],
       trackRegressedPositions: [[2], [], [], [], [], [], [8, 9]],
       megacredits: 12,
@@ -111,9 +111,8 @@ describe('MarsBot', () => {
     };
     const [game] = testGame(1, {automa: true});
     const random = game.rng.serialize();
-    const marsBot = new MarsBot(game, THARSIS_MARSBOT_BOARD, /* restoring= */ true);
 
-    marsBot.restoreState(saved);
+    const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);
 
     expect(marsBot.serialize()).deep.eq(saved);
     // A loaded game goes on with the random numbers it was saved with.

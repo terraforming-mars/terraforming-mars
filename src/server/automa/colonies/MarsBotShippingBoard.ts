@@ -78,7 +78,9 @@ export class MarsBotShippingBoard {
     return Object.fromEntries(this.storage);
   }
 
-  public restoreState(data: Partial<Record<ColonyName, number>>): void {
-    this.storage = new Map(Object.entries(data) as Array<[ColonyName, number]>);
+  public static deserialize(d: Partial<Record<ColonyName, number>>, marsBot: IMarsBot): MarsBotShippingBoard {
+    const board = new MarsBotShippingBoard(marsBot);
+    board.storage = new Map(Object.entries(d) as Array<[ColonyName, number]>);
+    return board;
   }
 }

@@ -600,7 +600,9 @@ export enum CardName {
   JUNK_VENTURES = 'Junk Ventures',
   ERIS = 'Eris',
   ATHENA = 'Athena',
+  ARISTARCHUS = 'Aristarchus',
   SPACEWAYS = 'Spaceways',
+  LABOUR_UNION = 'Labour Union',
   PROJECT_TEN = 'Project 10',
   MARABOUT_SHIRITORI = 'Marabout Shiritori',
   SECRET_SANTA_SOCIETY = 'Secret Santa Society',
@@ -627,14 +629,17 @@ export enum CardName {
   ENERGY_BEAM = 'Energy Beam',
   CYANOBACTERIA_PODS = 'Cyanobacteria Pods',
   ACCUMULATED_KNOWLEDGE = 'Accumulated Knowledge',
+  FORTIFIED_OUTPOST = 'Fortified Outpost',
   GAMBLING_HOUSE = 'Gambling House',
   ABANDONED_STEEL_FORGE = 'Abandoned Steel Forge',
   MICROALGAE = 'Microalgae',
   TERRAFORMING_MISSION = 'Terraforming Mission',
   WILDLIFE_SPONSORS = 'Wildlife Sponsors',
   ECOLOGY_LAKE = 'Ecology Lake',
+  THARSIS_PROTOTYPE_CITY = 'Tharsis Prototype City',
   GROUNDWATER_MOHOLE = 'Groundwater Mohole',
   NEW_MARS_RESEARCH_FACILITY = 'New Mars Research Facility',
+  TERRAIN_ACQUISITION = 'Terrain Acquisition',
   HEAT_FIRST_INITIATIVE = 'Heat First Initiative',
   MARTIAN_REPUBLIC = 'Martian Republic',
   PRESERVATIONIST_CAMPAIGN = 'Preservationist Campaign',
@@ -643,6 +648,10 @@ export enum CardName {
   INTELLECTUALIST_MOVEMENT = 'Intellectualist Movement',
   COMMITTEE_REPRESENTATIVE = 'Committee Representative',
   ALLIED_RESEARCH = 'Allied Research',
+
+  // Community project cards
+  PERSEVERANCE_LANDING = 'Perseverance Landing',
+  PERSEVERANCE_LANDING_ARES = 'Perseverance Landing:ares',
 
   // Community colonies
   SCIENCE_TAG_BLANK_CARD = '',
@@ -1103,6 +1112,7 @@ export enum CardName {
   DELTA_PROJECT = 'Delta Project',
   STORM_SURGE_BARRIER = 'Storm Surge Barrier',
   DYNAMIC_OCEAN_BARRIER = 'Dynamic Ocean Barrier',
+  DUTCH_MOUNTAINS = 'Dutch Mountains',
 
   // Underworld Standard Projects
   EXCAVATE_STANDARD_PROJECT = 'Excavate:SP',

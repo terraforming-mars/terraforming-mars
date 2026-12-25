@@ -59,6 +59,7 @@ const tileTypeToCssClass: Record<TileType, string> = {
   [TileType.MAN_MADE_VOLCANO]: 'man-made-volcano',
   [TileType.NEW_HOLLAND]: 'new-holland',
   [TileType.NEURAL_INSTANCE]: 'neural-instance',
+  [TileType.PERSEVERANCE_LANDING]: 'perseverance_landing',
 };
 
 const tileTypeToCssClassAresOverride = new Map<TileType, string>([
@@ -72,6 +73,7 @@ const tileTypeToCssClassAresOverride = new Map<TileType, string>([
   [TileType.MOHOLE_AREA, 'mohole-area-ares'],
   [TileType.NATURAL_PRESERVE, 'natural-preserve-ares'],
   [TileType.NUCLEAR_ZONE, 'nuclear-zone-ares'],
+  [TileType.PERSEVERANCE_LANDING, 'perseverance-landing-ares'],
   [TileType.RESTRICTED_AREA, 'restricted-area-ares'],
   [TileType.MAGNETIC_FIELD_GENERATORS, 'magnetic-field-generators-ares'],
 ]);

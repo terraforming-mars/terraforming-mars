@@ -2,8 +2,7 @@ import {Turmoil} from '@/server/turmoil/Turmoil';
 import {IParty} from '@/server/turmoil/parties/IParty';
 import {PartyName} from '@/common/turmoil/PartyName';
 import {IPlayer} from '@/server/IPlayer';
-import {IGame} from '@/server/IGame';
-import {pickByFlippedCard} from '@/server/automa/MarsBotCardFlip';
+import {IMarsBot} from '@/server/automa/IMarsBot';
 
 /** MarsBot's delegate placement in an automa game (Party Politics, rulebook C p.6). */
 export class MarsBotTurmoilHelper {
@@ -11,13 +10,10 @@ export class MarsBotTurmoilHelper {
   private readonly marsBotPlayer: IPlayer;
   private readonly humanPlayer: IPlayer;
 
-  constructor(private readonly game: IGame) {
-    if (game.marsBotPlayer === undefined) {
-      throw new Error('MarsBotTurmoilHelper needs an automa game');
-    }
-    this.turmoil = Turmoil.getTurmoil(game);
-    this.marsBotPlayer = game.marsBotPlayer;
-    this.humanPlayer = game.players[0];
+  constructor(private readonly marsBot: IMarsBot) {
+    this.turmoil = Turmoil.getTurmoil(marsBot.game);
+    this.marsBotPlayer = marsBot.player;
+    this.humanPlayer = marsBot.humanPlayer;
   }
 
   /**
@@ -58,7 +54,7 @@ export class MarsBotTurmoilHelper {
 
   /**
    * Chooses the party for a Gray Eminence delegate (Septem Tribus): the fewest MarsBot
-   * delegates, then the fewest player delegates, then a random party by flipping a project card.
+   * delegates, then the fewest player delegates, then a random party by revealing a project card.
    */
   public selectGrayEminenceParty(): PartyName {
     let candidates = fewestDelegates(this.turmoil.parties, this.marsBotPlayer);
@@ -66,7 +62,7 @@ export class MarsBotTurmoilHelper {
     if (candidates.length === 1) {
       return candidates[0].name;
     }
-    return (pickByFlippedCard(this.game, candidates) ?? candidates[0]).name;
+    return this.marsBot.breakTie(candidates).name;
   }
 
   /**
@@ -79,8 +75,8 @@ export class MarsBotTurmoilHelper {
     if (partyName === undefined) {
       return undefined;
     }
-    this.turmoil.sendDelegateToParty(this.marsBotPlayer, partyName, this.game);
-    this.game.log('${0} added a delegate in ${1}', (b) => b.player(this.marsBotPlayer).partyName(partyName));
+    this.turmoil.sendDelegateToParty(this.marsBotPlayer, partyName, this.marsBot.game);
+    this.marsBot.game.log('${0} added a delegate in ${1}', (b) => b.player(this.marsBotPlayer).partyName(partyName));
     return partyName;
   }
 

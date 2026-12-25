@@ -323,4 +323,12 @@ describe('MarsBot', () => {
       expect(marsBot.breakTie(['a', 'b', 'c'])).eq(run.expected);
     });
   }
+
+  it('breakTie picks an option when no project card is left', () => {
+    const marsBot = newMarsBot();
+    marsBot.game.projectDeck.drawPile = [];
+    marsBot.game.projectDeck.discardPile = [];
+
+    expect(marsBot.breakTie(['a', 'b', 'c'])).is.oneOf(['a', 'b', 'c']);
+  });
 });

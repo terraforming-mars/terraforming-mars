@@ -403,6 +403,9 @@ export class MarsBot implements IMarsBot {
   }
 
   public breakTie<T>(options: ReadonlyArray<T>): T {
+    if (!this.game.projectDeck.canDraw(1)) {
+      return options[this.game.rng.nextInt(options.length)];
+    }
     const cost = this.game.discardForCost(1);
     return options[(cost - 1 + options.length) % options.length];
   }

@@ -6,6 +6,7 @@ import PlayersOverview from '@/client/components/overview/PlayersOverview.vue';
 import {fakeGameModel, fakePublicPlayerModel, fakeViewModel} from '../testHelpers';
 import {Phase} from '@/common/Phase';
 import MarsBotRow from '@/client/components/automa/MarsBotRow.vue';
+import MarsBotPanel from '@/client/components/automa/MarsBotPanel.vue';
 import {MarsBotModel} from '@/common/models/MarsBotModel';
 
 describe('PlayersOverview', () => {
@@ -102,6 +103,7 @@ describe('PlayersOverview', () => {
       });
 
       expect(wrapper.findComponent(MarsBotRow).exists()).eq(run.expected);
+      expect(wrapper.findComponent(MarsBotPanel).exists()).eq(run.expected);
       expect(wrapper.classes().includes('players-overview--marsbot')).eq(run.expected);
     });
   }

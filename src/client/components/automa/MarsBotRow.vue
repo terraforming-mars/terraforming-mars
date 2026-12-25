@@ -83,3 +83,37 @@ export default defineComponent({
   },
 });
 </script>
+
+<style scoped lang="less">
+// Nothing opens on click, unlike a player's name.
+.marsbot-row .player-info-details .player-info-name {
+  cursor: default;
+}
+// A player's row has the card buttons here, which keep the VP off the last resource box.
+.marsbot-row .resource-items-cont {
+  margin-right: 10px;
+}
+.marsbot-deck .resource-icon {
+  background: url(/assets/resources/card.png) center / contain no-repeat;
+}
+.marsbot-deck .resource-item-prod-count {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.marsbot-track-box {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  padding: 5px 6px 4px;
+  margin-right: 4px;
+}
+.marsbot-track-box-tags {
+  display: flex;
+  gap: 3px;
+}
+.marsbot-track-box-tags .tag-count {
+  margin: 0;
+}
+.marsbot-track-box .tag-count-display {
+  margin-top: 6px;
+}
+</style>

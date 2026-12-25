@@ -113,6 +113,7 @@ export const APP_NAME = 'Terraforming Mars';
 export const DISCORD_INVITE = 'https://discord.gg/afeyggbN6Y';
 export const DEFAULT_WAITING_FOR_TIMEOUT = 1000;
 export const DEFAULT_LOG_LENGTH = 50;
+export const DEFAULT_REPOSITORY_URL = 'https://github.com/terraforming-mars/terraforming-mars';
 export const DEFAULT_URL_ROOT = 'http://localhost:8080';
 /** The most characters a player's name can have. */
 export const MAX_PLAYER_NAME_LENGTH = 20;

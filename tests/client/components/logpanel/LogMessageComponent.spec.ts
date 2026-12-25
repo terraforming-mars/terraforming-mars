@@ -2,7 +2,7 @@ import {shallowMount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import LogMessageComponent from '@/client/components/logpanel/LogMessageComponent.vue';
-import {fakeViewModel} from '../testHelpers';
+import {fakeGameModel, fakePlayerViewModel, fakeViewModel} from '../testHelpers';
 import {LogMessage} from '@/common/logs/LogMessage';
 import {LogMessageType} from '@/common/logs/LogMessageType';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
@@ -10,6 +10,8 @@ import {CardName} from '@/common/cards/CardName';
 import {PreferencesManager} from '@/client/utils/PreferencesManager';
 import {Resource} from '@/common/Resource';
 import {CardResource} from '@/common/CardResource';
+import {setTranslationContext, translateMessage} from '@/client/directives/i18n';
+import {MarsBotModel} from '@/common/models/MarsBotModel';
 
 describe('LogMessageComponent', () => {
   it('mounts without errors', () => {
@@ -194,5 +196,20 @@ describe('LogMessageComponent', () => {
 
     const html = wrapper.html();
     expect(html).includes('-3<span class="markdown-resource resource-icon--megacredits"></span> *x*');
+  });
+
+  it('names MarsBot, which is not in the player list', () => {
+    const marsBot = {name: 'MarsBot', color: 'bronze'} as MarsBotModel;
+    const viewModel = fakePlayerViewModel({game: fakeGameModel({marsBot})});
+    const data = [{type: LogMessageDataType.PLAYER, value: 'bronze'} as const];
+    const neutral = {type: LogMessageDataType.PLAYER, value: 'neutral'} as const;
+    const wrapper = shallowMount(LogMessageComponent, {
+      ...globalConfig,
+      props: {message: new LogMessage(LogMessageType.DEFAULT, '${0} ${1}', [...data, neutral]), viewModel},
+    });
+    setTranslationContext(viewModel);
+
+    expect(wrapper.findAll('.log-player').map((player) => player.text())).deep.eq(['MarsBot', 'neutral']);
+    expect(translateMessage({message: 'Steal from ${0}', data})).eq('Steal from MarsBot');
   });
 });

@@ -1,10 +1,11 @@
-import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
-import {createBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
+import {MarsBotBonusCards, MarsBotDeckCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {BoardName} from '@/common/boards/BoardName';
+import {CardName} from '@/common/cards/CardName';
 import {Deck} from '../cards/Deck';
 import {SerializedDeck} from '../cards/SerializedDeck';
 import {Random} from '../../common/utils/Random';
+import {inplaceRemoveIf} from '../../common/utils/utils';
 
 /** The bonus cards in the base game deck (B01-B08), before any expansion swaps some out. */
 export const BASE_BONUS_CARDS: ReadonlyArray<BonusCardName> = [
@@ -28,8 +29,8 @@ const CORPORATE_COMPETITION_FOR_BOARD: Partial<Record<BoardName, BonusCardName>>
 };
 
 /** The MarsBot bonus card deck. */
-export class MarsBotBonusDeck extends Deck<MarsBotBonusCard, BonusCardName> {
-  public constructor(deck: Array<MarsBotBonusCard>, discarded: Array<MarsBotBonusCard>, random: Random) {
+export class MarsBotBonusDeck extends Deck<MarsBotDeckCard, BonusCardName | CardName> {
+  public constructor(deck: Array<MarsBotDeckCard>, discarded: Array<MarsBotDeckCard>, random: Random) {
     super('marsbot', deck, discarded, random);
   }
 
@@ -46,9 +47,9 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusCard, BonusCardName> {
   public static create(
     random: Random,
     expansions: {venus?: boolean, colonies?: boolean, boardName?: BoardName, modularMA?: boolean} = {}): MarsBotBonusDeck {
-    const cards = BASE_BONUS_CARDS.map(createBonusCard);
+    const cards = BASE_BONUS_CARDS.map(MarsBotBonusCards.create);
     const replace = (name: BonusCardName, withName: BonusCardName) => {
-      cards[cards.findIndex((c) => c.name === name)] = createBonusCard(withName);
+      cards[cards.findIndex((c) => c.name === name)] = MarsBotBonusCards.create(withName);
     };
     const corporateCompetition = expansions.modularMA ?
       BonusCardName.CORPORATE_COMPETITION_MA :
@@ -61,7 +62,7 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusCard, BonusCardName> {
     }
     if (expansions.colonies) {
       replace(BonusCardName.EXPEDITED_CONSTRUCTION, BonusCardName.EXPEDITED_CONSTRUCTION_COLONIES);
-      cards.push(createBonusCard(BonusCardName.OUTER_SYSTEM_FOOTHOLD));
+      cards.push(MarsBotBonusCards.create(BonusCardName.OUTER_SYSTEM_FOOTHOLD));
     }
     const deck = new MarsBotBonusDeck(cards, [], random);
     deck.shuffle();
@@ -73,14 +74,34 @@ export class MarsBotBonusDeck extends Deck<MarsBotBonusCard, BonusCardName> {
    *
    * The discard pile stays as it is.
    */
-  public addAndShuffle(...cards: Array<MarsBotBonusCard>): void {
+  public addAndShuffle(...cards: Array<MarsBotDeckCard>): void {
     this.drawPile.push(...cards);
     Deck.shuffle(this.drawPile, this.random);
   }
 
-  public static deserialize(d: SerializedDeck<BonusCardName>, random: Random): MarsBotBonusDeck {
-    const deck = d.drawPile.map(createBonusCard);
-    const discarded = d.discardPile.map(createBonusCard);
+  /** Puts a card at the bottom of the draw pile, to be drawn last. */
+  public addToBottom(card: MarsBotDeckCard): void {
+    this.drawPile.unshift(card);
+  }
+
+  public static deserialize(d: SerializedDeck<BonusCardName | CardName>, random: Random): MarsBotBonusDeck {
+    const deck = d.drawPile.map(MarsBotBonusCards.deserialize);
+    const discarded = d.discardPile.map(MarsBotBonusCards.deserialize);
     return new MarsBotBonusDeck(deck, discarded, random);
+  }
+
+  /**
+   * Removes the bonus card `bonusCardName` from the draw pile, or else the discard pile.
+   *
+   * Returns the card, or undefined when neither pile holds it.
+   */
+  public findAndRemove(bonusCardName: BonusCardName): MarsBotDeckCard | undefined {
+    return inplaceRemoveIf(this.drawPile, (card) => card.name === bonusCardName) ?? this.removeFromDiscardPile(bonusCardName);
+  }
+
+  /** Removes the bonus card `bonusCardName` from both piles. */
+  public removeByName(bonusCardName: BonusCardName): void {
+    this.drawPile = this.drawPile.filter((card) => card.name !== bonusCardName);
+    this.discardPile = this.discardPile.filter((card) => card.name !== bonusCardName);
   }
 }

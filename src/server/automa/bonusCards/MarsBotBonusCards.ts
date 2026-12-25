@@ -1,4 +1,7 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {CardName} from '@/common/cards/CardName';
+import {IProjectCard} from '@/server/cards/IProjectCard';
+import {newProjectCard} from '@/server/createCard';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {BuildBuildBuild} from '@/server/automa/bonusCards/BuildBuildBuild';
 import {CorporateCompetitionBorealis} from '@/server/automa/bonusCards/CorporateCompetitionBorealis';
@@ -74,14 +77,42 @@ const CARD_CLASSES: Record<BonusCardName, new () => MarsBotBonusCard> = {
 };
 
 /**
- * Create a single bonus card by name, from any set.
+ * A card in MarsBot's action deck or bonus deck: a bonus card or a project card.
  *
- * Throws for a name with no card, such as one read from a corrupt saved game.
+ * Project cards get into the bonus deck through a few corporations. MarsBot plays them like any other.
  */
-export function createBonusCard(name: BonusCardName): MarsBotBonusCard {
-  const Klass = CARD_CLASSES[name];
-  if (Klass === undefined) {
-    throw new Error(`No MarsBot bonus card ${name}`);
+export type MarsBotDeckCard = MarsBotBonusCard | IProjectCard;
+
+export class MarsBotBonusCards {
+  private constructor() {}
+
+  /**
+   * Creates a single bonus card by name, from any set.
+   *
+   * Throws for a name with no card, such as one read from a corrupt saved game.
+   */
+  public static create(name: BonusCardName): MarsBotBonusCard {
+    const Klass = CARD_CLASSES[name];
+    if (Klass === undefined) {
+      throw new Error(`No MarsBot bonus card ${name}`);
+    }
+    return new Klass();
   }
-  return new Klass();
+
+  /** Checks whether `name` is a bonus card's name, rather than a project card's. */
+  public static isName(name: string): name is BonusCardName {
+    return Object.hasOwn(CARD_CLASSES, name);
+  }
+
+  /** Creates the card a save names: a bonus card, or else a project card. */
+  public static deserialize(name: BonusCardName | CardName): MarsBotDeckCard {
+    if (MarsBotBonusCards.isName(name)) {
+      return MarsBotBonusCards.create(name);
+    }
+    const card = newProjectCard(name);
+    if (card === undefined) {
+      throw new Error(`No MarsBot deck card ${name}`);
+    }
+    return card;
+  }
 }

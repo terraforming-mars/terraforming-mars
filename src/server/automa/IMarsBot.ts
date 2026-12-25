@@ -19,6 +19,10 @@ export interface IMarsBot {
   /** The human opponent. */
   readonly humanPlayer: IPlayer;
   readonly marsBotBoard: MarsBotBoard;
+  /** The bonus card the bot's corp returns to its action deck every generation. Undefined without one. */
+  readonly actionDeckBonusCard: BonusCardName | undefined;
+  /** True when the bot's corp puts its own card in Party Politics' place in the action deck. */
+  readonly replacesPartyPolitics: boolean;
 
   /** The bot's M€ pool. */
   megacredits: number;

@@ -32,4 +32,7 @@ export enum RequirementType {
     // Underworld
     CORRUPTION = 'Corruption',
     UNDERGROUND_TOKENS = 'Underground tokens',
+
+    // Delta Project
+    DELTA_PROJECT_LEVEL = 'Delta project level',
 }

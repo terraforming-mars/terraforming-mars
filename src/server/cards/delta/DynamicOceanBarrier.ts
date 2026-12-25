@@ -26,7 +26,7 @@ export class DynamicOceanBarrier extends Card implements IProjectCard {
         cardNumber: 'DP03',
         renderData: CardRenderer.builder((b) => {
           b.effect('Whenever you place an ocean tile, you may advance one step on the Delta Project track for free. If you are missing one required tag, you may spend 1 energy to ignore it for this move.', (eb) => {
-            eb.oceans(1).startEffect.plate('Delta track').asterix();
+            eb.oceans(1).startEffect.deltaProject().asterix();
           });
         }),
       },

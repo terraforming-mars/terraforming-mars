@@ -276,6 +276,8 @@ export default defineComponent({
         return ['card-geoscan-icon'];
       case CardRenderItemType.UNDERGROUND_SHELTERS:
         return ['card-underground-shelters'];
+      case CardRenderItemType.DELTA_PROJECT:
+        return ['delta-project', 'delta-project--card-icon'];
       default:
         return [];
       }

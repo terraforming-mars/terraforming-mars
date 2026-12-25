@@ -16,7 +16,7 @@ export class DeltaProject extends PreludeCard implements IActionCard {
         cardNumber: 'DP01',
         renderData: CardRenderer.builder((b) => {
           b.action('Spend any amount of energy to move that number of steps on the Delta Project track. Each step requires having all the matching tags in play up to that level; wild tags can replace missing ones. Gain resources next to your position.', (ab) => {
-            ab.text('X').energy(1).startAction.text('X').plate('Delta track');
+            ab.text('X').energy(1).startAction.text('X').deltaProject();
           });
         }),
       },

@@ -17,7 +17,7 @@ export class Ingrid extends CeoCard {
         renderData: CardRenderer.builder((b) => {
           b.opgArrow().text('ACTIVATE THE BELOW ABILITY');
           b.br.br;
-          b.emptyTile('normal').asterix().nbsp.colon().nbsp.plus().cards(1);
+          b.emptyTile().asterix().nbsp.colon().nbsp.plus().cards(1);
           b.br;
         }),
         description: 'When you take an action that places a tile on Mars THIS GENERATION, draw a card.',

@@ -35,8 +35,8 @@ export class Philares extends CorporationCard implements ICorporationCard {
           b.megacredits(47).nbsp.greenery();
           b.corpBox('effect', (ce) => {
             ce.effect('Each new adjacency between your tile and an opponent\'s tile gives you a standard resource of your choice [regardless of who just placed a tile].', (eb) => {
-              eb.emptyTile('normal', {size: Size.SMALL, all}).nbsp;
-              eb.emptyTile('normal', {size: Size.SMALL}).startEffect.wild(1);
+              eb.emptyTile({size: Size.SMALL, all, touchesNext: true});
+              eb.emptyTile({size: Size.SMALL}).startEffect.wild(1);
             });
           });
         }),

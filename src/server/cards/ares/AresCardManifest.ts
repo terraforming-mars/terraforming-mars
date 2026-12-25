@@ -74,6 +74,7 @@ export const ARES_CARD_MANIFEST = new ModuleManifest({
     CardName.MOHOLE_AREA,
     CardName.NATURAL_PRESERVE,
     CardName.NUCLEAR_ZONE,
+    CardName.PERSEVERANCE_LANDING,
     CardName.RESTRICTED_AREA,
   ],
 });

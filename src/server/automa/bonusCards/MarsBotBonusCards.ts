@@ -1,4 +1,7 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {CardName} from '@/common/cards/CardName';
+import {IProjectCard} from '@/server/cards/IProjectCard';
+import {newProjectCard} from '@/server/createCard';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {BuildBuildBuild} from '@/server/automa/bonusCards/BuildBuildBuild';
 import {CorporateCompetitionBorealis} from '@/server/automa/bonusCards/CorporateCompetitionBorealis';
@@ -73,6 +76,13 @@ const CARD_CLASSES: Record<BonusCardName, new () => MarsBotBonusCard> = {
   [BonusCardName.INVESTORS]: Investors,
 };
 
+/**
+ * A card in MarsBot's action deck or bonus deck: a bonus card or a project card.
+ *
+ * Project cards get into the bonus deck through a few corporations. MarsBot plays them like any other.
+ */
+export type MarsBotDeckCard = MarsBotBonusCard | IProjectCard;
+
 export class MarsBotBonusCards {
   private constructor() {}
 
@@ -92,5 +102,17 @@ export class MarsBotBonusCards {
   /** Checks whether `name` is a bonus card's name, rather than a project card's. */
   public static isName(name: string): name is BonusCardName {
     return Object.hasOwn(CARD_CLASSES, name);
+  }
+
+  /** Creates the card a save names: a bonus card, or else a project card. */
+  public static deserialize(name: BonusCardName | CardName): MarsBotDeckCard {
+    if (MarsBotBonusCards.isName(name)) {
+      return MarsBotBonusCards.create(name);
+    }
+    const card = newProjectCard(name);
+    if (card === undefined) {
+      throw new Error(`No MarsBot deck card ${name}`);
+    }
+    return card;
   }
 }

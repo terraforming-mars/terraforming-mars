@@ -229,7 +229,7 @@ export class MarsBot implements IMarsBot {
     if (card === undefined) {
       return;
     }
-    this.actionDeck.playBonusCard(card);
+    this.actionDeck.playCard(card);
   }
 
   public resolveBonusCard(bonusCardName: BonusCardName): void {

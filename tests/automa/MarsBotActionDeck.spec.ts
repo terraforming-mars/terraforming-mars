@@ -3,8 +3,9 @@ import {BonusCardName} from '@/common/automa/BonusCardName';
 import {Tag} from '@/common/cards/Tag';
 import {SeededRandom} from '@/common/utils/Random';
 import {IMarsBot} from '@/server/automa/IMarsBot';
-import {ActionDeckCard, MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
+import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
+import {MarsBotDeckCard} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {ACTION_DECK_BONUS_CARD_REMOVED} from '@/server/automa/MarsBotCorp';
@@ -48,11 +49,11 @@ function setup(options: Partial<TestGameOptions> = {}, fields: Partial<IMarsBot>
   return {game, marsBot, corpState, played, deck};
 }
 
-function bonusIds(cards: ReadonlyArray<ActionDeckCard>): Array<BonusCardName> {
+function bonusIds(cards: ReadonlyArray<MarsBotDeckCard>): Array<BonusCardName> {
   return cards.flatMap((card) => card instanceof MarsBotBonusCard ? [card.name] : []);
 }
 
-function projectCardCount(cards: ReadonlyArray<ActionDeckCard>): number {
+function projectCardCount(cards: ReadonlyArray<MarsBotDeckCard>): number {
   return cards.filter((card) => !(card instanceof MarsBotBonusCard)).length;
 }
 
@@ -217,7 +218,7 @@ describe('MarsBotActionDeck', () => {
         }
       });
 
-      expect(deck.playBonusCard(card)).eq(run.destroyed);
+      expect(deck.playCard(card)).eq(run.destroyed);
       const actual = {
         discarded: bonusIds(marsBot.bonusDeck.discardPile),
         destroyedBonusCards: deck.destroyedBonusCards,
@@ -230,7 +231,7 @@ describe('MarsBotActionDeck', () => {
   it('plays a project card drawn from the bonus deck', () => {
     const {marsBot, deck, played} = setup();
 
-    deck.playBonusCard(new Mine());
+    deck.playCard(new Mine());
 
     expect(played).deep.eq(['Mine']);
     expect(marsBot.bonusDeck.discardPile).is.empty;
@@ -420,13 +421,12 @@ describe('MarsBotActionDeck', () => {
     {destroyedBonusCards: 0, expected: {actionDeckCardNames: ['Mine', 'Meteor Shower']}},
     {destroyedBonusCards: 2, expected: {actionDeckCardNames: ['Mine', 'Meteor Shower'], destroyedBonusCards: 2}},
   ]) {
-    it('saves and restores the action deck and the destroyed bonus card count: ' + JSON.stringify(run), () => {
+    it('saves and loads the action deck and the destroyed bonus card count: ' + JSON.stringify(run), () => {
       const {deck, marsBot} = setup();
       deck.cards = [new Mine(), new TestBonusCard(BonusCardName.METEOR_SHOWER)];
       deck.destroyedBonusCards = run.destroyedBonusCards;
-      const restored = new MarsBotActionDeck(marsBot);
 
-      restored.restore(deck.serialize());
+      const restored = MarsBotActionDeck.deserialize(deck.serialize(), marsBot);
 
       expect(deck.serialize()).deep.eq(run.expected);
       expect(restored.serialize()).deep.eq(run.expected);

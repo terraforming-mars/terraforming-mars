@@ -19,7 +19,7 @@ export class AutomaGameSetup {
   public static setup(game: IGame, marsBotPlayer: IPlayer): void {
     if (game.turmoil !== undefined) {
       game.turmoil.delegateReserve.add(marsBotPlayer, DELEGATES_PER_PLAYER);
-      game.log('MarsBot: 7 delegates placed in reserve (Turmoil)');
+      game.log('${0}: 7 delegates placed in reserve (Turmoil)', (b) => b.player(marsBotPlayer));
     }
   }
 }

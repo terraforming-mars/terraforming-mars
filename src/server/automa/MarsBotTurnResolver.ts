@@ -115,7 +115,7 @@ export class MarsBotTurnResolver {
 
     // A cube's effect can move this track on again, so this keeps the space reached here
     const position = track.position;
-    this.marsBot.game.log('MarsBot: ${0} track to ${1}', (b) => b.string(this.trackName(trackIndex)).number(position));
+    this.marsBot.game.log('${0}: ${1} track to ${2}', (b) => b.player(this.marsBot.player).string(this.trackName(trackIndex)).number(position));
 
     // A cube fires before the icon on its space resolves (corp, colony and trade fleet cubes)
     if (!this.marsBot.triggerTrackCube(trackIndex, position) && result.type === 'action') {
@@ -274,7 +274,7 @@ export class MarsBotTurnResolver {
   public failedAction(): void {
     const mc = this.marsBot.failedActionMc;
     this.marsBot.gainMc(mc);
-    this.marsBot.game.log('MarsBot takes a Failed Action, gains ${0} M€', (b) => b.number(mc));
+    this.marsBot.game.log('${0} takes a Failed Action, gains ${1} M€', (b) => b.player(this.marsBot.player).number(mc));
     this.marsBot.notifyFailedAction();
   }
 }

@@ -4,7 +4,9 @@
       <tbody>
         <tr>
           <td class="delta-project-board__step delta-project-board__step--start">
-            <div class="delta-project-board__tag-cell"></div>
+            <div class="delta-project-board__tag-cell">
+              <div class="delta-project delta-project-board__icon"></div>
+            </div>
           </td>
           <td v-for="step in steps" :key="step.tag ?? 'vp-' + step.vpValue" class="delta-project-board__step">
             <div class="delta-project-board__tag-cell">
@@ -257,6 +259,12 @@ export default defineComponent({
   height: 36px;
   background-size: 40px 40px;
   background-position: -2px -2px;
+}
+
+.delta-project-board__icon {
+  width: 36px;
+  height: 36px;
+  background-size: 36px 36px;
 }
 
 .delta-project-board__vp {

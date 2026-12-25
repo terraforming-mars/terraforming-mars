@@ -1103,6 +1103,7 @@ export enum CardName {
   DELTA_PROJECT = 'Delta Project',
   STORM_SURGE_BARRIER = 'Storm Surge Barrier',
   DYNAMIC_OCEAN_BARRIER = 'Dynamic Ocean Barrier',
+  DUTCH_MOUNTAINS = 'Dutch Mountains',
 
   // Underworld Standard Projects
   EXCAVATE_STANDARD_PROJECT = 'Excavate:SP',

@@ -53,7 +53,7 @@ export class DutchMountains extends Card implements IActionCard {
 
   public action(player: IPlayer) {
     player.stock.deduct(Resource.ENERGY, 3);
-    // The Microbe step can reuse Dutch Mountains once the engine marks this action as used.
+    // Deferred so this card is already marked as used when `chooseReward` checks whether microbe has an effect.
     player.defer(() => this.chooseReward(player));
     return undefined;
   }

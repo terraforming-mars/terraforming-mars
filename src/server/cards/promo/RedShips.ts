@@ -22,7 +22,7 @@ export class RedShips extends Card implements IActionCard {
         cardNumber: 'X62',
         renderData: CardRenderer.builder((b) => {
           b.action('Gain 1 M€ for each CITY AND SPECIAL TILE adjacent to an ocean.',
-            (ab) => ab.empty().startAction.megacredits(1).cityorSpecialTile({all}).oceans(1));
+            (ab) => ab.empty().startAction.megacredits(1).cityorSpecialTile({all, touchesNext: true}).oceans(1));
         }),
         description: 'Requires 4% oxygen.',
       },

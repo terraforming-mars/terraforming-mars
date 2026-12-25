@@ -1507,11 +1507,16 @@
     margin: 0 4px;
   }
 
+  // Negative to cancel the next container's left margin.
+  .card-item-container--touches-next {
+    margin-right: -4px;
+  }
+
   .nextto-leftside {
-    margin: 0 -2px 0 4px;
+    margin: 0 -4px 0 4px;
   }
   .nextto-rightside {
-    margin: 0 4px 0 -2px;
+    margin: 0 4px 0 -4px;
   }
 
   /*requirements*/
@@ -2412,6 +2417,10 @@
     margin-left: 4px;
     margin-right: 4px;
     background-repeat: no-repeat;
+  }
+  // Negative to cancel the next tile's left margin.
+  .card-tile--touches-next {
+    margin-right: -4px;
   }
   .card-tile-canvas {
     background-image: url(./assets/tiles/special.png);

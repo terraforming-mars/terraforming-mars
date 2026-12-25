@@ -1,5 +1,5 @@
 <template>
-  <div class="card-item-container">
+  <div class="card-item-container" :class="{'card-item-container--touches-next': item.touchesNext}">
     <div class="card-res-amount" v-if="item.showDigit">{{ amountAbs }}</div>
     <div :class="componentClasses" v-for="index in itemsToShow" v-html="itemHtmlContent" :key="index"></div>
     <div class="card-over" v-if="item.over !== undefined">over {{ item.over }}</div>
@@ -62,6 +62,10 @@ export default defineComponent({
 
       if (this.item.secondaryTag === AltSecondaryTag.NO_PLANETARY_TAG) {
         classes.push('tag-clone');
+      }
+
+      if (this.item.touchesNext) {
+        classes.push('card-tile--touches-next');
       }
 
       // act upon any player
@@ -206,7 +210,7 @@ export default defineComponent({
       case CardRenderItemType.EMPTY_TILE:
         return ['card-tile', 'empty-tile', this.tileSizeClass];
       case CardRenderItemType.EMPTY_TILE_GOLDEN:
-        return ['card-tile-ares', 'board-space-tile--adjacency-tile'];
+        return ['card-tile', 'card-tile-ares', 'board-space-tile--adjacency-tile'];
       case CardRenderItemType.EMPTY_TILE_SPECIAL:
         return ['card-tile', 'special-tile', this.tileSizeClass];
       case CardRenderItemType.CITY_OR_SPECIAL_TILE:

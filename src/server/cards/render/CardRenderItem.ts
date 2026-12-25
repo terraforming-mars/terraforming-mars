@@ -27,6 +27,8 @@ export type ItemOptions = Partial<{
   superscript: boolean;
   resource: CardResource;
   tag: Tag;
+  /** Draw this tile touching the tile after it */
+  touchesNext: true;
 }>
 
 export class CardRenderItem implements ICardRenderItem {
@@ -48,6 +50,7 @@ export class CardRenderItem implements ICardRenderItem {
   public over?: number;
   public resource?: CardResource | undefined;
   public tag?: Tag | undefined;
+  public touchesNext?: true;
 
   constructor(public type: CardRenderItemType, public amount?: number, options?: ItemOptions) {
     switch (options?.digit) {
@@ -88,6 +91,9 @@ export class CardRenderItem implements ICardRenderItem {
     }
     if (options.tag !== undefined) {
       this.tag = options.tag;
+    }
+    if (options.touchesNext === true) {
+      this.touchesNext = true;
     }
 
     return this;

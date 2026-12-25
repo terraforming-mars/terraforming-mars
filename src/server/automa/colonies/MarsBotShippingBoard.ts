@@ -73,4 +73,12 @@ export class MarsBotShippingBoard {
   public get(colonyName: ColonyName): number {
     return this.storage.get(colonyName) ?? 0;
   }
+
+  public serialize(): Partial<Record<ColonyName, number>> {
+    return Object.fromEntries(this.storage);
+  }
+
+  public restoreState(data: Partial<Record<ColonyName, number>>): void {
+    this.storage = new Map(Object.entries(data) as Array<[ColonyName, number]>);
+  }
 }

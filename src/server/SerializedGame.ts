@@ -1,3 +1,6 @@
+import {BonusCardName} from '../common/automa/BonusCardName';
+import {CardName} from '../common/cards/CardName';
+import {ColonyName} from '../common/colonies/ColonyName';
 import {Phase} from '../common/Phase';
 import {SerializedRandom} from '../common/utils/Random';
 import {SerializedClaimedMilestone} from './milestones/ClaimedMilestone';
@@ -80,4 +83,28 @@ export type SerializedGame = {
     underworldData: UnderworldData;
     venusScaleLevel: number;
     verminInEffect: boolean;
+}
+
+/** MarsBot's part of a save. The optional fields are left out while they are empty. */
+export type SerializedAutomaState = {
+    /** How far each track has advanced, in board order. */
+    trackPositions: Array<number>;
+    /** The spaces each track regressed from and has not advanced back onto, in board order. */
+    trackRegressedPositions: Array<Array<number>>;
+    megacredits: number;
+    actionDeckCardNames: Array<BonusCardName | CardName>;
+    bonusDeck: SerializedDeck<BonusCardName | CardName>;
+    playedProjectCardNames: Array<CardName>;
+    /** The terraform rating of MarsBot's player, which isn't serialized with the other players. */
+    terraformRating: number;
+    /** The global parameter steps of MarsBot's player. */
+    globalParameterSteps: Record<GlobalParameter, number>;
+    corpSpecificState?: Record<string, number>;
+    destroyedBonusCards?: number;
+    floaters?: number;
+    hasSecondTradeFleet?: boolean;
+    markerSpaceIds?: Array<SpaceId>;
+    neuralInstanceSpaceId?: SpaceId;
+    shippingBoard?: Partial<Record<ColonyName, number>>;
+    temperatureRaises?: number;
 }

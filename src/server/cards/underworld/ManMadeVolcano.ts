@@ -5,7 +5,7 @@ import {CardType} from '../../../common/cards/CardType';
 import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
 import {CardRenderer} from '../render/CardRenderer';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {PlayerInput} from '../../PlayerInput';
 import {PlaceTile} from '../../deferredActions/PlaceTile';
 import {message} from '../../logs/MessageBuilder';
@@ -39,14 +39,14 @@ export class ManMadeVolcano extends Card implements IProjectCard {
     });
   }
 
-  private availableSpaces(player: IPlayer) {
+  private availableSpaces(player: IPlayer, canAffordOptions?: CanAffordOptions) {
     return player.game.board
-      .getAvailableSpacesOnLand(player)
+      .getAvailableSpacesOnLand(player, canAffordOptions)
       .filter((space) => space.excavator === player);
   }
 
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    return this.availableSpaces(player).length > 0;
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
+    return this.availableSpaces(player, canAffordOptions).length > 0;
   }
 
   public override bespokePlay(player: IPlayer): PlayerInput | undefined {

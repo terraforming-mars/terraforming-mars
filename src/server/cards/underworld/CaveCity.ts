@@ -3,7 +3,7 @@ import {IProjectCard} from '../IProjectCard';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {Card} from '../Card';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {PlaceCityTile} from '../../deferredActions/PlaceCityTile';
 import {Tag} from '../../../common/cards/Tag';
 
@@ -30,14 +30,14 @@ export class CaveCity extends Card implements IProjectCard {
     });
   }
 
-  private availableSpaces(player: IPlayer) {
+  private availableSpaces(player: IPlayer, canAffordOptions?: CanAffordOptions) {
     return player.game.board
-      .getAvailableSpacesOnLand(player)
+      .getAvailableSpacesOnLand(player, canAffordOptions)
       .filter((space) => space.excavator === player);
   }
 
-  public override bespokeCanPlay(player: IPlayer) {
-    return this.availableSpaces(player).length > 0;
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions) {
+    return this.availableSpaces(player, canAffordOptions).length > 0;
   }
 
   public override bespokePlay(player: IPlayer) {

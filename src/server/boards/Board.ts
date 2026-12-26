@@ -196,7 +196,13 @@ export abstract class Board {
         plan.cost -= 6;
       }
 
-      const afford = player.canAfford(plan);
+      // Steel, titanium and the like can pay for a card, but not for the space of its tile.
+      const spacePlan: CanAffordOptions = {
+        cost: plan.cost - (canAffordOptions?.cost ?? 0),
+        tr: plan.tr,
+        reserveUnits: plan.reserveUnits,
+      };
+      const afford = player.canAfford(plan) && player.canAfford(spacePlan);
       if (afford === false) {
         return false;
       }

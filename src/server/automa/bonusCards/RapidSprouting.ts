@@ -18,7 +18,7 @@ export class RapidSprouting extends MarsBotBonusCard {
       }
     } else {
       marsBot.setCorpState('plantResources', 1);
-      marsBot.game.log('MarsBot (${0}): 1 plant on the corporation card', (b) => b.bonusCardName(this.name));
+      marsBot.game.log('MarsBot (${0}): 1:r:plants: on the corporation card', (b) => b.bonusCardName(this.name));
     }
     return false;
   }

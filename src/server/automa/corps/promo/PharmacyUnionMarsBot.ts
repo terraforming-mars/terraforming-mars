@@ -24,7 +24,7 @@ export class PharmacyUnionMarsBot extends MarsBotCorp {
   public override onProjectCardResolved(marsBot: IMarsBot, card: IProjectCard): void {
     if (card.tags.includes(Tag.SCIENCE)) {
       marsBot.raiseTR(1);
-      marsBot.game.log('MarsBot (${0}): science card, TR +1', (b) => b.cardName(this.name));
+      marsBot.game.log('MarsBot (${0}): science card, +1:i:tr:', (b) => b.cardName(this.name));
     }
   }
 

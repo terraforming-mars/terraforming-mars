@@ -49,6 +49,7 @@
   "Add an ocean": "Umieść ocean na planszy",
   "You do not have enough ${0}": "Nie posiadasz wystarczającej ilości ${0}",
   "Did not spend enough to pay for card": "Nie wydałeś dostatecznie dużo aby opłacić koszt karty",
+  "This payment leaves too few M€ for the other costs of this card": "Ta płatność zostawia za mało M€ na pozostałe koszty tej karty",
   "All awards already funded": "Ufundowano maksymalną liczbę nagród",
   "Drew and discarded ${0} to place a ${1}": "Dobrano i odrzucono kartę ${0} aby umieścić obszar: ${1}",
   "The id of this game is ${0}": "ID tej gry to: ${0}",

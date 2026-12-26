@@ -49,9 +49,8 @@ export default defineComponent({
     },
   },
   data(): DataModel {
-    // Defaults to MarsBot, the only opponent
     return {
-      selectedPlayer: this.playerinput.players.find((player) => player === this.playerView.game?.marsBot?.color),
+      selectedPlayer: this.playerinput.selected,
     };
   },
   components: {

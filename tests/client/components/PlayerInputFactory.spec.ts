@@ -86,7 +86,6 @@ describe('PlayerInputFactory', () => {
   it('SelectPlayer', async () => {
     runTest({
       type: 'player',
-      players: [],
     });
   });
 

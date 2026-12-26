@@ -42,4 +42,12 @@ describe('SelectDelegate', () => {
     expect(() => selectDelegate.process({type: 'delegate', player: 'NEUTRAL'}))
       .to.throw(Error, /Player not available/);
   });
+
+  it('Selects MarsBot by default', () => {
+    const [game, player] = testGame(1, {automa: true});
+    const marsBotPlayer = game.marsBotPlayer!;
+
+    expect(new SelectDelegate(['NEUTRAL', player, marsBotPlayer], '').toModel().selected).eq(marsBotPlayer.color);
+    expect(new SelectDelegate(['NEUTRAL', player], '').toModel().selected).is.undefined;
+  });
 });

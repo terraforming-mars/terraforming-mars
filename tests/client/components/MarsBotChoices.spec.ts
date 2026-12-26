@@ -12,7 +12,7 @@ import {MarsBotModel} from '@/common/models/MarsBotModel';
 describe('MarsBot as a player choice', () => {
   const marsBot = {name: 'MarsBot', color: 'bronze'} as MarsBotModel;
   const playerView = fakePlayerViewModel({game: fakeGameModel({marsBot})});
-  const input = {title: '', buttonLabel: 'Save', players: ['bronze']};
+  const input = {title: '', buttonLabel: 'Save', players: ['bronze'], selected: 'bronze'};
 
   for (const run of [
     {

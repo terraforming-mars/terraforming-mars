@@ -90,6 +90,8 @@ export type SelectPaymentModel = BaseInputModel & {
 export type SelectPlayerModel = BaseInputModel & {
   type: 'player';
   players: ReadonlyArray<Color>;
+  /** The player selected by default. */
+  selected?: Color;
 }
 
 export type SelectSpaceModel = BaseInputModel & {
@@ -112,6 +114,8 @@ export type DeltaProjectInputModel = BaseInputModel & {
 export type SelectDelegateModel = BaseInputModel & {
   type: 'delegate';
   players: Array<ColorWithNeutral>;
+  /** The player whose delegate is selected by default. */
+  selected?: ColorWithNeutral;
 }
 
 export type SelectPartyModel = BaseInputModel & {

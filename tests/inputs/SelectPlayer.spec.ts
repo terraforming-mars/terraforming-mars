@@ -28,4 +28,12 @@ describe('SelectPlayer', () => {
     expect(() => selectPlayer.process({type: 'player', player: players[2].color}))
       .to.throw(Error, /Player not available/);
   });
+
+  it('Selects MarsBot by default', () => {
+    const [game, player] = testGame(1, {automa: true});
+    const marsBotPlayer = game.marsBotPlayer!;
+
+    expect(new SelectPlayer([player, marsBotPlayer], '').toModel().selected).eq(marsBotPlayer.color);
+    expect(new SelectPlayer([player], '').toModel().selected).is.undefined;
+  });
 });

@@ -804,6 +804,19 @@ export class Player implements IPlayer {
       throw new Error('Did not spend enough to pay for card');
     }
 
+    // The card can have more costs, such as the M€ for the space of its tile.
+    const spent: Units = {
+      ...reserved,
+      megacredits: reserved.megacredits + payment.megacredits,
+      steel: reserved.steel + payment.steel,
+      titanium: reserved.titanium + payment.titanium,
+      plants: reserved.plants + payment.plants,
+      heat: reserved.heat + payment.heat,
+    };
+    if (!selectedCard.canPlayPostRequirements(this, {cost: 0, reserveUnits: spent})) {
+      throw new Error('This payment leaves too few M€ for the other costs of this card');
+    }
+
     const deductCardResources = (amt: number | undefined, cardName: CardName) => {
       if (amt !== undefined && amt > 0) {
         const card = this.playedCards.get(cardName);

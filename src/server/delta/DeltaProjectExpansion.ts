@@ -143,6 +143,7 @@ export class DeltaProjectExpansion {
     player.stock.deduct(Resource.ENERGY, energyCost);
     progress.position = newPos;
 
+    player.game.triggerForAllCards((owner, card) => card.onDeltaProjectAdvance?.(owner, player, steps));
     DeltaProjectExpansion.resolveReward(player, newPos);
 
     if (energyCost === 0) {

@@ -63,9 +63,9 @@ export class MarsBotColonyPlacer {
 
     if (colonyName === ColonyName.TITAN) {
       if (game.gameOptions.expansions.venus) {
-        game.log('${0} gains 2 floaters for its colony on ${1}', (b) => b.player(marsBot.player).colony(colony));
+        game.log('${0} gains 2:cr:floater: for its colony on ${1}', (b) => b.player(marsBot.player).colony(colony));
       } else {
-        game.log('${0} gains 2 floaters in Titan storage for its colony on ${1}', (b) => b.player(marsBot.player).colony(colony));
+        game.log('${0} gains 2:cr:floater: in storage for its colony on ${1}', (b) => b.player(marsBot.player).colony(colony));
       }
       marsBot.addFloaters(2);
       return;

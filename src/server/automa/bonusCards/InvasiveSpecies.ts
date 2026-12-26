@@ -17,10 +17,10 @@ export class InvasiveSpecies extends MarsBotBonusCard {
       // Without Venus Next the floater goes to Titan's storage area, and nowhere when Titan isn't in play (rulebook C, p.4)
       if (expansions.venus) {
         marsBot.addFloaters(1);
-        marsBot.game.log('MarsBot (${0}): +1 floater', (b) => b.bonusCardName(this.name));
+        marsBot.game.log('MarsBot (${0}): +1:cr:floater:', (b) => b.bonusCardName(this.name));
       } else if (marsBot.game.colonies.some((colony) => colony.name === ColonyName.TITAN)) {
         marsBot.addFloaters(1);
-        marsBot.game.log('MarsBot (${0}): +1 floater in Titan storage', (b) => b.bonusCardName(this.name));
+        marsBot.game.log('MarsBot (${0}): +1:cr:floater: in Titan storage', (b) => b.bonusCardName(this.name));
       }
       marsBot.game.log('MarsBot (${0}): +2:r:mc:', (b) => b.bonusCardName(this.name));
     } else {

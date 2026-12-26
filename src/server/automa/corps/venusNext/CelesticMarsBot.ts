@@ -16,16 +16,16 @@ export class CelesticMarsBot extends MarsBotCorp {
 
   public override setup(marsBot: IMarsBot): void {
     marsBot.addFloaters(1);
-    marsBot.game.log('MarsBot (${0}): +1 floater', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): +1:cr:floater:', (b) => b.cardName(this.name));
   }
 
   public override onFailedAction(marsBot: IMarsBot): void {
     marsBot.addFloaters(1);
-    marsBot.game.log('MarsBot (${0}): Failed Action, +1 floater', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): Failed Action, +1:cr:floater:', (b) => b.cardName(this.name));
   }
 
   public override roundStart(marsBot: IMarsBot): void {
     marsBot.addFloaters(1);
-    marsBot.game.log('MarsBot (${0}): round start, +1 floater', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): round start, +1:cr:floater:', (b) => b.cardName(this.name));
   }
 }

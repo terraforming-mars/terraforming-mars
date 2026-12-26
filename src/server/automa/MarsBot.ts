@@ -440,7 +440,7 @@ export class MarsBot implements IMarsBot {
     const trGained = this.player.terraformRating - trBefore;
     if (trGained > 0) {
       this.player.decreaseTerraformRating(trGained);
-      this.game.log('MarsBot (${0}): returns ${1} TR', (b) => b.bonusCardName(BonusCardName.GOVERNMENT_INTERVENTION).number(trGained));
+      this.game.log('MarsBot (${0}): returns ${1}:i:tr:', (b) => b.bonusCardName(BonusCardName.GOVERNMENT_INTERVENTION).number(trGained));
     }
   }
 

@@ -274,7 +274,7 @@ export class MarsBotTurnResolver {
   public failedAction(): void {
     const mc = this.marsBot.failedActionMc;
     this.marsBot.gainMc(mc);
-    this.marsBot.game.log('${0} takes a Failed Action, gains ${1} M€', (b) => b.player(this.marsBot.player).number(mc));
+    this.marsBot.game.log('${0} takes a Failed Action, gains ${1}:r:mc:', (b) => b.player(this.marsBot.player).number(mc));
     this.marsBot.notifyFailedAction();
   }
 }

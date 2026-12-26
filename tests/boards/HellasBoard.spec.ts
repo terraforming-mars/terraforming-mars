@@ -5,7 +5,7 @@ import {TestPlayer} from '../TestPlayer';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {SpaceName} from '../../src/common/boards/SpaceName';
 import {HellasBoard} from '../../src/server/boards/HellasBoard';
-import {runAllActions} from '../TestingUtils';
+import {runAllActions, setTemperature} from '../TestingUtils';
 import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {Manutech} from '../../src/server/cards/venusNext/Manutech';
@@ -13,6 +13,9 @@ import {DomedCrater} from '../../src/server/cards/base/DomedCrater';
 import {Resource} from '../../src/common/Resource';
 import {SelectSpace} from '../../src/server/inputs/SelectSpace';
 import {cast, toID} from '../../src/common/utils/utils';
+import {CardName} from '@/common/cards/CardName';
+import {TileType} from '@/common/TileType';
+import {newProjectCard} from '@/server/createCard';
 
 describe('HellasBoard', () => {
   let board: HellasBoard;
@@ -124,6 +127,27 @@ describe('HellasBoard', () => {
     availableSpacesOnLand = board.getAvailableSpacesOnLand(player);
     expect(availableSpacesOnLand.map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
   });
+
+  for (const run of [
+    {cardName: CardName.CORPORATE_STRONGHOLD, megacredits: 5, steel: 6, expected: false},
+    {cardName: CardName.CORPORATE_STRONGHOLD, megacredits: 6, steel: 6, expected: true},
+    {cardName: CardName.ARTIFICIAL_LAKE, megacredits: 5, steel: 8, expected: false},
+    {cardName: CardName.ARTIFICIAL_LAKE, megacredits: 6, steel: 8, expected: true},
+  ] as const) {
+    it('Steel does not pay for the ocean space ' + JSON.stringify(run), () => {
+      for (const space of board.getNonReservedLandSpaces()) {
+        if (space.id !== SpaceName.HELLAS_OCEAN_TILE) {
+          space.tile = {tileType: TileType.GREENERY};
+        }
+      }
+      setTemperature(game, -6);
+      player.production.add(Resource.ENERGY, 1);
+      player.megaCredits = run.megacredits;
+      player.steel = run.steel;
+
+      expect(player.canPlay(newProjectCard(run.cardName)!)).eq(run.expected);
+    });
+  }
 
   it('Cannot place on ocean space EVEN if Manutech can make up the difference - replicates #931', () => {
     player.playedCards.push(new Manutech());

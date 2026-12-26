@@ -5,7 +5,7 @@ import {CardRenderer} from '../render/CardRenderer';
 import {Card} from '../Card';
 import {Tag} from '../../../common/cards/Tag';
 import {digit} from '../Options';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {Space} from '../../boards/Space';
 import {SelectSpace} from '../../inputs/SelectSpace';
 
@@ -30,13 +30,13 @@ export class GuerillaEcologists extends Card implements IProjectCard {
     });
   }
 
-  private availableSpaces(player: IPlayer): ReadonlyArray<Space> {
-    return player.game.board.getAvailableSpacesOnLand(player);
+  private availableSpaces(player: IPlayer, canAffordOptions?: CanAffordOptions): ReadonlyArray<Space> {
+    return player.game.board.getAvailableSpacesOnLand(player, canAffordOptions);
   }
 
-  public override bespokeCanPlay(player: IPlayer) {
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions) {
     if (player.plants >= 4 || (player.plants >= 3 && player.tableau.has(CardName.VIRAL_ENHANCERS))) {
-      return this.availableSpaces(player).length > 0;
+      return this.availableSpaces(player, canAffordOptions).length > 0;
     }
     return false;
   }

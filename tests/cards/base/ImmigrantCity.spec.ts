@@ -8,6 +8,8 @@ import {TestPlayer} from '../../TestPlayer';
 import {SelectSpace} from '../../../src/server/inputs/SelectSpace';
 import {testGame} from '../../TestGame';
 import {BoardName} from '../../../src/common/boards/BoardName';
+import {SpaceName} from '../../../src/common/boards/SpaceName';
+import {TileType} from '../../../src/common/TileType';
 import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
 import {cast} from '../../../src/common/utils/utils';
 
@@ -100,5 +102,21 @@ describe('ImmigrantCity', () => {
     game.addCity(player, game.board.getAvailableSpacesOnLand(player)[0]);
     runAllActions(game);
     expect(player.production.megacredits).to.eq(-3);
+  });
+
+  it('Counts the cost of the only space left', () => {
+    [game, player] = testGame(2, {boardName: BoardName.HELLAS});
+    for (const space of game.board.getAvailableSpacesOnLand(player)) {
+      if (space.id !== SpaceName.HELLAS_OCEAN_TILE) {
+        space.tile = {tileType: TileType.GREENERY};
+      }
+    }
+    player.production.add(Resource.ENERGY, 1);
+
+    player.megaCredits = card.cost + 5;
+    expect(player.canPlay(card)).is.false;
+
+    player.megaCredits = card.cost + 6;
+    expect(player.canPlay(card)).is.true;
   });
 });

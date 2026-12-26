@@ -50,7 +50,7 @@ export default defineComponent({
   },
   data(): DataModel {
     return {
-      selectedPlayer: undefined,
+      selectedPlayer: this.playerinput.selected,
     };
   },
   components: {

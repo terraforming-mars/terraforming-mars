@@ -1,5 +1,6 @@
 import {mount, DOMWrapper, type VueWrapper} from '@vue/test-utils';
 import {globalConfig} from './getLocalVue';
+import {fakeGameModel} from './testHelpers';
 import {expect} from 'chai';
 import SelectPlayer from '@/client/components/SelectPlayer.vue';
 import {SelectPlayerModel} from '@/common/models/PlayerInputModel';
@@ -30,7 +31,7 @@ describe('SelectPlayer', () => {
     wrapper = mount(SelectPlayer, {
       ...globalConfig,
       props: {
-        playerView: {players: players} as PlayerViewModel,
+        playerView: {players: players, game: fakeGameModel()} as PlayerViewModel,
         playerinput: playerInput,
         onsave: (r: InputResponse) => {
           response = r;

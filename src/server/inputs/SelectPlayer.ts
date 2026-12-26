@@ -17,6 +17,7 @@ export class SelectPlayer extends BasePlayerInput<IPlayer> {
       buttonLabel: this.buttonLabel,
       type: 'player',
       players: this.players.map((player) => player.color),
+      selected: this.players.find((player) => player.isMarsBot)?.color,
     };
   }
 

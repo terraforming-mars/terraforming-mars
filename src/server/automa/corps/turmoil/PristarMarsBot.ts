@@ -16,7 +16,7 @@ export class PristarMarsBot extends MarsBotCorp {
       marsBot.setCorpState('whiteCubeOnCard', 0);
       marsBot.raiseTR(1);
       marsBot.gainMc(6);
-      marsBot.game.log('MarsBot (${0}): parameter raise intercepted: removed cube, +1 TR, +6:r:mc:, SKIP raise', (b) => b.cardName(this.name));
+      marsBot.game.log('MarsBot (${0}): parameter raise intercepted: removed cube, +1:i:tr:, +6:r:mc:, SKIP raise', (b) => b.cardName(this.name));
       return true;
     }
     return false;

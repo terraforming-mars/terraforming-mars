@@ -15,7 +15,7 @@ export class StormCraftIncorporatedMarsBot extends MarsBotCorp {
 
   public override setup(marsBot: IMarsBot): void {
     marsBot.addFloaters(1);
-    marsBot.game.log('MarsBot (${0}): +1 floater', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): +1:cr:floater:', (b) => b.cardName(this.name));
   }
 
   public override onFloatersSpentForExtraCard(marsBot: IMarsBot): void {
@@ -25,6 +25,6 @@ export class StormCraftIncorporatedMarsBot extends MarsBotCorp {
 
   public override roundStart(marsBot: IMarsBot): void {
     marsBot.addFloaters(1);
-    marsBot.game.log('MarsBot (${0}): round start, +1 floater', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): round start, +1:cr:floater:', (b) => b.cardName(this.name));
   }
 }

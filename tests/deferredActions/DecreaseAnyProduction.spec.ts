@@ -61,6 +61,20 @@ describe('DecreaseAnyProduction', () => {
     expect(selectPlayer.players).deep.eq([player3, player]);
   });
 
+  for (const run of [
+    {production: [3, 2, 0], expected: 'red'}, // The only opponent
+    {production: [3, 2, 2], expected: undefined}, // Two opponents
+    {production: [3, 0, 0], expected: undefined}, // Only yourself
+  ] as const) {
+    it('selects a player at the start ' + JSON.stringify(run), () => {
+      [player, player2, player3].forEach((p, idx) => p.production.add(Resource.TITANIUM, run.production[idx]));
+
+      const selectPlayer = cast(decreaseAnyProduction.execute(), SelectPlayer);
+
+      expect(selectPlayer.toModel().selected).eq(run.expected);
+    });
+  }
+
   it('multiple targets', () => {
     player.production.add(Resource.TITANIUM, 3);
     player2.production.add(Resource.TITANIUM, 2);

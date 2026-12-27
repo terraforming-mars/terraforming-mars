@@ -19,7 +19,6 @@ export class SelectDelegate extends BasePlayerInput<IPlayer | NeutralPlayer> {
       title: this.title,
       buttonLabel: this.buttonLabel,
       players: this.players.map((player) => player === 'NEUTRAL' ? 'NEUTRAL' : player.color),
-      selected: this.players.find((player): player is IPlayer => player !== 'NEUTRAL' && player.isMarsBot)?.color,
     };
   }
 

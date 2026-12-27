@@ -5,13 +5,13 @@
 <script lang="ts">
 
 import {defineComponent} from 'vue';
-import {NamedPlayer} from '@/client/utils/modelUtils';
+import {PublicPlayerModel} from '@/common/models/PlayerModel';
 
 export default defineComponent({
   name: 'SelectPlayerRow',
   props: {
     player: {
-      type: Object as () => NamedPlayer,
+      type: Object as () => PublicPlayerModel,
       required: true,
     },
   },

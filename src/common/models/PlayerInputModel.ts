@@ -90,7 +90,7 @@ export type SelectPaymentModel = BaseInputModel & {
 export type SelectPlayerModel = BaseInputModel & {
   type: 'player';
   players: ReadonlyArray<Color>;
-  /** The player selected by default. */
+  /** The player selected at the start. Undefined when no one is. */
   selected?: Color;
 }
 
@@ -114,8 +114,6 @@ export type DeltaProjectInputModel = BaseInputModel & {
 export type SelectDelegateModel = BaseInputModel & {
   type: 'delegate';
   players: Array<ColorWithNeutral>;
-  /** The player whose delegate is selected by default. */
-  selected?: ColorWithNeutral;
 }
 
 export type SelectPartyModel = BaseInputModel & {

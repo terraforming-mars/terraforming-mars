@@ -1,6 +1,5 @@
 import {mount, DOMWrapper, type VueWrapper} from '@vue/test-utils';
 import {globalConfig} from './getLocalVue';
-import {fakeGameModel} from './testHelpers';
 import {expect} from 'chai';
 import SelectPlayer from '@/client/components/SelectPlayer.vue';
 import {SelectPlayerModel} from '@/common/models/PlayerInputModel';
@@ -31,7 +30,7 @@ describe('SelectPlayer', () => {
     wrapper = mount(SelectPlayer, {
       ...globalConfig,
       props: {
-        playerView: {players: players, game: fakeGameModel()} as PlayerViewModel,
+        playerView: {players: players} as PlayerViewModel,
         playerinput: playerInput,
         onsave: (r: InputResponse) => {
           response = r;
@@ -58,6 +57,24 @@ describe('SelectPlayer', () => {
     expect(spans[2].element.textContent).eq('delta');
     expect(spans[3].element.textContent).eq('alpha');
   });
+
+  for (const run of [
+    {selected: undefined, expected: [false, false]},
+    {selected: 'red', expected: [true, false]},
+  ] as const) {
+    it('selection at the start ' + JSON.stringify(run), () => {
+      const selectPlayer = mount(SelectPlayer, {
+        ...globalConfig,
+        props: {
+          playerView: {players: players} as PlayerViewModel,
+          playerinput: {type: 'player', title: '', buttonLabel: '', players: ['red', 'blue'], selected: run.selected},
+          onsave: () => {},
+        },
+      });
+
+      expect(selectPlayer.findAll('input').map((input) => input.element.checked)).deep.eq(run.expected);
+    });
+  }
 
   it('input selection', async () => {
     await wrapper.vm.$nextTick();

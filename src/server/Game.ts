@@ -41,6 +41,7 @@ import {SpaceBonus} from '../common/boards/SpaceBonus';
 import {TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
+import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
 import {AresHandler} from './ares/AresHandler';
 import {AresData} from '../common/ares/AresData';
@@ -611,8 +612,11 @@ export class Game implements IGame, Logger {
   }
 
   public lastSoloGeneration(): number {
-    let lastGeneration = 14;
     const options = this.gameOptions;
+    if (options.automa) {
+      return getAutomaMaxGeneration(options.expansions.prelude);
+    }
+    let lastGeneration = 14;
     if (options.expansions.prelude) {
       lastGeneration -= 2;
     }

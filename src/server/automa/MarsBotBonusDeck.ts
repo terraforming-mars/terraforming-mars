@@ -31,7 +31,7 @@ const CORPORATE_COMPETITION_FOR_BOARD: Partial<Record<BoardName, BonusCardName>>
 /** The MarsBot bonus card deck. */
 export class MarsBotBonusDeck extends Deck<MarsBotDeckCard, BonusCardName | CardName> {
   public constructor(deck: Array<MarsBotDeckCard>, discarded: Array<MarsBotDeckCard>, random: Random) {
-    super('marsbot', deck, discarded, random);
+    super('MarsBot bonus', deck, discarded, random);
   }
 
   /**

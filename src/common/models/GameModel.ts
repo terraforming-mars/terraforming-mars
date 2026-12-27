@@ -13,7 +13,6 @@ import {SpectatorId} from '../Types';
 import {ColonyName} from '../colonies/ColonyName';
 import {GlobalParameter} from '../GlobalParameter';
 import {Tag} from '../cards/Tag';
-import {MarsBotModel} from './MarsBotModel';
 
 export type DeckSizeModel = {
   drawPile: number;
@@ -61,5 +60,4 @@ export type GameModel = {
   turmoil: TurmoilModel | undefined;
   undoCount: number;
   venusScaleLevel: number;
-  marsBot: MarsBotModel | undefined;
 }

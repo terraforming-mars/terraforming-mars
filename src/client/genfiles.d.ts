@@ -40,6 +40,7 @@ declare module '@/genfiles/settings.json' {
     builtAt: string;
     waitingForTimeout: number;
     logLength: number;
+    repositoryUrl: string;
   };
   export default settings;
 }

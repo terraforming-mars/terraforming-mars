@@ -21,7 +21,7 @@ export class PhilaresMarsBot extends MarsBotCorp {
     marsBot.removeBonusCard(BonusCardName.LOCAL_NEURAL_INSTANCE);
     marsBot.resolveBonusCard(BonusCardName.LOCAL_NEURAL_INSTANCE);
     marsBot.addBonusCardToBonusDeck(BonusCardName.BUILD_BUILD_BUILD);
-    marsBot.game.log('MarsBot (${0}): placed greenery, +1 science resource, ${1} removed, ${2} added',
+    marsBot.game.log('MarsBot (${0}): placed greenery, +1:cr:science:, ${1} removed, ${2} added',
       (b) => b.cardName(this.name).bonusCardName(BonusCardName.LOCAL_NEURAL_INSTANCE).bonusCardName(BonusCardName.BUILD_BUILD_BUILD));
   }
 
@@ -37,7 +37,7 @@ export class PhilaresMarsBot extends MarsBotCorp {
       return;
     }
     marsBot.setCorpState('scienceResources', marsBot.getCorpState('scienceResources') + adjacencies);
-    marsBot.game.log('MarsBot (${0}): +${1} science resource(s) from new adjacencies with the player', (b) => b.cardName(this.name).number(adjacencies));
+    marsBot.game.log('MarsBot (${0}): +${1}:cr:science: from new adjacencies with the player', (b) => b.cardName(this.name).number(adjacencies));
     // No track advances once the game has ended (TDaver, BGG 3513998), so the science
     // resources stay unspent rather than paying for an advance that doesn't happen
     if (marsBot.game.isDoneWithFinalProduction()) {
@@ -49,7 +49,7 @@ export class PhilaresMarsBot extends MarsBotCorp {
         return;
       }
       marsBot.setCorpState('scienceResources', marsBot.getCorpState('scienceResources') - 4);
-      marsBot.game.log('MarsBot (${0}): spends 4 science resources to advance its most-advanced track', (b) => b.cardName(this.name));
+      marsBot.game.log('MarsBot (${0}): spends 4:cr:science: to advance its most-advanced track', (b) => b.cardName(this.name));
       marsBot.advanceTrack(trackIndex);
     }
   }

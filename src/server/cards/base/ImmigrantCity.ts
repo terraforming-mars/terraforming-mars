@@ -2,7 +2,7 @@ import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
 import {Card} from '../Card';
 import {CardType} from '../../../common/cards/CardType';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {Space} from '../../boards/Space';
 import {PlaceCityTile} from '../../deferredActions/PlaceCityTile';
 import {Resource} from '../../../common/Resource';
@@ -41,8 +41,8 @@ export class ImmigrantCity extends Card implements IProjectCard {
     return Units.of({energy: -1, megacredits: -2});
   }
 
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    const availableSpaces = player.game.board.getAvailableSpacesForCity(player);
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
+    const availableSpaces = player.game.board.getAvailableSpacesForCity(player, canAffordOptions);
     const hasEnergyProduction = MarsBoard.hasEnergyCoverage(player, availableSpaces);
     const canPlaceCityOnMars = availableSpaces.length > 0;
     const canDecreaseMcProduction = player.production.megacredits >= -4 || player.tableau.has(CardName.THARSIS_REPUBLIC);

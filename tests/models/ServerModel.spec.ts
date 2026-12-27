@@ -187,4 +187,12 @@ describe('ServerModel', () => {
 
     expect(Server.getSpectatorModel(game).players.find((p) => p.color === player.color)?.discordId).is.undefined;
   });
+
+  it('sends MarsBot after the other players', () => {
+    [game, player] = testGame(1, {automa: true, showVP: 'all'});
+
+    for (const model of [Server.getPlayerModel(player), Server.getSpectatorModel(game)]) {
+      expect(model.players.map((p) => p.color)).deep.eq([player.color, 'bronze']);
+    }
+  });
 });

@@ -3,7 +3,7 @@ import {Tag} from '../../../common/cards/Tag';
 import {Card, productionBoxWithBonusResource} from '../Card';
 import {CardType} from '../../../common/cards/CardType';
 import {CardName} from '../../../common/cards/CardName';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {SelectSpace} from '../../inputs/SelectSpace';
 import {Space} from '../../boards/Space';
 import {Resource} from '../../../common/Resource';
@@ -39,8 +39,8 @@ export class SpecializedSettlement extends Card implements IProjectCard {
 
   public bonusResource: Array<Resource> | undefined;
 
-  public override bespokeCanPlay(player: IPlayer): boolean {
-    if (player.game.board.getAvailableSpacesForCity(player).length === 0) {
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
+    if (player.game.board.getAvailableSpacesForCity(player, canAffordOptions).length === 0) {
       return false;
     }
     if (player.production.energy >= 1) {

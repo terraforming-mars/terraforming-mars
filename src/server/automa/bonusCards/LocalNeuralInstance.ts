@@ -1,4 +1,5 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {TileType} from '@/common/TileType';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
@@ -12,7 +13,7 @@ export class LocalNeuralInstance extends MarsBotBonusCard {
     const space = new MarsBotTilePlacer(marsBot).findNeuralInstanceSpace();
     if (space !== undefined) {
       marsBot.placeNeuralInstance(space);
-      marsBot.game.log('MarsBot (${0}): places the Neural Instance tile', (b) => b.bonusCardName(this.name));
+      marsBot.game.log('MarsBot (${0}): places the ${1} tile', (b) => b.bonusCardName(this.name).tileType(TileType.NEURAL_INSTANCE));
       return this.logDestroyed(marsBot);
     }
     // With no space for the tile, MarsBot draws and resolves a project card and keeps this card

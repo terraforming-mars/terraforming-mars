@@ -100,14 +100,19 @@ export class Server {
       turmoil: getTurmoilModel(game),
       undoCount: game.undoCount,
       venusScaleLevel: game.getVenusScaleLevel(),
-      marsBot: undefined,
     };
+  }
+
+  /** The players in generation order, then MarsBot's player if there is one. */
+  private static getViewModelPlayers(game: IGame): ReadonlyArray<IPlayer> {
+    const players = game.playersInGenerationOrder;
+    return game.marsBotPlayer === undefined ? players : [...players, game.marsBotPlayer];
   }
 
   public static getPlayerModel(player: IPlayer): PlayerViewModel {
     const game = player.game;
 
-    const players: Array<PublicPlayerModel> = game.playersInGenerationOrder.map((p) => this.getPlayer(p, p.color === player.color ? 'self' : 'opponent'));
+    const players: Array<PublicPlayerModel> = this.getViewModelPlayers(game).map((p) => this.getPlayer(p, p.color === player.color ? 'self' : 'opponent'));
 
     const thisPlayerIndex = players.findIndex((p) => p.color === player.color);
     const thisPlayer: PublicPlayerModel = players[thisPlayerIndex];
@@ -139,7 +144,7 @@ export class Server {
       color: 'neutral',
       id: game.spectatorId,
       game: this.getGameModel(game),
-      players: game.playersInGenerationOrder.map((p) => this.getPlayer(p, 'spectator')),
+      players: this.getViewModelPlayers(game).map((p) => this.getPlayer(p, 'spectator')),
       thisPlayer: undefined,
     };
   }

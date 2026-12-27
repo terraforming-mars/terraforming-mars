@@ -18,7 +18,7 @@ export class MeteorShower extends MarsBotBonusCard {
     if (plantsLost > 0) {
       // Coming from MarsBot, so the player may Law Suit it.
       marsBot.humanPlayer.stock.deduct(Resource.PLANTS, plantsLost, {from: {player: marsBot.player}});
-      marsBot.game.log('MarsBot (${0}): ${1} loses ${2} plants', (b) => b.bonusCardName(this.name).player(marsBot.humanPlayer).number(plantsLost));
+      marsBot.game.log('MarsBot (${0}): ${1} loses ${2}:r:plants:', (b) => b.bonusCardName(this.name).player(marsBot.humanPlayer).number(plantsLost));
     }
     if (plantsLost >= 3) {
       return this.logDestroyed(marsBot);

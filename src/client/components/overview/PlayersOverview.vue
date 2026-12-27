@@ -1,19 +1,24 @@
 <template>
-  <div class="players-overview" :class="{'players-overview--marsbot': playerView.game.marsBot !== undefined}" v-if="hasPlayers">
+  <div class="players-overview" v-if="hasPlayers" :class="{'players-overview--marsbot': hasMarsBot}">
     <OverviewSettings />
     <div class="other-player" v-if="thisPlayer === undefined || players.length > 1">
       <div v-for="(otherPlayer, index) in playersInOrder" :key="otherPlayer.color">
         <OtherPlayer v-if="thisPlayer === undefined || otherPlayer.color !== thisPlayer.color" :player="otherPlayer" :playerIndex="index" />
       </div>
     </div>
-    <PlayerInfo v-for="(p, index) in playersInOrder"
-      :player="p"
-      :key="p.color"
-      :playerView="playerView"
-      :firstForGen="getIsFirstForGen(p)"
-      :actionLabel="getActionLabel(p)"
-      :playerIndex="index" />
-    <div v-if="playerView.players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
+    <template v-for="(p, index) in playersInOrder" :key="p.color">
+      <PlayerInfo v-if="p.marsBot === undefined"
+        :player="p"
+        :playerView="playerView"
+        :firstForGen="getIsFirstForGen(p)"
+        :actionLabel="getActionLabel(p)"
+        :playerIndex="index" />
+      <template v-else>
+        <MarsBotRow :player="p" :marsBot="p.marsBot" :showVp="showMarsBotVp" />
+        <MarsBotPanel :player="p" :marsBot="p.marsBot" :showVp="showMarsBotVp" />
+      </template>
+    </template>
+    <div v-if="players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
     <PlayerInfo
       v-if="thisPlayer !== undefined"
       :player="thisPlayer"
@@ -22,10 +27,6 @@
       :firstForGen="getIsFirstForGen(thisPlayer)"
       :actionLabel="getActionLabel(thisPlayer)"
       :playerIndex="-1" />
-    <template v-if="playerView.game.marsBot">
-      <MarsBotRow :model="playerView.game.marsBot" :showVp="showMarsBotVp" />
-      <MarsBotPanel :model="playerView.game.marsBot" :showVp="showMarsBotVp" />
-    </template>
   </div>
 </template>
 
@@ -70,12 +71,9 @@ export default defineComponent({
     thisPlayer(): PublicPlayerModel | undefined {
       return this.playerView.thisPlayer;
     },
+    // TODO(kberg): Is it possible for hasPlayers to be empty? Remove this.
     hasPlayers(): boolean {
       return this.players.length > 0;
-    },
-    showMarsBotVp(): boolean {
-      // Hidden only while the game shows nobody's VP.
-      return this.playerView.game.gameOptions.showVP !== 'none' || this.playerView.game.phase === Phase.END;
     },
     playersInOrder(): Array<PublicPlayerModel> {
       const players = this.players;
@@ -97,6 +95,13 @@ export default defineComponent({
         .concat(players.slice(0, currentPlayerOffset));
       // return all but the focused user
       return result.slice(0, -1);
+    },
+    hasMarsBot(): boolean {
+      return this.players.some((player) => player.marsBot !== undefined);
+    },
+    showMarsBotVp(): boolean {
+      // Hidden only while the game shows nobody's VP.
+      return this.playerView.game.gameOptions.showVP !== 'none' || this.playerView.game.phase === Phase.END;
     },
   },
   components: {

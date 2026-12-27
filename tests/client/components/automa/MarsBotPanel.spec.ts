@@ -1,18 +1,22 @@
 import {shallowMount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
-import {fakePublicPlayerModel} from '../testHelpers';
+import {fakePublicPlayerModel, fakeVictoryPointsBreakdown} from '../testHelpers';
 import MarsBotPanel from '@/client/components/automa/MarsBotPanel.vue';
 import {MarsBotModel, MarsBotTrackModel} from '@/common/models/MarsBotModel';
+import {VictoryPointsBreakdown} from '@/common/game/VictoryPointsBreakdown';
 import {Tag} from '@/common/cards/Tag';
 
-function mount(layout: MarsBotTrackModel['layout'], overrides: Partial<MarsBotModel> = {}) {
-  const model = {
+function mount(layout: MarsBotTrackModel['layout'], victoryPoints: Partial<VictoryPointsBreakdown> = {}, showVp = true) {
+  const player = fakePublicPlayerModel({victoryPointsBreakdown: fakeVictoryPointsBreakdown(victoryPoints)});
+  const marsBot: MarsBotModel = {
+    difficulty: 'normal',
     tracks: [{tags: [Tag.SCIENCE], position: 2, layout}],
-    vpBreakdown: fakePublicPlayerModel().victoryPointsBreakdown,
-    ...overrides,
-  } as MarsBotModel;
-  return shallowMount(MarsBotPanel, {...globalConfig, props: {model, showVp: true}});
+    actionDeckSize: 0,
+    bonusDeckSize: 0,
+    instantWin: false,
+  };
+  return shallowMount(MarsBotPanel, {...globalConfig, props: {player, marsBot, showVp}});
 }
 
 describe('MarsBotPanel', () => {
@@ -53,15 +57,13 @@ describe('MarsBotPanel', () => {
 
   it('lists the sources that score VP', () => {
     const detailsCards = [{cardName: 'Neural Instance', victoryPoint: 3}, {cardName: 'M€ to VP', victoryPoint: 4}];
-    const vpBreakdown = {...fakePublicPlayerModel().victoryPointsBreakdown, awards: 5, detailsCards};
-    const wrapper = mount(undefined, {vpBreakdown});
+    const wrapper = mount(undefined, {terraformRating: 20, awards: 5, detailsCards});
 
     expect(wrapper.findAll('.marsbot-vp-source').map((source) => source.text())).deep.eq(['TR 20', 'Awards 5', 'Neural Instance 3', 'M€ to VP 4']);
   });
 
   it('leaves out the VP sources when VP is hidden', () => {
-    const model = {tracks: [], vpBreakdown: fakePublicPlayerModel().victoryPointsBreakdown} as Partial<MarsBotModel> as MarsBotModel;
-    const wrapper = shallowMount(MarsBotPanel, {...globalConfig, props: {model, showVp: false}});
+    const wrapper = mount(undefined, {terraformRating: 20}, false);
 
     expect(wrapper.find('.marsbot-vp-sources').exists()).is.false;
   });

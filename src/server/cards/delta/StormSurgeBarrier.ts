@@ -26,7 +26,7 @@ export class StormSurgeBarrier extends Card implements IActionCard {
         description: 'Requires you to have a city tile adjacent to an ocean tile.',
         renderData: CardRenderer.builder((b) => {
           b.action(undefined, (ab) => {
-            ab.empty().startAction.emptyTile().oceans(1).colon().text('X').energy(1).or();
+            ab.empty().startAction.emptyTile({touchesNext: true}).oceans(1).colon().text('X').energy(1).or();
           }).br;
           b.action('Gain 1 energy for each of your tiles adjacent to an ocean tile, OR spend 1 energy to advance one step on the Delta Project track.', (ab) => {
             ab.energy(1).startAction.deltaProject();

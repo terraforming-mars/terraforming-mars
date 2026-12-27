@@ -126,6 +126,8 @@ export interface ICardRenderItem extends CardComponent {
   resource?: CardResource;
   /** Has a value when type is CardRenderItemType.TAG. Renders a tag */
   tag?: Tag;
+  /** When true, this tile touches the tile after it */
+  touchesNext?: true;
 }
 
 export function isICardRenderItem(item: ItemType): item is ICardRenderItem {

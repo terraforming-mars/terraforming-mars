@@ -40,9 +40,9 @@ export class TheDarksideofTheMoonSyndicate extends CorporationCard implements IC
           b.text('Action: Spend 1 titanium to add 1 syndicate fleet on this card OR ' +
                 'remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.', {size: Size.TINY, isBold: false}).br;
           b.effect('When you place a tile on The Moon, steal up to 2 M€ from opponents for each of their tiles next to yours.', (eb) => {
-            eb.emptyTile('normal', {size: Size.SMALL, secondaryTag: Tag.MOON})
+            eb.emptyTile({size: Size.SMALL, secondaryTag: Tag.MOON})
               .startEffect
-              .text('STEAL').megacredits(2, {all}).slash().emptyTile('normal', {size: Size.SMALL}).emptyTile('normal', {size: Size.SMALL, all});
+              .text('STEAL').megacredits(2, {all}).slash().emptyTile({size: Size.SMALL, touchesNext: true}).emptyTile({size: Size.SMALL, all});
           });
         }),
       },

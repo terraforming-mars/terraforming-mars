@@ -23,6 +23,9 @@ FROM install AS builder
 # Copy sources
 COPY . .
 
+# Repository the client links to. When unset, the build uses its default.
+ARG REPOSITORY_URL
+
 # Run building
 RUN npm run build
 

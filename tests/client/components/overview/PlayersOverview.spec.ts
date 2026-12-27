@@ -7,7 +7,6 @@ import {fakeGameModel, fakePublicPlayerModel, fakeViewModel} from '../testHelper
 import {Phase} from '@/common/Phase';
 import MarsBotRow from '@/client/components/automa/MarsBotRow.vue';
 import MarsBotPanel from '@/client/components/automa/MarsBotPanel.vue';
-import {MarsBotModel} from '@/common/models/MarsBotModel';
 
 describe('PlayersOverview', () => {
   it('mounts without errors', () => {
@@ -97,14 +96,17 @@ describe('PlayersOverview', () => {
     {marsBot: {}, expected: true},
   ] as const) {
     it('shows MarsBot ' + JSON.stringify(run), () => {
+      const blue = fakePublicPlayerModel({color: 'blue'});
+      const marsBotPlayer = fakePublicPlayerModel({color: 'bronze', marsBot: run.marsBot});
       const wrapper = shallowMount(PlayersOverview, {
         ...globalConfig,
-        props: {playerView: fakeViewModel({game: fakeGameModel({marsBot: run.marsBot as MarsBotModel | undefined})})},
+        props: {playerView: fakeViewModel({players: [blue, marsBotPlayer], thisPlayer: blue})},
       });
 
       expect(wrapper.findComponent(MarsBotRow).exists()).eq(run.expected);
       expect(wrapper.findComponent(MarsBotPanel).exists()).eq(run.expected);
       expect(wrapper.classes().includes('players-overview--marsbot')).eq(run.expected);
+      expect(wrapper.findAllComponents(PlayerInfo).some((info) => info.props('player').color === 'bronze')).eq(!run.expected);
     });
   }
 
@@ -120,10 +122,11 @@ describe('PlayersOverview', () => {
   ] as const) {
     it('shows MarsBot\'s VP ' + JSON.stringify(run), () => {
       const blue = fakePublicPlayerModel({color: 'blue'});
-      const game = fakeGameModel({marsBot: {} as MarsBotModel, phase: run.phase, gameOptions: {showVP: run.showVP}});
+      const marsBotPlayer = fakePublicPlayerModel({color: 'bronze', marsBot: {}});
+      const game = fakeGameModel({phase: run.phase, gameOptions: {showVP: run.showVP}});
       const wrapper = shallowMount(PlayersOverview, {
         ...globalConfig,
-        props: {playerView: fakeViewModel({game, players: [blue], thisPlayer: run.spectator ? undefined : blue})},
+        props: {playerView: fakeViewModel({game, players: [blue, marsBotPlayer], thisPlayer: run.spectator ? undefined : blue})},
       });
 
       expect(wrapper.findComponent(MarsBotRow).props('showVp')).eq(run.expected);

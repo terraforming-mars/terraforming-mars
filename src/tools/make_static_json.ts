@@ -120,6 +120,7 @@ function writeBuildMetadata() {
     builtAt: buildmetadata.date,
     waitingForTimeout: getEnv('WAITING_FOR_TIMEOUT', constants.DEFAULT_WAITING_FOR_TIMEOUT),
     logLength: getEnv('LOG_LENGTH', constants.DEFAULT_LOG_LENGTH),
+    repositoryUrl: process.env.REPOSITORY_URL || constants.DEFAULT_REPOSITORY_URL,
   };
   fs.writeFileSync('src/genfiles/settings.json', JSON.stringify(settings));
 }

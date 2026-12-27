@@ -6,7 +6,7 @@
       <span v-for="source in vpSources" :key="source.label" class="marsbot-vp-source"><span v-i18n>{{ source.label }}</span> <b>{{ source.vp }}</b></span>
     </div>
     <div class="marsbot-tracks">
-      <div v-for="(track, trackIndex) in model.tracks" :key="trackIndex" class="marsbot-track">
+      <div v-for="(track, trackIndex) in marsBot.tracks" :key="trackIndex" class="marsbot-track">
         <div class="marsbot-track-label">
           <div v-for="tag in track.tags" :key="tag" class="marsbot-tag tooltip tooltip-bottom" :class="'tag-' + tag" :data-tooltip="$t(tag)"></div>
         </div>
@@ -37,6 +37,7 @@
 import {defineComponent} from 'vue';
 import {TrackAction} from '@/common/automa/AutomaTypes';
 import {MarsBotModel, MarsBotTrackModel} from '@/common/models/MarsBotModel';
+import {PublicPlayerModel} from '@/common/models/PlayerModel';
 import {translateTextWithParams} from '@/client/directives/i18n';
 
 const ACTION_LABELS: Partial<Record<TrackAction, string>> = {
@@ -71,7 +72,11 @@ type ActionIcon = {className: string, text: string, count: string};
 export default defineComponent({
   name: 'MarsBotPanel',
   props: {
-    model: {
+    player: {
+      type: Object as () => PublicPlayerModel,
+      required: true,
+    },
+    marsBot: {
       type: Object as () => MarsBotModel,
       required: true,
     },
@@ -82,7 +87,7 @@ export default defineComponent({
   },
   computed: {
     vpSources(): Array<{label: string, vp: number}> {
-      const breakdown = this.model.vpBreakdown;
+      const breakdown = this.player.victoryPointsBreakdown;
       return [
         {label: 'TR', vp: breakdown.terraformRating},
         {label: 'Milestones', vp: breakdown.milestones},

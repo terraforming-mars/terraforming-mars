@@ -14,7 +14,7 @@ export class TerralabsResearchMarsBot extends MarsBotCorp {
 
   public override setup(marsBot: IMarsBot): void {
     marsBot.raiseTR(-8);
-    marsBot.game.log('MarsBot (${0}): TR -8', (b) => b.cardName(this.name));
+    marsBot.game.log('MarsBot (${0}): -8:i:tr:', (b) => b.cardName(this.name));
   }
 
   public override beforeActionPhase(marsBot: IMarsBot): void {

@@ -2,16 +2,16 @@
   <div id="game-end" class="game_end_cont">
     <h1><HomeLink>{{ constants.APP_NAME }} - Game finished!</HomeLink></h1>
     <div class="game_end">
-      <div v-if="game.marsBot">
-        <div v-if="game.marsBot.instantWin" class="game-end-fail">
+      <div v-if="marsBotPlayer !== undefined">
+        <div v-if="marsBotPlayer.marsBot?.instantWin" class="game-end-fail">
           <h2><span v-i18n>MarsBot wins!</span> (<span v-i18n>Generation</span> {{ game.generation }} <span v-i18n>reached</span>)</h2>
         </div>
         <div v-else-if="automaHumanWins" class="game-end-success">
-          <h2><span v-i18n>You beat MarsBot!</span> ({{ participant.players[0].victoryPointsBreakdown.total }} vs {{ game.marsBot.vpBreakdown.total }})</h2>
+          <h2><span v-i18n>You beat MarsBot!</span> ({{ humanPlayers[0].victoryPointsBreakdown.total }} vs {{ marsBotPlayer.victoryPointsBreakdown.total }})</h2>
         </div>
         <div v-else class="game-end-fail">
-          <h2><span v-i18n>MarsBot wins!</span> ({{ game.marsBot.vpBreakdown.total }} vs {{ participant.players[0].victoryPointsBreakdown.total }})</h2>
-          <div class="game-end-notice" v-if="game.marsBot.vpBreakdown.total === participant.players[0].victoryPointsBreakdown.total">
+          <h2><span v-i18n>MarsBot wins!</span> ({{ marsBotPlayer.victoryPointsBreakdown.total }} vs {{ humanPlayers[0].victoryPointsBreakdown.total }})</h2>
+          <div class="game-end-notice" v-if="marsBotPlayer.victoryPointsBreakdown.total === humanPlayers[0].victoryPointsBreakdown.total">
             <span v-i18n>Tie goes to MarsBot!</span>
           </div>
         </div>
@@ -29,7 +29,7 @@
             <ul class="game_end_list">
               <li v-i18n>Try to win with expansions enabled</li>
               <li v-i18n>Try to win before the last generation</li>
-              <li><span v-i18n>Can you get</span> {{ participant.players[0].victoryPointsBreakdown.total + 10 }}<span v-i18n>+ Victory Points?</span></li>
+              <li><span v-i18n>Can you get</span> {{ humanPlayers[0].victoryPointsBreakdown.total + 10 }}<span v-i18n>+ Victory Points?</span></li>
             </ul>
           </div>
         </div>
@@ -114,21 +114,21 @@
               <td v-if="game.gameOptions.showTimers"><div class="game-end-timer">{{ getTimer(p) }}</div></td>
               <td><div class="game-end-timer">{{ p.actionsTakenThisGame }}</div></td>
             </tr>
-            <tr v-if="game.marsBot && showsMarsBotScore" :class="getEndGamePlayerRowColorClass(game.marsBot.color)">
-              <td>{{ game.marsBot.name }}</td>
-              <td>{{ game.marsBot.vpBreakdown.terraformRating }}</td>
-              <td>{{ game.marsBot.vpBreakdown.milestones }}</td>
-              <td>{{ game.marsBot.vpBreakdown.awards }}</td>
-              <td>{{ game.marsBot.vpBreakdown.greenery }}</td>
-              <td>{{ game.marsBot.vpBreakdown.city }}</td>
+            <tr v-if="marsBotPlayer && showsMarsBotScore" :class="getEndGamePlayerRowColorClass(marsBotPlayer.color)">
+              <td>{{ marsBotPlayer.name }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.terraformRating }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.milestones }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.awards }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.greenery }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.city }}</td>
               <td v-if="game.moon !== undefined">-</td>
               <td v-if="game.moon !== undefined">-</td>
               <td v-if="game.moon !== undefined">-</td>
               <td v-if="game.pathfinders !== undefined">-</td>
-              <td>{{ game.marsBot.vpBreakdown.victoryPoints }}</td>
+              <td>{{ marsBotPlayer.victoryPointsBreakdown.victoryPoints }}</td>
               <td v-if="game.gameOptions.escapeVelocity">-</td>
-              <td class="game-end-total">{{ game.marsBot.vpBreakdown.total }}</td>
-              <td class="game-end-mc">{{ game.marsBot.megacredits }}</td>
+              <td class="game-end-total">{{ marsBotPlayer.victoryPointsBreakdown.total }}</td>
+              <td class="game-end-mc">{{ marsBotPlayer.megacredits }}</td>
               <td v-if="game.gameOptions.showTimers">-</td>
               <td>-</td>
             </tr>
@@ -176,11 +176,11 @@
               </div>
             </div>
           </div>
-          <div v-if="game.marsBot && showsMarsBotScore" class="game-end-column">
+          <div v-if="marsBotPlayer && showsMarsBotScore" class="game-end-column">
             <div class="game-end-winner-scorebreak-player-title">
-              <div :class="'game-end-player ' + getEndGamePlayerRowColorClass(game.marsBot.color)">{{ game.marsBot.name }}</div>
+              <div :class="'game-end-player ' + getEndGamePlayerRowColorClass(marsBotPlayer.color)">{{ marsBotPlayer.name }}</div>
             </div>
-            <div v-for="v in game.marsBot.vpBreakdown.detailsCards" :key="v.cardName" class="game-end-column-row">
+            <div v-for="v in marsBotPlayer.victoryPointsBreakdown.detailsCards" :key="v.cardName" class="game-end-column-row">
               <div class="game-end-column-vp">{{ v.victoryPoint }}</div>
               <div class="game-end-column-text"><span v-i18n>{{ v.cardName }}</span>{{ marsBotVPNote(v.cardName) }}</div>
             </div>
@@ -188,13 +188,13 @@
               <div class="game-end-column-vp">&nbsp;</div>
               <div class="game-end-column-text">&nbsp;</div>
             </div>
-            <div v-for="(v, i) in game.marsBot.vpBreakdown.detailsMilestones" :key="'m'+i">
+            <div v-for="(v, i) in marsBotPlayer.victoryPointsBreakdown.detailsMilestones" :key="'m'+i">
               <div class="game-end-column-row">
                 <div class="game-end-column-vp">{{ v.victoryPoint }}</div>
                 <div class="game-end-column-text">{{ translateMilestoneDetails(v) }}</div>
               </div>
             </div>
-            <div v-for="(v, i) in game.marsBot.vpBreakdown.detailsAwards" :key="'a'+i">
+            <div v-for="(v, i) in marsBotPlayer.victoryPointsBreakdown.detailsAwards" :key="'a'+i">
               <div class="game-end-column-row">
                 <div class="game-end-column-vp">{{ v.victoryPoint }}</div>
                 <div class="game-end-column-text">{{ translateAwardDetails(v) }}</div>
@@ -314,11 +314,17 @@ export default defineComponent({
     game(): GameModel {
       return this.participant.game;
     },
+    marsBotPlayer(): PublicPlayerModel | undefined {
+      return this.participant.players.find((player) => player.marsBot !== undefined);
+    },
+    humanPlayers(): Array<PublicPlayerModel> {
+      return this.participant.players.filter((player) => player.marsBot === undefined);
+    },
     downloadLogUrl() {
       return `${paths.END_GAME_LOG}?id=${this.participant.id}`;
     },
     playersInPlace(): Array<PublicPlayerModel> {
-      const sorted = this.participant.players.toSorted(function(a:PublicPlayerModel, b:PublicPlayerModel) {
+      const sorted = this.humanPlayers.toSorted(function(a:PublicPlayerModel, b:PublicPlayerModel) {
         if (a.victoryPointsBreakdown.total < b.victoryPointsBreakdown.total) {
           return -1;
         }
@@ -348,35 +354,35 @@ export default defineComponent({
       return winners;
     },
     isSoloGame(): boolean {
-      return this.participant.players.length === 1;
+      return this.humanPlayers.length === 1;
     },
     isAutomaGame(): boolean {
-      return this.game.marsBot !== undefined;
+      return this.marsBotPlayer !== undefined;
     },
     /** True when MarsBot has a score. A win at the generation limit gives none (rulebook A, p.10). */
     showsMarsBotScore(): boolean {
-      return this.game.marsBot !== undefined && !this.game.marsBot.instantWin;
+      return this.marsBotPlayer !== undefined && !this.marsBotPlayer.marsBot?.instantWin;
     },
     /** True when the human outscores MarsBot. MarsBot wins ties. */
     automaHumanWins(): boolean {
-      const marsBot = this.game.marsBot;
-      return marsBot !== undefined &&
-        this.participant.players[0].victoryPointsBreakdown.total > marsBot.vpBreakdown.total;
+      const marsBotPlayer = this.marsBotPlayer;
+      return marsBotPlayer !== undefined &&
+        this.humanPlayers[0].victoryPointsBreakdown.total > marsBotPlayer.victoryPointsBreakdown.total;
     },
     vpDataset(): ReadonlyArray<DataSet> {
-      const datasets = this.participant.players.map((player) => {
+      const datasets = this.humanPlayers.map((player) => {
         return {
           label: player.name,
           data: player.victoryPointsByGeneration,
           color: player.color,
         };
       });
-      const marsBot = this.game.marsBot;
-      if (marsBot !== undefined && this.showsMarsBotScore && marsBot.vpByGeneration.length > 0) {
+      const marsBotPlayer = this.marsBotPlayer;
+      if (marsBotPlayer !== undefined && this.showsMarsBotScore && marsBotPlayer.victoryPointsByGeneration.length > 0) {
         datasets.push({
-          label: marsBot.name,
-          data: marsBot.vpByGeneration,
-          color: marsBot.color,
+          label: marsBotPlayer.name,
+          data: marsBotPlayer.victoryPointsByGeneration,
+          color: marsBotPlayer.color,
         });
       }
       return datasets;
@@ -407,9 +413,7 @@ export default defineComponent({
       return dataset;
     },
     playerContributionsData(): Array<{player: string, color: Color, temp: number, oxygen: number, oceans: number, venus?: number, moonHabitat?: number, moonMining?: number, moonLogistic?: number, total: number}> {
-      const marsBot = this.game.marsBot;
-      const contributors = marsBot === undefined ? this.participant.players : [...this.participant.players, marsBot];
-      return contributors.map((player) => {
+      return this.participant.players.map((player) => {
         const steps = player.globalParameterSteps || {};
         const temp = steps[GlobalParameter.TEMPERATURE] || 0;
         const oxygen = steps[GlobalParameter.OXYGEN] || 0;
@@ -467,7 +471,7 @@ export default defineComponent({
     },
     /** What follows the name of one of MarsBot's VP lines: the M€ rate. */
     marsBotVPNote(name: string): string {
-      const mcPerVP = this.game.marsBot?.mcPerVP;
+      const mcPerVP = this.marsBotPlayer?.marsBot?.mcPerVP;
       return name === 'M€ to VP' && mcPerVP !== undefined ? ` (${mcPerVP} M€/VP)` : '';
     },
     getTimer(p: PublicPlayerModel): string {

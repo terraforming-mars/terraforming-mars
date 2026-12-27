@@ -13,6 +13,7 @@ import {Tag} from '../cards/Tag';
 import {UnderworldPlayerData} from '../underworld/UnderworldPlayerData';
 import {GlobalParameter} from '../GlobalParameter';
 import {DeltaProjectPlayerModel} from './DeltaProjectPlayerModel';
+import {MarsBotModel} from './MarsBotModel';
 
 export interface ViewModel {
   game: GameModel;
@@ -58,6 +59,7 @@ export type PublicPlayerModel = {
   influence: number;
   isActive: boolean;
   lastCardPlayed?: CardName;
+  marsBot?: MarsBotModel;
   megacredits: number;
   megacreditProduction: number;
   name: string;

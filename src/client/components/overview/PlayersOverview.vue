@@ -1,5 +1,5 @@
 <template>
-  <div class="players-overview" :class="{'players-overview--marsbot': playerView.game.marsBot !== undefined}" v-if="hasPlayers">
+  <div class="players-overview" :class="{'players-overview--marsbot': marsBotPlayer !== undefined}" v-if="hasPlayers">
     <OverviewSettings />
     <div class="other-player" v-if="thisPlayer === undefined || players.length > 1">
       <div v-for="(otherPlayer, index) in playersInOrder" :key="otherPlayer.color">
@@ -13,7 +13,7 @@
       :firstForGen="getIsFirstForGen(p)"
       :actionLabel="getActionLabel(p)"
       :playerIndex="index" />
-    <div v-if="playerView.players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
+    <div v-if="players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
     <PlayerInfo
       v-if="thisPlayer !== undefined"
       :player="thisPlayer"
@@ -22,7 +22,7 @@
       :firstForGen="getIsFirstForGen(thisPlayer)"
       :actionLabel="getActionLabel(thisPlayer)"
       :playerIndex="-1" />
-    <MarsBotRow v-if="playerView.game.marsBot" :model="playerView.game.marsBot" :showVp="showMarsBotVp" />
+    <MarsBotRow v-if="marsBotPlayer?.marsBot" :player="marsBotPlayer" :marsBot="marsBotPlayer.marsBot" :showVp="showMarsBotVp" />
   </div>
 </template>
 
@@ -60,8 +60,12 @@ export default defineComponent({
     },
   },
   computed: {
+    /** The players with a regular row. MarsBot has a row of its own. */
     players(): Array<PublicPlayerModel> {
-      return this.playerView.players;
+      return this.playerView.players.filter((player) => player.marsBot === undefined);
+    },
+    marsBotPlayer(): PublicPlayerModel | undefined {
+      return this.playerView.players.find((player) => player.marsBot !== undefined);
     },
     thisPlayer(): PublicPlayerModel | undefined {
       return this.playerView.thisPlayer;

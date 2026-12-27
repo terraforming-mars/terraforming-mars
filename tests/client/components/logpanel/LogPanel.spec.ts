@@ -193,4 +193,23 @@ describe('LogPanel', () => {
     expect(wrapper.vm.selectedGeneration).eq(1);
     expect(fetchCalls).is.empty;
   });
+
+  for (const run of [
+    {opponent: undefined, expected: 14},
+    {opponent: {color: 'red'}, expected: undefined},
+    {opponent: {color: 'bronze', marsBot: {}}, expected: 14},
+  ] as const) {
+    it('shows the last generation ' + JSON.stringify(run), () => {
+      const viewModel = fakeViewModel({
+        id: 'p-last-generation',
+        players: [{color: 'blue'}, ...(run.opponent === undefined ? [] : [run.opponent])],
+      });
+      const wrapper = shallowMount(LogPanel, {
+        ...globalConfig,
+        props: {viewModel},
+      });
+
+      expect(wrapper.vm.lastSoloGeneration).eq(run.expected);
+    });
+  }
 });

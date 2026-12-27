@@ -86,6 +86,8 @@ describe('SelectProjectCardToPlay', () => {
     expect(player.playedCards).has.length(0);
   });
 
+  // Both cards place a tile, and the only space left is the south pole of Hellas, which costs another 6 M€.
+  // The player has just enough M€ for the card alone. Paying 6 M€ of it with 3 steel keeps the 6 M€ for the space.
   for (const run of [
     {cardName: CardName.CORPORATE_STRONGHOLD, payment: {megacredits: 11}, expected: false},
     {cardName: CardName.CORPORATE_STRONGHOLD, payment: {megacredits: 5, steel: 3}, expected: true},
@@ -94,26 +96,36 @@ describe('SelectProjectCardToPlay', () => {
   ] as const) {
     it('Payment leaves enough for the only space ' + JSON.stringify(run), () => {
       const [game, player] = testGame(2, {boardName: BoardName.HELLAS});
+      const southPole = game.board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE);
       for (const space of game.board.getNonReservedLandSpaces()) {
-        if (space.id !== SpaceName.HELLAS_OCEAN_TILE) {
+        if (space !== southPole) {
           space.tile = {tileType: TileType.GREENERY};
         }
       }
+      // Artificial Lake needs -6 C, Corporate Stronghold needs energy production.
       setTemperature(game, -6);
       player.production.add(Resource.ENERGY, 1);
       const card = newProjectCard(run.cardName)!;
       player.megaCredits = card.cost;
       player.steel = 3;
       const input = new SelectProjectCardToPlay(player, [card]);
-      const pay = () => input.process({type: 'projectCard', card: run.cardName, payment: Payment.of(run.payment)});
 
-      if (run.expected) {
-        pay();
+      try {
+        input.process({type: 'projectCard', card: run.cardName, payment: Payment.of(run.payment)});
+        expect(run.expected).is.true;
         runAllActions(game);
-        cast(player.popWaitingFor(), SelectSpace);
-      } else {
-        expect(pay).to.throw(/leaves too few M€/);
+        const selectSpace = cast(player.popWaitingFor(), SelectSpace);
+        expect(selectSpace.spaces).deep.eq([southPole]);
+        selectSpace.cb(southPole);
+        runAllActions(game);
+        expect(southPole.tile).is.not.undefined;
+        expect(player.megaCredits).eq(0);
+      } catch (e) {
+        expect(run.expected).is.false;
+        expect((e as Error).message).matches(/leaves too few M€/);
+        // Nothing was paid.
         expect(player.megaCredits).eq(card.cost);
+        expect(player.steel).eq(3);
       }
     });
   }

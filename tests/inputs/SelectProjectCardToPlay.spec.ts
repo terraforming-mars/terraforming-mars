@@ -96,22 +96,35 @@ describe('SelectProjectCardToPlay', () => {
   ] as const) {
     it('Payment leaves enough for the only space ' + JSON.stringify(run), () => {
       const [game, player] = testGame(2, {boardName: BoardName.HELLAS});
+
+      // Set up the board.
       const southPole = game.board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE);
       for (const space of game.board.getNonReservedLandSpaces()) {
         if (space !== southPole) {
           space.tile = {tileType: TileType.GREENERY};
         }
       }
-      // Artificial Lake needs -6 C, Corporate Stronghold needs energy production.
-      setTemperature(game, -6);
-      player.production.add(Resource.ENERGY, 1);
+
+      // Set up conditions for each card.
+      switch (run.cardName) {
+        case CardName.ARTIFICIAL_LAKE:
+          setTemperature(game, -6);
+          break;
+        case CardName.CORPORATE_STRINGHOLD:
+          player.production.add(Resource.ENERGY, 1);
+          break;
+      }
       const card = newProjectCard(run.cardName)!;
       player.megaCredits = card.cost;
+
+      // Both cards have building tags, so it's possible to pay in part with steel.
       player.steel = 3;
-      const input = new SelectProjectCardToPlay(player, [card]);
 
       try {
+        const input = new SelectProjectCardToPlay(player, [card]);
         input.process({type: 'projectCard', card: run.cardName, payment: Payment.of(run.payment)});
+
+        // Success path, run.expected is true.
         expect(run.expected).is.true;
         runAllActions(game);
         const selectSpace = cast(player.popWaitingFor(), SelectSpace);
@@ -121,6 +134,7 @@ describe('SelectProjectCardToPlay', () => {
         expect(southPole.tile).is.not.undefined;
         expect(player.megaCredits).eq(0);
       } catch (e) {
+        // Failure path, run.expected is false.
         expect(run.expected).is.false;
         expect((e as Error).message).matches(/leaves too few M€/);
         // Nothing was paid.

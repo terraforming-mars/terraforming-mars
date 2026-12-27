@@ -9,12 +9,14 @@ function mountAutomaGame(total: number, instantWin: boolean, victoryPointsByGene
   const marsBotPlayer = fakePublicPlayerModel({
     name: 'MarsBot',
     color: 'bronze',
+    megacredits: 0,
     victoryPointsBreakdown: fakeVictoryPointsBreakdown({total}),
     victoryPointsByGeneration,
     globalParameterSteps: {'temperature': 2, 'oceans': 1},
     marsBot: {difficulty: 'normal', tracks: [], actionDeckSize: 0, bonusDeckSize: 0, instantWin},
   });
   const participant = fakePlayerViewModel();
+  participant.players[0].megacredits = 10;
   participant.players.push(marsBotPlayer);
   return shallowMount(GameEnd, {
     ...globalConfig,
@@ -61,6 +63,19 @@ describe('GameEnd', () => {
         column: wrapper.findAll('.game-end-player').some((title) => title.text() === 'MarsBot'),
         chartLine: wrapper.findComponent(VictoryPointChart).props('datasets').some((dataset) => dataset.label === 'MarsBot'),
       }).deep.eq(run.expected);
+    });
+  }
+
+  for (const run of [
+    {total: 15, expected: 1},
+    {total: 20, expected: 0}, // MarsBot wins ties, even with less M€
+    {total: 25, expected: 0},
+  ] as const) {
+    it('ranks MarsBot with the other players ' + JSON.stringify(run), () => {
+      const rows = mountAutomaGame(run.total, false).find('tbody').findAll('tr');
+
+      expect(rows.length).eq(2);
+      expect(rows.findIndex((row) => row.find('td').text() === 'MarsBot')).eq(run.expected);
     });
   }
 });

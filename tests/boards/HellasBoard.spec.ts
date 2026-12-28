@@ -140,8 +140,11 @@ describe('HellasBoard', () => {
           space.tile = {tileType: TileType.GREENERY};
         }
       }
+
+      // Artificial Lake needs -6 °C, and Corporate Stronghold energy production to decrease.
       setTemperature(game, -6);
       player.production.add(Resource.ENERGY, 1);
+
       player.megaCredits = run.megacredits;
       player.steel = run.steel;
 

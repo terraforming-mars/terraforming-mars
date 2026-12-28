@@ -2,7 +2,8 @@ import {expect} from 'chai';
 import {Ingrid} from '../../../src/server/cards/ceos/Ingrid';
 import {IGame} from '../../../src/server/IGame';
 import {Phase} from '../../../src/common/Phase';
-import {addGreenery, addOcean, addCity, forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {addGreenery, addOcean, addCity, runAllActions} from '../../TestingUtils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 import {SpaceName} from '../../../src/common/boards/SpaceName';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
@@ -69,9 +70,6 @@ describe('Ingrid', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action();
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player, /* opgActionIsActive= */ true);
   });
 });

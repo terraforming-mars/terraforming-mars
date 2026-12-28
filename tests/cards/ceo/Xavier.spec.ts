@@ -10,6 +10,7 @@ import {SearchForLife} from '../../../src/server/cards/base/SearchForLife';
 import {SulphurExports} from '../../../src/server/cards/venusNext/SulphurExports';
 import {Ecologist} from '../../../src/server/milestones/Ecologist';
 import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 import {Diversifier} from '../../../src/server/milestones/Diversifier';
 import {Tag} from '../../../src/common/cards/Tag';
 import {CommunityServices} from '../../../src/server/cards/colonies/CommunityServices';
@@ -23,6 +24,10 @@ describe('Xavier', () => {
     card = new Xavier();
     [game, player] = testGame(2, {expansions: {ceo: true}});
     player.playedCards.push(card);
+  });
+
+  it('Can only act once per game', () => {
+    assertCanOnlyActOncePerGame(card, player, /* opgActionIsActive= */ true);
   });
 
   it('Counts tags', () => {

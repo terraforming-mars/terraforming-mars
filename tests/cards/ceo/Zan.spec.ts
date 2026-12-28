@@ -5,9 +5,10 @@ import {testGame} from '../../TestGame';
 
 import {Zan} from '../../../src/server/cards/ceos/Zan';
 import {ReleaseOfInertGases} from '../../../src/server/cards/base/ReleaseOfInertGases';
-import {forceGenerationEnd, setRulingParty, runAllActions} from '../../TestingUtils';
+import {setRulingParty, runAllActions} from '../../TestingUtils';
 import {PartyName} from '../../../src/common/turmoil/PartyName';
 import {TPolitician} from '../../../src/server/awards/terraCimmeria/TPolitician';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Zan', () => {
   let card: Zan;
@@ -64,10 +65,6 @@ describe('Zan', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

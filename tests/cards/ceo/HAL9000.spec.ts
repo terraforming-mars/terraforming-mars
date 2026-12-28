@@ -1,8 +1,8 @@
 import {expect} from 'chai';
 import {HAL9000} from '../../../src/server/cards/ceos/HAL9000';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('HAL 9000', () => {
   let card: HAL9000;
@@ -28,9 +28,6 @@ describe('HAL 9000', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(player.game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

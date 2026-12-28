@@ -3,12 +3,12 @@ import {MAX_COLONY_TRACK_POSITION} from '../../../src/common/constants';
 import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {Naomi} from '../../../src/server/cards/ceos/Naomi';
 import {Callisto} from '../../../src/server/colonies/Callisto';
 import {Ceres} from '../../../src/server/colonies/Ceres';
 import {Units} from '../../../src/common/Units';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Naomi', () => {
   let card: Naomi;
@@ -60,9 +60,6 @@ describe('Naomi', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

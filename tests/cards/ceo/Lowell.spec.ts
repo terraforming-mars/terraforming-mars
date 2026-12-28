@@ -3,12 +3,13 @@ import {LightningHarvest} from '../../../src/server/cards/base/LightningHarvest'
 import {ICeoCard} from '../../../src/server/cards/ceos/ICeoCard';
 import {IGame} from '../../../src/server/IGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
-import {forceGenerationEnd, fakeCard, runAllActions} from '../../TestingUtils';
+import {fakeCard, runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {Tag} from '../../../src/common/cards/Tag';
 import {Lowell} from '../../../src/server/cards/ceos/Lowell';
 import {testGame} from '../../TestGame';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Lowell', () => {
   let card: Lowell;
@@ -52,9 +53,6 @@ describe('Lowell', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

@@ -1,7 +1,8 @@
 import {expect} from 'chai';
 import {Rogers} from '../../../src/server/cards/ceos/Rogers';
 import {IGame} from '../../../src/server/IGame';
-import {forceGenerationEnd, setVenusScaleLevel} from '../../TestingUtils';
+import {setVenusScaleLevel} from '@tests/TestingUtils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {CardName} from '@/common/cards/CardName';
@@ -20,21 +21,7 @@ describe('Rogers', () => {
   });
 
   it('Can only act once per game', () => {
-    expect(card.isDisabled).is.false;
-    expect(card.canAct(player)).is.true;
-    expect(card.opgActionIsActive).is.false;
-
-    card.action();
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
-    expect(card.opgActionIsActive).is.true;
-
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
-    expect(card.opgActionIsActive).is.false;
+    assertCanOnlyActOncePerGame(card, player, /* opgActionIsActive= */ true);
   });
 
   for (const run of [

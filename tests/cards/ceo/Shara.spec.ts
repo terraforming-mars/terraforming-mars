@@ -7,6 +7,7 @@ import {DeclareCloneTag} from '../../../src/server/pathfinders/DeclareCloneTag';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {Tag} from '../../../src/common/cards/Tag';
 import {Shara} from '../../../src/server/cards/ceos/Shara';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Shara', () => {
@@ -17,6 +18,10 @@ describe('Shara', () => {
   beforeEach(() => {
     card = new Shara();
     [game, player] = testGame(2, {expansions: {ceo: true, pathfinders: true, venus: true}});
+  });
+
+  it('Can only act once per game', () => {
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Can act', () => {

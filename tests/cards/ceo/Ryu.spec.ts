@@ -3,11 +3,11 @@ import {IGame} from '../../../src/server/IGame';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectAmount} from '../../../src/server/inputs/SelectAmount';
 import {Resource} from '../../../src/common/Resource';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {cast} from '@/common/utils/utils';
 import {Ryu} from '../../../src/server/cards/ceos/Ryu';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Ryu', () => {
@@ -25,10 +25,7 @@ describe('Ryu', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Cannot act', () => {

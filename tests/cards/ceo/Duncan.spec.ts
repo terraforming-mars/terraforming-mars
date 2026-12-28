@@ -2,25 +2,21 @@ import {expect} from 'chai';
 import {testGame} from '../../TestGame';
 import {forceGenerationEnd} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
-import {IGame} from '../../../src/server/IGame';
 import {Duncan} from '../../../src/server/cards/ceos/Duncan';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Duncan', () => {
   let card: Duncan;
   let player: TestPlayer;
-  let game: IGame;
 
   beforeEach(() => {
     card = new Duncan();
-    [game, player] = testGame(2, {expansions: {ceo: true, moon: true}});
+    [/* game */, player] = testGame(2, {expansions: {ceo: true, moon: true}});
     player.playedCards.push(card);
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Has 5 VP and 4 MC in gen 1', () => {

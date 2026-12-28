@@ -1,12 +1,13 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {testGame} from '../../TestGame';
-import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {Turmoil} from '../../../src/server/turmoil/Turmoil';
 import {Oscar} from '../../../src/server/cards/ceos/Oscar';
 import {TPolitician} from '../../../src/server/awards/terraCimmeria/TPolitician';
 import {TempestConsultancy} from '../../../src/server/cards/moon/TempestConsultancy';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Oscar', () => {
   let card: Oscar;
@@ -38,12 +39,7 @@ describe('Oscar', () => {
   });
 
   it('Can only act once per game', () => {
-    expect(card.canAct(player)).is.true;
-    card.action(player);
-    runAllActions(game);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Previous Chairman player gets their delegate back to reserve after Oscar OPG', () => {

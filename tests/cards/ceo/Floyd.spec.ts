@@ -2,7 +2,8 @@ import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
 import {SelectProjectCardToPlay} from '../../../src/server/inputs/SelectProjectCardToPlay';
-import {forceGenerationEnd, runAllActions, churn} from '../../TestingUtils';
+import {churn} from '../../TestingUtils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 import {Floyd} from '../../../src/server/cards/ceos/Floyd';
 import {AsteroidMining} from '../../../src/server/cards/base/AsteroidMining';
 import {testGame} from '../../TestGame';
@@ -43,11 +44,9 @@ describe('Floyd', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    runAllActions(game);
+    player.playedCards.push(card);
+    player.cardsInHand.push(new AsteroidMining());
 
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player, /* opgActionIsActive= */ true);
   });
 });

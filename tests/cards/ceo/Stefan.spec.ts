@@ -3,10 +3,11 @@ import {ICard} from '../../../src/server/cards/ICard';
 import {Stefan} from '../../../src/server/cards/ceos/Stefan';
 import {IGame} from '../../../src/server/IGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
-import {forceGenerationEnd, fakeCard, runAllActions} from '../../TestingUtils';
+import {fakeCard, runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Stefan', () => {
   let card: Stefan;
@@ -51,14 +52,8 @@ describe('Stefan', () => {
   });
 
   it('Can only act once per game', () => {
-    const fake1 = fakeCard({tags: []});
-    player.cardsInHand.push(fake1);
+    player.cardsInHand.push(fakeCard({tags: []}));
 
-    const selectCard = cast(card.action(player), SelectCard<ICard>);
-    game.deferredActions.runNext();
-    selectCard.cb([fake1]);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

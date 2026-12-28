@@ -1,7 +1,6 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {runAllActions} from '../../TestingUtils';
 import {ICard} from '../../../src/server/cards/ICard';
@@ -13,6 +12,7 @@ import {Tate} from '../../../src/server/cards/ceos/Tate';
 import {LogMessageDataType} from '../../../src/common/logs/LogMessageDataType';
 import {toName} from '../../../src/common/utils/utils';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Tate', () => {
   let card: Tate;
@@ -91,9 +91,6 @@ describe('Tate', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

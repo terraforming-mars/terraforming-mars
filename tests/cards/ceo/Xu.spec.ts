@@ -1,37 +1,28 @@
 import {expect} from 'chai';
-import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
-import {runAllActions, forceGenerationEnd} from '../../TestingUtils';
 import {fakeCard} from '../../TestingUtils';
 import {Tag} from '../../../src/common/cards/Tag';
 import {Xu} from '../../../src/server/cards/ceos/Xu';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Xu', () => {
   let card: Xu;
   let player: TestPlayer;
   let player2: TestPlayer;
-  let game: IGame;
 
   beforeEach(() => {
     card = new Xu();
-    [game, player, player2] = testGame(2, {expansions: {ceo: true, venus: true}});
+    [/* game */, player, player2] = testGame(2, {expansions: {ceo: true, venus: true}});
     player.playedCards.push(card);
     player.megaCredits = 0;
     player2.megaCredits = 0;
   });
 
   it('Can only act once per game', () => {
-    expect(card.canAct(player)).is.true;
-
-    card.action(player);
-    runAllActions(game);
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes OPG action, has the most venus tags', () => {

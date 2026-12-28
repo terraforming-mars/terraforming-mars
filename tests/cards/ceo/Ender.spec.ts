@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
-import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {Ender} from '../../../src/server/cards/ceos/Ender';
 import {MicroMills} from '../../../src/server/cards/base/MicroMills';
@@ -8,6 +8,7 @@ import {Research} from '../../../src/server/cards/base/Research';
 import {testGame} from '../../TestGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Ender', () => {
   let card: Ender;
@@ -44,13 +45,7 @@ describe('Ender', () => {
 
   it('Can only act once per game', () => {
     player.cardsInHand.push(new Research(), new MicroMills());
-    expect(card.isDisabled).is.false;
-    expect(card.canAct(player)).is.true;
 
-    cast(card.action(player), undefined);
-
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

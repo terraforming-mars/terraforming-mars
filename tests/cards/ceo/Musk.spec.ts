@@ -8,6 +8,7 @@ import {testGame} from '../../TestGame';
 
 import {EarthOffice} from '../../../src/server/cards/base/EarthOffice';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Musk', () => {
@@ -33,12 +34,7 @@ describe('Musk', () => {
   });
 
   it('Can only act once per game', () => {
-    expect(player.titanium).to.eq(0);
-    expect(card.canAct(player)).is.true;
-    card.action(player);
-    runAllActions(player.game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes action with one Earth card, discards it', () => {

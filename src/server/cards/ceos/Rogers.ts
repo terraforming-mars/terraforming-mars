@@ -4,6 +4,7 @@ import {PlayerInput} from '../../PlayerInput';
 import {CardRenderer} from '../render/CardRenderer';
 import {CeoCard} from './CeoCard';
 
+import {ICard} from '../ICard';
 import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
 import {GlobalParameter} from '../../../common/GlobalParameter';
@@ -32,8 +33,8 @@ export class Rogers extends CeoCard {
     return undefined;
   }
 
-  public override getGlobalParameterRequirementBonus(_player: IPlayer, parameter: GlobalParameter): number {
-    if (this.opgActionIsActive === false || parameter !== GlobalParameter.VENUS) {
+  public override getGlobalParameterRequirementBonus(_player: IPlayer, _parameter: GlobalParameter, card?: ICard): number {
+    if (this.opgActionIsActive === false || !card?.tags.includes(Tag.VENUS)) {
       return 0;
     }
     // Magic number high enough to always ignore requirements.

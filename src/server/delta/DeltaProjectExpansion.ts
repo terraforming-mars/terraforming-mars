@@ -149,8 +149,8 @@ export class DeltaProjectExpansion {
       player.game.log('${0} spent ${1}:r:energy: to advance on the Delta Project track', (b) => b.player(player).number(energyCost));
     }
 
-    player.game.triggerForAllCards((owner, card) => card.onDeltaProjectAdvance?.(owner, player, steps));
     DeltaProjectExpansion.resolveReward(player, newPos);
+    player.game.triggerForAllCards((owner, card) => card.onDeltaProjectAdvance?.(owner, player, steps));
   }
 
   public static resolveReward(player: IPlayer, position: number): void {

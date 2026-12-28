@@ -2,6 +2,7 @@ import {SpaceBonus} from '../../common/boards/SpaceBonus';
 import {BoardBuilder} from './BoardBuilder';
 import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
+import {IGame} from '../IGame';
 import {MarsBoard} from './MarsBoard';
 import {Space} from './Space';
 import {
@@ -44,9 +45,9 @@ export class VastitasBorealisBoard extends MarsBoard {
     return new VastitasBorealisBoard(spaces);
   }
 
-  public override spaceCosts(space: Space): SpaceCosts {
-    const costs = super.spaceCosts(space);
-    if (space.bonus.includes(SpaceBonus.TEMPERATURE)) {
+  public override spaceCosts(space: Space, game: IGame): SpaceCosts {
+    const costs = super.spaceCosts(space, game);
+    if (space.bonus.includes(SpaceBonus.TEMPERATURE) && game.getTemperature() < game.max.temperature) {
       costs.megacredits = VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST;
       costs.tr.temperature = 1;
     }

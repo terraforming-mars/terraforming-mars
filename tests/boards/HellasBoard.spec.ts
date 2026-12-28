@@ -5,7 +5,7 @@ import {TestPlayer} from '../TestPlayer';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {SpaceName} from '../../src/common/boards/SpaceName';
 import {HellasBoard} from '../../src/server/boards/HellasBoard';
-import {runAllActions, setTemperature} from '../TestingUtils';
+import {maxOutOceans, runAllActions, setTemperature} from '../TestingUtils';
 import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {Manutech} from '../../src/server/cards/venusNext/Manutech';
@@ -110,6 +110,13 @@ describe('HellasBoard', () => {
     player.megaCredits = 6;
     availableSpacesOnLand = board.getAvailableSpacesOnLand(player);
     expect(availableSpacesOnLand.map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
+  });
+
+  it('Hellas bonus ocean space is free when all oceans are placed', () => {
+    maxOutOceans(player);
+    player.megaCredits = 0;
+
+    expect(board.getAvailableSpacesOnLand(player).map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
   });
 
   it('Calculate costs for Hellas ocean space with other costs (e.g. ares)', () => {

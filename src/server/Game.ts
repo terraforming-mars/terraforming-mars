@@ -40,6 +40,7 @@ import {SerializedGame} from './SerializedGame';
 import {SpaceBonus} from '../common/boards/SpaceBonus';
 import {TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
+import {AutomaGameHooks} from './automa/AutomaGameHooks';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
 import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GameMode} from '@/common/game/GameMode';
@@ -204,6 +205,8 @@ export class Game implements IGame, Logger {
   public readonly globalParameterTracks: GlobalParameterTracks;
   public readonly standardProjects: ReadonlyArray<IStandardProjectCard>;
 
+  public automaHooks: AutomaGameHooks | undefined;
+
   private constructor(
     id: GameId,
     name: string,
@@ -229,12 +232,16 @@ export class Game implements IGame, Logger {
     } else {
       this.gameMode = players.length === 1 ? 'solo' : 'multiplayer';
     }
+    // Set before the active player is looked up, since MarsBot can be the active player.
+    this.marsBotPlayer = marsBotPlayer;
+    this.playersPlusMarsBot = marsBotPlayer === undefined ? players : [...players, marsBotPlayer];
     const playerIds = players.map(toID);
+    const playersPlusMarsBotIds = this.playersPlusMarsBot.map(toID);
     if (playerIds.includes(first) === false) {
       throw new Error('Cannot find first player ' + first + ' in [' + playerIds + ']');
     }
-    if (playerIds.includes(activePlayer) === false) {
-      throw new Error('Cannot find active player ' + activePlayer + ' in [' + playerIds + ']');
+    if (playersPlusMarsBotIds.includes(activePlayer) === false) {
+      throw new Error('Cannot find active player ' + activePlayer + ' in [' + playersPlusMarsBotIds + ']');
     }
     if (new Set(playerIds).size !== players.length) {
       throw new Error('Duplicate player found: [' + playerIds + ']');
@@ -262,8 +269,6 @@ export class Game implements IGame, Logger {
         this.monsInsuranceOwner = player;
       }
     });
-    this.marsBotPlayer = marsBotPlayer;
-    this.playersPlusMarsBot = marsBotPlayer === undefined ? players : [...players, marsBotPlayer];
     this.marsBotPlayer?.setup(this);
 
     this.tags = tags;
@@ -325,7 +330,7 @@ export class Game implements IGame, Logger {
       }
     }
 
-    if (players.length === 1) {
+    if (players.length === 1 && !gameOptions.automa) {
       gameOptions.draftVariant = false;
       gameOptions.initialDraftVariant = false;
       gameOptions.preludeDraftVariant = false;
@@ -370,7 +375,7 @@ export class Game implements IGame, Logger {
 
     if (players.length === 1) {
       if (marsBotPlayer !== undefined) {
-        AutomaGameSetup.setup(game, marsBotPlayer);
+        game.automaHooks = AutomaGameSetup.setup(game, marsBotPlayer);
       } else {
         //  Setup solo player's starting tiles
         GameSetup.setupNeutralPlayer(game);
@@ -540,12 +545,15 @@ export class Game implements IGame, Logger {
     if (this.turmoil !== undefined) {
       result.turmoil = this.turmoil.serialize();
     }
+    if (this.automaHooks !== undefined) {
+      result.automaState = this.automaHooks.serialize();
+    }
     return result;
   }
 
   // Function to retrieve a player by it's id
   public getPlayerById(id: PlayerId): IPlayer {
-    const player = this.players.find((p) => p.id === id);
+    const player = this.playersPlusMarsBot.find((p) => p.id === id);
     if (player === undefined) {
       throw new Error(`player ${id} does not exist on game ${this.id}`);
     }
@@ -784,6 +792,7 @@ export class Game implements IGame, Logger {
     this.phase = Phase.RESEARCH;
     this.researchedPlayers.clear();
     this.save();
+    this.automaHooks?.handleResearchPhase();
     this.players.forEach((player) => {
       player.runResearchPhase();
     });
@@ -1052,7 +1061,7 @@ export class Game implements IGame, Logger {
   }
 
   private allPlayersHavePassed(): boolean {
-    for (const player of this.players) {
+    for (const player of this.playersPlusMarsBot) {
       if (!this.hasPassedThisActionPhase(player)) {
         return false;
       }
@@ -1077,30 +1086,30 @@ export class Game implements IGame, Logger {
         this.passedPlayers.clear();
         this.potentiallyChangeFirstPlayer();
 
-        this.startActionsForPlayer(this.first);
+        this.startActionsForPlayer(this.automaHooks?.getFirstPlayerForActionPhase() ?? this.first);
       }
     });
   }
 
   public getPlayerBefore(player: IPlayer): IPlayer {
-    const playerIndex = this.players.indexOf(player);
+    const playerIndex = this.playersPlusMarsBot.indexOf(player);
     if (playerIndex === -1) {
       throw new Error(`Player ${player.id} not in game ${this.id}`);
     }
 
     // Go to the end of the array if stand at the start
-    return this.players[(playerIndex === 0) ? this.players.length - 1 : playerIndex - 1];
+    return this.playersPlusMarsBot[(playerIndex === 0) ? this.playersPlusMarsBot.length - 1 : playerIndex - 1];
   }
 
   public getPlayerAfter(player: IPlayer): IPlayer {
-    const playerIndex = this.players.indexOf(player);
+    const playerIndex = this.playersPlusMarsBot.indexOf(player);
 
     if (playerIndex === -1) {
       throw new Error(`Player ${player.id} not in game ${this.id}`);
     }
 
     // Go to the beginning of the array if we reached the end
-    return this.players[(playerIndex + 1 >= this.players.length) ? 0 : playerIndex + 1];
+    return this.playersPlusMarsBot[(playerIndex + 1 >= this.playersPlusMarsBot.length) ? 0 : playerIndex + 1];
   }
 
   public playerIsFinishedTakingActions(): void {
@@ -1201,6 +1210,9 @@ export class Game implements IGame, Logger {
     player.actionsTakenThisGame++;
     player.actionsTakenThisRound = 0;
 
+    if (this.automaHooks?.handleStartActions(player)) {
+      return;
+    }
     player.takeAction();
   }
 
@@ -1841,6 +1853,9 @@ export class Game implements IGame, Logger {
     game.undoCount = d.undoCount ?? 0;
     game.temperature = d.temperature;
     game.venusScaleLevel = d.venusScaleLevel;
+    if (d.automaState !== undefined) {
+      game.automaHooks = AutomaGameSetup.deserialize(d.automaState, game);
+    }
     game.activePlayer = game.getPlayerById(d.activePlayer);
     game.draftRound = d.draftRound;
     game.initialDraftIteration = d.initialDraftIteration;

@@ -19,10 +19,12 @@ import {AwardName} from '../common/ma/AwardName';
 import {GlobalParameter} from '../common/GlobalParameter';
 import {MilestoneName} from '../common/ma/MilestoneName';
 import {Tag} from '../common/cards/Tag';
+import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
 
 export type SerializedGame = {
     activePlayer: PlayerId;
     aresData?: AresData;
+    automaState?: SerializedMarsBot;
     awards: Array<AwardName>;
     beholdTheEmperor?: boolean;
     board: SerializedBoard;

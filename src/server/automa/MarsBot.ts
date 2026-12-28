@@ -32,7 +32,6 @@ import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
  * The MarsBot opponent: its board, its M€ and floaters, and its bonus and action decks.
  *
  * It is not a `Player`. It drives the `Player` that owns its tiles and holds its TR from outside.
- * Nothing creates it yet: the game's hooks into it and the client model come later.
  */
 export class MarsBot implements IMarsBot {
   public readonly player: IPlayer;

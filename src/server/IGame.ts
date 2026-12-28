@@ -21,6 +21,7 @@ import {GlobalParameterMaximums} from '../common/boards/GlobalParameterMaximums'
 import {TileType} from '../common/TileType';
 import {ICard} from './cards/ICard';
 import {Turmoil} from './turmoil/Turmoil';
+import {AutomaGameHooks} from './automa/AutomaGameHooks';
 import {AresData} from '../common/ares/AresData';
 import {MoonData} from './moon/MoonData';
 import {GameRandom} from '../common/utils/Random';
@@ -105,6 +106,9 @@ export interface IGame extends Logger {
   moonData: MoonData | undefined;
   pathfindersData: PathfindersData | undefined;
   underworldData: UnderworldData;
+
+  /** The hooks MarsBot plays the game through. Undefined without MarsBot. */
+  automaHooks: AutomaGameHooks | undefined;
 
   // Card-specific data
 

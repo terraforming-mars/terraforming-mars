@@ -1,8 +1,16 @@
 import {GameId, PlayerId} from '@/common/Types';
+import {TrackDefinition} from '@/common/automa/AutomaTypes';
+import {BoardName} from '@/common/boards/BoardName';
 import {DELEGATES_PER_PLAYER} from '@/common/constants';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {Player} from '@/server/Player';
+import {AutomaGameHooks} from '@/server/automa/AutomaGameHooks';
+import {MarsBot} from '@/server/automa/MarsBot';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
+import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
+import {MARSBOT_BOARDS} from '@/server/automa/boards/MarsBotBoards';
+import {GameOptions} from '@/server/game/GameOptions';
 
 export class AutomaGameSetup {
   /**
@@ -15,11 +23,34 @@ export class AutomaGameSetup {
     return new Player('MarsBot', 'bronze', false, 0, playerId);
   }
 
-  /** Gives MarsBot its delegates in a new automa game when Turmoil is on. */
-  public static setup(game: IGame, marsBotPlayer: IPlayer): void {
+  /** Builds MarsBot for a new game and returns the hooks that let it into `game`. */
+  public static setup(game: IGame, marsBotPlayer: IPlayer): AutomaGameHooks {
+    const marsBot = new MarsBot(game, AutomaGameSetup.getBoardData(game.gameOptions));
     if (game.turmoil !== undefined) {
       game.turmoil.delegateReserve.add(marsBotPlayer, DELEGATES_PER_PLAYER);
       game.log('${0}: 7 delegates placed in reserve (Turmoil)', (b) => b.player(marsBotPlayer));
     }
+    marsBot.actionDeck.buildInitialDeck();
+    return AutomaGameSetup.createHooks(marsBot);
+  }
+
+  /** Loads MarsBot from a save and returns the hooks that let it into `game`. */
+  public static deserialize(d: SerializedMarsBot, game: IGame): AutomaGameHooks {
+    return AutomaGameSetup.createHooks(MarsBot.deserialize(d, game, AutomaGameSetup.getBoardData(game.gameOptions)));
+  }
+
+  private static createHooks(marsBot: MarsBot): AutomaGameHooks {
+    marsBot.player.tags = new MarsBotTags(marsBot.player, marsBot.marsBotBoard);
+    return new AutomaGameHooks(marsBot);
+  }
+
+  /** Gets the MarsBot board of the game's map, or Tharsis's with the Milestones & Awards expansion (rulebook C, p.13). */
+  private static getBoardData(gameOptions: GameOptions): ReadonlyArray<TrackDefinition> {
+    const boardName = gameOptions.modularMA ? BoardName.THARSIS : gameOptions.boardName;
+    const board = MARSBOT_BOARDS[boardName];
+    if (board === undefined) {
+      throw new Error(`No MarsBot board for ${boardName}`);
+    }
+    return board;
   }
 }

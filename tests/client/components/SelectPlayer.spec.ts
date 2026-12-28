@@ -59,15 +59,15 @@ describe('SelectPlayer', () => {
   });
 
   for (const run of [
-    {selected: undefined, expected: [false, false]},
-    {selected: 'red', expected: [true, false]},
+    {initial: undefined, expected: [false, false]},
+    {initial: 'red', expected: [true, false]},
   ] as const) {
     it('selection at the start ' + JSON.stringify(run), () => {
       const selectPlayer = mount(SelectPlayer, {
         ...globalConfig,
         props: {
           playerView: {players: players} as PlayerViewModel,
-          playerinput: {type: 'player', title: '', buttonLabel: '', players: ['red', 'blue'], selected: run.selected},
+          playerinput: {type: 'player', title: '', buttonLabel: '', players: ['red', 'blue'], initial: run.initial},
           onsave: () => {},
         },
       });

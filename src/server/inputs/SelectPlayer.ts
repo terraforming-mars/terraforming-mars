@@ -10,7 +10,7 @@ export class SelectPlayer extends BasePlayerInput<IPlayer> {
     public players: ReadonlyArray<IPlayer>,
     title: string | Message,
     buttonLabel: string = 'Save',
-    public selected?: IPlayer) {
+    public initial?: IPlayer) {
     super('player', title);
     this.buttonLabel = buttonLabel;
   }
@@ -21,7 +21,7 @@ export class SelectPlayer extends BasePlayerInput<IPlayer> {
       buttonLabel: this.buttonLabel,
       type: 'player',
       players: this.players.map((player) => player.color),
-      selected: this.selected?.color,
+      initial: this.initial?.color,
     };
   }
 

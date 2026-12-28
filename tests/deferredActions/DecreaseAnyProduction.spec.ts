@@ -71,7 +71,7 @@ describe('DecreaseAnyProduction', () => {
 
       const selectPlayer = cast(decreaseAnyProduction.execute(), SelectPlayer);
 
-      expect(selectPlayer.toModel().selected).eq(run.expected);
+      expect(selectPlayer.toModel().initial).eq(run.expected);
     });
   }
 

@@ -10,7 +10,7 @@ describe('InfoPanel', () => {
       ...globalConfig,
       props: {
         gameOptions: fakeGameOptionsModel(),
-        playerNumber: 2,
+        gameMode: 'multiplayer',
         lastSoloGeneration: 14,
         deckSize: 0,
         discardPileSize: 0,
@@ -25,7 +25,7 @@ describe('InfoPanel', () => {
       ...globalConfig,
       props: {
         gameOptions: fakeGameOptionsModel(),
-        playerNumber: 2,
+        gameMode: 'multiplayer',
         lastSoloGeneration: 14,
         deckSize: 150,
         discardPileSize: 12,

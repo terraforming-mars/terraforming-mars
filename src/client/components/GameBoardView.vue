@@ -33,7 +33,7 @@
 
   <DeltaProjectBoard v-if="game.gameOptions.expansions.deltaProject" :players="players" />
 
-  <div v-if="players.length > 1" class="player-home-block--milestones-and-awards">
+  <div v-if="game.mode !== 'solo'" class="player-home-block--milestones-and-awards">
     <a class="hotkey-target"></a>
     <Milestones :milestones="game.milestones" />
     <Awards :awards="game.awards" />

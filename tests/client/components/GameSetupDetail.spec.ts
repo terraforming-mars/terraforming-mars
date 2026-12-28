@@ -9,7 +9,7 @@ describe('GameSetupDetail', () => {
     const wrapper = shallowMount(GameSetupDetail, {
       ...globalConfig,
       props: {
-        playerNumber: 2,
+        gameMode: 'multiplayer',
         gameOptions: fakeGameOptionsModel(),
         lastSoloGeneration: 14,
       },

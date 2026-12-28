@@ -12,7 +12,7 @@ describe('Sidebar', () => {
     const wrapper = shallowMount(Sidebar, {
       ...globalConfig,
       props: {
-        playerNumber: 2,
+        gameMode: 'multiplayer',
         gameOptions: fakeGameOptionsModel(),
         actingPlayer: true,
         playerColor: 'blue',

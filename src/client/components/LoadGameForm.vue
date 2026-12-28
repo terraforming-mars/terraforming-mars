@@ -70,7 +70,7 @@ export default defineComponent({
           return resp.json();
         })
         .then((response: SimpleGameModel) => {
-          if (response.players.length === 1) {
+          if (response.mode !== 'multiplayer') {
             window.location.href = 'player?id=' + response.players[0].id;
             return;
           } else {

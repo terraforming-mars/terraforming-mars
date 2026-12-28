@@ -26,7 +26,7 @@
     <div class="spacing-setup"></div>
     <div v-if="game !== undefined">
       <h1 v-i18n>Game settings</h1>
-      <GameSetupDetail :gameOptions="game.gameOptions" :playerNumber="game.players.length" :lastSoloGeneration="game.lastSoloGeneration" />
+      <GameSetupDetail :gameOptions="game.gameOptions" :gameMode="game.mode" :lastSoloGeneration="game.lastSoloGeneration" />
     </div>
   </div>
 </template>

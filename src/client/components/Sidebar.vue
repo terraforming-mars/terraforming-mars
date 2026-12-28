@@ -48,7 +48,7 @@
         :class="{'sidebar-item--is-active': ui.gamesetup_detail_open}"
         @click="ui.gamesetup_detail_open = !ui.gamesetup_detail_open"
         :title="$t('game setup details')"></i>
-      <InfoPanel v-if="ui.gamesetup_detail_open" :gameOptions="gameOptions" :playerNumber="playerNumber" :lastSoloGeneration="lastSoloGeneration" :deckSize="deckSize" :discardPileSize="discardPileSize" :otherDeckSizes="otherDeckSizes" @close="ui.gamesetup_detail_open=false" />
+      <InfoPanel v-if="ui.gamesetup_detail_open" :gameOptions="gameOptions" :gameMode="gameMode" :lastSoloGeneration="lastSoloGeneration" :deckSize="deckSize" :discardPileSize="discardPileSize" :otherDeckSizes="otherDeckSizes" @close="ui.gamesetup_detail_open=false" />
     </div>
 
     <a href="help" target="_blank">
@@ -71,6 +71,7 @@ import {PartyName} from '@/common/turmoil/PartyName';
 import InfoPanel from '@/client/components/InfoPanel.vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import {OtherDeckSizesModel} from '@/common/models/GameModel';
+import {GameMode} from '@/common/game/GameMode';
 import GlobalParameterValue from '@/client/components/GlobalParameterValue.vue';
 import MoonGlobalParameterValue from '@/client/components/moon/MoonGlobalParameterValue.vue';
 import {GlobalParameter} from '@/common/GlobalParameter';
@@ -81,8 +82,8 @@ import LanguageIcon from '@/client/components/LanguageIcon.vue';
 export default defineComponent({
   name: 'Sidebar',
   props: {
-    playerNumber: {
-      type: Number,
+    gameMode: {
+      type: String as () => GameMode,
       required: true,
     },
     gameOptions: {

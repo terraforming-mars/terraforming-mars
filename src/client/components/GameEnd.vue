@@ -2,7 +2,7 @@
   <div id="game-end" class="game_end_cont">
     <h1><HomeLink>{{ constants.APP_NAME }} - Game finished!</HomeLink></h1>
     <div class="game_end">
-      <div v-if="isSoloGame">
+      <div v-if="game.mode === 'solo'">
         <div v-if="game.isSoloModeWin">
           <div class="game-end-success">
             <h2 v-i18n>You win!</h2>
@@ -62,7 +62,7 @@
           </a>
         </div>
       </div>
-      <div v-if="(!isSoloGame || game.isSoloModeWin) && marsBotPlayer === undefined" class="game-end-winner-announcement">
+      <div v-if="game.mode === 'multiplayer' || (game.mode === 'solo' && game.isSoloModeWin)" class="game-end-winner-announcement">
         <span v-for="p in winners" :key="p.color"><span :class="'log-player ' + getEndGamePlayerRowColorClass(p.color)">{{ p.name }}</span></span> <span v-i18n>won!</span>
       </div>
       <div class="game_end_victory_points">
@@ -314,9 +314,6 @@ export default defineComponent({
         }
       }
       return winners;
-    },
-    isSoloGame(): boolean {
-      return this.participant.players.length === 1;
     },
     vpDataset(): ReadonlyArray<DataSet> {
       return this.scoredPlayers.map((player) => {

@@ -1,7 +1,7 @@
 <template>
-  <div class="players-overview" v-if="hasPlayers" :class="{'players-overview--marsbot': hasMarsBot}">
+  <div class="players-overview" v-if="hasPlayers" :class="{'players-overview--marsbot': playerView.game.mode === 'automa'}">
     <OverviewSettings />
-    <div class="other-player" v-if="thisPlayer === undefined || players.length > 1">
+    <div class="other-player" v-if="thisPlayer === undefined || playerView.game.mode !== 'solo'">
       <div v-for="(otherPlayer, index) in playersInOrder" :key="otherPlayer.color">
         <OtherPlayer v-if="thisPlayer === undefined || otherPlayer.color !== thisPlayer.color" :player="otherPlayer" :playerIndex="index" />
       </div>
@@ -15,7 +15,7 @@
         :playerIndex="index" />
       <MarsBotRow v-else :player="p" :marsBot="p.marsBot" :showVp="showMarsBotVp" />
     </template>
-    <div v-if="players.length > 1 && thisPlayer !== undefined" class="player-divider"></div>
+    <div v-if="playerView.game.mode !== 'solo' && thisPlayer !== undefined" class="player-divider"></div>
     <PlayerInfo
       v-if="thisPlayer !== undefined"
       :player="thisPlayer"
@@ -91,9 +91,6 @@ export default defineComponent({
         .concat(players.slice(0, currentPlayerOffset));
       // return all but the focused user
       return result.slice(0, -1);
-    },
-    hasMarsBot(): boolean {
-      return this.players.some((player) => player.marsBot !== undefined);
     },
     showMarsBotVp(): boolean {
       // Hidden only while the game shows nobody's VP.

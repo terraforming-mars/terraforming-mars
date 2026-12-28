@@ -60,7 +60,7 @@ export class SolarStorm extends Card implements IProjectCard {
    */
   public override bespokePlayBefore(player: IPlayer) {
     const game = player.game;
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       game.someoneHasRemovedOtherPlayersPlants = true;
     }
     game.players.forEach((target) => this.removePlants(player, target));

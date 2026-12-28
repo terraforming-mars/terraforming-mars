@@ -188,7 +188,7 @@ export class Executor implements BehaviorExecutor {
       const r = behavior.removeResourcesFromAnyCard;
       const source = r.source ?? 'self';
       // Solo mode has no opponents to steal from, but the attack still resolves (as insurance) — see execute().
-      if (!(source !== 'self' && game.isSoloMode())) {
+      if (!(source !== 'self' && game.gameMode === 'solo')) {
         const count = ctx.count(r.count ?? 1);
         if (RemoveResourcesFromCard.getAvailableTargetCards(player, r.type, source, count).length === 0) {
           return false;
@@ -197,7 +197,7 @@ export class Executor implements BehaviorExecutor {
     }
 
     if (behavior.decreaseAnyProduction !== undefined) {
-      if (!game.isSoloMode()) {
+      if (game.gameMode !== 'solo') {
         const dap = behavior.decreaseAnyProduction;
         const targets = game.players.filter((p) => p.canHaveProductionReduced(dap.type, dap.count, player));
 

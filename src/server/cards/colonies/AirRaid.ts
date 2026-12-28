@@ -37,7 +37,7 @@ export class AirRaid extends Card implements IProjectCard {
     if (player.getResourceCount(CardResource.FLOATER) === 0) {
       return false;
     }
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return true;
     }
     return StealResources.getCandidates(player, Resource.MEGACREDITS, 5, true).length > 0;

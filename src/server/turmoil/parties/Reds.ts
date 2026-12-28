@@ -30,7 +30,7 @@ class RedsBonus01 implements IBonus {
   }
 
   grant(game: IGame) {
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       const player = game.players[0];
       if (player.terraformRating <= 20) {
         player.increaseTerraformRating();
@@ -58,7 +58,7 @@ class RedsBonus02 implements IBonus {
   }
 
   grant(game: IGame) {
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       const player = game.players[0];
       if (player.terraformRating > 20) {
         player.decreaseTerraformRating();

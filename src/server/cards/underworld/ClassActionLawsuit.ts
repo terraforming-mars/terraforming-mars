@@ -40,7 +40,7 @@ export class ClassActionLawsuit extends Card implements IProjectCard {
   }
 
   public override bespokeCanPlay(player: IPlayer): boolean {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       this.addWarning('noEffect');
     } else {
       const analysis = this.analyzeCorruption(player);
@@ -57,7 +57,7 @@ export class ClassActionLawsuit extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return undefined;
     }
     const analysis = this.analyzeCorruption(player);

@@ -52,7 +52,7 @@ export class CloneTroopers extends Card implements IActionCard, IProjectCard {
         player.addResourceTo(this, {log: true});
         return undefined;
       }));
-      if (player.game.isSoloMode()) {
+      if (player.game.gameMode === 'solo') {
         options.options.push(new SelectResource('Steal a resource')
           .andThen((resource) => {
             player.stock.add(resource, 1);

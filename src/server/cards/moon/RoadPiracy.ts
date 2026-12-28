@@ -83,7 +83,7 @@ export class RoadPiracy extends Card implements IProjectCard {
     const game = player.game;
     const stealSteel = message('Steal ${0} steel', (b) => b.number(6));
     const stealTitanium = message('Steal ${0} titanium', (b) => b.number(4));
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       return new OrOptions(
         new SelectOption(stealSteel, 'Steal steel').andThen(() => {
           player.steel += 6;

@@ -37,7 +37,7 @@ export class DecreaseAnyProduction extends DeferredAction<boolean> {
   }
 
   public execute() {
-    if (this.player.game.isSoloMode()) {
+    if (this.player.game.gameMode === 'solo') {
       this.player.resolveInsuranceInSoloGame();
       this.cb(true);
     } else {

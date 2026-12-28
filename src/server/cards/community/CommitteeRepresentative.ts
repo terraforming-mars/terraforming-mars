@@ -33,7 +33,7 @@ export class CommitteeRepresentative extends PreludeCard implements IProjectCard
     player.defer(() => {
       const game = player.game;
       // Awards are disabled for 1 player games
-      if (game.isSoloMode() || game.allAwardsFunded()) {
+      if (game.gameMode === 'solo' || game.allAwardsFunded()) {
         return undefined;
       }
       const funded = game.fundedAwards.map((fa) => fa.award);

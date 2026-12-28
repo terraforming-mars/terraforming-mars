@@ -61,7 +61,7 @@ export class RemoveResourcesFromCard extends DeferredAction<Response> {
   }
 
   public execute() {
-    if (this.source !== 'self' && this.player.game.isSoloMode()) {
+    if (this.source !== 'self' && this.player.game.gameMode === 'solo') {
       this.player.resolveInsuranceInSoloGame();
       this.cb({card: undefined, owner: undefined, proceed: true});
       return undefined;

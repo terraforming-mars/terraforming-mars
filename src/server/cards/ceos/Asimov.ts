@@ -38,7 +38,7 @@ export class Asimov extends CeoCard {
     if (!super.canAct(player)) {
       return false;
     }
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       // Awards are disabled in solo mode
       return false;
     }

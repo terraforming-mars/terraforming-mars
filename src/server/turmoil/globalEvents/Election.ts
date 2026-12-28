@@ -28,7 +28,7 @@ export class Election extends GlobalEvent implements IGlobalEvent {
     const turmoil = Turmoil.getTurmoil(game);
 
     // Solo
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       const player = game.players[0];
       const score = this.getScore(player, turmoil, game);
       if (score >= 10) {

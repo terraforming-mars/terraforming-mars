@@ -32,7 +32,7 @@ export class MediaFrenzy extends Card implements IProjectCard {
   }
 
   public override bespokeCanPlay(player: IPlayer): boolean {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return true;
     }
     return this.opponentsWithCorruption(player).length > 0;
@@ -40,7 +40,7 @@ export class MediaFrenzy extends Card implements IProjectCard {
 
 
   public override bespokePlay(player: IPlayer) {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return undefined;
     }
 

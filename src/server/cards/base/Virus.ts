@@ -32,7 +32,7 @@ export class Virus extends Card implements IProjectCard {
   }
   public override bespokePlay(player: IPlayer): PlayerInput | undefined {
     const game = player.game;
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       const option = player.resolveNeutralPlayerAttack('Remove plants or animals from the neutral opponent', {
         onAttack: () => {
           game.someoneHasRemovedOtherPlayersPlants = true;

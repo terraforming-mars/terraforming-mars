@@ -39,7 +39,7 @@ export class TradeAdvance extends PreludeCard implements IProjectCard {
       return undefined;
     });
 
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       player.megaCredits += 10;
     } else {
       player.megaCredits += 2;

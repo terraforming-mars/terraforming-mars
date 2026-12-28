@@ -33,7 +33,7 @@ export class HiredRaiders extends Card implements IProjectCard {
 
   public override bespokePlay(player: IPlayer) {
     const amount = 4 + (1 * player.underworldData.corruption);
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       player.megaCredits += amount;
       LogHelper.logStealFromNeutralPlayer(player, Resource.MEGACREDITS, amount);
     }

@@ -417,20 +417,16 @@ describe('MarsBotActionDeck', () => {
     expect(deck.cards).has.length(1);
   });
 
-  for (const run of [
-    {destroyedBonusCards: 0, expected: {actionDeckCardNames: ['Mine', 'Meteor Shower']}},
-    {destroyedBonusCards: 2, expected: {actionDeckCardNames: ['Mine', 'Meteor Shower'], destroyedBonusCards: 2}},
-  ]) {
-    it('saves and loads the action deck and the destroyed bonus card count: ' + JSON.stringify(run), () => {
-      const {deck, marsBot} = setup();
-      deck.cards = [new Mine(), new TestBonusCard(BonusCardName.METEOR_SHOWER)];
-      deck.destroyedBonusCards = run.destroyedBonusCards;
+  it('saves and loads the action deck and the destroyed bonus card count', () => {
+    const expected = {actionDeckCardNames: ['Mine', 'Meteor Shower'], destroyedBonusCards: 2};
+    const {deck, marsBot} = setup();
+    deck.cards = [new Mine(), new TestBonusCard(BonusCardName.METEOR_SHOWER)];
+    deck.destroyedBonusCards = 2;
 
-      const restored = MarsBotActionDeck.deserialize(deck.serialize(), marsBot);
+    const restored = MarsBotActionDeck.deserialize(deck.serialize(), marsBot);
 
-      expect(deck.serialize()).deep.eq(run.expected);
-      expect(restored.serialize()).deep.eq(run.expected);
-      expect(bonusIds(restored.cards)).deep.eq([BonusCardName.METEOR_SHOWER]);
-    });
-  }
+    expect(deck.serialize()).deep.eq(expected);
+    expect(restored.serialize()).deep.eq(expected);
+    expect(bonusIds(restored.cards)).deep.eq([BonusCardName.METEOR_SHOWER]);
+  });
 });

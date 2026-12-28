@@ -6,13 +6,14 @@ import {TileType} from '@/common/TileType';
 import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {VictoryPointsBreakdown} from '@/common/game/VictoryPointsBreakdown';
-import {definedOrThrow, inplaceRemove} from '@/common/utils/utils';
+import {definedOrThrow, inplaceRemove, toName} from '@/common/utils/utils';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {LogHelper} from '@/server/LogHelper';
 import {IAward} from '@/server/awards/IAward';
 import {Space} from '@/server/boards/Space';
 import {IProjectCard} from '@/server/cards/IProjectCard';
+import {cardsFromJSON} from '@/server/createCard';
 import {calculateVictoryPoints} from '@/server/game/calculateVictoryPoints';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
@@ -23,6 +24,7 @@ import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotTurnResolver} from '@/server/automa/MarsBotTurnResolver';
 import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
 import {MarsBotColonyPlacer} from '@/server/automa/colonies/MarsBotColonyPlacer';
+import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
 import {MarsBotShippingBoard} from '@/server/automa/colonies/MarsBotShippingBoard';
 import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
 
@@ -30,16 +32,15 @@ import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
  * The MarsBot opponent: its board, its M€ and floaters, and its bonus and action decks.
  *
  * It is not a `Player`. It drives the `Player` that owns its tiles and holds its TR from outside.
- * Nothing creates it yet: the game's hooks into it, save and restore, and the client model come later.
+ * Nothing creates it yet: the game's hooks into it and the client model come later.
  */
 export class MarsBot implements IMarsBot {
   public readonly player: IPlayer;
   public readonly humanPlayer: IPlayer;
   public readonly marsBotBoard: MarsBotBoard;
-  public readonly bonusDeck: MarsBotBonusDeck;
-  public readonly actionDeck: MarsBotActionDeck;
+  public actionDeck: MarsBotActionDeck;
   /** Where the bot's colonies and trades store their resources, and its floaters without Venus Next (rulebook C, p.5). */
-  public readonly shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
+  public shippingBoard: MarsBotShippingBoard = new MarsBotShippingBoard(this);
   private readonly milestoneAwardEval: MarsBotMilestoneAwardEval = new MarsBotMilestoneAwardEval(this);
   private readonly tilePlacer: MarsBotTilePlacer = new MarsBotTilePlacer(this);
   private readonly turnResolver: MarsBotTurnResolver = new MarsBotTurnResolver(this, this.tilePlacer);
@@ -62,16 +63,16 @@ export class MarsBot implements IMarsBot {
   constructor(
     public readonly game: IGame,
     boardData: ReadonlyArray<TrackDefinition>,
-  ) {
-    this.player = definedOrThrow(game.marsBotPlayer);
-    this.humanPlayer = game.players[0];
-    this.marsBotBoard = new MarsBotBoard(boardData);
-    this.bonusDeck = MarsBotBonusDeck.create(game.rng, {
+    public readonly bonusDeck: MarsBotBonusDeck = MarsBotBonusDeck.create(game.rng, {
       venus: game.gameOptions.expansions.venus,
       colonies: game.gameOptions.expansions.colonies,
       boardName: game.gameOptions.boardName,
       modularMA: game.gameOptions.modularMA,
-    });
+    }),
+  ) {
+    this.player = definedOrThrow(game.marsBotPlayer);
+    this.humanPlayer = game.players[0];
+    this.marsBotBoard = new MarsBotBoard(boardData);
     this.actionDeck = new MarsBotActionDeck(this);
   }
 
@@ -492,5 +493,47 @@ export class MarsBot implements IMarsBot {
 
   public setCorpState(key: string, value: number): void {
     this.corpSpecificState.set(key, value);
+  }
+
+  public serialize(): SerializedMarsBot {
+    return {
+      trackPositions: this.marsBotBoard.tracks.map((track) => track.position),
+      trackRegressedPositions: this.marsBotBoard.tracks.map((track) => Array.from(track.regressedPositions)),
+      megacredits: this.megacredits,
+      floaters: this.floaters,
+      ...this.actionDeck.serialize(),
+      bonusDeck: this.bonusDeck.serialize(),
+      playedProjectCardNames: this.playedProjectCards.map(toName),
+      terraformRating: this.player.terraformRating,
+      globalParameterSteps: {...this.player.globalParameterSteps},
+      corpSpecificState: Object.fromEntries(this.corpSpecificState),
+      hasSecondTradeFleet: this.player.colonies.getFleetSize() > 1,
+      markerSpaceIds: [...this.markerSpaceIds],
+      neuralInstanceSpaceId: this.neuralInstanceSpace?.id,
+      shippingBoard: this.shippingBoard.serialize(),
+      temperatureRaises: this.temperatureRaises,
+    };
+  }
+
+  /** Loads the bot, and what its player holds: that player isn't serialized with the other players. */
+  public static deserialize(d: SerializedMarsBot, game: IGame, boardData: ReadonlyArray<TrackDefinition>): MarsBot {
+    const marsBot = new MarsBot(game, boardData, MarsBotBonusDeck.deserialize(d.bonusDeck, game.rng));
+    marsBot.marsBotBoard.tracks.forEach((track, index) => {
+      track.position = d.trackPositions[index];
+      track.regressedPositions = new Set(d.trackRegressedPositions[index]);
+    });
+    marsBot.megacredits = d.megacredits;
+    marsBot.floaters = d.floaters;
+    marsBot.actionDeck = MarsBotActionDeck.deserialize(d, marsBot);
+    marsBot.playedProjectCards = cardsFromJSON(d.playedProjectCardNames);
+    marsBot.player.setTerraformRating(d.terraformRating);
+    Object.assign(marsBot.player.globalParameterSteps, d.globalParameterSteps);
+    marsBot.corpSpecificState = new Map(Object.entries(d.corpSpecificState));
+    marsBot.player.colonies.setFleetSize(d.hasSecondTradeFleet ? 2 : 1);
+    marsBot.markerSpaceIds = [...d.markerSpaceIds];
+    marsBot.neuralInstanceSpace = game.board.spaces.find((space) => space.id === d.neuralInstanceSpaceId);
+    marsBot.shippingBoard = MarsBotShippingBoard.deserialize(d.shippingBoard, marsBot);
+    marsBot.temperatureRaises = d.temperatureRaises;
+    return marsBot;
   }
 }

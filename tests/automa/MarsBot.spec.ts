@@ -3,9 +3,11 @@ import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
+import {GlobalParameter} from '@/common/GlobalParameter';
 import {Phase} from '@/common/Phase';
 import {definedOrThrow, toName} from '@/common/utils/utils';
 import {MarsBot} from '@/server/automa/MarsBot';
+import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {MarsBotBonusCard} from '@/server/automa/bonusCards/MarsBotBonusCard';
 import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
@@ -86,6 +88,35 @@ describe('MarsBot', () => {
     marsBot.megacredits = 16; // 1 VP for each 5 M€ in generation 15
 
     expect(marsBot.getVictoryPoints().total).eq(marsBot.player.terraformRating + 3);
+  });
+
+  it('restores what it saved', () => {
+    const saved: SerializedMarsBot = {
+      trackPositions: [1, 2, 3, 4, 5, 6, 7],
+      trackRegressedPositions: [[2], [], [], [], [], [], [8, 9]],
+      megacredits: 12,
+      actionDeckCardNames: [CardName.MICRO_MILLS, BonusCardName.LOBBYISTS],
+      bonusDeck: {drawPile: [BonusCardName.METEOR_SHOWER, CardName.BIRDS], discardPile: [BonusCardName.INVASIVE_SPECIES]},
+      playedProjectCardNames: [CardName.FISH],
+      terraformRating: 31,
+      globalParameterSteps: {...newMarsBot().player.globalParameterSteps, [GlobalParameter.OXYGEN]: 3},
+      corpSpecificState: {plantResources: 2},
+      destroyedBonusCards: 1,
+      floaters: 2,
+      hasSecondTradeFleet: true,
+      markerSpaceIds: ['35'],
+      neuralInstanceSpaceId: '36',
+      shippingBoard: {[ColonyName.LUNA]: 3},
+      temperatureRaises: 4,
+    };
+    const [game] = testGame(1, {automa: true});
+    const random = game.rng.serialize();
+
+    const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);
+
+    expect(marsBot.serialize()).deep.eq(saved);
+    // A loaded game goes on with the random numbers it was saved with.
+    expect(game.rng.serialize()).deep.eq(random);
   });
 
   it('gains M€, and loses no more than it has', () => {

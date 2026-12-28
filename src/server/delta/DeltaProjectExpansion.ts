@@ -143,13 +143,14 @@ export class DeltaProjectExpansion {
     player.stock.deduct(Resource.ENERGY, energyCost);
     progress.position = newPos;
 
-    DeltaProjectExpansion.resolveReward(player, newPos);
-
     if (energyCost === 0) {
       player.game.log('${0} advanced on the Delta Project track for free', (b) => b.player(player));
     } else {
       player.game.log('${0} spent ${1}:r:energy: to advance on the Delta Project track', (b) => b.player(player).number(energyCost));
     }
+
+    DeltaProjectExpansion.resolveReward(player, newPos);
+    player.game.triggerForAllCards((owner, card) => card.onDeltaProjectAdvance?.(owner, player, steps));
   }
 
   public static resolveReward(player: IPlayer, position: number): void {

@@ -302,8 +302,10 @@ export interface IPlayer {
   /**
    * For the given global parameter, return a sum of all requirements bonuses this
    * player has thanks to played cards, Turmoil policies, etcetera.
+   *
+   * `card` is the card whose requirements are being tested.
    */
-  getGlobalParameterRequirementBonus(parameter: GlobalParameter): number;
+  getGlobalParameterRequirementBonus(parameter: GlobalParameter, card?: ICard): number;
   /**
    * When Ecology Experts evaluates whether it can be played, it needs
    * this temporary requirement bonus for global parameters.

@@ -509,10 +509,10 @@ export class Player implements IPlayer {
     return count;
   }
 
-  public getGlobalParameterRequirementBonus(parameter: GlobalParameter): number {
+  public getGlobalParameterRequirementBonus(parameter: GlobalParameter, card?: ICard): number {
     let requirementsBonus = this.temporaryGlobalParameterRequirementBonus;
-    for (const card of this.tableau) {
-      requirementsBonus += card.getGlobalParameterRequirementBonus(this, parameter);
+    for (const playedCard of this.tableau) {
+      requirementsBonus += playedCard.getGlobalParameterRequirementBonus(this, parameter, card);
     }
 
     // PoliticalAgendas Scientists P2 hook

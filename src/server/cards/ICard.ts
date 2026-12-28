@@ -72,11 +72,12 @@ export interface ICard {
    * The +/- bonus applied to global parameter requirements, e.g. Adaptation Technology.
    *
    * `parameter` describes which global parameter is being tested.
+   * `card` is the card whose requirements are being tested.
    *
    * NB: Instances of `Card` allow using a JSON object to describe the global parameter bonus,
    * see `globalParameterRequirementBonus` for more information.
    */
-  getGlobalParameterRequirementBonus(player: IPlayer, parameter: GlobalParameter): number;
+  getGlobalParameterRequirementBonus(player: IPlayer, parameter: GlobalParameter, card?: ICard): number;
   victoryPoints?: number | 'special' | CountableVictoryPoints,
   getVictoryPoints(player: IPlayer, context?: GetVictoryPointsContext): number;
   /** Returns any dynamic influence value */

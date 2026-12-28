@@ -2,7 +2,6 @@ import {SpaceBonus} from '../../common/boards/SpaceBonus';
 import {BoardBuilder} from './BoardBuilder';
 import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
-import {IGame} from '../IGame';
 import {MarsBoard} from './MarsBoard';
 import {Space} from './Space';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
@@ -46,8 +45,8 @@ export class TerraCimmeriaBoard extends MarsBoard {
     return new TerraCimmeriaBoard(spaces);
   }
 
-  public override spaceCosts(space: Space, game: IGame) {
-    const costs = super.spaceCosts(space, game);
+  public override spaceCosts(space: Space) {
+    const costs = super.spaceCosts(space);
     if (space.bonus.includes(SpaceBonus.COLONY)) {
       costs.megacredits = TERRA_CIMMERIA_COLONY_COST;
     }

@@ -112,11 +112,15 @@ describe('HellasBoard', () => {
     expect(availableSpacesOnLand.map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
   });
 
-  it('Hellas bonus ocean space is free when all oceans are placed', () => {
+  it('Hellas bonus ocean space costs M€ when all oceans are placed', () => {
     maxOutOceans(player);
-    player.megaCredits = 0;
+    player.megaCredits = 6;
 
-    expect(board.getAvailableSpacesOnLand(player).map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
+    game.addCity(player, board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE));
+    runAllActions(game);
+
+    expect(player.megaCredits).to.eq(0);
+    expect(player.popWaitingFor()).is.undefined;
   });
 
   it('Calculate costs for Hellas ocean space with other costs (e.g. ares)', () => {

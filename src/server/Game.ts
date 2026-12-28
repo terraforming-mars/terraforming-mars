@@ -1504,13 +1504,12 @@ export class Game implements IGame, Logger {
       break;
     case SpaceBonus.OCEAN:
       // Hellas special requirements ocean tile
-      if (this.canAddOcean()) {
-        this.defer(new SelectPaymentDeferred(player, constants.HELLAS_BONUS_OCEAN_COST, {title: 'Select how to pay for placement bonus ocean'}))
-          .andThen(() => {
-            this.defer(new PlaceOceanTile(player, {title: 'Select space for ocean from placement bonus'}));
-            return undefined;
-          });
-      }
+      // Paid even when all oceans are placed. https://boardgamegeek.com/thread/1705209/article/30001005#30001005
+      this.defer(new SelectPaymentDeferred(player, constants.HELLAS_BONUS_OCEAN_COST, {title: 'Select how to pay for placement bonus ocean'}))
+        .andThen(() => {
+          this.defer(new PlaceOceanTile(player, {title: 'Select space for ocean from placement bonus'}));
+          return undefined;
+        });
       break;
     case SpaceBonus.MICROBE:
       this.defer(new AddResourcesToCard(player, CardResource.MICROBE, {count: count}));
@@ -1528,13 +1527,12 @@ export class Game implements IGame, Logger {
       this.defer(new AddResourcesToCard(player, CardResource.SCIENCE, {count: count}));
       break;
     case SpaceBonus.TEMPERATURE:
-      if (this.getTemperature() < this.max.temperature) {
-        this.defer(new SelectPaymentDeferred(
-          player,
-          constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST,
-          {title: 'Select how to pay for placement bonus temperature'}))
-          .andThen(() => this.increaseTemperature(player, 1));
-      }
+      // Paid even when the temperature is maxed out, like the ocean above.
+      this.defer(new SelectPaymentDeferred(
+        player,
+        constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST,
+        {title: 'Select how to pay for placement bonus temperature'}))
+        .andThen(() => this.increaseTemperature(player, 1));
       break;
     case SpaceBonus.ENERGY:
       player.stock.add(Resource.ENERGY, count, {log: true});

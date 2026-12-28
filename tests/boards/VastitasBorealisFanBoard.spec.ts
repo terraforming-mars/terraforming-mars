@@ -3,7 +3,7 @@ import {IGame} from '../../src/server/IGame';
 import {VastitasBorealisFanBoard} from '../../src/server/boards/VastitasBorealisFanBoard';
 import {TileType} from '../../src/common/TileType';
 import {TestPlayer} from '../TestPlayer';
-import {runAllActions, setTemperature} from '../TestingUtils';
+import {runAllActions} from '../TestingUtils';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {SpaceName} from '../../src/common/boards/SpaceName';
 import {testGame} from '../TestGame';
@@ -107,12 +107,5 @@ describe('VastitasBorealisFanBoard', () => {
 
     expect(player.megaCredits).eq(0);
     expect(game.getTemperature()).eq(-28);
-  });
-
-  it('Temperature space is free when the temperature is maxed out', () => {
-    setTemperature(game, game.max.temperature);
-    player.megaCredits = 0;
-
-    expect(board.getAvailableSpacesOnLand(player).map(toID)).includes(SpaceName.VASTITAS_BOREALIS_NORTH_POLE);
   });
 });

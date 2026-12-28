@@ -6,7 +6,6 @@ import {HELLAS_BONUS_OCEAN_COST} from '../../common/constants';
 import {BoardBuilder} from './BoardBuilder';
 import {Random} from '../../common/utils/Random';
 import {GameOptions} from '../game/GameOptions';
-import {IGame} from '../IGame';
 import {MarsBoard} from './MarsBoard';
 
 export class HellasBoard extends MarsBoard {
@@ -43,9 +42,9 @@ export class HellasBoard extends MarsBoard {
     return new HellasBoard(spaces);
   }
 
-  public override spaceCosts(space: Space, game: IGame): SpaceCosts {
-    const costs = super.spaceCosts(space, game);
-    if (space.id === SpaceName.HELLAS_OCEAN_TILE && game.canAddOcean()) {
+  public override spaceCosts(space: Space): SpaceCosts {
+    const costs = super.spaceCosts(space);
+    if (space.id === SpaceName.HELLAS_OCEAN_TILE) {
       costs.megacredits = HELLAS_BONUS_OCEAN_COST;
       costs.tr.oceans = 1;
     }

@@ -1,6 +1,5 @@
 import {Space} from './Space';
 import {CanAffordOptions, IPlayer} from '../IPlayer';
-import {IGame} from '../IGame';
 import {PlayerId, SpaceId} from '../../common/Types';
 import {SpaceType} from '../../common/boards/SpaceType';
 import {SpaceBonus} from '../../common/boards/SpaceBonus';
@@ -147,12 +146,12 @@ export abstract class Board {
    *
    * @returns `true` when costs has changed, `false` when it has not.
    */
-  protected spaceCosts(_space: Space, _game: IGame): SpaceCosts {
+  protected spaceCosts(_space: Space): SpaceCosts {
     return {megacredits: 0, production: {...EMPTY_ARES_PRODUCTION_COST}, tr: {}};
   }
 
   private computeAdditionalCosts(player: IPlayer, space: Space, multiplier: number | undefined, subjectToHazardAdjacency: boolean): SpaceCosts {
-    const costs: SpaceCosts = this.spaceCosts(space, player.game);
+    const costs: SpaceCosts = this.spaceCosts(space);
     if (player.isMarsBot) {
       // MarsBot never collects placement bonuses, so it never pays what they cost either.
       costs.megacredits = 0;

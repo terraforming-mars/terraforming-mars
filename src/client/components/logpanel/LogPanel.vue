@@ -157,9 +157,8 @@ export default defineComponent({
       return this.viewModel.game.generation;
     },
     lastSoloGeneration(): number | undefined {
-      const {game, players} = this.viewModel;
-      const hasLastGeneration = players.length === 1 || players.some((player) => player.marsBot !== undefined);
-      return hasLastGeneration ? game.lastSoloGeneration : undefined;
+      const {game} = this.viewModel;
+      return game.mode === 'multiplayer' ? undefined : game.lastSoloGeneration;
     },
     titleClasses(): string {
       const classes = ['log-title'];

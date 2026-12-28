@@ -106,6 +106,7 @@ export function fakeGameModel(overrides?: RecursivePartial<GameModel>): GameMode
     isSoloModeWin: false,
     lastSoloGeneration: 14,
     milestones: [],
+    mode: 'solo',
     moon: undefined,
     oceans: 0,
     oxygenLevel: 0,

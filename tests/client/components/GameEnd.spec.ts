@@ -3,7 +3,7 @@ import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import GameEnd from '@/client/components/GameEnd.vue';
 import VictoryPointChart from '@/client/components/gameend/VictoryPointChart.vue';
-import {fakePlayerViewModel, fakePublicPlayerModel, fakeVictoryPointsBreakdown} from './testHelpers';
+import {fakeGameModel, fakePlayerViewModel, fakePublicPlayerModel, fakeVictoryPointsBreakdown} from './testHelpers';
 
 function mountAutomaGame(total: number, instantWin: boolean, victoryPointsByGeneration: Array<number> = []) {
   const marsBotPlayer = fakePublicPlayerModel({
@@ -15,7 +15,7 @@ function mountAutomaGame(total: number, instantWin: boolean, victoryPointsByGene
     globalParameterSteps: {'temperature': 2, 'oceans': 1},
     marsBot: {difficulty: 'normal', tracks: [], actionDeckSize: 0, bonusDeckSize: 0, instantWin},
   });
-  const participant = fakePlayerViewModel();
+  const participant = fakePlayerViewModel({game: fakeGameModel({mode: 'automa'})});
   participant.players[0].megacredits = 10;
   participant.players.push(marsBotPlayer);
   return shallowMount(GameEnd, {

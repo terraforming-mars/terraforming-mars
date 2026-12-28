@@ -1,7 +1,7 @@
 <template>
   <div class="info-panel">
     <div class="info-panel-title" v-i18n>Game Setup Details</div>
-    <GameSetupDetail :gameOptions="gameOptions" :playerNumber="playerNumber" :lastSoloGeneration="lastSoloGeneration" />
+    <GameSetupDetail :gameOptions="gameOptions" :gameMode="gameMode" :lastSoloGeneration="lastSoloGeneration" />
 
     <div class="info-panel-title" v-i18n>Decks</div>
     <div class="game-setup-detail-container">
@@ -27,10 +27,11 @@ import GameSetupDetail from '@/client/components/GameSetupDetail.vue';
 import GameOptionsPopup from '@/client/components/GameOptionsPopup.vue';
 import {GameOptionsModel} from '@/common/models/GameOptionsModel';
 import {DeckSizeModel, OtherDeckSizesModel} from '@/common/models/GameModel';
+import {GameMode} from '@/common/game/GameMode';
 
 const props = defineProps<{
   gameOptions: GameOptionsModel;
-  playerNumber: number;
+  gameMode: GameMode;
   lastSoloGeneration: number;
   deckSize: number;
   discardPileSize: number;

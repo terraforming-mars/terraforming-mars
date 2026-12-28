@@ -322,3 +322,17 @@
     }
   }
 }
+
+// With MarsBot in the game, the overview is as wide as its widest row and every row fills it,
+// so the human's row and MarsBot's row line up, also below 1740px, where they wrap.
+.players-overview.players-overview--marsbot {
+  width: fit-content;
+  max-width: 100%;
+}
+.players-overview.players-overview--marsbot > .player-info {
+  width: auto;
+}
+// The other players' box wraps to the rows' width instead of widening the overview.
+.players-overview.players-overview--marsbot > .other-player {
+  contain: inline-size;
+}

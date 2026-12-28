@@ -34,6 +34,21 @@ describe('PublicPlans', () => {
     expect(selectCard.config.showSelectAll).is.true;
   });
 
+  it('play as the last card in hand', () => {
+    player.cardsInHand.push(card);
+
+    expect(card.play(player)).is.undefined;
+  });
+
+  it('does not count itself', () => {
+    const research = new Research();
+    player.cardsInHand.push(card, research);
+
+    const selectCard = cast(card.play(player), SelectCard<ICard>);
+    expect(selectCard.cards).deep.eq([research]);
+    expect(selectCard.config.max).to.eq(1);
+  });
+
   it('selecting 0 cards grants 0 M€', () => {
     const research = new Research();
     player.cardsInHand.push(research);

@@ -42,7 +42,7 @@ export class AncientShipyards extends Card {
     for (const target of player.opponents) {
       target.attack(player, Resource.MEGACREDITS, 2, {stealing: true});
     }
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       player.stock.add(Resource.MEGACREDITS, 2);
     }
     player.addResourceTo(this, 1);

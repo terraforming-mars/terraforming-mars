@@ -60,7 +60,7 @@ export class TharsisRepublic extends CorporationCard implements ICorporationCard
   }
 
   public override bespokePlay(player: IPlayer) {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       // Get bonus for 2 neutral cities
       player.production.add(Resource.MEGACREDITS, 2, {log: true});
     }

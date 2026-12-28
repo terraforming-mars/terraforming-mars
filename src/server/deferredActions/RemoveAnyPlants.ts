@@ -43,7 +43,7 @@ export class RemoveAnyPlants extends DeferredAction {
     const game = player.game;
     const removalOptions: Array<SelectOption> = [];
 
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       const option = player.resolveNeutralPlayerAttack('Remove plants from the neutral opponent', {
         buttonLabel: 'Remove plants',
         onAttack: () => {

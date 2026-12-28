@@ -676,7 +676,7 @@ export class Player implements IPlayer {
   }
 
   public runResearchPhase(): void {
-    if (!this.game.gameOptions.draftVariant || this.game.isSoloMode()) {
+    if (!this.game.gameOptions.draftVariant || this.game.gameMode === 'solo') {
       this.draftedCards = newStandardDraft(this.game).draw(this);
     }
 
@@ -1720,7 +1720,7 @@ export class Player implements IPlayer {
 
   private allOtherPlayersHavePassed(): boolean {
     const game = this.game;
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       return true;
     }
     const players = game.players;

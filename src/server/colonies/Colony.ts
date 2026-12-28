@@ -349,7 +349,7 @@ export abstract class Colony implements IColony {
       return undefined;
 
     case ColonyBenefit.OPPONENT_DISCARD:
-      if (game.isSoloMode()) {
+      if (game.gameMode === 'solo') {
         return undefined;
       }
       return new SimpleDeferredAction(

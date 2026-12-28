@@ -44,7 +44,7 @@ export class CorporateBlackmail extends Card implements IProjectCard {
   }
 
   public override bespokeCanPlay(player: IPlayer) {
-    return !player.game.isSoloMode() && this.targets(player).length > 0;
+    return player.game.gameMode !== 'solo' && this.targets(player).length > 0;
   }
 
   public override bespokePlay(player: IPlayer) {

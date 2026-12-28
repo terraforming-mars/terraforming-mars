@@ -65,7 +65,7 @@ export class TheDarksideofTheMoonSyndicate extends CorporationCard implements IC
     if (this.resourceCount > 0) {
       orOptions.options.push(new SelectOption('Remove 1 syndicate fleet from this card to steal up to 2 M€ from every opponent.', 'Remove syndicate fleet').andThen(() => {
         player.removeResourceFrom(this);
-        if (player.game.isSoloMode()) {
+        if (player.game.gameMode === 'solo') {
           player.stock.add(Resource.MEGACREDITS, 2);
           LogHelper.logStealFromNeutralPlayer(player, Resource.MEGACREDITS, 2);
         } else {

@@ -14,7 +14,7 @@ describe('AutomaGameSetup', () => {
     expect(game.players).deep.eq([human]);
     expect(game.playersPlusMarsBot).deep.eq([human, botPlayer]);
     expect(botPlayer.game).eq(game);
-    expect(game.isSoloMode()).is.false;
+    expect(game.gameMode).eq('automa');
     const tiledSpaces = game.board.spaces.filter((space) => space.tile !== undefined);
     expect(tiledSpaces).is.empty;
   });

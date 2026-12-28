@@ -40,7 +40,7 @@ export class RecklessDetonation extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return undefined;
     }
 

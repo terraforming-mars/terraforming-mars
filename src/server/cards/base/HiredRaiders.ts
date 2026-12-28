@@ -30,7 +30,7 @@ export class HiredRaiders extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return new OrOptions(
         new SelectOption('Steal 2 steel', 'Steal steel').andThen(() => {
           player.steel += 2;

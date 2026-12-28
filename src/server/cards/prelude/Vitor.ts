@@ -46,7 +46,7 @@ export class Vitor extends CorporationCard implements ICorporationCard {
     const game = player.game;
 
     // Awards are disabled for 1 player games
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       return;
     }
 

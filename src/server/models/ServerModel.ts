@@ -334,7 +334,7 @@ export class Server {
     case 'all':
       return true;
     case 'yours':
-      return viewer === 'self' || game.isSoloMode();
+      return viewer === 'self' || game.gameMode === 'solo';
     case 'none':
       return false;
     }

@@ -38,7 +38,7 @@ export class Monopoly extends Card implements IProjectCard, IActionCard {
   }
 
   private stealableResources(player: IPlayer): ReadonlyArray<keyof Units> {
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return Units.keys;
     }
     const targets = player.opponents;
@@ -56,7 +56,7 @@ export class Monopoly extends Card implements IProjectCard, IActionCard {
       'Select which resource type to steal 2 units from all other players.',
       this.stealableResources(player))
       .andThen((resource) => {
-        if (player.game.isSoloMode()) {
+        if (player.game.gameMode === 'solo') {
           player.stock.add(resource, 2, {log: true});
           player.resolveInsuranceInSoloGame();
           return undefined;

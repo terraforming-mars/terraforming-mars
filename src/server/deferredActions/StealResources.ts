@@ -51,7 +51,7 @@ export class StealResources extends DeferredAction {
   }
 
   public execute() {
-    if (this.player.game.isSoloMode()) {
+    if (this.player.game.gameMode === 'solo') {
       this.player.stock.add(this.resource, this.count);
       LogHelper.logStealFromNeutralPlayer(this.player, this.resource, this.count);
       this.player.resolveInsuranceInSoloGame();

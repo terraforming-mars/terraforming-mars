@@ -36,7 +36,7 @@ export class Sabotage extends Card implements IProjectCard {
   public override bespokePlay(player: IPlayer) {
     const availableActions = new OrOptions();
 
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       const option = player.resolveNeutralPlayerAttack('Remove resources from the neutral opponent');
       if (option !== undefined) {
         availableActions.options.push(option);

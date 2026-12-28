@@ -33,7 +33,7 @@ export class Flooding extends Card implements IProjectCard {
 
   public override bespokePlay(player: IPlayer) {
     const game = player.game;
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       game.defer(new PlaceOceanTile(player));
       return undefined;
     }

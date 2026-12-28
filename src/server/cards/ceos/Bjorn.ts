@@ -29,7 +29,7 @@ export class Bjorn extends CeoCard {
     if (!super.canAct(player)) {
       return false;
     }
-    if (player.game.isSoloMode()) {
+    if (player.game.gameMode === 'solo') {
       return true;
     }
     return this.targets(player).length > 0;
@@ -40,7 +40,7 @@ export class Bjorn extends CeoCard {
     const game = player.game;
     const amount = game.generation + 2;
 
-    if (game.isSoloMode()) {
+    if (game.gameMode === 'solo') {
       player.megaCredits += amount;
       LogHelper.logStealFromNeutralPlayer(player, Resource.MEGACREDITS, amount);
       return undefined;

@@ -1,12 +1,13 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {testGame} from '../../TestGame';
-import {fakeCard, forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {fakeCard, runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {Neil} from '../../../src/server/cards/ceos/Neil';
 import {MoonData} from '../../../src/server/moon/MoonData';
 import {MoonExpansion} from '../../../src/server/moon/MoonExpansion';
 import {Tag} from '../../../src/common/cards/Tag';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Neil', () => {
   let card: Neil;
@@ -56,9 +57,6 @@ describe('Neil', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

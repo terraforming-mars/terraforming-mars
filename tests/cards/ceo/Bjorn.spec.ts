@@ -1,10 +1,10 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {Bjorn} from '../../../src/server/cards/ceos/Bjorn';
 import {LawSuit} from '../../../src/server/cards/promo/LawSuit';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Bjorn', () => {
   let card: Bjorn;
@@ -23,10 +23,9 @@ describe('Bjorn', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    player2.megaCredits = 100;
+
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes OPG action, Everyone is richer than me, and has more MC than Current Generation+2.  Steal the maximum amount of MC', () => {

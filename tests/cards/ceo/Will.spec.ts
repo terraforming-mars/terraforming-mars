@@ -2,7 +2,6 @@ import {expect} from 'chai';
 import {ICard} from '../../../src/server/cards/ICard';
 import {IGame} from '../../../src/server/IGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {TestPlayer} from '../../TestPlayer';
 import {Ants} from '../../../src/server/cards/base/Ants';
@@ -10,6 +9,7 @@ import {Birds} from '../../../src/server/cards/base/Birds';
 import {CommunicationCenter} from '../../../src/server/cards/pathfinders/CommunicationCenter';
 import {Will} from '../../../src/server/cards/ceos/Will';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Will', () => {
   let card: Will;
@@ -23,10 +23,7 @@ describe('Will', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes OPG action', () => {

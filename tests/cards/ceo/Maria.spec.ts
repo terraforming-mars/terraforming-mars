@@ -1,6 +1,6 @@
 import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
-import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {SelectColony} from '../../../src/server/inputs/SelectColony';
@@ -12,6 +12,7 @@ import {CollegiumCopernicus} from '../../../src/server/cards/pathfinders/Collegi
 import {Callisto} from '../../../src/server/colonies/Callisto';
 import {Titan} from '../../../src/server/colonies/Titan';
 import {cast, toName} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Maria', () => {
   let card: Maria;
@@ -120,10 +121,6 @@ describe('Maria', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

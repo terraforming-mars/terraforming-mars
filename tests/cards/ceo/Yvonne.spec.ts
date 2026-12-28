@@ -2,12 +2,12 @@ import {expect} from 'chai';
 import {IGame} from '../../../src/server/IGame';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
-import {forceGenerationEnd} from '../../TestingUtils';
 
 import {Yvonne} from '../../../src/server/cards/ceos/Yvonne';
 import {Callisto} from '../../../src/server/colonies/Callisto';
 import {Ceres} from '../../../src/server/colonies/Ceres';
 import {Triton} from '../../../src/server/colonies/Triton';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Yvonne', () => {
@@ -70,11 +70,6 @@ describe('Yvonne', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    game.deferredActions.runAll(() => { });
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

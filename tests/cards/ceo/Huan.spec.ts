@@ -3,7 +3,8 @@ import {Huan} from '../../../src/server/cards/ceos/Huan';
 import {IGame} from '../../../src/server/IGame';
 import {Player} from '../../../src/server/Player';
 import {testGame} from '../../TestGame';
-import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {forceGenerationEnd} from '../../TestingUtils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Huan', () => {
   let card: Huan;
@@ -42,11 +43,6 @@ describe('Huan', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    runAllActions(game);
-
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

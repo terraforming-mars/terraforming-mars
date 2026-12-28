@@ -6,6 +6,7 @@ import {testGame} from '../../TestGame';
 import {SpaceBonus} from '../../../src/common/boards/SpaceBonus';
 
 import {MoonExpansion} from '../../../src/server/moon/MoonExpansion';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 
 describe('Jansson', () => {
@@ -19,9 +20,7 @@ describe('Jansson', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('canAct is false when an owned tile has an unaffordable placement bonus', () => {

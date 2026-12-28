@@ -11,6 +11,7 @@ import {AresTestHelper} from '../../ares/AresTestHelper';
 import {EmptyBoard} from '../../testing/EmptyBoard';
 import {Caesar} from '../../../src/server/cards/ceos/Caesar';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Caesar', () => {
   let card: Caesar;
@@ -29,10 +30,7 @@ describe('Caesar', () => {
   });
 
   it('Can only act once per game', () => {
-    expect(card.canAct(player)).is.true;
-    card.action(player);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes action - 5 or less hazards', () => {

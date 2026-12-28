@@ -9,6 +9,7 @@ import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {CardName} from '../../../src/common/cards/CardName';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Karen', () => {
   let card: Karen;
@@ -67,11 +68,6 @@ describe('Karen', () => {
   });
 
   it('Can only act once per game', () => {
-    const selectCard = cast(card.action(player), SelectCard<IPreludeCard>);
-    selectCard.cb([selectCard.cards[0]]);
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

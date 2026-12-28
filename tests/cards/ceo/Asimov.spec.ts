@@ -4,11 +4,11 @@ import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {ASIMOV_AWARD_BONUS} from '../../../src/common/constants';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {Asimov} from '../../../src/server/cards/ceos/Asimov';
 import {FundedAwardModel} from '../../../src/common/models/FundedAwardModel';
 import {Server} from '../../../src/server/models/ServerModel';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Asimov', () => {
   let card: Asimov;
@@ -46,15 +46,7 @@ describe('Asimov', () => {
   });
 
   it('Can only act once per game', () => {
-    expect(card.canAct(player)).is.true;
-
-    const orOptions = cast(card.action(player), OrOptions);
-    orOptions.options[0].cb();
-    expect(card.isDisabled).is.true;
-    expect(player.megaCredits).eq(0);
-
-    forceGenerationEnd(game);
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Takes action in Generation 4', () => {
@@ -79,6 +71,7 @@ describe('Asimov', () => {
     // Make sure there's a new award, and that it has been funded
     expect(game.awards).has.length(preActionAwardCount + 1);
     expect(game.hasBeenFunded(game.awards[game.awards.length - 1])).is.true;
+    expect(player.megaCredits).eq(0);
   });
 
   it('Cannot act if 3 awards are already funded', () => {

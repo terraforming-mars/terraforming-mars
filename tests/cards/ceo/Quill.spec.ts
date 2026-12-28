@@ -2,7 +2,6 @@ import {expect} from 'chai';
 import {ICard} from '../../../src/server/cards/ICard';
 import {IGame} from '../../../src/server/IGame';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
-import {forceGenerationEnd} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
 import {runAllActions} from '../../TestingUtils';
@@ -10,6 +9,7 @@ import {LocalShading} from '../../../src/server/cards/venusNext/LocalShading';
 import {Dirigibles} from '../../../src/server/cards/venusNext/Dirigibles';
 import {Quill} from '../../../src/server/cards/ceos/Quill';
 import {cast} from '../../../src/common/utils/utils';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Quill', () => {
   let card: Quill;
@@ -22,10 +22,9 @@ describe('Quill', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    player.playedCards.push(new Dirigibles());
+
+    assertCanOnlyActOncePerGame(card, player);
   });
 
   it('Cannot act if no Floaters are in play', () => {

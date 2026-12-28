@@ -3,12 +3,13 @@ import {IGame} from '../../../src/server/IGame';
 import {SelectParty} from '../../../src/server/inputs/SelectParty';
 import {PartyName} from '../../../src/common/turmoil/PartyName';
 import {Turmoil} from '../../../src/server/turmoil/Turmoil';
-import {forceGenerationEnd, runAllActions} from '../../TestingUtils';
+import {runAllActions} from '../../TestingUtils';
 import {TestPlayer} from '../../TestPlayer';
 import {IParty} from '../../../src/server/turmoil/parties/IParty';
 import {testGame} from '../../TestGame';
 import {Petra} from '../../../src/server/cards/ceos/Petra';
 import {TPolitician} from '../../../src/server/awards/terraCimmeria/TPolitician';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Petra', () => {
   let card: Petra;
@@ -145,10 +146,6 @@ describe('Petra', () => {
 
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

@@ -1,19 +1,18 @@
 import {expect} from 'chai';
-import {IGame} from '../../../src/server/IGame';
-import {forceGenerationEnd, maxOutOceans} from '../../TestingUtils';
+import {maxOutOceans} from '../../TestingUtils';
 import {testGame} from '../../TestGame';
 import {TestPlayer} from '../../TestPlayer';
 import {Ulrich} from '../../../src/server/cards/ceos/Ulrich';
+import {assertCanOnlyActOncePerGame} from '@tests/ceos/ceoAssertions';
 
 describe('Ulrich', () => {
   let card: Ulrich;
   let player: TestPlayer;
   let player2: TestPlayer;
-  let game: IGame;
 
   beforeEach(() => {
     card = new Ulrich();
-    [game, player, player2] = testGame(2, {expansions: {ceo: true}});
+    [/* game */, player, player2] = testGame(2, {expansions: {ceo: true}});
   });
 
   it('Can act', () => {
@@ -34,9 +33,6 @@ describe('Ulrich', () => {
   });
 
   it('Can only act once per game', () => {
-    card.action(player);
-    forceGenerationEnd(game);
-    expect(card.isDisabled).is.true;
-    expect(card.canAct(player)).is.false;
+    assertCanOnlyActOncePerGame(card, player);
   });
 });

@@ -90,6 +90,8 @@ export type SelectPaymentModel = BaseInputModel & {
 export type SelectPlayerModel = BaseInputModel & {
   type: 'player';
   players: ReadonlyArray<Color>;
+  /** The player selected at the start. Undefined when no one is. */
+  initial?: Color;
 }
 
 export type SelectSpaceModel = BaseInputModel & {

@@ -6,7 +6,11 @@ import {SelectPlayerModel} from '../../common/models/PlayerInputModel';
 import {InputError} from './InputError';
 
 export class SelectPlayer extends BasePlayerInput<IPlayer> {
-  constructor(public players: ReadonlyArray<IPlayer>, title: string | Message, buttonLabel: string = 'Save') {
+  constructor(
+    public players: ReadonlyArray<IPlayer>,
+    title: string | Message,
+    buttonLabel: string = 'Save',
+    public initial?: IPlayer) {
     super('player', title);
     this.buttonLabel = buttonLabel;
   }
@@ -17,6 +21,7 @@ export class SelectPlayer extends BasePlayerInput<IPlayer> {
       buttonLabel: this.buttonLabel,
       type: 'player',
       players: this.players.map((player) => player.color),
+      initial: this.initial?.color,
     };
   }
 

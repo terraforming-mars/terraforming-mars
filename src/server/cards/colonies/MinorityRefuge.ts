@@ -27,15 +27,18 @@ export class MinorityRefuge extends Card implements IProjectCard {
     });
   }
 
+  /** True when only Luna raises the M€ production enough to pay for the card. */
+  private needsLuna(player: IPlayer): boolean {
+    const production = player.production.megacredits;
+    return production < -4 || (production === -4 && !player.tableau.has(CardName.POSEIDON));
+  }
+
   public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
     if (player.colonies.getPlayableColonies(/* allowDuplicate= */ false, canAffordOptions).length === 0) {
       return false;
     }
 
-    const megaCreditsProduction = player.production.megacredits;
-    if (megaCreditsProduction === -4 && player.tableau.has(CardName.POSEIDON)) {
-      return true;
-    } else if (megaCreditsProduction <= -4) {
+    if (this.needsLuna(player)) {
       const lunaIsAvailable = player.game.colonies.some((colony) =>
         colony.name === ColonyName.LUNA &&
         colony.isFull() === false &&
@@ -51,7 +54,7 @@ export class MinorityRefuge extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    const openColonies = player.production.megacredits <= -4 ?
+    const openColonies = this.needsLuna(player) ?
       player.game.colonies.filter((colony) => colony.name === ColonyName.LUNA) :
       undefined;
     player.game.defer(

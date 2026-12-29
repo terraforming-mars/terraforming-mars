@@ -16,6 +16,7 @@ import {IProjectCard} from '@/server/cards/IProjectCard';
 import {cardsFromJSON} from '@/server/createCard';
 import {calculateVictoryPoints} from '@/server/game/calculateVictoryPoints';
 import {IMarsBot} from '@/server/automa/IMarsBot';
+import {AutomaGameHooks} from '@/server/automa/AutomaGameHooks';
 import {MarsBotActionDeck} from '@/server/automa/MarsBotActionDeck';
 import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
@@ -32,7 +33,6 @@ import {MarsBotTrader} from '@/server/automa/colonies/MarsBotTrader';
  * The MarsBot opponent: its board, its M€ and floaters, and its bonus and action decks.
  *
  * It is not a `Player`. It drives the `Player` that owns its tiles and holds its TR from outside.
- * Nothing creates it yet: the game's hooks into it and the client model come later.
  */
 export class MarsBot implements IMarsBot {
   public readonly player: IPlayer;
@@ -46,6 +46,8 @@ export class MarsBot implements IMarsBot {
   private readonly turnResolver: MarsBotTurnResolver = new MarsBotTurnResolver(this, this.tilePlacer);
   public readonly colonyPlacer: MarsBotColonyPlacer = new MarsBotColonyPlacer(this);
   private readonly trader: MarsBotTrader = new MarsBotTrader(this);
+  /** Where the game calls MarsBot. */
+  public readonly hooks: AutomaGameHooks = new AutomaGameHooks(this);
 
   public megacredits: number = 0;
   public mcKeptThroughIntervention: number | undefined = undefined;

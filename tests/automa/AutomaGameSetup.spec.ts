@@ -1,7 +1,10 @@
 import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {addCity} from '../TestingUtils';
+import {BoardName} from '@/common/boards/BoardName';
 import {Game} from '@/server/Game';
+import {HELLAS_MARSBOT_BOARD} from '@/server/automa/boards/HellasMarsBot';
+import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {Turmoil} from '@/server/turmoil/Turmoil';
 import {PartyName} from '@/common/turmoil/PartyName';
 import {DELEGATES_PER_PLAYER} from '@/common/constants';
@@ -37,4 +40,15 @@ describe('AutomaGameSetup', () => {
     expect(loaded.claimedMilestones[0].player).eq(loadedBot);
     expect(loaded.fundedAwards[0].player).eq(loadedBot);
   });
+
+  for (const run of [
+    {modularMA: false, expected: HELLAS_MARSBOT_BOARD},
+    {modularMA: true, expected: THARSIS_MARSBOT_BOARD},
+  ] as const) {
+    it('gives MarsBot the board of the map, or Tharsis with the Milestones & Awards expansion, modularMA: ' + run.modularMA, () => {
+      const [game] = testGame(1, {automa: {enabled: true}, boardName: BoardName.HELLAS, modularMA: run.modularMA});
+
+      expect(game.marsBot!.marsBotBoard.definitions).eq(run.expected);
+    });
+  }
 });

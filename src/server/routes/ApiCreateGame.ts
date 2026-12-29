@@ -19,7 +19,7 @@ import {readBody} from './readBody';
 import {RouteError} from './RouteError';
 import {CEO_CARDS_DEALT_PER_PLAYER, MAX_PLAYER_NAME_LENGTH} from '../../common/constants';
 import {hasNegativeEscapeVelocityOption, sanitizeEscapeVelocityOptions} from '../../common/game/escapeVelocity';
-import {isObject} from '@/common/utils/utils';
+import {inplaceRemove, isObject} from '@/common/utils/utils';
 import {StrongRandom} from '@/common/utils/Random';
 import {BoardName} from '@/common/boards/BoardName';
 import {CardName} from '@/common/cards/CardName';
@@ -80,13 +80,13 @@ function getQuotaConfigs(): Array<QuotaConfig> {
 function validateCustomLists(config: NewGameConfig): void {
   const playerCount = config.players.length;
 
-  function validateList(list: ReadonlyArray<unknown> | undefined, perPlayerCount: number, type: string): void {
+  function validateList(list: Array<CardName> | undefined, perPlayerCount: number, type: string): void {
     if (list === undefined || list.length === 0) {
       return;
     }
     const required = playerCount * perPlayerCount;
     if (config.automa?.enabled === true) {
-      list = list.filter((name) => name !== CardName.MONS_INSURANCE);
+      inplaceRemove(list, CardName.MONS_INSURANCE);
     }
     if (list.length < required) {
       throw RouteError.badRequest(`Must select at least ${required} ${type}`);

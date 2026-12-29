@@ -83,11 +83,11 @@ export type NewGameConfig = {
   randomMA: RandomMAOptionType;
   includeFanMA: boolean,
   soloTR: boolean; // Solo victory by getting TR 63 by game end
-  customCorporationsList: ReadonlyArray<CardName>;
+  customCorporationsList: Array<CardName>;
   bannedCards: ReadonlyArray<CardName>;
   includedCards: ReadonlyArray<CardName>;
   customColoniesList: ReadonlyArray<ColonyName>;
-  customPreludes: ReadonlyArray<CardName>;
+  customPreludes: Array<CardName>;
   requiresMoonTrackCompletion: boolean; // Moon must be completed to end the game
   requiresVenusTrackCompletion: boolean; // Venus must be completed to end the game
   moonStandardProjectVariant: boolean;
@@ -95,7 +95,7 @@ export type NewGameConfig = {
   altVenusBoard: boolean;
   escapeVelocity: EscapeVelocityOptions | undefined;
   twoCorpsVariant: boolean;
-  customCeos: ReadonlyArray<CardName>;
+  customCeos: Array<CardName>;
   startingCeos: number;
   startingPreludes: number;
   customMA?: CustomMA;

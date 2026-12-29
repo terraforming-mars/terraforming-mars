@@ -374,9 +374,11 @@ export class Player implements IPlayer {
   }
 
   public decreaseTerraformRating(steps: number = 1, opts: {log?: boolean} = {}) {
-    this.terraformRating -= steps;
+    // TR stops at 0. https://boardgamegeek.com/thread/1705209/article/44044598#44044598
+    const lost = Math.min(steps, this.terraformRating);
+    this.terraformRating -= lost;
     if (opts.log === true) {
-      this.game.log('${0} lost ${1}:i:tr:', (b) => b.player(this).number(steps));
+      this.game.log('${0} lost ${1}:i:tr:', (b) => b.player(this).number(lost));
     }
   }
 

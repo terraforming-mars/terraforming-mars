@@ -1192,7 +1192,8 @@ export class Game implements IGame, Logger {
         continue;
       }
 
-      if (this.marsBot?.hooks.handleFinalGreenery(player)) {
+      if (this.marsBot?.player === player) {
+        this.marsBot.hooks.handleFinalGreenery();
         return;
       }
 

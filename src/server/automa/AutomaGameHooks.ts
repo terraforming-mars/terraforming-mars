@@ -34,6 +34,7 @@ export class AutomaGameHooks {
    * The human and MarsBot, in the turn order of this generation.
    *
    * The human goes first in generation 1, and the first turn then alternates (rulebook A, p.4).
+   * `Game.playersInGenerationOrder` comes from `Game.players`, which doesn't hold MarsBot. If it did, this wouldn't be needed.
    */
   public get playersInGenerationOrder(): ReadonlyArray<IPlayer> {
     const {player, humanPlayer} = this.marsBot;
@@ -48,17 +49,13 @@ export class AutomaGameHooks {
   }
 
   /**
-   * Places MarsBot's final greeneries when `player` is MarsBot. Returns false when it is the human.
+   * Places MarsBot's final greeneries.
    *
    * What they give the human, as with Philares, is resolved before the next player is asked.
    */
-  public handleFinalGreenery(player: IPlayer): boolean {
-    if (!player.isMarsBot) {
-      return false;
-    }
+  public handleFinalGreenery(): void {
     this.marsBot.placeFinalGreeneries();
-    this.game.drainQueue(() => this.game.playerIsDoneWithGame(player));
-    return true;
+    this.game.drainQueue(() => this.game.playerIsDoneWithGame(this.marsBot.player));
   }
 
   // ---- Game end ----

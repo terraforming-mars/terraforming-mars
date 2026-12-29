@@ -1,6 +1,8 @@
 import {expect} from 'chai';
 import {Phase} from '@/common/Phase';
-import {MAX_OXYGEN_LEVEL, MAX_TEMPERATURE} from '@/common/constants';
+import {MAX_OXYGEN_LEVEL, MAX_TEMPERATURE, MIN_TEMPERATURE} from '@/common/constants';
+import {BoardName} from '@/common/boards/BoardName';
+import {SpaceBonus} from '@/common/boards/SpaceBonus';
 import {Tag} from '@/common/cards/Tag';
 import {TileType} from '@/common/TileType';
 import {Units} from '@/common/Units';
@@ -9,6 +11,8 @@ import {Game} from '@/server/Game';
 import {IGame} from '@/server/IGame';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {Thermalist} from '@/server/awards/Thermalist';
+import {Board} from '@/server/boards/Board';
+import {Space} from '@/server/boards/Space';
 import {IcyImpactors} from '@/server/cards/promo/IcyImpactors';
 import {Philares} from '@/server/cards/promo/Philares';
 import {OrOptions} from '@/server/inputs/OrOptions';
@@ -40,6 +44,10 @@ describe('AutomaGameHooks', () => {
       human.pass();
     }
     game.playerIsFinishedTakingActions();
+  }
+
+  function spaceWithBonus(board: Board, bonus: SpaceBonus): Space {
+    return board.spaces.find((space) => space.bonus.includes(bonus))!;
   }
 
   /** Buys no cards in the research phase. */
@@ -285,5 +293,107 @@ describe('AutomaGameHooks', () => {
     runAllActions(game);
 
     cast(human.popWaitingFor(), SelectSpace);
+  });
+
+  for (const run of [
+    {boardName: BoardName.THARSIS, bonus: SpaceBonus.PLANT},
+    {boardName: BoardName.HELLAS, bonus: SpaceBonus.OCEAN}, // Costs 6 M€
+    {boardName: BoardName.VASTITAS_BOREALIS, bonus: SpaceBonus.DELEGATE}, // Asks for a party
+  ] as const) {
+    it("gives MarsBot's player no placement bonus, " + JSON.stringify(run), () => {
+      [game] = testGame(1, {automa: {enabled: true}, boardName: run.boardName, expansions: {turmoil: true}});
+      const botPlayer = game.marsBotPlayer!;
+
+      game.addGreenery(botPlayer, spaceWithBonus(game.board, run.bonus));
+      runAllActions(game);
+
+      expect(botPlayer.getWaitingFor()).is.undefined;
+      expect(botPlayer.stock.asUnits()).deep.eq(Units.EMPTY);
+    });
+  }
+
+  it('lets MarsBot pay for the ocean of the South Pole on Hellas', () => {
+    [game] = testGame(1, {automa: {enabled: true}, boardName: BoardName.HELLAS});
+    marsBot = game.marsBot!;
+    marsBot.megacredits = 6;
+
+    game.addGreenery(marsBot.player, spaceWithBonus(game.board, SpaceBonus.OCEAN));
+
+    expect(game.board.getOceanSpaces()).has.length(1);
+  });
+
+  for (const run of [
+    {temperature: -26, oceans: 0, expected: {megacredits: 2, oceans: 0}}, // Heat production at -24
+    {temperature: -2, oceans: 0, expected: {megacredits: 0, oceans: 1}}, // An ocean at 0
+    {temperature: -2, oceans: 9, expected: {megacredits: 5, oceans: 9}}, // A Failed Action without an ocean left
+  ] as const) {
+    it('resolves the temperature bonus for MarsBot, ' + JSON.stringify(run), () => {
+      setTemperature(game, run.temperature);
+      maxOutOceans(human, run.oceans);
+      // Oceans pay 1 M€ for each icon they cover, so leave them out.
+      for (const space of game.board.spaces) {
+        space.bonus = [];
+      }
+
+      marsBot.raiseTemperature(1);
+      runAllActions(game);
+
+      expect(marsBot.megacredits).eq(run.expected.megacredits);
+      expect(game.board.getOceanSpaces()).has.length(run.expected.oceans);
+      expect(marsBot.player.production.heat).eq(0);
+      expect(marsBot.player.getWaitingFor()).is.undefined;
+    });
+  }
+
+  for (const run of [
+    {temperature: MIN_TEMPERATURE, expected: {temperature: -28, megacredits: 0}},
+    {temperature: MAX_TEMPERATURE, expected: {temperature: MAX_TEMPERATURE, megacredits: 5}},
+  ] as const) {
+    it('resolves the oxygen bonus for MarsBot, a Failed Action at the maximum temperature, ' + JSON.stringify(run), () => {
+      setTemperature(game, run.temperature);
+      setOxygenLevel(game, 7);
+
+      game.increaseOxygenLevel(marsBot.player, 1);
+
+      expect(game.getTemperature()).eq(run.expected.temperature);
+      expect(marsBot.megacredits).eq(run.expected.megacredits);
+    });
+  }
+
+  for (const run of [
+    {temperature: -26, expected: {heatProduction: 1, asksForOcean: false}},
+    {temperature: -2, expected: {heatProduction: 0, asksForOcean: true}},
+  ] as const) {
+    it('leaves the temperature bonus of the human to them, ' + JSON.stringify(run), () => {
+      setTemperature(game, run.temperature);
+      human.popWaitingFor();
+
+      game.increaseTemperature(human, 1);
+      runAllActions(game);
+
+      expect(human.production.heat).eq(run.expected.heatProduction);
+      expect(human.getWaitingFor() instanceof SelectSpace).eq(run.expected.asksForOcean);
+      expect(marsBot.megacredits).eq(0);
+    });
+  }
+
+  it('takes no Failed Action when it is the human who cannot raise the temperature', () => {
+    setTemperature(game, MAX_TEMPERATURE);
+    setOxygenLevel(game, 7);
+
+    game.increaseOxygenLevel(human, 1);
+
+    expect(marsBot.megacredits).eq(0);
+  });
+
+  it('charges MarsBot nothing when the human covers the South Pole on Hellas', () => {
+    [game, human] = testGame(1, {automa: {enabled: true}, boardName: BoardName.HELLAS});
+    marsBot = game.marsBot!;
+    marsBot.megacredits = 6;
+    human.megaCredits = 6;
+
+    game.addGreenery(human, spaceWithBonus(game.board, SpaceBonus.OCEAN));
+
+    expect(marsBot.megacredits).eq(6);
   });
 });

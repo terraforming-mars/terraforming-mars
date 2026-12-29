@@ -38,6 +38,12 @@ export type ExperimentOptions = {
   auth?: boolean;
 };
 
+/** The settings of a 1 player game played against MarsBot. */
+export type AutomaOptions = {
+  /** True when the game is played against MarsBot. */
+  enabled: boolean;
+};
+
 /**
  * Like GameOptions, but the data structure sent from the new game page.
  */

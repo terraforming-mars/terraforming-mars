@@ -53,7 +53,7 @@ describe('Founder', () => {
   });
 
   it('Counts the Neural Instance tile as special only for MarsBot', () => {
-    const [game, human] = testGame(1, {automa: true});
+    const [game, human] = testGame(1, {automa: {enabled: true}});
     game.board = EmptyBoard.newInstance();
     const marsBotPlayer = game.marsBotPlayer!;
     const neuralInstance = game.board.getAvailableSpacesOnLand(human)[0];

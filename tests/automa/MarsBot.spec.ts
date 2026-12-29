@@ -22,7 +22,7 @@ import {setTrack} from './FakeMarsBot';
 
 describe('MarsBot', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
-    const [game] = testGame(1, {automa: true, ...options});
+    const [game] = testGame(1, {automa: {enabled: true}, ...options});
     return new MarsBot(game, THARSIS_MARSBOT_BOARD);
   }
 
@@ -109,7 +109,7 @@ describe('MarsBot', () => {
       shippingBoard: {[ColonyName.LUNA]: 3},
       temperatureRaises: 4,
     };
-    const [game] = testGame(1, {automa: true});
+    const [game] = testGame(1, {automa: {enabled: true}});
     const random = game.rng.serialize();
 
     const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);

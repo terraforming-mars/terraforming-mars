@@ -43,6 +43,7 @@ import {Turmoil} from './turmoil/Turmoil';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
 import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GameMode} from '@/common/game/GameMode';
+import {AutomaOptions} from '@/common/game/NewGameConfig';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
 import {AresHandler} from './ares/AresHandler';
 import {AresData} from '../common/ares/AresData';
@@ -224,7 +225,7 @@ export class Game implements IGame, Logger {
     this.name = name;
     this.gameOptions = {...gameOptions};
     this.players = players;
-    if (gameOptions.automa) {
+    if (gameOptions.automa.enabled) {
       this.gameMode = 'automa';
     } else {
       this.gameMode = players.length === 1 ? 'solo' : 'multiplayer';
@@ -337,7 +338,7 @@ export class Game implements IGame, Logger {
     }
 
     const name = generateGameName(UnseededRandom.INSTANCE);
-    const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(id) : undefined;
+    const marsBotPlayer = gameOptions.automa.enabled ? AutomaGameSetup.createMarsBotPlayer(id) : undefined;
     const game = new Game(id, name, players, marsBotPlayer, firstPlayer, activePlayer, spectatorId, gameOptions, rng, board, projectDeck, corporationDeck, preludeDeck, ceoDeck, Array.from(tags));
     // This evaluation of created time doesn't match what's stored in the database, but that's fine.
     game.createdTime = new Date();
@@ -616,7 +617,7 @@ export class Game implements IGame, Logger {
 
   public lastSoloGeneration(): number {
     const options = this.gameOptions;
-    if (options.automa) {
+    if (options.automa.enabled) {
       return getAutomaMaxGeneration(options.expansions.prelude);
     }
     let lastGeneration = 14;
@@ -1747,9 +1748,15 @@ export class Game implements IGame, Logger {
       gameOptions.showVP = showVPFromLegacy(legacyOptions.showOtherPlayersVP);
     }
     delete legacyOptions.showOtherPlayersVP;
+    // TODO(kberg): Remove after 2027-02-01
+    // Older games store automa as a boolean, or lack it.
+    const automa: AutomaOptions | boolean | undefined = gameOptions.automa;
+    if (automa === undefined || typeof automa === 'boolean') {
+      gameOptions.automa = {enabled: automa === true};
+    }
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.
-    const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
+    const marsBotPlayer = gameOptions.automa.enabled ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
     const board = GameSetup.deserializeBoard(marsBotPlayer === undefined ? players : [...players, marsBotPlayer], gameOptions, d);
 
     let rng: GameRandom;

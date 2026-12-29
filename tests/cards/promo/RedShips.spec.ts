@@ -65,7 +65,7 @@ describe('RedShips', () => {
 
   // The Neural Instance is a special tile only when that helps MarsBot.
   it('action does not count MarsBot\'s Neural Instance', () => {
-    const [game, human] = testGame(1, {automa: true});
+    const [game, human] = testGame(1, {automa: {enabled: true}});
     const oceanSpace = addOcean(human);
     const space = game.board.getAdjacentSpaces(oceanSpace).find((s) => s.spaceType === SpaceType.LAND && s.tile === undefined)!;
     game.simpleAddTile(game.marsBotPlayer!, space, {tileType: TileType.NEURAL_INSTANCE});

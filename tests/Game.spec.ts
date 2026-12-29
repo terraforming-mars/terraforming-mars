@@ -1559,6 +1559,20 @@ describe('Game', () => {
     expect(player.timer.getElapsed()).eq(0);
     expect(player2.timer.serialize().enabled).is.false;
   });
+
+  for (const run of [
+    {automa: true, expected: {enabled: true}},
+    {automa: false, expected: {enabled: false}},
+    {automa: undefined, expected: {enabled: false}},
+  ] as const) {
+    it('deserializing a game converts legacy automa ' + JSON.stringify(run), () => {
+      const player = TestPlayer.BLUE.newPlayer();
+      const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
+      const serialized = game.serialize();
+      Reflect.set(serialized.gameOptions, 'automa', run.automa);
+      expect(Game.deserialize(serialized).gameOptions.automa).deep.eq(run.expected);
+    });
+  }
 });
 
 function assertIsJSON(serialized: unknown) {

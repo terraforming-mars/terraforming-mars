@@ -78,7 +78,7 @@ describe('Cloner', () => {
     const player = new Player('old-player1', 'yellow', false, 0, 'p-old-player1-id');
     const game = Game.newInstance(
       'g-old-game-id', [player], player.id, 'spectatorid', {
-        automa: true,
+        automa: {enabled: true},
         expansions: {...DEFAULT_EXPANSIONS, turmoil: true},
       });
 

@@ -34,8 +34,8 @@ export class AutomaGameHooks {
    * The human and MarsBot, in the turn order of this generation.
    *
    * The human goes first in generation 1, and the first turn then alternates (rulebook A, p.4).
-   * `Game.playersInGenerationOrder` comes from `Game.players`, which doesn't hold MarsBot. If it did, this wouldn't be needed.
    */
+  // TODO(ignac8): Consolidate with `Game.playersInGenerationOrder`, which only holds the human.
   public get playersInGenerationOrder(): ReadonlyArray<IPlayer> {
     const {player, humanPlayer} = this.marsBot;
     return this.game.generation % 2 === 0 ? [player, humanPlayer] : [humanPlayer, player];

@@ -1,3 +1,4 @@
+import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {MarsBot} from '@/server/automa/MarsBot';
 
@@ -9,6 +10,10 @@ import {MarsBot} from '@/server/automa/MarsBot';
 export class AutomaGameHooks {
   constructor(private readonly marsBot: MarsBot) {}
 
+  private get game(): IGame {
+    return this.marsBot.game;
+  }
+
   // ---- Turn flow ----
 
   /** Takes MarsBot's turn when `player` is MarsBot. Returns false when it is the human. */
@@ -18,15 +23,6 @@ export class AutomaGameHooks {
     }
     this.marsBot.takeTurn();
     return true;
-  }
-
-  /**
-   * Gets the player who starts the action phase.
-   *
-   * The human goes first in generation 1, and the first turn then alternates (rulebook A, p.4).
-   */
-  public getFirstPlayerForActionPhase(): IPlayer {
-    return this.marsBot.game.generation % 2 === 0 ? this.marsBot.player : this.marsBot.humanPlayer;
   }
 
   // ---- Phases ----
@@ -79,5 +75,27 @@ export class AutomaGameHooks {
       this.marsBot.game.log('${0} gains no M€ for the card bonus (Government Intervention)', (b) => b.player(this.marsBot.player));
     }
     return true;
+  }
+
+  /**
+   * Places MarsBot's final greeneries.
+   *
+   * What they give the human, as with Philares, is resolved before the next player is asked.
+   */
+  public handleFinalGreenery(): void {
+    this.marsBot.placeFinalGreeneries();
+    this.game.drainQueue(() => this.game.playerIsDoneWithGame(this.marsBot.player));
+  }
+
+  // ---- Game end ----
+
+  /** True once Mars is terraformed or the generation limit is reached. */
+  public isGameOver(): boolean {
+    return this.marsBot.isInstantWin() || this.game.marsIsTerraformed();
+  }
+
+  /** Records MarsBot's VP at the end of a generation, for the end-game chart. */
+  public updateVPForGeneration(): void {
+    this.marsBot.player.victoryPointsByGeneration.push(this.marsBot.getVictoryPoints().total);
   }
 }

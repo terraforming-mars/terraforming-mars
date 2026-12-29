@@ -314,6 +314,7 @@ export class Executor implements BehaviorExecutor {
   public execute(behavior: Behavior, player: IPlayer, inputCard: ICard | IGlobalEvent) {
     const card = isIGlobalEvent(inputCard) ? new ProxyCard(CardName.GLOBAL_EVENT_PROXY) : inputCard;
     const globalEvent = isIGlobalEvent(inputCard) ? inputCard : undefined;
+    const game = player.game;
 
     // Only log from for global events
     const from: From | undefined = globalEvent ? {globalEvent} : undefined;
@@ -579,7 +580,9 @@ export class Executor implements BehaviorExecutor {
         player.game.defer(new PlaceOceanTile(player, {title: 'Select space for first ocean'}));
         player.game.defer(new PlaceOceanTile(player, {title: 'Select space for second ocean'}));
       } else if (behavior.ocean.firstPlayerPlaces === true) {
-        player.game.defer(new PlaceOceanTile(player.game.first, {
+        // When playing with the Automa, this makes the human player choose on its behalf. (BGG 3340756).
+        const firstPlayer = game.gameMode === 'automa' ? player.game.playersInGenerationOrder[0] : game.first;
+        player.game.defer(new PlaceOceanTile(firstPlayer, {
           creditedPlayer: player,
           title: message('Select space for ${0} to place an ocean', (b) => b.player(player)),
         }));

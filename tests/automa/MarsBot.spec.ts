@@ -4,7 +4,6 @@ import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {ColonyName} from '@/common/colonies/ColonyName';
-import {GlobalParameter} from '@/common/GlobalParameter';
 import {Phase} from '@/common/Phase';
 import {definedOrThrow, toName} from '@/common/utils/utils';
 import {MarsBot} from '@/server/automa/MarsBot';
@@ -95,6 +94,7 @@ describe('MarsBot', () => {
   });
 
   it('restores what it saved', () => {
+    const [game] = testGame(1, {automa: {enabled: true}});
     const saved: SerializedMarsBot = {
       trackPositions: [1, 2, 3, 4, 5, 6, 7],
       trackRegressedPositions: [[2], [], [], [], [], [], [8, 9]],
@@ -102,12 +102,9 @@ describe('MarsBot', () => {
       actionDeckCardNames: [CardName.MICRO_MILLS, BonusCardName.LOBBYISTS],
       bonusDeck: {drawPile: [BonusCardName.METEOR_SHOWER, CardName.BIRDS], discardPile: [BonusCardName.INVASIVE_SPECIES]},
       playedProjectCardNames: [CardName.FISH],
-      terraformRating: 31,
-      globalParameterSteps: {...newMarsBot().player.globalParameterSteps, [GlobalParameter.OXYGEN]: 3},
       corpSpecificState: {plantResources: 2},
       destroyedBonusCards: 1,
       floaters: 2,
-      hasSecondTradeFleet: true,
       markerSpaceIds: ['35'],
       neuralInstanceSpaceId: '36',
       shippingBoard: {[ColonyName.LUNA]: 3},
@@ -115,8 +112,8 @@ describe('MarsBot', () => {
       firstTurnCheckedGeneration: 5,
       corpId: CardName.HELION,
       triggeredCubePositions: ['0:3'],
+      player: game.marsBotPlayer!.serialize(),
     };
-    const [game] = testGame(1, {automa: {enabled: true}});
     const random = game.rng.serialize();
 
     const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);

@@ -68,4 +68,17 @@ describe('AutomaGameSetup', () => {
     const expected = [...THARSIS_MARSBOT_BOARD, VENUS_MARSBOT_TRACK];
     expect(game.marsBot!.marsBotBoard.definitions).deep.eq(expected);
   });
+
+  it("keeps the TR, trade fleets and VP history of MarsBot's player when the game is loaded", () => {
+    const [game] = testGame(1, {automa: {enabled: true}});
+    const botPlayer = game.marsBotPlayer!;
+    botPlayer.setTerraformRating(31);
+    botPlayer.colonies.setFleetSize(2);
+    botPlayer.victoryPointsByGeneration = [20, 24];
+
+    const loadedBot = Game.deserialize(game.serialize()).marsBot!.player;
+
+    const actual = {tr: loadedBot.terraformRating, fleets: loadedBot.colonies.getFleetSize(), vp: loadedBot.victoryPointsByGeneration};
+    expect(actual).deep.eq({tr: 31, fleets: 2, vp: [20, 24]});
+  });
 });

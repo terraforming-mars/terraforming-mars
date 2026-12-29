@@ -1,9 +1,9 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {ColonyName} from '@/common/colonies/ColonyName';
-import {GlobalParameter} from '@/common/GlobalParameter';
 import {SpaceId} from '@/common/Types';
 import {SerializedDeck} from '@/server/cards/SerializedDeck';
+import {SerializedPlayer} from '@/server/SerializedPlayer';
 
 export type SerializedMarsBot = {
   /** How far each track has advanced, in board order. */
@@ -16,12 +16,7 @@ export type SerializedMarsBot = {
   destroyedBonusCards: number;
   bonusDeck: SerializedDeck<BonusCardName | CardName>;
   playedProjectCardNames: Array<CardName>;
-  /** The terraform rating of MarsBot's player, which isn't serialized with the other players. */
-  terraformRating: number;
-  /** The global parameter steps of MarsBot's player. */
-  globalParameterSteps: Record<GlobalParameter, number>;
   corpSpecificState: Record<string, number>;
-  hasSecondTradeFleet: boolean;
   markerSpaceIds: Array<SpaceId>;
   neuralInstanceSpaceId: SpaceId | undefined;
   shippingBoard: Partial<Record<ColonyName, number>>;
@@ -30,4 +25,6 @@ export type SerializedMarsBot = {
   corpId: CardName | undefined;
   /** The cubes the tracks have reached, by `MarsBotCorpTrackCubes.key`. */
   triggeredCubePositions: Array<string>;
+  /** MarsBot's player, which isn't in `SerializedGame.players`. */
+  player: SerializedPlayer;
 };

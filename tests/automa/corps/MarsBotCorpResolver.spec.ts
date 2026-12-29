@@ -4,6 +4,7 @@ import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {Phase} from '@/common/Phase';
 import {definedOrThrow} from '@/common/utils/utils';
+import {Game} from '@/server/Game';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
 import {MarsBotCorps} from '@/server/automa/corps/MarsBotCorps';
@@ -196,9 +197,9 @@ describe('MarsBotCorpResolver', () => {
     saved.setCorpAndSetup(new LakefrontResortsMarsBot());
     expect(saved.player.oceanBonus).eq(3);
 
-    const marsBot = MarsBot.deserialize(saved.serialize(), newMarsBot().game, THARSIS_MARSBOT_BOARD);
+    const loaded = Game.deserialize(saved.game.serialize());
 
-    expect(marsBot.player.oceanBonus).eq(3);
+    expect(loaded.marsBotPlayer!.oceanBonus).eq(3);
   });
 
   // Each track is one space short of a greenery with one of the corp's cubes. The tile pays 2 M€, and Teractor's cube 2 more.

@@ -1,5 +1,6 @@
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
+import {Space} from '@/server/boards/Space';
 import {MarsBot} from '@/server/automa/MarsBot';
 
 /**
@@ -62,19 +63,34 @@ export class AutomaGameHooks {
   /**
    * Pays MarsBot 2 M€ instead of the card on the Venus track (BGG 3358342, 3424237, 3733436).
    *
-   * Government Intervention pays no M€ from bonuses. Returns false when `player` is the human.
+   * Government Intervention pays no M€ from bonuses.
    */
-  public handleVenusCardBonus(player: IPlayer): boolean {
-    if (!player.isMarsBot) {
-      return false;
-    }
+  public handleVenusCardBonus(): void {
     if (!this.marsBot.bonusMcBlocked) {
       this.marsBot.gainMc(2);
       this.marsBot.game.log('${0} gains 2:r:mc: (card bonus)', (b) => b.player(this.marsBot.player));
     } else {
       this.marsBot.game.log('${0} gains no M€ for the card bonus (Government Intervention)', (b) => b.player(this.marsBot.player));
     }
-    return true;
+  }
+
+  /** Pays MarsBot 2 M€ instead of the heat production of the temperature bonus. */
+  public handleTemperatureHeatBonus(): void {
+    this.marsBot.gainMc(2);
+    this.game.log('${0} gains 2:r:mc: (temperature heat bonus)', (b) => b.player(this.marsBot.player));
+  }
+
+  /** Takes a Failed Action when MarsBot's oxygen bonus has no temperature left to raise (rulebook A, p.6). */
+  public handleUnresolvableTerraformingBonus(): void {
+    this.game.log('${0} cannot resolve the terraforming bonus, Failed Action', (b) => b.player(this.marsBot.player));
+    this.marsBot.turnResolver.failedAction();
+  }
+
+  // ---- Tiles ----
+
+  /** Resolves a hex whose bonus costs M€, after MarsBot placed a tile on it. */
+  public handleTilePlaced(space: Space): void {
+    this.marsBot.tilePlacer.resolveSpecialHex(space);
   }
 
   /**

@@ -26,17 +26,26 @@ describe('AutomaGameSetup', () => {
     const [game] = testGame(1, {automa: {enabled: true}, expansions: {turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
     const city = addCity(botPlayer);
-    Turmoil.getTurmoil(game).sendDelegateToParty(botPlayer, PartyName.GREENS, game);
+    // Enough to outnumber the neutral delegates, so MarsBot leads Greens.
+    for (let i = 0; i < 3; i++) {
+      Turmoil.getTurmoil(game).sendDelegateToParty(botPlayer, PartyName.GREENS, game);
+    }
+    Turmoil.getTurmoil(game).chairman = botPlayer;
     game.claimedMilestones.push({milestone: game.milestones[0], player: botPlayer});
     game.fundedAwards.push({award: game.awards[0], player: botPlayer});
+    const greens = Turmoil.getTurmoil(game).getPartyByName(PartyName.GREENS);
+    expect(greens.delegates.get(botPlayer)).eq(3);
+    expect(greens.partyLeader).eq(botPlayer);
 
     const loaded = Game.deserialize(game.serialize());
 
     const loadedBot = loaded.marsBotPlayer!;
     expect(loaded.board.getSpaceOrThrow(city.id).player).eq(loadedBot);
     const turmoil = Turmoil.getTurmoil(loaded);
-    expect(turmoil.getPartyByName(PartyName.GREENS).delegates.get(loadedBot)).eq(1);
-    expect(turmoil.delegateReserve.get(loadedBot)).eq(DELEGATES_PER_PLAYER - 1);
+    expect(turmoil.getPartyByName(PartyName.GREENS).delegates.get(loadedBot)).eq(3);
+    expect(turmoil.getPartyByName(PartyName.GREENS).partyLeader).eq(loadedBot);
+    expect(turmoil.chairman).eq(loadedBot);
+    expect(turmoil.delegateReserve.get(loadedBot)).eq(DELEGATES_PER_PLAYER - 3);
     expect(loaded.claimedMilestones[0].player).eq(loadedBot);
     expect(loaded.fundedAwards[0].player).eq(loadedBot);
   });

@@ -1,5 +1,5 @@
 import {GameId, PlayerId} from '@/common/Types';
-import {TrackDefinition} from '@/common/automa/AutomaTypes';
+import {MARSBOT_STARTING_TR, TrackDefinition} from '@/common/automa/AutomaTypes';
 import {BoardName} from '@/common/boards/BoardName';
 import {DELEGATES_PER_PLAYER} from '@/common/constants';
 import {IGame} from '@/server/IGame';
@@ -26,6 +26,8 @@ export class AutomaGameSetup {
   public static setup(game: IGame, marsBotPlayer: IPlayer): MarsBot {
     const marsBot = AutomaGameSetup.trackTags(new MarsBot(game, AutomaGameSetup.getBoardData(game.gameOptions)));
     if (game.turmoil !== undefined) {
+      // Turmoil takes 10 off MarsBot's starting TR (rulebook C, p.6).
+      marsBotPlayer.setTerraformRating(MARSBOT_STARTING_TR - 10);
       game.turmoil.delegateReserve.add(marsBotPlayer, DELEGATES_PER_PLAYER);
       game.log('${0}: 7 delegates placed in reserve (Turmoil)', (b) => b.player(marsBotPlayer));
     }

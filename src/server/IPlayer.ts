@@ -387,7 +387,10 @@ export interface IPlayer {
    * any associated costs, and ways the player can pay.
    */
   affordOptionsForCard(card: IProjectCard): CanAffordOptions;
-  canAfford(options: number | CanAffordOptions): boolean;
+  /**
+   * Returns `true` if the player can afford `options`, plus `additionalTR`, if supplied.
+   */
+  canAfford(options: number | CanAffordOptions, additionalTR?: TRSource): boolean;
   getStandardProjectOption(): SelectStandardProjectToPlay;
   takeAction(): void;
   /** Return possible mid-game actions like play a card and fund an award, but not play prelude card. */

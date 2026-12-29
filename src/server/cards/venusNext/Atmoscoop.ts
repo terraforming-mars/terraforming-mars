@@ -39,8 +39,8 @@ export class Atmoscoop extends Card implements IProjectCard {
   }
 
   public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
-    return player.canAfford({...canAffordOptions, tr: {temperature: 2}}) ||
-      player.canAfford({...canAffordOptions, tr: {venus: 2}});
+    return player.canAfford(canAffordOptions, {temperature: 2}) ||
+      player.canAfford(canAffordOptions, {venus: 2});
   }
 
   public override bespokePlay(player: IPlayer) {

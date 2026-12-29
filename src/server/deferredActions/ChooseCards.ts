@@ -42,7 +42,7 @@ export class ChooseCards extends DeferredAction {
     let msg: string | Message = message('Select ${0} card(s) to keep', (b) => b.number(max));
     if (options.paying) {
       if (player.cardCost > 0) {
-        const affordableCards = Math.floor(player.spendableMegacredits() / player.cardCost);
+        const affordableCards = Math.max(0, Math.floor(player.spendableMegacredits() / player.cardCost));
         max = Math.min(max, affordableCards);
       }
       if (max === 0) {

@@ -81,4 +81,16 @@ describe('ChooseCards', () => {
     expect(player.cardsInHand.map(toName)).deep.eq([CardName.AQUIFER_PUMPING]);
     expect(player.megaCredits).to.eq(0);
   });
+
+  it('can buy no cards with less than 0 M€', () => {
+    player.megaCredits = -1;
+    const selectCard = cast(
+      new ChooseCards(player, [aquiferPumping], {paying: true}).execute(),
+      SelectCard<IProjectCard>,
+    );
+
+    selectCard.process({type: 'card', cards: []});
+
+    expect(player.cardsInHand).is.empty;
+  });
 });

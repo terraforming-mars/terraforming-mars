@@ -6,6 +6,7 @@ import {testGame} from '../../TestGame';
 import {GHGProducingBacteria} from '../../../src/server/cards/base/GHGProducingBacteria';
 import {SearchForLife} from '../../../src/server/cards/base/SearchForLife';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
+import {Psychrophiles} from '../../../src/server/cards/base/Psychrophiles';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {NitriteReducingBacteria} from '../../../src/server/cards/base/NitriteReducingBacteria';
 
@@ -69,4 +70,19 @@ describe('SoilEnrichment', () => {
     expect(ghgProducingBacteria.resourceCount).eq(0);
     expect(player.plants).eq(5);
   });
+
+  for (const run of [
+    {microbes: 1, megaCredits: 4, expected: false},
+    {microbes: 1, megaCredits: 6, expected: true},
+    {microbes: 2, megaCredits: 4, expected: true},
+  ] as const) {
+    it('the last microbe on Psychrophiles does not pay for the card ' + JSON.stringify(run), () => {
+      const psychrophiles = new Psychrophiles();
+      psychrophiles.resourceCount = run.microbes;
+      player.playedCards.push(psychrophiles);
+      player.megaCredits = run.megaCredits;
+
+      expect(player.canPlay(card)).eq(run.expected);
+    });
+  }
 });

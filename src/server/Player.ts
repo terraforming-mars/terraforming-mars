@@ -813,7 +813,7 @@ export class Player implements IPlayer {
       plants: reserved.plants + payment.plants,
       heat: reserved.heat + payment.heat,
     };
-    if (!selectedCard.canPlayPostRequirements(this, {cost: 0, reserveUnits: spent})) {
+    if (!selectedCard.canPlayPostRequirements(this, {cost: 0, tr: this.affordOptionsForCard(selectedCard).tr, reserveUnits: spent})) {
       throw new Error('This payment leaves too few M€ for the other costs of this card');
     }
 

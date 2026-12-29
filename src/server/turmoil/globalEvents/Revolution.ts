@@ -25,7 +25,8 @@ export class Revolution extends GlobalEvent implements IGlobalEvent {
   }
   public override bespokeResolve(game: IGame) {
     const turmoil = Turmoil.getTurmoil(game);
-    if (game.gameMode === 'solo') {
+    // Solo, or against MarsBot, which takes no part in the ranking (rulebook C, p.7).
+    if (game.gameMode !== 'multiplayer') {
       if (this.getScore(game.playersInGenerationOrder[0], turmoil) >= 4 ) {
         game.playersInGenerationOrder[0].decreaseTerraformRating(2, {log: true});
       }

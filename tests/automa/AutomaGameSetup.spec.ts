@@ -22,17 +22,6 @@ describe('AutomaGameSetup', () => {
     expect(tiledSpaces).is.empty;
   });
 
-  for (const run of [
-    {modularMA: false, expected: HELLAS_MARSBOT_BOARD},
-    {modularMA: true, expected: THARSIS_MARSBOT_BOARD},
-  ] as const) {
-    it('gives MarsBot the board of the map, or Tharsis with the Milestones & Awards expansion, modularMA: ' + run.modularMA, () => {
-      const [game] = testGame(1, {automa: true, boardName: BoardName.HELLAS, modularMA: run.modularMA});
-
-      expect(game.automaHooks!.marsBot.marsBotBoard.definitions).eq(run.expected);
-    });
-  }
-
   it('keeps what MarsBot owns when the game is loaded', () => {
     const [game] = testGame(1, {automa: true, expansions: {turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
@@ -51,4 +40,15 @@ describe('AutomaGameSetup', () => {
     expect(loaded.claimedMilestones[0].player).eq(loadedBot);
     expect(loaded.fundedAwards[0].player).eq(loadedBot);
   });
+
+  for (const run of [
+    {modularMA: false, expected: HELLAS_MARSBOT_BOARD},
+    {modularMA: true, expected: THARSIS_MARSBOT_BOARD},
+  ] as const) {
+    it('gives MarsBot the board of the map, or Tharsis with the Milestones & Awards expansion, modularMA: ' + run.modularMA, () => {
+      const [game] = testGame(1, {automa: true, boardName: BoardName.HELLAS, modularMA: run.modularMA});
+
+      expect(game.automaHooks!.marsBot.marsBotBoard.definitions).eq(run.expected);
+    });
+  }
 });

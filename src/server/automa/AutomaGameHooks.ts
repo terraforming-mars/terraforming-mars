@@ -1,15 +1,13 @@
 import {IPlayer} from '@/server/IPlayer';
 import {MarsBot} from '@/server/automa/MarsBot';
-import {SerializedMarsBot} from '@/server/automa/SerializedMarsBot';
 
 /**
  * The hooks that let MarsBot into the `Game` lifecycle.
  *
- * `Game` holds them as `automaHooks`, which is undefined in a game without MarsBot. A hook that can
- * decline returns whether it handled the call.
+ * A hook that can decline returns whether it handled the call.
  */
 export class AutomaGameHooks {
-  constructor(public readonly marsBot: MarsBot) {}
+  constructor(private readonly marsBot: MarsBot) {}
 
   // ---- Turn flow ----
 
@@ -36,11 +34,5 @@ export class AutomaGameHooks {
   /** Runs MarsBot's research phase, from generation 2 on. */
   public handleResearchPhase(): void {
     this.marsBot.actionDeck.buildResearchDeck();
-  }
-
-  // ---- Save ----
-
-  public serialize(): SerializedMarsBot {
-    return this.marsBot.serialize();
   }
 }

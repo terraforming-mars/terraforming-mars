@@ -40,8 +40,8 @@ import {SerializedGame} from './SerializedGame';
 import {SpaceBonus} from '../common/boards/SpaceBonus';
 import {TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
-import {AutomaGameHooks} from './automa/AutomaGameHooks';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
+import {MarsBot} from './automa/MarsBot';
 import {Difficulty, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GameMode} from '@/common/game/GameMode';
 import {AutomaOptions} from '@/common/game/NewGameConfig';
@@ -206,7 +206,7 @@ export class Game implements IGame, Logger {
   public readonly globalParameterTracks: GlobalParameterTracks;
   public readonly standardProjects: ReadonlyArray<IStandardProjectCard>;
 
-  public automaHooks: AutomaGameHooks | undefined;
+  public marsBot: MarsBot | undefined;
 
   private constructor(
     id: GameId,
@@ -376,7 +376,7 @@ export class Game implements IGame, Logger {
 
     if (players.length === 1) {
       if (marsBotPlayer !== undefined) {
-        game.automaHooks = AutomaGameSetup.setup(game, marsBotPlayer);
+        game.marsBot = AutomaGameSetup.setup(game, marsBotPlayer);
       } else {
         //  Setup solo player's starting tiles
         GameSetup.setupNeutralPlayer(game);
@@ -546,8 +546,8 @@ export class Game implements IGame, Logger {
     if (this.turmoil !== undefined) {
       result.turmoil = this.turmoil.serialize();
     }
-    if (this.automaHooks !== undefined) {
-      result.automaState = this.automaHooks.serialize();
+    if (this.marsBot !== undefined) {
+      result.automaState = this.marsBot.serialize();
     }
     return result;
   }
@@ -793,7 +793,7 @@ export class Game implements IGame, Logger {
     this.phase = Phase.RESEARCH;
     this.researchedPlayers.clear();
     this.save();
-    this.automaHooks?.handleResearchPhase();
+    this.marsBot?.hooks.handleResearchPhase();
     this.players.forEach((player) => {
       player.runResearchPhase();
     });
@@ -1087,7 +1087,7 @@ export class Game implements IGame, Logger {
         this.passedPlayers.clear();
         this.potentiallyChangeFirstPlayer();
 
-        this.startActionsForPlayer(this.automaHooks?.getFirstPlayerForActionPhase() ?? this.first);
+        this.startActionsForPlayer(this.marsBot?.hooks.getFirstPlayerForActionPhase() ?? this.first);
       }
     });
   }
@@ -1211,7 +1211,7 @@ export class Game implements IGame, Logger {
     player.actionsTakenThisGame++;
     player.actionsTakenThisRound = 0;
 
-    if (this.automaHooks?.handleStartActions(player)) {
+    if (this.marsBot?.hooks.handleStartActions(player)) {
       return;
     }
     player.takeAction();
@@ -1859,7 +1859,7 @@ export class Game implements IGame, Logger {
     game.temperature = d.temperature;
     game.venusScaleLevel = d.venusScaleLevel;
     if (d.automaState !== undefined) {
-      game.automaHooks = AutomaGameSetup.deserialize(d.automaState, game);
+      game.marsBot = AutomaGameSetup.deserialize(d.automaState, game);
     }
     game.activePlayer = game.getPlayerById(d.activePlayer);
     game.draftRound = d.draftRound;

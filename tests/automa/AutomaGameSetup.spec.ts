@@ -48,7 +48,7 @@ describe('AutomaGameSetup', () => {
     it('gives MarsBot the board of the map, or Tharsis with the Milestones & Awards expansion, modularMA: ' + run.modularMA, () => {
       const [game] = testGame(1, {automa: {enabled: true}, boardName: BoardName.HELLAS, modularMA: run.modularMA});
 
-      expect(game.automaHooks!.marsBot.marsBotBoard.definitions).eq(run.expected);
+      expect(game.marsBot!.marsBotBoard.definitions).eq(run.expected);
     });
   }
 });

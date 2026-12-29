@@ -418,6 +418,13 @@ describe('ApiCreateGame', () => {
     expect(game.marsBotPlayer).is.undefined;
   });
 
+  it('rejects what MarsBot cannot play', async () => {
+    await postConfig({...newGameConfigForTest(), boards: [BoardName.HELLAS], draftVariant: true, automa: {enabled: true}});
+
+    expect(res.statusCode).eq(statusCode.badRequest);
+    expect(res.content).contains('MarsBot cannot play with: Hellas, Draft variant');
+  });
+
   it('rejects an empty board list', async () => {
     await postConfig({...newGameConfigForTest(), boards: []});
     expect(res.statusCode).eq(statusCode.badRequest);

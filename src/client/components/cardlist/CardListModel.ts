@@ -3,6 +3,7 @@ import {CardType} from '@/common/cards/CardType';
 import {GameModule, GAME_MODULES} from '@/common/cards/GameModule';
 import {SearchIndex} from '@/client/components/cardlist/SearchIndex';
 import {CardResource} from '@/common/CardResource';
+import {objectKeys} from '@/common/utils/utils';
 
 export type TypeOption = CardType | 'colonyTiles' | 'globalEvents' | 'milestones' | 'awards' | 'agendas';
 export type TagOption = Tag | 'none';
@@ -193,7 +194,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
       // types
       if (e.startsWith('t')) {
         const types = e.slice(1);
-        for (const type of <Array<TypeOption>>Object.keys(model.types)) {
+        for (const type of objectKeys(model.types)) {
           const abbrev = TYPE_ABBREVIATIONS[type];
           model.types[type] = types.includes(abbrev);
         }
@@ -201,7 +202,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
       // tags
       if (e.startsWith('g')) {
         const tags = e.slice(1);
-        for (const type of <Array<TagOption>>Object.keys(model.tags)) {
+        for (const type of objectKeys(model.tags)) {
           const abbrev = TAG_ABBREVIATIONS[type];
           model.tags[type] = tags.includes(abbrev);
         }
@@ -229,7 +230,7 @@ export function hashToModel(windowLocationHash: string): CardListModel {
 }
 
 function encode<T extends string>(vals: Record<T, boolean>, abbreviations: Record<T, string>) {
-  const arry: Array<T> = <Array<T>> Object.keys(vals);
+  const arry: Array<T> = objectKeys(vals);
   const text = arry.filter((e) => vals[e]).map((e) => abbreviations[e]).join('');
   return (text.length !== arry.length) ? text : undefined;
 }

@@ -589,7 +589,7 @@ import {toGameOptions} from '@/client/components/create/goals/conversions';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import CardsFilter from '@/client/components/create/CardsFilter.vue';
 import AppButton from '@/client/components/common/AppButton.vue';
-import {playerColorClass} from '@/common/utils/utils';
+import {objectKeys, playerColorClass} from '@/common/utils/utils';
 import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {GameId, JSONObject} from '@/common/Types';
 import {EXPANSIONS, Expansion} from '@/common/cards/GameModule';
@@ -810,7 +810,7 @@ export default defineComponent({
       return Object.values(this.validationErrors).some((value) => Array.isArray(value) ? value.length > 0 : Boolean(value));
     },
     hasBlockingValidationErrors(): boolean {
-      return (Object.keys(validationDetails) as Array<keyof ValidationErrors>).some((key) => {
+      return objectKeys(validationDetails).some((key) => {
         const value = this.validationErrors[key];
         return validationDetails[key].blocking && (Array.isArray(value) ? value.length > 0 : Boolean(value));
       });

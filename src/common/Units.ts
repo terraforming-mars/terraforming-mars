@@ -1,7 +1,7 @@
 // A representation of a value associated with each standard resource type.
 // Could be a player's inventory, or their production, or just a way to pass several resource-related values
 
-import {isObject} from '@/common/utils/utils';
+import {isObject, objectKeys} from '@/common/utils/utils';
 
 // Units represents any value of each standard unit.
 // Could be positive or negative, depending on how it's used.
@@ -35,7 +35,7 @@ const EMPTY: Readonly<Units> = {
   },
 } as const;
 
-const keys: ReadonlyArray<keyof Units> = Object.keys(EMPTY) as (keyof Units)[];
+const keys: ReadonlyArray<keyof Units> = objectKeys(EMPTY);
 
 /**
  * Returns true when all six units fields exist in `arg` and each represents a valid number.

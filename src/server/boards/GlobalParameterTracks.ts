@@ -98,7 +98,7 @@ export function grantGlobalParameterTrackBonuses(
     }
     switch (bonus) {
     case 'drawcard':
-      if (!solar) {
+      if (!solar && !player.game.marsBot?.hooks.handleVenusCardBonus(player)) {
         player.drawCard();
       }
       break;

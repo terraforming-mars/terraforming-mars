@@ -11,7 +11,7 @@ import {MarsBotTurnResolver} from '@/server/automa/MarsBotTurnResolver';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
 import {Splice} from '@/server/cards/promo/Splice';
 import {testGame} from '../TestGame';
-import {fakeCard, maxOutOceans, runAllActions, setTemperature} from '../TestingUtils';
+import {fakeCard, maxOutOceans, runAllActions, setTemperature, setVenusScaleLevel} from '../TestingUtils';
 import {recordingMarsBot} from './corps/RecordingMarsBot';
 
 /** The Tharsis tracks without their icons, with `action` on space 1 of the Building track. */
@@ -26,8 +26,8 @@ function tracksWith(action?: TrackAction): ReadonlyArray<TrackDefinition> {
 }
 
 /** A resolver on a bot that records the calls it gets, and the notices for its corp in `notices`. */
-function setup(action?: TrackAction, fields: Partial<IMarsBot> = {}) {
-  const [game, human, botPlayer] = testGame(2);
+function setup(action?: TrackAction, fields: Partial<IMarsBot> = {}, venus: boolean = false) {
+  const [game, human, botPlayer] = testGame(2, {expansions: {venus}});
   const notices: Array<string> = [];
   const {marsBot, calls} = recordingMarsBot({
     game,
@@ -246,6 +246,26 @@ describe('MarsBotTurnResolver', () => {
       resolver.advanceTrack(0);
 
       expect(positions()).deep.eq(run.expected);
+    });
+  }
+
+  for (const run of [
+    {action: 'venus', venus: true, level: 0, intercepted: false, expected: {level: 2, terraformRating: 21, calls: []}},
+    {action: 'venus', venus: true, level: 30, intercepted: false, expected: {level: 30, terraformRating: 20, calls: ['gainMc(5)']}},
+    {action: 'venus', venus: true, level: 0, intercepted: true, expected: {level: 0, terraformRating: 20, calls: []}},
+    {action: 'venus', venus: false, level: 0, intercepted: false, expected: {level: 0, terraformRating: 20, calls: []}},
+    {action: 'floater', venus: true, level: 0, intercepted: false, expected: {level: 0, terraformRating: 20, calls: ['addFloaters(1)']}},
+    {action: 'floater2', venus: true, level: 0, intercepted: false, expected: {level: 0, terraformRating: 20, calls: ['addFloaters(2)']}},
+    {action: 'floater', venus: false, level: 0, intercepted: false, expected: {level: 0, terraformRating: 20, calls: []}},
+  ] as const) {
+    it('raises Venus or gains floaters for the icon of the space reached, only with Venus Next: ' + JSON.stringify(run), () => {
+      const {game, botPlayer, resolver, calls} = setup(run.action, {interceptsParameterRaise: () => run.intercepted}, run.venus);
+      setVenusScaleLevel(game, run.level);
+
+      resolver.advanceTrack(0);
+
+      const actual = {level: game.getVenusScaleLevel(), terraformRating: botPlayer.terraformRating, calls};
+      expect(actual).deep.eq(run.expected);
     });
   }
 });

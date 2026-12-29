@@ -6,6 +6,7 @@ import {PartyName} from '../../common/turmoil/PartyName';
 import {IPolicy} from './Policy';
 import {Turmoil} from './Turmoil';
 import {Agenda, AgendaStyle} from '../../common/turmoil/Types';
+import {Random} from '../../common/utils/Random';
 
 export type PoliticalAgendasData = {
   agendas: Map<PartyName, Agenda>;
@@ -22,14 +23,15 @@ export class PoliticalAgendas {
 
   public static newInstance(
     agendaStyle: AgendaStyle,
-    parties: ReadonlyArray<IParty>): PoliticalAgendasData {
+    parties: ReadonlyArray<IParty>,
+    rng: Random): PoliticalAgendasData {
     const agendas: Map<PartyName, Agenda> = new Map();
 
     parties.forEach((p) => {
       if (agendaStyle === 'Standard') {
         agendas.set(p.name, {bonusId: p.bonuses[0].id, policyId: p.policies[0].id});
       } else {
-        agendas.set(p.name, PoliticalAgendas.getRandomAgenda(p));
+        agendas.set(p.name, PoliticalAgendas.getRandomAgenda(p, rng));
       }
     });
 
@@ -39,9 +41,9 @@ export class PoliticalAgendas {
     };
   }
 
-  private static getRandomAgenda(party: IParty): Agenda {
-    const bonus: IBonus = PoliticalAgendas.randomElement(party.bonuses);
-    const policy: IPolicy = PoliticalAgendas.randomElement(party.policies);
+  private static getRandomAgenda(party: IParty, rng: Random): Agenda {
+    const bonus: IBonus = PoliticalAgendas.randomElement(party.bonuses, rng);
+    const policy: IPolicy = PoliticalAgendas.randomElement(party.policies, rng);
 
     return {bonusId: bonus.id, policyId: policy.id};
   }
@@ -104,8 +106,7 @@ export class PoliticalAgendas {
   }
 
   // Overridable for tests
-  public static defaultRandomElement<T>(list: ReadonlyArray<T>): T {
-    const rng = Math.floor(Math.random() * list.length);
-    return list[rng];
+  public static defaultRandomElement<T>(list: ReadonlyArray<T>, rng: Random): T {
+    return list[rng.nextInt(list.length)];
   }
 }

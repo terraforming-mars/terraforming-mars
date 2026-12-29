@@ -22,6 +22,7 @@ import {hasNegativeEscapeVelocityOption, sanitizeEscapeVelocityOptions} from '..
 import {isObject} from '@/common/utils/utils';
 import {StrongRandom} from '@/common/utils/Random';
 import {BoardName} from '@/common/boards/BoardName';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 function parseQuotaConfig(struct: unknown): QuotaConfig {
   if (!isObject(struct)) {
@@ -130,7 +131,7 @@ function toGameOptions(config: NewGameConfig, boardName: BoardName): GameOptions
     altVenusBoard: config.altVenusBoard,
     aresHazards: true, // Not a runtime option.
     aresExtremeVariant: config.aresExtremeVariant,
-    automa: false, // No create-game UI yet.
+    automa: {enabled: false, difficulty: Difficulty.NORMAL}, // No create-game UI yet.
     bannedCards: config.bannedCards,
     boardName: boardName,
     clonedGamedId: config.clonedGamedId,

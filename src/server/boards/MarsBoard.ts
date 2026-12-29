@@ -287,13 +287,12 @@ export class MarsBoard extends Board {
    * Tile placement itself goes through `Board.canAfford`/`spaceCosts` and is unaffected.
    */
   public static canAffordPlacementBonuses(player: IPlayer, space: Space): boolean {
-    const game = player.game;
-    if (space.bonus.includes(SpaceBonus.OCEAN) && game.canAddOcean()) {
+    if (space.bonus.includes(SpaceBonus.OCEAN)) {
       if (!player.canAfford({cost: constants.HELLAS_BONUS_OCEAN_COST, tr: {oceans: 1}})) {
         return false;
       }
     }
-    if (space.bonus.includes(SpaceBonus.TEMPERATURE) && game.getTemperature() < game.max.temperature) {
+    if (space.bonus.includes(SpaceBonus.TEMPERATURE)) {
       if (!player.canAfford({cost: constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST, tr: {temperature: 1}})) {
         return false;
       }

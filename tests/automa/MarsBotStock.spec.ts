@@ -15,7 +15,7 @@ describe('MarsBotStock', () => {
   let stock: MarsBotStock;
 
   beforeEach(() => {
-    [game, player] = testGame(1, {automa: true});
+    [game, player] = testGame(1, {automa: {enabled: true}});
     marsBot = new MarsBot(game, THARSIS_MARSBOT_BOARD);
     marsBot.megacredits = 10;
     stock = new MarsBotStock(marsBot);

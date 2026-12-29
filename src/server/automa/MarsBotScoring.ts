@@ -1,6 +1,7 @@
 import {IGame} from '@/server/IGame';
-import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
+import {Difficulty, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {IMarsBot} from '@/server/automa/IMarsBot';
+import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {VictoryPointsBreakdownBuilder} from '@/server/game/VictoryPointsBreakdownBuilder';
 
 /** The part of MarsBot's score that has its own rules. `calculateVictoryPoints` scores the rest. */
@@ -16,6 +17,7 @@ export class MarsBotScoring {
     const others: ReadonlyArray<[name: string, vp: number]> = [
       ['Neural Instance', this.neuralInstanceVP()],
       ['M€ to VP', this.megacreditsVP()],
+      ['Card VP (hard mode)', this.cardVP()],
       ['Corporation', this.marsBot.corpVictoryPoints()],
     ];
     for (const [name, vp] of others) {
@@ -46,6 +48,18 @@ export class MarsBotScoring {
   private megacreditsVP(): number {
     const mcPerVP = MarsBotScoring.currentMcPerVP(this.marsBot.game);
     return mcPerVP === undefined ? 0 : Math.floor(this.marsBot.megacredits / mcPerVP);
+  }
+
+  /** On Hard and Brutal, scores 1 VP for each played project card with a VP icon that isn't negative. */
+  private cardVP(): number {
+    if (this.marsBot.difficulty < Difficulty.HARD) {
+      return 0;
+    }
+    // A conditional or per-resource icon counts too (BGG 3386410)
+    return this.marsBot.playedProjectCards.filter((card) => {
+      const vp = MarsBotTags.printedVictoryPoints(card);
+      return vp !== undefined && vp >= 0;
+    }).length;
   }
 
   private static buildMcToVpTable(maxGen: number): ReadonlyArray<{maxGeneration: number, mcPerVP: number}> {

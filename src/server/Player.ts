@@ -813,7 +813,7 @@ export class Player implements IPlayer {
       plants: reserved.plants + payment.plants,
       heat: reserved.heat + payment.heat,
     };
-    if (!selectedCard.canPlayPostRequirements(this, {cost: 0, reserveUnits: spent})) {
+    if (!selectedCard.canPlayPostRequirements(this, {cost: 0, tr: this.affordOptionsForCard(selectedCard).tr, reserveUnits: spent})) {
       throw new Error('This payment leaves too few M€ for the other costs of this card');
     }
 
@@ -1271,7 +1271,7 @@ export class Player implements IPlayer {
 
     const pharmacyUnion = this.tableau.get(CardName.PHARMACY_UNION);
     if ((pharmacyUnion?.resourceCount ?? 0) > 0 && this.tags.cardHasTag(card, Tag.SCIENCE)) {
-      trSource.tr = (trSource.tr ?? 0) + 1;
+      trSource = {...trSource, tr: (trSource.tr ?? 0) + 1};
     }
 
     const cost = this.getCardCost(card);

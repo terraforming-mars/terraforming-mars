@@ -3,9 +3,12 @@ import {SoilEnrichment} from '../../../src/server/cards/promo/SoilEnrichment';
 import {cast} from '@/common/utils/utils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
+import {runAllActions} from '../../TestingUtils';
+import {Payment} from '@/common/inputs/Payment';
 import {GHGProducingBacteria} from '../../../src/server/cards/base/GHGProducingBacteria';
 import {SearchForLife} from '../../../src/server/cards/base/SearchForLife';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
+import {Psychrophiles} from '../../../src/server/cards/prelude/Psychrophiles';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {NitriteReducingBacteria} from '../../../src/server/cards/base/NitriteReducingBacteria';
 
@@ -67,6 +70,41 @@ describe('SoilEnrichment', () => {
     expect(result).to.be.undefined;
 
     expect(ghgProducingBacteria.resourceCount).eq(0);
+    expect(player.plants).eq(5);
+  });
+
+  for (const run of [
+    {microbes: 1, megaCredits: 4, expected: false},
+    {microbes: 1, megaCredits: 6, expected: true},
+    {microbes: 2, megaCredits: 4, expected: true},
+  ] as const) {
+    it('the last microbe on Psychrophiles does not pay for the card ' + JSON.stringify(run), () => {
+      const psychrophiles = new Psychrophiles();
+      psychrophiles.resourceCount = run.microbes;
+      player.playedCards.push(psychrophiles);
+      player.megaCredits = run.megaCredits;
+
+      expect(player.canPlay(card)).eq(run.expected);
+    });
+  }
+
+  it('Cannot pay for the card with the last microbe on Psychrophiles', () => {
+    const psychrophiles = new Psychrophiles();
+    psychrophiles.resourceCount = 1;
+    player.playedCards.push(psychrophiles);
+    player.megaCredits = 6;
+
+    expect(player.canPlay(card)).is.true;
+    expect(() => player.checkPaymentAndPlayCard(card, Payment.of({megacredits: 4, microbes: 1})))
+      .to.throw('Cannot spend all microbes to play Soil Enrichment');
+    expect(psychrophiles.resourceCount).eq(1);
+    expect(player.megaCredits).eq(6);
+
+    player.checkPaymentAndPlayCard(card, Payment.of({megacredits: 6}));
+    runAllActions(player.game);
+
+    expect(psychrophiles.resourceCount).eq(0);
+    expect(player.megaCredits).eq(0);
     expect(player.plants).eq(5);
   });
 });

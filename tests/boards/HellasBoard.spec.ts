@@ -5,7 +5,7 @@ import {TestPlayer} from '../TestPlayer';
 import {BoardName} from '../../src/common/boards/BoardName';
 import {SpaceName} from '../../src/common/boards/SpaceName';
 import {HellasBoard} from '../../src/server/boards/HellasBoard';
-import {runAllActions, setTemperature} from '../TestingUtils';
+import {maxOutOceans, runAllActions, setTemperature} from '../TestingUtils';
 import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {SeededRandom} from '../../src/common/utils/Random';
 import {Manutech} from '../../src/server/cards/venusNext/Manutech';
@@ -161,5 +161,16 @@ describe('HellasBoard', () => {
     const selectSpace = cast(player.popWaitingFor(), SelectSpace);
     // This is still a bug because this ought to be true.
     expect(selectSpace.spaces.map(toID)).to.not.include(SpaceName.HELLAS_OCEAN_TILE);
+  });
+
+  it('Hellas bonus ocean space costs M€ when all oceans are placed', () => {
+    maxOutOceans(player);
+    player.megaCredits = 6;
+
+    game.addCity(player, board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE));
+    runAllActions(game);
+
+    expect(player.megaCredits).to.eq(0);
+    expect(player.popWaitingFor()).is.undefined;
   });
 });

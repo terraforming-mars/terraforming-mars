@@ -26,4 +26,5 @@ export type SerializedMarsBot = {
   neuralInstanceSpaceId: SpaceId | undefined;
   shippingBoard: Partial<Record<ColonyName, number>>;
   temperatureRaises: number;
+  firstTurnCheckedGeneration: number;
 };

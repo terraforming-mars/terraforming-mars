@@ -44,6 +44,7 @@ import {Trader} from '@/server/milestones/modular/Trader';
 import {SpaceName} from '../src/common/boards/SpaceName';
 import {SpaceType} from '../src/common/boards/SpaceType';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 describe('Game', () => {
   it('should initialize with right defaults', () => {
@@ -1559,6 +1560,20 @@ describe('Game', () => {
     expect(player.timer.getElapsed()).eq(0);
     expect(player2.timer.serialize().enabled).is.false;
   });
+
+  for (const run of [
+    {automa: true, expected: {enabled: true, difficulty: Difficulty.NORMAL}},
+    {automa: false, expected: {enabled: false, difficulty: Difficulty.NORMAL}},
+    {automa: undefined, expected: {enabled: false, difficulty: Difficulty.NORMAL}},
+  ] as const) {
+    it('deserializing a game converts legacy automa ' + JSON.stringify(run), () => {
+      const player = TestPlayer.BLUE.newPlayer();
+      const game = Game.newInstance('gameid', [player], player.id, 'spectatorid');
+      const serialized = game.serialize();
+      Reflect.set(serialized.gameOptions, 'automa', run.automa);
+      expect(Game.deserialize(serialized).gameOptions.automa).deep.eq(run.expected);
+    });
+  }
 });
 
 function assertIsJSON(serialized: unknown) {

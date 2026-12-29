@@ -103,6 +103,7 @@ export class Colonies {
 
   public getPlayableColonies(allowDuplicate: boolean = false, canAffordOptions: number | CanAffordOptions = 0) {
     const options: CanAffordOptions = typeof canAffordOptions === 'number' ? {cost: canAffordOptions} : canAffordOptions;
+    const tr = options.tr ?? {};
 
     return this.player.game.colonies
       .filter((colony) => {
@@ -115,15 +116,15 @@ export class Colonies {
         if (!allowDuplicate && colony.colonies.includes(this.player.id)) {
           return false;
         }
-        if (colony.name === ColonyName.VENUS && !this.player.canAfford({...options, tr: {venus: 1}})) {
+        if (colony.name === ColonyName.VENUS && !this.player.canAfford({...options, tr: {...tr, venus: (tr.venus ?? 0) + 1}})) {
           return false;
         }
-        if (colony.name === ColonyName.EUROPA && !this.player.canAfford({...options, tr: {oceans: 1}})) {
+        if (colony.name === ColonyName.EUROPA && !this.player.canAfford({...options, tr: {...tr, oceans: (tr.oceans ?? 0) + 1}})) {
           return false;
         }
         if (colony.name === ColonyName.LEAVITT) {
           const pharmacyUnion = this.player.tableau.get(CardName.PHARMACY_UNION);
-          if ((pharmacyUnion?.resourceCount ?? 0) > 0 && !this.player.canAfford({...options, tr: {tr: 1}})) {
+          if ((pharmacyUnion?.resourceCount ?? 0) > 0 && !this.player.canAfford({...options, tr: {...tr, tr: (tr.tr ?? 0) + 1}})) {
             return false;
           }
         }

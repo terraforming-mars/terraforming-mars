@@ -26,14 +26,15 @@ export class PublicPlans extends Card implements IProjectCard {
   }
 
   public override bespokePlay(player: IPlayer) {
-    if (player.cardsInHand.length === 0) {
+    const otherCards = player.cardsInHand.filter((card) => card !== this);
+    if (otherCards.length === 0) {
       player.game.log('${0} has no cards to show', (b) => b.player(player));
       return undefined;
     }
 
-    return new SelectCard('Select cards to reveal', 'Reveal', player.cardsInHand, {
+    return new SelectCard('Select cards to reveal', 'Reveal', otherCards, {
       min: 0,
-      max: player.cardsInHand.length,
+      max: otherCards.length,
       showSelectAll: true,
     }).andThen((cards) => {
       player.stock.add(Resource.MEGACREDITS, cards.length, {log: true, from: {card: this}});

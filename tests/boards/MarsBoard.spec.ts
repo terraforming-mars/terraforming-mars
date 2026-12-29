@@ -209,18 +209,18 @@ describe('MarsBoard', () => {
       expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.true;
     });
 
-    it('OCEAN bonus is free when oceans are maxed out', () => {
+    it('OCEAN bonus has a cost when oceans are maxed out', () => {
       space.bonus = [SpaceBonus.OCEAN];
       maxOutOceans(player);
-      player.megaCredits = 0;
-      expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.true;
+      player.megaCredits = constants.HELLAS_BONUS_OCEAN_COST - 1;
+      expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.false;
     });
 
-    it('TEMPERATURE bonus is free when temperature is maxed out', () => {
+    it('TEMPERATURE bonus has a cost when temperature is maxed out', () => {
       space.bonus = [SpaceBonus.TEMPERATURE];
       setTemperature(game, constants.MAX_TEMPERATURE);
-      player.megaCredits = 0;
-      expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.true;
+      player.megaCredits = constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST - 1;
+      expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.false;
     });
 
     it('TEMPERATURE bonus requires Vastitas Borealis Nova temperature cost', () => {
@@ -268,7 +268,7 @@ describe('MarsBoard', () => {
       space.bonus = [SpaceBonus.TEMPERATURE];
       setTemperature(game, constants.MAX_TEMPERATURE);
 
-      player.megaCredits = 0;
+      player.megaCredits = constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST;
       expect(MarsBoard.canAffordPlacementBonuses(player, space)).is.true;
     });
   });

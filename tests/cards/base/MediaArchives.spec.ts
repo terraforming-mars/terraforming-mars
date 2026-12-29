@@ -25,7 +25,7 @@ describe('MediaArchives', () => {
   // MarsBot has no played events: its event track counts instead.
   it('counts MarsBot\'s event track', () => {
     const card = new MediaArchives();
-    const [game, player] = testGame(1, {automa: true});
+    const [game, player] = testGame(1, {automa: {enabled: true}});
     const marsBot = fakeMarsBot();
     game.marsBotPlayer!.tags = new MarsBotTags(game.marsBotPlayer!, marsBot.marsBotBoard);
     setTrack(marsBot, Tag.EVENT, 4);

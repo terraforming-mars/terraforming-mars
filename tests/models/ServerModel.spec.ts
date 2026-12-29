@@ -189,7 +189,7 @@ describe('ServerModel', () => {
   });
 
   it('sends MarsBot after the other players', () => {
-    [game, player] = testGame(1, {automa: true, showVP: 'all'});
+    [game, player] = testGame(1, {automa: {enabled: true}, showVP: 'all'});
 
     for (const model of [Server.getPlayerModel(player), Server.getSpectatorModel(game)]) {
       expect(model.players.map((p) => p.color)).deep.eq([player.color, 'bronze']);

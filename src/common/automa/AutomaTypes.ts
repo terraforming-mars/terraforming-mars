@@ -31,7 +31,14 @@ export type TrackDefinition = {
 /** A corp cube's colour. `credit` is a silver resource cube, worth 5 M€. */
 export type CubeType = 'white' | 'black' | 'credit';
 
-export type DifficultyLevel = 'easy' | 'normal' | 'hard' | 'brutal';
+/** MarsBot's difficulty levels, from the easiest to the hardest. Saved games store the numbers. */
+export const Difficulty = {
+  EASY: 0,
+  NORMAL: 1,
+  HARD: 2,
+  BRUTAL: 3,
+} as const;
+export type Difficulty = typeof Difficulty[keyof typeof Difficulty];
 
 /** M€ MarsBot gains when it takes a Failed Action. */
 export const FAILED_ACTION_MC = 5;

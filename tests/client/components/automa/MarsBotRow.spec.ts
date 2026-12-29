@@ -2,6 +2,7 @@ import {shallowMount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import {fakePublicPlayerModel, fakeVictoryPointsBreakdown} from '../testHelpers';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 import MarsBotRow from '@/client/components/automa/MarsBotRow.vue';
 import {MarsBotModel} from '@/common/models/MarsBotModel';
 import {Tag} from '@/common/cards/Tag';
@@ -16,7 +17,7 @@ describe('MarsBotRow', () => {
     victoryPointsBreakdown: fakeVictoryPointsBreakdown({total: 32}),
   });
   const marsBot: MarsBotModel = {
-    difficulty: 'normal',
+    difficulty: Difficulty.NORMAL,
     tracks: [{tags: [Tag.POWER, Tag.JOVIAN], position: 7}],
     actionDeckSize: 9,
     bonusDeckSize: 6,

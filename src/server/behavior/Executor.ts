@@ -580,7 +580,7 @@ export class Executor implements BehaviorExecutor {
         player.game.defer(new PlaceOceanTile(player, {title: 'Select space for second ocean'}));
       } else if (behavior.ocean.firstPlayerPlaces === true) {
         // When playing with the Automa, this makes the human player choose on its behalf. (BGG 3340756).
-        const firstPlayer = game.mode === 'automa' ? player.game.playersInGenerationOrder[0] : game.first;
+        const firstPlayer = player.game.gameMode === 'automa' ? player.game.playersInGenerationOrder[0] : player.game.first;
         player.game.defer(new PlaceOceanTile(firstPlayer, {
           creditedPlayer: player,
           title: message('Select space for ${0} to place an ocean', (b) => b.player(player)),

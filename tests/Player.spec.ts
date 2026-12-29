@@ -760,4 +760,13 @@ describe('Player', () => {
 
     expect(player.megaCredits).eq(0);
   });
+
+  it('does not lose TR below 0', () => {
+    const [/* game */, player] = testGame(2);
+    player.setTerraformRating(1);
+
+    player.decreaseTerraformRating(2);
+
+    expect(player.terraformRating).eq(0);
+  });
 });

@@ -15,7 +15,7 @@ describe('AutomaGameHooks', () => {
   let marsBot: MarsBot;
 
   beforeEach(() => {
-    [game, human] = testGame(1, {automa: true});
+    [game, human] = testGame(1, {automa: {enabled: true}});
     marsBot = game.automaHooks!.marsBot;
   });
 

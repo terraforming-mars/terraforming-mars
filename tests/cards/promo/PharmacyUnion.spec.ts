@@ -519,4 +519,13 @@ describe('PharmacyUnion', () => {
     expect(pharmacyUnion.resourceCount).eq(1);
     expect(player.megaCredits).eq(2);
   });
+
+  it('Adds the same TR each time a card is checked', () => {
+    pharmacyUnion.resourceCount = 1;
+    player.playedCards.push(pharmacyUnion, newCard(CardName.HABITAT_MARTE));
+    const wetlands = newProjectCard(CardName.WETLANDS)!;
+
+    expect(player.affordOptionsForCard(wetlands).tr).deep.eq({oxygen: 1, tr: 2});
+    expect(player.affordOptionsForCard(wetlands).tr).deep.eq({oxygen: 1, tr: 2});
+  });
 });

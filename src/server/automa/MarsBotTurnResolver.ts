@@ -3,7 +3,7 @@ import {ICard} from '@/server/cards/ICard';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
 import {GlobalParameter} from '@/common/GlobalParameter';
-import {TrackAction} from '@/common/automa/AutomaTypes';
+import {Difficulty, TrackAction} from '@/common/automa/AutomaTypes';
 import {MarsBotTags} from '@/server/automa/MarsBotTags';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {IMarsBot} from '@/server/automa/IMarsBot';
@@ -176,6 +176,10 @@ export class MarsBotTurnResolver {
 
     switch (action) {
     case 'advance':
+      // Easy ignores the Advance icons
+      if (this.marsBot.difficulty === Difficulty.EASY) {
+        return;
+      }
       this.advanceTrack(currentTrackIndex);
       return;
 

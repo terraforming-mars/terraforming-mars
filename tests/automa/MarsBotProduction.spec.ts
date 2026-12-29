@@ -11,7 +11,7 @@ describe('MarsBotProduction', () => {
   let production: MarsBotProduction;
 
   beforeEach(() => {
-    const [game] = testGame(1, {automa: true});
+    const [game] = testGame(1, {automa: {enabled: true}});
     marsBot = fakeMarsBot({game, player: game.marsBotPlayer});
     production = new MarsBotProduction(marsBot);
   });

@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
@@ -15,6 +16,9 @@ import {Banker} from '@/server/awards/Banker';
 import {Landlord} from '@/server/awards/Landlord';
 import {Ganymede} from '@/server/colonies/Ganymede';
 import {Luna} from '@/server/colonies/Luna';
+import {Briber} from '@/server/milestones/Briber';
+import {Gardener} from '@/server/milestones/Gardener';
+import {Mayor} from '@/server/milestones/Mayor';
 import {newProjectCard} from '@/server/createCard';
 import {TestGameOptions, testGame} from '../TestGame';
 import {fakeCard, setTemperature} from '../TestingUtils';
@@ -22,7 +26,7 @@ import {setTrack} from './FakeMarsBot';
 
 describe('MarsBot', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
-    const [game] = testGame(1, {automa: true, ...options});
+    const [game] = testGame(1, {automa: {enabled: true}, ...options});
     return new MarsBot(game, THARSIS_MARSBOT_BOARD);
   }
 
@@ -108,10 +112,11 @@ describe('MarsBot', () => {
       neuralInstanceSpaceId: '36',
       shippingBoard: {[ColonyName.LUNA]: 3},
       temperatureRaises: 4,
+      firstTurnCheckedGeneration: 5,
       corpId: CardName.HELION,
       triggeredCubePositions: ['0:3'],
     };
-    const [game] = testGame(1, {automa: true});
+    const [game] = testGame(1, {automa: {enabled: true}});
     const random = game.rng.serialize();
 
     const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);
@@ -441,4 +446,100 @@ describe('MarsBot', () => {
 
     expect(marsBot.breakTie(['a', 'b', 'c'])).is.oneOf(['a', 'b', 'c']);
   });
+  for (const run of [
+    {difficulty: Difficulty.EASY, expected: 3},
+    {difficulty: Difficulty.NORMAL, expected: 5},
+    {difficulty: Difficulty.HARD, expected: 5},
+    {difficulty: Difficulty.BRUTAL, expected: 5},
+  ] as const) {
+    it('pays the Failed Action M€ of its difficulty, ' + JSON.stringify(run), () => {
+      const marsBot = newMarsBot({automa: {enabled: true, difficulty: run.difficulty}});
+
+      expect(marsBot.failedActionMc).eq(run.expected);
+    });
+  }
+
+  for (const run of [
+    {difficulty: Difficulty.EASY, expected: -2},
+    {difficulty: Difficulty.NORMAL, expected: 3},
+    {difficulty: Difficulty.HARD, expected: 3},
+    {difficulty: Difficulty.BRUTAL, expected: 3},
+  ] as const) {
+    it('lowers its award values on Easy, ' + JSON.stringify(run), () => {
+      const marsBot = newMarsBot({automa: {enabled: true, difficulty: run.difficulty}});
+      marsBot.marsBotBoard.tracks[0].position = 3;
+
+      expect(marsBot.awardValue(new Banker())).eq(run.expected);
+    });
+  }
+
+  for (const run of [
+    {difficulty: Difficulty.EASY, claimed: 1, megacredits: 16, expected: {claimed: 1, megacredits: 16}},
+    {difficulty: Difficulty.NORMAL, claimed: 1, megacredits: 16, expected: {claimed: 1, megacredits: 16}},
+    {difficulty: Difficulty.HARD, claimed: 1, megacredits: 16, expected: {claimed: 3, megacredits: 0}},
+    {difficulty: Difficulty.BRUTAL, claimed: 1, megacredits: 16, expected: {claimed: 3, megacredits: 0}},
+    {difficulty: Difficulty.HARD, claimed: 1, megacredits: 7, expected: {claimed: 1, megacredits: 7}},
+    {difficulty: Difficulty.HARD, claimed: 0, megacredits: 16, expected: {claimed: 0, megacredits: 16}},
+  ] as const) {
+    it("claims a milestone on each generation's first turn on Hard and Brutal, " + JSON.stringify(run), () => {
+      const marsBot = newMarsBot({automa: {enabled: true, difficulty: run.difficulty}});
+      if (run.claimed === 1) {
+        marsBot.game.claimedMilestones.push({player: marsBot.humanPlayer, milestone: new Gardener()});
+      }
+      // MarsBot meets Terraformer and Mayor
+      marsBot.raiseTR(35 - marsBot.player.terraformRating);
+      marsBot.placeCity();
+      marsBot.placeCity();
+      marsBot.placeCity();
+      marsBot.megacredits = run.megacredits;
+      marsBot.game.playerIsFinishedTakingActions = () => {};
+
+      marsBot.takeTurn();
+      marsBot.game.generation++;
+      marsBot.takeTurn();
+
+      const actual = {claimed: marsBot.game.claimedMilestones.length, megacredits: marsBot.megacredits};
+      expect(actual).deep.eq(run.expected);
+    });
+  }
+
+  it('claims no second milestone on the first turn when reloaded in the middle of a generation', () => {
+    const marsBot = newMarsBot({automa: {enabled: true, difficulty: Difficulty.HARD}});
+    const game = marsBot.game;
+    game.claimedMilestones.push({player: marsBot.humanPlayer, milestone: new Gardener()});
+    // MarsBot meets Terraformer and Mayor
+    marsBot.raiseTR(35 - marsBot.player.terraformRating);
+    marsBot.placeCity();
+    marsBot.placeCity();
+    marsBot.placeCity();
+    marsBot.megacredits = 16;
+    game.playerIsFinishedTakingActions = () => {};
+    marsBot.takeTurn();
+    expect(game.claimedMilestones).has.length(2);
+    const reloaded = MarsBot.deserialize(marsBot.serialize(), game, THARSIS_MARSBOT_BOARD);
+
+    reloaded.takeTurn();
+
+    expect(game.claimedMilestones).has.length(2);
+  });
+
+  for (const run of [
+    {megacredits: 19, expected: {claimed: 2, megacredits: 19}},
+    {megacredits: 20, expected: {claimed: 3, megacredits: 0}},
+  ]) {
+    it("pays Briber's 12 M€ on top of the Hard mode 8 M€, " + JSON.stringify(run), () => {
+      const marsBot = newMarsBot({automa: {enabled: true, difficulty: Difficulty.HARD}});
+      marsBot.game.milestones = [new Briber()];
+      marsBot.game.claimedMilestones.push(
+        {player: marsBot.humanPlayer, milestone: new Gardener()},
+        {player: marsBot.humanPlayer, milestone: new Mayor()});
+      marsBot.megacredits = run.megacredits;
+      marsBot.game.playerIsFinishedTakingActions = () => {};
+
+      marsBot.takeTurn();
+
+      const actual = {claimed: marsBot.game.claimedMilestones.length, megacredits: marsBot.megacredits};
+      expect(actual).deep.eq(run.expected);
+    });
+  }
 });

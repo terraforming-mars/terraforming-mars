@@ -2,11 +2,16 @@ import {expect} from 'chai';
 import {SpaceType} from '@/common/boards/SpaceType';
 import {Phase} from '@/common/Phase';
 import {TileType} from '@/common/TileType';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 import {IMarsBot} from '@/server/automa/IMarsBot';
 import {MarsBotScoring} from '@/server/automa/MarsBotScoring';
 import {Banker} from '@/server/awards/Banker';
 import {Thermalist} from '@/server/awards/Thermalist';
 import {Space} from '@/server/boards/Space';
+import {Birds} from '@/server/cards/base/Birds';
+import {DustSeals} from '@/server/cards/base/DustSeals';
+import {Mine} from '@/server/cards/base/Mine';
+import {NuclearZone} from '@/server/cards/base/NuclearZone';
 import {calculateVictoryPoints} from '@/server/game/calculateVictoryPoints';
 import {Terraformer} from '@/server/milestones/Terraformer';
 import {Turmoil} from '@/server/turmoil/Turmoil';
@@ -23,6 +28,7 @@ function setup(fields: Partial<IMarsBot> = {}, awardValues: Record<string, numbe
     megacredits: 0,
     neuralInstanceSpace: undefined,
     awardValue: (award) => awardValues[award.name] ?? 0,
+    difficulty: Difficulty.NORMAL,
     ...fields,
   });
   return {game, human, botPlayer, marsBot};
@@ -130,4 +136,19 @@ describe('MarsBotScoring', () => {
     expect(vp.victoryPoints).eq(2 + 1 + 4);
     expect(vp.total).eq(20 + 5 + 5 + 2 + 1 + 4);
   });
+
+  for (const run of [
+    {difficulty: Difficulty.EASY, expected: undefined},
+    {difficulty: Difficulty.NORMAL, expected: undefined},
+    {difficulty: Difficulty.HARD, expected: 2},
+    {difficulty: Difficulty.BRUTAL, expected: 2},
+  ] as const) {
+    it('scores the played cards with a VP icon that is not negative on Hard and Brutal: ' + JSON.stringify(run), () => {
+      // No icon, a negative one, a fixed one and a per-resource one
+      const playedProjectCards = [new Mine(), new NuclearZone(), new DustSeals(), new Birds()];
+      const {marsBot} = setup({difficulty: run.difficulty, playedProjectCards});
+
+      expect(lineVP(marsBot, 'Card VP (hard mode)')).eq(run.expected);
+    });
+  }
 });

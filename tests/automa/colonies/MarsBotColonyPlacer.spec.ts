@@ -13,7 +13,7 @@ import {fakeMarsBot} from '../FakeMarsBot';
 import {recordingMarsBot} from '../corps/RecordingMarsBot';
 
 function setup() {
-  const [game, human] = testGame(1, {automa: true, expansions: {colonies: true}});
+  const [game, human] = testGame(1, {automa: {enabled: true}, expansions: {colonies: true}});
   const botPlayer = game.marsBotPlayer!;
   const notices: Array<string> = [];
   const {marsBot, calls} = recordingMarsBot({
@@ -28,7 +28,7 @@ function setup() {
 
 describe('MarsBotColonyPlacer', () => {
   it('picks a tile MarsBot can build on, and ignores the ruling policy', () => {
-    const [game] = testGame(1, {automa: true, expansions: {colonies: true, turmoil: true}});
+    const [game] = testGame(1, {automa: {enabled: true}, expansions: {colonies: true, turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
     const {marsBot} = recordingMarsBot({game, player: botPlayer});
     const luna = new Luna();

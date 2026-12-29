@@ -1,3 +1,4 @@
+import {Difficulty} from '../automa/AutomaTypes';
 import {BoardName} from '../boards/BoardName';
 import {CardName} from '../cards/CardName';
 import {ColonyName} from '../colonies/ColonyName';
@@ -36,6 +37,13 @@ export type EscapeVelocityOptions = {
 export type ExperimentOptions = {
   /** True when each player must log in, and their seat belongs to the first logged-in user who opens it. */
   auth?: boolean;
+};
+
+/** The settings of a 1 player game played against MarsBot. */
+export type AutomaOptions = {
+  /** True when the game is played against MarsBot. */
+  enabled: boolean;
+  difficulty: Difficulty;
 };
 
 /**

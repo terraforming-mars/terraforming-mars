@@ -41,8 +41,9 @@ import {SpaceBonus} from '../common/boards/SpaceBonus';
 import {TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
-import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
+import {Difficulty, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GameMode} from '@/common/game/GameMode';
+import {AutomaOptions} from '@/common/game/NewGameConfig';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
 import {AresHandler} from './ares/AresHandler';
 import {AresData} from '../common/ares/AresData';
@@ -224,7 +225,7 @@ export class Game implements IGame, Logger {
     this.name = name;
     this.gameOptions = {...gameOptions};
     this.players = players;
-    if (gameOptions.automa) {
+    if (gameOptions.automa.enabled) {
       this.gameMode = 'automa';
     } else {
       this.gameMode = players.length === 1 ? 'solo' : 'multiplayer';
@@ -337,7 +338,7 @@ export class Game implements IGame, Logger {
     }
 
     const name = generateGameName(UnseededRandom.INSTANCE);
-    const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(id) : undefined;
+    const marsBotPlayer = gameOptions.automa.enabled ? AutomaGameSetup.createMarsBotPlayer(id) : undefined;
     const game = new Game(id, name, players, marsBotPlayer, firstPlayer, activePlayer, spectatorId, gameOptions, rng, board, projectDeck, corporationDeck, preludeDeck, ceoDeck, Array.from(tags));
     // This evaluation of created time doesn't match what's stored in the database, but that's fine.
     game.createdTime = new Date();
@@ -616,7 +617,7 @@ export class Game implements IGame, Logger {
 
   public lastSoloGeneration(): number {
     const options = this.gameOptions;
-    if (options.automa) {
+    if (options.automa.enabled) {
       return getAutomaMaxGeneration(options.expansions.prelude);
     }
     let lastGeneration = 14;
@@ -1504,13 +1505,12 @@ export class Game implements IGame, Logger {
       break;
     case SpaceBonus.OCEAN:
       // Hellas special requirements ocean tile
-      if (this.canAddOcean()) {
-        this.defer(new SelectPaymentDeferred(player, constants.HELLAS_BONUS_OCEAN_COST, {title: 'Select how to pay for placement bonus ocean'}))
-          .andThen(() => {
-            this.defer(new PlaceOceanTile(player, {title: 'Select space for ocean from placement bonus'}));
-            return undefined;
-          });
-      }
+      // Paid even when all oceans are placed. https://boardgamegeek.com/thread/1705209/article/30001005#30001005
+      this.defer(new SelectPaymentDeferred(player, constants.HELLAS_BONUS_OCEAN_COST, {title: 'Select how to pay for placement bonus ocean'}))
+        .andThen(() => {
+          this.defer(new PlaceOceanTile(player, {title: 'Select space for ocean from placement bonus'}));
+          return undefined;
+        });
       break;
     case SpaceBonus.MICROBE:
       this.defer(new AddResourcesToCard(player, CardResource.MICROBE, {count: count}));
@@ -1528,13 +1528,12 @@ export class Game implements IGame, Logger {
       this.defer(new AddResourcesToCard(player, CardResource.SCIENCE, {count: count}));
       break;
     case SpaceBonus.TEMPERATURE:
-      if (this.getTemperature() < this.max.temperature) {
-        this.defer(new SelectPaymentDeferred(
-          player,
-          constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST,
-          {title: 'Select how to pay for placement bonus temperature'}))
-          .andThen(() => this.increaseTemperature(player, 1));
-      }
+      // Paid even when the temperature is maxed out, like the ocean above.
+      this.defer(new SelectPaymentDeferred(
+        player,
+        constants.VASTITAS_BOREALIS_NOVA_BONUS_TEMPERATURE_COST,
+        {title: 'Select how to pay for placement bonus temperature'}))
+        .andThen(() => this.increaseTemperature(player, 1));
       break;
     case SpaceBonus.ENERGY:
       player.stock.add(Resource.ENERGY, count, {log: true});
@@ -1749,9 +1748,15 @@ export class Game implements IGame, Logger {
       gameOptions.showVP = showVPFromLegacy(legacyOptions.showOtherPlayersVP);
     }
     delete legacyOptions.showOtherPlayersVP;
+    // TODO(kberg): Remove after 2027-02-01
+    // Older games store automa as a boolean, or lack it.
+    const automa: AutomaOptions | boolean | undefined = gameOptions.automa;
+    if (automa === undefined || typeof automa === 'boolean') {
+      gameOptions.automa = {enabled: automa === true, difficulty: Difficulty.NORMAL};
+    }
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.
-    const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
+    const marsBotPlayer = gameOptions.automa.enabled ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
     const board = GameSetup.deserializeBoard(marsBotPlayer === undefined ? players : [...players, marsBotPlayer], gameOptions, d);
 
     let rng: GameRandom;

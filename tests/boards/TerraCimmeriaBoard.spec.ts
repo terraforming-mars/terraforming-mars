@@ -2,6 +2,11 @@ import {DEFAULT_GAME_OPTIONS} from '../../src/server/game/GameOptions';
 import {expect} from 'chai';
 import {TerraCimmeriaBoard} from '../../src/server/boards/TerraCimmeriaBoard';
 import {SeededRandom} from '../../src/common/utils/Random';
+import {BoardName} from '@/common/boards/BoardName';
+import {SpaceBonus} from '@/common/boards/SpaceBonus';
+import {Europa} from '@/server/colonies/Europa';
+import {testGame} from '../TestGame';
+import {testRedsCosts} from '../TestingUtils';
 
 describe('TerraCimmeriaBoard', () => {
   it('sanity test', () => {
@@ -72,5 +77,14 @@ describe('TerraCimmeriaBoard', () => {
       {id: '63', spaceType: 'ocean', x: 8, y: 8, bonus: [2], edge: true},
     ]);
     expect(board.volcanicSpaceIds).to.deep.eq(['05', '21', '27', '38']);
+  });
+
+  it('Colony spaces need M€ for the Reds tax too when only Europa is left', () => {
+    const [game, player] = testGame(2, {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true, turmoil: true}});
+    game.colonies = [new Europa()];
+
+    testRedsCosts(
+      () => game.board.getAvailableSpacesOnLand(player).some((space) => space.bonus.includes(SpaceBonus.COLONY)),
+      player, 5, 3);
   });
 });

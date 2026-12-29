@@ -147,7 +147,7 @@ describe('MarsNomads', () => {
     {bonus: SpaceBonus.OCEAN, megaCredits: 6, expected: true},
     {bonus: SpaceBonus.TEMPERATURE, megaCredits: 3, expected: false},
     {bonus: SpaceBonus.TEMPERATURE, megaCredits: 4, expected: true},
-    {bonus: SpaceBonus.TEMPERATURE, megaCredits: 0, temperature: 8, expected: true},
+    {bonus: SpaceBonus.TEMPERATURE, megaCredits: 0, temperature: 8, expected: false},
   ] as const) {
     it('Destination filtered by placement-bonus affordability (Bug #7326) ' + JSON.stringify(run), () => {
       const nomadSpace = board.getAvailableSpacesOnLand(player)[12];

@@ -543,7 +543,7 @@ describe('MarsBotTilePlacer', () => {
     {rule: 'MSL Curiosity', options: {boardName: BoardName.TERRA_CIMMERIA, expansions: {colonies: true}}, hex: '16'},
   ] as const) {
     it('offers MarsBot the hex that costs M€ even when it cannot pay, but not the human: ' + run.rule, () => {
-      const [soloGame, soloHuman] = testGame(1, {...run.options, automa: true});
+      const [soloGame, soloHuman] = testGame(1, {...run.options, automa: {enabled: true}});
       const soloBotPlayer = soloGame.marsBotPlayer!;
       soloHuman.megaCredits = 0;
       soloBotPlayer.megaCredits = 0;

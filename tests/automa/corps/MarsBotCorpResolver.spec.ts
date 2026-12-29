@@ -29,7 +29,7 @@ import {setTrack} from '../FakeMarsBot';
 
 describe('MarsBotCorpResolver', () => {
   function newMarsBot(options: Partial<TestGameOptions> = {}): MarsBot {
-    const [game] = testGame(1, {automa: true, ...options});
+    const [game] = testGame(1, {automa: {enabled: true}, ...options});
     return new MarsBot(game, THARSIS_MARSBOT_BOARD);
   }
 

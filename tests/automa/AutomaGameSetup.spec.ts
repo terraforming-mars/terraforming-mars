@@ -8,7 +8,7 @@ import {DELEGATES_PER_PLAYER} from '@/common/constants';
 
 describe('AutomaGameSetup', () => {
   it('plays a one player automa game against MarsBot instead of the solo rules', () => {
-    const [game, human] = testGame(1, {automa: true});
+    const [game, human] = testGame(1, {automa: {enabled: true}});
 
     const botPlayer = game.marsBotPlayer!;
     expect(game.players).deep.eq([human]);
@@ -20,7 +20,7 @@ describe('AutomaGameSetup', () => {
   });
 
   it('keeps what MarsBot owns when the game is loaded', () => {
-    const [game] = testGame(1, {automa: true, expansions: {turmoil: true}});
+    const [game] = testGame(1, {automa: {enabled: true}, expansions: {turmoil: true}});
     const botPlayer = game.marsBotPlayer!;
     const city = addCity(botPlayer);
     Turmoil.getTurmoil(game).sendDelegateToParty(botPlayer, PartyName.GREENS, game);

@@ -96,7 +96,7 @@ describe('Colony', () => {
   });
 
   it('MarsBot builds without the placement bonus', () => {
-    const [botGame] = testGame(1, {automa: true, expansions: {colonies: true}});
+    const [botGame] = testGame(1, {automa: {enabled: true}, expansions: {colonies: true}});
     const botPlayer = botGame.marsBotPlayer!;
     const botLuna = new Luna();
 

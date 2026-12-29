@@ -5,10 +5,11 @@ import {CardType} from '../../../common/cards/CardType';
 import {CardName} from '../../../common/cards/CardName';
 import {CardRenderer} from '../render/CardRenderer';
 import {digit} from '../Options';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {CardResource} from '../../../common/CardResource';
 import {SelectCard} from '../../inputs/SelectCard';
 import {Resource} from '../../../common/Resource';
+import {DEFAULT_PAYMENT_VALUES} from '../../../common/inputs/Payment';
 
 export class SoilEnrichment extends Card implements IProjectCard {
   constructor() {
@@ -32,8 +33,13 @@ export class SoilEnrichment extends Card implements IProjectCard {
     return player.getCardsWithResources(CardResource.MICROBE);
   }
 
-  public override bespokeCanPlay(player: IPlayer) {
-    return this.eligibleCards(player).length > 0;
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions) {
+    const cards = this.eligibleCards(player);
+    if (canAffordOptions.microbes === true && cards.length === 1 && cards[0].name === CardName.PSYCHROPHILES) {
+      // One microbe is spent by this card's effect, so it can't pay for the card too.
+      return player.canAfford({...canAffordOptions, cost: canAffordOptions.cost + DEFAULT_PAYMENT_VALUES.microbes});
+    }
+    return cards.length > 0;
   }
 
   public override play(player: IPlayer) {

@@ -11,7 +11,6 @@ import {PlaceOceanTile} from '../../deferredActions/PlaceOceanTile';
 import {AddResourcesToCard} from '../../deferredActions/AddResourcesToCard';
 import {Resource} from '../../../common/Resource';
 import {CardResource} from '../../../common/CardResource';
-import {TRSource} from '../../../common/cards/TRSource';
 import {digit} from '../Options';
 
 export class SecretLabs extends Card implements IProjectCard {
@@ -38,20 +37,11 @@ export class SecretLabs extends Card implements IProjectCard {
     });
   }
 
-  private adjustedOptions(options: CanAffordOptions, trSource: TRSource, cost?: number): CanAffordOptions {
-    const newOptions = {...options};
-    newOptions.tr = trSource;
-    if (cost !== undefined) {
-      newOptions.cost = cost;
-    }
-    return newOptions;
-  }
-
   public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions) {
     return (
-      player.canAfford(this.adjustedOptions(canAffordOptions, {oceans: 1})) ||
-      player.canAfford(this.adjustedOptions(canAffordOptions, {temperature: 1})) ||
-      player.canAfford(this.adjustedOptions(canAffordOptions, {oxygen: 1}))
+      player.canAfford(canAffordOptions, {oceans: 1}) ||
+      player.canAfford(canAffordOptions, {temperature: 1}) ||
+      player.canAfford(canAffordOptions, {oxygen: 1})
     );
   }
 

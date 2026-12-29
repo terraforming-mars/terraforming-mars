@@ -1422,13 +1422,18 @@ export class Player implements IPlayer {
   /**
    * Returns `true` if the player can afford to pay `options.cost` mc (possibly replaceable with steel, titanium etc.)
    * and additionally pay the reserveUnits (no replaces here)
+   *
+   * `additionalTR` is counted on top of any TR already in `options`.
    */
-  public canAfford(o: number | CanAffordOptions): boolean {
-    // Short circuit when players have enough MC.
-    if (typeof(o) === 'number' && o <= this.stock.megacredits) {
+  public canAfford(o: number | CanAffordOptions, additionalTR?: TRSource): boolean {
+    // Short circuit when players have enough MC. Additional TR might also cost MC, so it can't.
+    if (typeof(o) === 'number' && additionalTR === undefined && o <= this.stock.megacredits) {
       return true;
     }
     const options: CanAffordOptions = typeof(o) === 'number' ? {cost: o} : {...o};
+    if (additionalTR !== undefined) {
+      options.tr = TRSource.add(options.tr, additionalTR);
+    }
     return this.canAffordInternal(options).canAfford;
   }
 

@@ -7,7 +7,6 @@ import {Game} from '../Game';
 import {GameOptions} from '../game/GameOptions';
 import {Player} from '../Player';
 import {Server} from '../models/ServerModel';
-import {AutomaGameSetup} from '../automa/AutomaGameSetup';
 import {NewGameConfig} from '../../common/game/NewGameConfig';
 import {safeCast, isGameId, isSpectatorId, isPlayerId} from '../../common/Types';
 import {generateRandomId} from '../utils/server-ids';
@@ -189,9 +188,6 @@ async function createGame(config: NewGameConfig): Promise<IGame> {
   const firstPlayerId = players[firstPlayerIdx].id;
   const boardName = config.boards[Math.floor(Math.random() * config.boards.length)];
   const gameOptions = toGameOptions(config, boardName);
-  if (gameOptions.automa.enabled) {
-    AutomaGameSetup.sanitizeGameOptions(gameOptions);
-  }
 
   if (gameOptions.clonedGamedId !== undefined && !gameOptions.clonedGamedId.startsWith('#')) {
     const serialized = await Database.getInstance().getGameVersion(gameOptions.clonedGamedId, 0);

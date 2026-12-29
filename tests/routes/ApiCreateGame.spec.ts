@@ -380,39 +380,11 @@ describe('ApiCreateGame', () => {
     expect(res3.statusCode).not.eq(statusCode.tooManyRequests);
   });
 
-  it('creates a MarsBot game, without the options MarsBot does not support', async () => {
-    const config = newGameConfigForTest();
-    const unsupported: Partial<NewGameConfig> = {
-      boards: [BoardName.HELLAS],
-      expansions: {...config.expansions, venus: true, turmoil: true},
-      solarPhaseOption: true,
-      altVenusBoard: true,
-      politicalAgendasExtension: 'Chairman',
-      draftVariant: true,
-      initialDraft: true,
-      preludeDraftVariant: true,
-      randomMA: RandomMAOptionType.MANUAL,
-      customMA: {milestones: ['Terraformer', 'Gardener', 'Builder'], awards: ['Banker', 'Scientist', 'Thermalist']},
-      modularMA: true,
-      twoCorpsVariant: true,
-      soloTR: true,
-    };
-    await postConfig({...config, automa: {enabled: true}});
-    const plain = await createdGame();
-    res = new MockResponse();
-    await postConfig({...config, ...unsupported, automa: {enabled: true}});
-    const corrected = await createdGame();
-
-    expect(corrected.marsBot).is.not.undefined;
-    expect(corrected.gameOptions).deep.eq(plain.gameOptions);
-  });
-
-  it('creates a MarsBot game with the Extras cards', async () => {
-    const config = newGameConfigForTest();
-    await postConfig({...config, expansions: {...config.expansions, extras: true}, automa: {enabled: true}});
+  it('creates a MarsBot game', async () => {
+    await postConfig({...newGameConfigForTest(), automa: {enabled: true}});
 
     const game = await createdGame();
-    expect(game.gameOptions.expansions.extras).is.true;
+    expect(game.marsBot).is.not.undefined;
   });
 
   for (const run of [

@@ -1,11 +1,8 @@
-import {MARSBOT_BOARD_CHOICES, MARSBOT_EXPANSIONS} from '@/common/automa/MarsBotLimits';
 import {GameId, PlayerId} from '@/common/Types';
 import {MARSBOT_STARTING_TR, TrackDefinition} from '@/common/automa/AutomaTypes';
 import {BoardName} from '@/common/boards/BoardName';
 import {CardName} from '@/common/cards/CardName';
-import {EXPANSIONS} from '@/common/cards/GameModule';
 import {DELEGATES_PER_PLAYER} from '@/common/constants';
-import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {Player} from '@/server/Player';
@@ -46,30 +43,6 @@ export class AutomaGameSetup {
   private static trackTags(marsBot: MarsBot): MarsBot {
     marsBot.player.tags = new MarsBotTags(marsBot.player, marsBot.marsBotBoard);
     return marsBot;
-  }
-
-  /** Changes every option in `gameOptions` that MarsBot can't play to one it can. */
-  public static sanitizeGameOptions(gameOptions: GameOptions): void {
-    if (!MARSBOT_BOARD_CHOICES.includes(gameOptions.boardName)) {
-      gameOptions.boardName = BoardName.THARSIS;
-    }
-    for (const expansion of EXPANSIONS) {
-      if (!MARSBOT_EXPANSIONS.includes(expansion)) {
-        gameOptions.expansions[expansion] = false;
-      }
-    }
-    gameOptions.solarPhaseOption = false; // The Government Intervention card replaces it.
-    // The alternate Venus board's bonuses and the Chairman's agenda choice would ask MarsBot to choose.
-    gameOptions.altVenusBoard = false;
-    gameOptions.politicalAgendasExtension = 'Standard';
-    gameOptions.draftVariant = false;
-    gameOptions.initialDraftVariant = false;
-    gameOptions.preludeDraftVariant = false;
-    gameOptions.randomMA = RandomMAOptionType.NONE;
-    gameOptions.modularMA = false;
-    gameOptions.customMA = undefined;
-    gameOptions.twoCorpsVariant = false;
-    gameOptions.soloTR = false;
   }
 
   /** Removes the corporation MarsBot can't be played against (rulebook A, p.11). */

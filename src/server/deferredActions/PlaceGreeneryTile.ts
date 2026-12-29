@@ -15,7 +15,7 @@ export class PlaceGreeneryTile extends DeferredAction<Space | undefined> {
 
   public execute() {
     const board = this.player.game.board;
-    const spacesForType = board.getAvailableSpacesForType(this.player, this.on);
+    const spacesForType = board.getAvailableSpacesForType(this.player, this.on, {cost: 0, tr: {oxygen: 1}});
     const filtered = board.filterSpacesAroundRedCity(spacesForType);
     if (filtered.length === 0) {
       this.cb(undefined);

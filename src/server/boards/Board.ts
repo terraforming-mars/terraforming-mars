@@ -190,7 +190,13 @@ export abstract class Board {
     if (additionalCosts.megacredits > 0) {
       const plan: CanAffordOptions = canAffordOptions !== undefined ? {...canAffordOptions} : {cost: 0, tr: {}};
       plan.cost += additionalCosts.megacredits;
-      plan.tr = additionalCosts.tr;
+      plan.tr = {...plan.tr};
+      for (const key of TR_SOURCES) {
+        const val = additionalCosts.tr[key];
+        if (val !== undefined) {
+          plan.tr[key] = (plan.tr[key] ?? 0) + val;
+        }
+      }
 
       if (space.undergroundResources === 'place6mc') {
         plan.cost -= 6;

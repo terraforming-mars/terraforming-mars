@@ -26,7 +26,7 @@ export class ConvertPlants extends StandardActionCard {
     if (player.plants < player.plantsNeededForGreenery) {
       return false;
     }
-    if (player.game.board.getAvailableSpacesForGreenery(player).length === 0) {
+    if (player.game.board.getAvailableSpacesForGreenery(player, {cost: 0, tr: {oxygen: 1}}).length === 0) {
       return false;
     }
     if (player.game.getOxygenLevel() === player.game.max.oxygen) {
@@ -44,7 +44,7 @@ export class ConvertPlants extends StandardActionCard {
   public action(player: IPlayer) {
     return new SelectSpace(
       message('Convert ${0} plants into greenery', (b) => b.number(player.plantsNeededForGreenery)),
-      player.game.board.getAvailableSpacesForGreenery(player))
+      player.game.board.getAvailableSpacesForGreenery(player, {cost: 0, tr: {oxygen: 1}}))
       .andThen((space) => {
         this.actionUsed(player);
         player.game.addGreenery(player, space);

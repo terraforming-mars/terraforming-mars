@@ -1,14 +1,17 @@
 import {Game} from '../src/server/Game';
 import {IGame} from '../src/server/IGame';
-import {GameOptions} from '../src/server/game/GameOptions';
+import {DEFAULT_GAME_OPTIONS, GameOptions} from '../src/server/game/GameOptions';
 import {TestPlayer} from './TestPlayer';
 import {SelectInitialCards} from '../src/server/inputs/SelectInitialCards';
 import {Deck} from '../src/server/cards/Deck';
 import {DEFAULT_EXPANSIONS, Expansions} from '@/common/cards/GameModule';
+import {AutomaOptions} from '@/common/game/NewGameConfig';
 
-export type TestGameOptions = Omit<GameOptions, 'expansions'> & {
+export type TestGameOptions = Omit<GameOptions, 'expansions' | 'automa'> & {
   /** Expansions to override. The rest come from the legacy flags, or their defaults. */
   expansions: Partial<Expansions>;
+  /** Automa options to override. The rest come from their defaults. */
+  automa: Partial<AutomaOptions>;
   /* skip initial card selection */
   skipInitialCardSelection: boolean;
   /* skip shuffling when creating the game */
@@ -43,13 +46,17 @@ function createPlayers(count: number, idSuffix: string): Array<TestPlayer> {
 export function testGame(count: number, customOptions?: Partial<TestGameOptions>, idSuffix = ''): [IGame, ...Array<TestPlayer>] {
   const players = createPlayers(count, idSuffix);
 
-  const {expansions, ...rest} = customOptions ?? {};
+  const {expansions, automa, ...rest} = customOptions ?? {};
 
   const copy: Partial<GameOptions> = {
     ...rest,
     expansions: {
       ...DEFAULT_EXPANSIONS,
       ...expansions,
+    },
+    automa: {
+      ...DEFAULT_GAME_OPTIONS.automa,
+      ...automa,
     },
   };
 

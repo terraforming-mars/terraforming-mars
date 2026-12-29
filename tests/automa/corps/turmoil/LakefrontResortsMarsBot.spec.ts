@@ -8,7 +8,7 @@ import {TRACK, RecordingMarsBot, recordingMarsBot} from '../RecordingMarsBot';
 
 /** Creates a recording bot whose player is MarsBot's player in an automa game. */
 function lakefrontBot(fields: Partial<IMarsBot> = {}): RecordingMarsBot {
-  const [game] = testGame(1, {automa: true});
+  const [game] = testGame(1, {automa: {enabled: true}});
   return recordingMarsBot({game, player: game.marsBotPlayer, megacredits: 0, ...fields});
 }
 

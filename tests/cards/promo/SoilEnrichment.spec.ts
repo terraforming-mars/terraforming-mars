@@ -6,7 +6,7 @@ import {testGame} from '../../TestGame';
 import {GHGProducingBacteria} from '../../../src/server/cards/base/GHGProducingBacteria';
 import {SearchForLife} from '../../../src/server/cards/base/SearchForLife';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
-import {Psychrophiles} from '../../../src/server/cards/base/Psychrophiles';
+import {Psychrophiles} from '../../../src/server/cards/prelude/Psychrophiles';
 import {SelectCard} from '../../../src/server/inputs/SelectCard';
 import {NitriteReducingBacteria} from '../../../src/server/cards/base/NitriteReducingBacteria';
 

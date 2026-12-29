@@ -27,4 +27,7 @@ export type SerializedMarsBot = {
   shippingBoard: Partial<Record<ColonyName, number>>;
   temperatureRaises: number;
   firstTurnCheckedGeneration: number;
+  corpId: CardName | undefined;
+  /** The cubes the tracks have reached, by `MarsBotCorpTrackCubes.key`. */
+  triggeredCubePositions: Array<string>;
 };

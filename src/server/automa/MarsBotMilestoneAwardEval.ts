@@ -66,12 +66,10 @@ export class MarsBotMilestoneAwardEval {
   /** Claims the best milestone MarsBot meets. False when it meets none. */
   public maybeClaimMilestone(): boolean {
     const best = this.selectMilestone(this.getClaimableMilestones());
-    if (best === undefined) {
-      return false;
+    if (best !== undefined) {
+      this.claim(best);
     }
-
-    this.claim(best);
-    return true;
+    return best !== undefined;
   }
 
   /** Claims `milestone` for MarsBot, which pays only Briber's own 12 M€. */

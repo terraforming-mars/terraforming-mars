@@ -749,4 +749,15 @@ describe('Player', () => {
       expect(Player.deserialize(json).user).eq(run.expected);
     });
   }
+
+  it('production does not take M€ below 0', () => {
+    const [/* game */, player] = testGame(2);
+    player.megaCredits = 1;
+    player.setTerraformRating(3);
+    player.production.override({megacredits: -5});
+
+    player.runProductionPhase();
+
+    expect(player.megaCredits).eq(0);
+  });
 });

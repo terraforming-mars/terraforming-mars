@@ -16,8 +16,25 @@ export type TRSource = Partial<{
   temperature: number,
   oceans: number,
   tr: number,
-  venus: number
+  venus: number,
   moonHabitat: number,
   moonMining: number,
   moonLogistic: number,
 }>
+
+function add(a: TRSource | undefined, b: TRSource): TRSource {
+  if (!a) {
+    return b;
+  }
+  const c = {...a};
+  for (const key of TR_SOURCES) {
+    if (b[key]) {
+      c[key] = (c[key] ?? 0) + b[key];
+    }
+  }
+  return c;
+}
+
+export const TRSource = {
+  add,
+} as const;

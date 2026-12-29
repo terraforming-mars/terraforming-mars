@@ -122,9 +122,6 @@ export class TurmoilHandler {
       return 0;
     }
 
-    // Making a local copy since it's going to get mutated.
-    tr = {...tr};
-
     let total = 0;
     const game = player.game;
     const globalParameterTracks = game.globalParameterTracks;
@@ -136,7 +133,7 @@ export class TurmoilHandler {
       total = total + steps;
       for (const {value, bonus} of globalParameterTracks.oxygen) {
         if (bonus === 'temperature' && oxygenLevel < value && oxygenLevel + steps >= value) {
-          tr.temperature = (tr.temperature ?? 0) + 1;
+          tr = TRSource.add(tr, {temperature: 1});
         }
       }
     }
@@ -148,7 +145,7 @@ export class TurmoilHandler {
       total = total + steps;
       for (const {value, bonus} of globalParameterTracks.temperature) {
         if (bonus === 'ocean' && temperature < value && temperature + (steps * 2) >= value) {
-          tr.oceans = (tr.oceans ?? 0) + 1;
+          tr = TRSource.add(tr, {oceans: 1});
         }
       }
     }
@@ -167,7 +164,7 @@ export class TurmoilHandler {
       const newVenusLevel = venusLevelAfterSteps(venusLevel, steps);
       for (const {value, bonus} of globalParameterTracks.venus) {
         if (bonus === 'tr' && venusLevel < value && newVenusLevel >= value) {
-          tr.tr = (tr.tr ?? 0) + 1;
+          tr = TRSource.add(tr, {tr: 1});
         }
       }
     }

@@ -173,9 +173,7 @@ export abstract class Board {
 
     const aresCosts = AresHandler.computePlacementCosts(player, this, space, subjectToHazardAdjacency);
     costs.megacredits += aresCosts.megacredits;
-    if (aresCosts.tr > 0) {
-      costs.tr.tr = (costs.tr.tr ?? 0) + aresCosts.tr;
-    }
+    costs.tr = TRSource.add(costs.tr, {tr: aresCosts.tr});
     costs.production = aresCosts.production;
     return costs;
   }
@@ -190,13 +188,7 @@ export abstract class Board {
     if (additionalCosts.megacredits > 0) {
       const plan: CanAffordOptions = canAffordOptions !== undefined ? {...canAffordOptions} : {cost: 0, tr: {}};
       plan.cost += additionalCosts.megacredits;
-      plan.tr = {...plan.tr};
-      for (const key of TR_SOURCES) {
-        const val = additionalCosts.tr[key];
-        if (val !== undefined) {
-          plan.tr[key] = (plan.tr[key] ?? 0) + val;
-        }
-      }
+      plan.tr = TRSource.add(plan.tr, additionalCosts.tr);
 
       if (space.undergroundResources === 'place6mc') {
         plan.cost -= 6;

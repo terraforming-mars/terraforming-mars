@@ -168,9 +168,14 @@ export class MarsBot implements IMarsBot {
     return calculateVictoryPoints(this.player, this);
   }
 
+  /** The generation the game can't go past. The bot wins when it starts (rulebook A, p.10). */
+  public get maxGeneration(): number {
+    return getAutomaMaxGeneration(this.game.gameOptions.expansions.prelude);
+  }
+
   /** True once the game reaches its generation limit, 20 or 18 with Prelude, which wins it for the bot. */
   public isInstantWin(): boolean {
-    return this.game.generation >= getAutomaMaxGeneration(this.game.gameOptions.expansions.prelude);
+    return this.game.generation >= this.maxGeneration;
   }
 
   public get destroyedBonusCards(): number {
@@ -578,6 +583,7 @@ export class MarsBot implements IMarsBot {
       firstTurnCheckedGeneration: this.firstTurnCheckedGeneration,
       corpId: this.corp?.name,
       triggeredCubePositions: Array.from(this.triggeredCubePositions),
+      vpByGeneration: [...this.player.victoryPointsByGeneration],
     };
   }
 
@@ -607,6 +613,7 @@ export class MarsBot implements IMarsBot {
       marsBot.player.oceanBonus = LAKEFRONT_OCEAN_BONUS;
     }
     marsBot.triggeredCubePositions = new Set(d.triggeredCubePositions);
+    marsBot.player.victoryPointsByGeneration = [...d.vpByGeneration];
     return marsBot;
   }
 }

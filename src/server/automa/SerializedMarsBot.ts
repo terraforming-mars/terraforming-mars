@@ -30,4 +30,6 @@ export type SerializedMarsBot = {
   corpId: CardName | undefined;
   /** The cubes the tracks have reached, by `MarsBotCorpTrackCubes.key`. */
   triggeredCubePositions: Array<string>;
+  /** The VP of MarsBot's player at the end of each generation. */
+  vpByGeneration: Array<number>;
 };

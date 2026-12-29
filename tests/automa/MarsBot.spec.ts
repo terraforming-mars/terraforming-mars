@@ -115,6 +115,7 @@ describe('MarsBot', () => {
       firstTurnCheckedGeneration: 5,
       corpId: CardName.HELION,
       triggeredCubePositions: ['0:3'],
+      vpByGeneration: [20, 24],
     };
     const [game] = testGame(1, {automa: {enabled: true}});
     const random = game.rng.serialize();

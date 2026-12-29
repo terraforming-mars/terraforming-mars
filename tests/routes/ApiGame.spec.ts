@@ -5,6 +5,7 @@ import {MockResponse} from './HttpMocks';
 import {TestPlayer} from '../TestPlayer';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '../../src/common/http/statusCode';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 describe('ApiGame', () => {
   let scaffolding: RouteTestScaffolding;
@@ -85,6 +86,7 @@ describe('ApiGame', () => {
           'includedCards': [],
           'includeFanMA': false,
           'initialDraftVariant': false,
+          'automa': {'enabled': false, 'difficulty': Difficulty.NORMAL},
           'ceosDraftVariant': false,
           'politicalAgendasExtension': 'Standard',
           'preludeDraftVariant': false,

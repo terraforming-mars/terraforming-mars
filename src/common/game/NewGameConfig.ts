@@ -99,5 +99,6 @@ export type NewGameConfig = {
   startingCeos: number;
   startingPreludes: number;
   customMA?: CustomMA;
+  automa?: AutomaOptions;
   experiment?: ExperimentOptions;
 }

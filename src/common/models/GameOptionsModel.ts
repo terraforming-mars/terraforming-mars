@@ -2,7 +2,7 @@ import {BoardName} from '../boards/BoardName';
 import {RandomMAOptionType} from '../ma/RandomMAOptionType';
 import {AgendaStyle} from '../turmoil/Types';
 import {CardName} from '../cards/CardName';
-import {EscapeVelocityOptions, ExperimentOptions} from '../game/NewGameConfig';
+import {AutomaOptions, EscapeVelocityOptions, ExperimentOptions} from '../game/NewGameConfig';
 import {ColonyName} from '../colonies/ColonyName';
 import {GameId} from '../Types';
 import {ShowVP} from '../game/ShowVP';
@@ -35,6 +35,7 @@ export type GameOptionsModel = {
   requiresVenusTrackCompletion: boolean,
   twoCorpsVariant: boolean,
   undoOption: boolean,
+  automa: AutomaOptions,
 
   // These are only supplied for the JSON, and
   // some of them can be a bit large.

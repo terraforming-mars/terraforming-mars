@@ -19,5 +19,4 @@ export type MarsBotModel = {
   corpDescription?: string;
   trackCubes?: ReadonlyArray<{trackIndex: number, position: number, cubeType: CubeType}>;
   mcPerVP?: number;
-  mcVP?: number;
 };

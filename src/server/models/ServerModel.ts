@@ -310,8 +310,10 @@ export class Server {
       globalParameterSteps: {},
     };
 
-    if (Server.isVictoryPointsVisible(game, viewer)) {
-      model.victoryPointsBreakdown = player.getVictoryPoints();
+    const marsBot = player.isMarsBot ? game.marsBot : undefined;
+    // Every viewer gets MarsBot's VP when players get their own.
+    if (Server.isVictoryPointsVisible(game, marsBot === undefined ? viewer : 'self')) {
+      model.victoryPointsBreakdown = (marsBot ?? player).getVictoryPoints();
       model.victoryPointsByGeneration = player.victoryPointsByGeneration;
       model.globalParameterSteps = player.globalParameterSteps;
     } else {
@@ -323,6 +325,11 @@ export class Server {
     }
 
     model.deltaProject = player.deltaProjectData;
+
+    if (marsBot !== undefined) {
+      model.megacredits = marsBot.megacredits;
+      model.marsBot = marsBot.toModel();
+    }
 
     return model;
   }
@@ -493,6 +500,7 @@ export class Server {
       requiresVenusTrackCompletion: options.requiresVenusTrackCompletion,
       twoCorpsVariant: options.twoCorpsVariant,
       undoOption: options.undoOption,
+      automa: options.automa,
 
       // These are only supplied for the JSON, and
       // some of them can be a bit large.

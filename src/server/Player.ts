@@ -641,7 +641,8 @@ export class Player implements IPlayer {
   }
 
   public finishProductionPhase() {
-    this.megaCredits += this.production.megacredits + this.terraformRating;
+    // A negative income takes only the M€ the player has. https://boardgamegeek.com/thread/1705209/article/44044598#44044598
+    this.megaCredits = Math.max(0, this.megaCredits + this.production.megacredits + this.terraformRating);
     this.steel += this.production.steel;
     this.titanium += this.production.titanium;
     this.plants += this.production.plants;

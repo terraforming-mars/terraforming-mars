@@ -3,6 +3,8 @@ import {SoilEnrichment} from '../../../src/server/cards/promo/SoilEnrichment';
 import {cast} from '@/common/utils/utils';
 import {TestPlayer} from '../../TestPlayer';
 import {testGame} from '../../TestGame';
+import {runAllActions} from '../../TestingUtils';
+import {Payment} from '@/common/inputs/Payment';
 import {GHGProducingBacteria} from '../../../src/server/cards/base/GHGProducingBacteria';
 import {SearchForLife} from '../../../src/server/cards/base/SearchForLife';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
@@ -85,4 +87,24 @@ describe('SoilEnrichment', () => {
       expect(player.canPlay(card)).eq(run.expected);
     });
   }
+
+  it('Cannot pay for the card with the last microbe on Psychrophiles', () => {
+    const psychrophiles = new Psychrophiles();
+    psychrophiles.resourceCount = 1;
+    player.playedCards.push(psychrophiles);
+    player.megaCredits = 6;
+
+    expect(player.canPlay(card)).is.true;
+    expect(() => player.checkPaymentAndPlayCard(card, Payment.of({megacredits: 4, microbes: 1})))
+      .to.throw('Cannot spend all microbes to play Soil Enrichment');
+    expect(psychrophiles.resourceCount).eq(1);
+    expect(player.megaCredits).eq(6);
+
+    player.checkPaymentAndPlayCard(card, Payment.of({megacredits: 6}));
+    runAllActions(player.game);
+
+    expect(psychrophiles.resourceCount).eq(0);
+    expect(player.megaCredits).eq(0);
+    expect(player.plants).eq(5);
+  });
 });

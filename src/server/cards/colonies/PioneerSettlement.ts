@@ -31,6 +31,7 @@ export class PioneerSettlement extends Card implements IProjectCard {
     });
   }
 
+  // TODO(kberg): this behavior is duplicated in Minority Refuge
   /** True when only Luna raises the M€ production enough to pay for the card. */
   private needsLuna(player: IPlayer): boolean {
     const production = player.production.megacredits;

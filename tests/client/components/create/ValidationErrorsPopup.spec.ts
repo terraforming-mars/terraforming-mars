@@ -24,6 +24,7 @@ const NO_ERRORS: ValidationErrors = {
   invalidCustomMA: '',
   milestonesMissingExpansions: false,
   awardsMissingExpansions: false,
+  notPlayableByMarsBot: [],
 };
 
 describe('ValidationErrorsPopup', () => {

@@ -10,6 +10,7 @@ import {ColonyName} from '../../../src/common/colonies/ColonyName';
 import {Expansion} from '../../../src/common/cards/GameModule';
 import {LogMessageDataType} from '../../../src/common/logs/LogMessageDataType';
 import {CEO_CARDS_DEALT_PER_PLAYER} from '../../../src/common/constants';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 function player(first: boolean = false): NewPlayerModel {
   return {name: 'Robot', color: 'blue', beginner: false, handicap: 0, first};
@@ -99,6 +100,7 @@ const NO_ERRORS: ValidationErrors = {
   invalidCustomMA: '',
   milestonesMissingExpansions: false,
   awardsMissingExpansions: false,
+  notPlayableByMarsBot: [],
 };
 
 function helpers(
@@ -330,4 +332,26 @@ describe('validateNewGameConfig', () => {
       data: [{type: LogMessageDataType.RAW_STRING, value: '5'}],
     });
   });
+
+  for (const run of [
+    {setting: {}, expected: []},
+    {setting: {boards: [BoardName.HELLAS, BoardName.THARSIS]}, expected: ['Hellas']},
+    {setting: {expansions: {...newGameConfig().expansions, venus: true, extras: true}}, expected: ['Venus Next', 'Extras']},
+    {setting: {solarPhaseOption: true}, expected: ['World Government Terraforming']},
+    {setting: {altVenusBoard: true}, expected: ['Alt. Venus Board']},
+    {setting: {politicalAgendasExtension: 'Chairman'}, expected: ['Agendas']},
+    {setting: {draftVariant: true}, expected: ['Draft variant']},
+    {setting: {initialDraft: true}, expected: ['Initial Draft variant']},
+    {setting: {randomMA: RandomMAOptionType.LIMITED}, expected: ['Milestones and Awards']},
+    {setting: {modularMA: true}, expected: ['Milestones and Awards']},
+    {setting: {twoCorpsVariant: true}, expected: ['Merger']},
+    {setting: {soloTR: true}, expected: ['63 TR solo mode']},
+  ] as const) {
+    it('names what MarsBot cannot play, ' + JSON.stringify(run), () => {
+      const config = {players: players(1), boards: [BoardName.THARSIS], ...run.setting} as Partial<NewGameConfig>;
+
+      expect(validate({...config, automa: {enabled: true, difficulty: Difficulty.NORMAL}}).notPlayableByMarsBot).deep.eq(run.expected);
+      expect(validate(config).notPlayableByMarsBot).is.empty;
+    });
+  }
 });

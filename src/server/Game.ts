@@ -1781,8 +1781,7 @@ export class Game implements IGame, Logger {
       gameOptions.automa = {enabled: automa === true, difficulty: Difficulty.NORMAL};
     }
     const players = d.players.map((element) => Player.deserialize(element));
-    // MarsBot isn't serialized with the players, so it is recreated from the game id.
-    const marsBotPlayer = gameOptions.automa.enabled ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;
+    const marsBotPlayer = d.automaState === undefined ? undefined : Player.deserialize(d.automaState.player);
     const board = GameSetup.deserializeBoard(marsBotPlayer === undefined ? players : [...players, marsBotPlayer], gameOptions, d);
 
     let rng: GameRandom;

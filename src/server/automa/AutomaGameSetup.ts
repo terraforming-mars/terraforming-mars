@@ -12,11 +12,7 @@ import {MARSBOT_BOARDS} from '@/server/automa/boards/MarsBotBoards';
 import {GameOptions} from '@/server/game/GameOptions';
 
 export class AutomaGameSetup {
-  /**
-   * Creates MarsBot's player.
-   *
-   * Its id comes from the game id, so loading a saved game recreates the same player.
-   */
+  /** Creates MarsBot's player for a new game, with an id made from the game's. */
   public static createMarsBotPlayer(gameId: GameId): IPlayer {
     const playerId: PlayerId = `p-${gameId}-marsbot`;
     return new Player('MarsBot', 'bronze', false, 0, playerId);

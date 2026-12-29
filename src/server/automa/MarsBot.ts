@@ -1,5 +1,5 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
-import {Difficulty, FAILED_ACTION_MC, FAILED_ACTION_MC_EASY, LAKEFRONT_OCEAN_BONUS, TrackDefinition, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
+import {Difficulty, FAILED_ACTION_MC, FAILED_ACTION_MC_EASY, TrackDefinition, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GlobalParameter} from '@/common/GlobalParameter';
 import {SpaceId} from '@/common/Types';
 import {TileType} from '@/common/TileType';
@@ -572,10 +572,7 @@ export class MarsBot implements IMarsBot {
       ...this.actionDeck.serialize(),
       bonusDeck: this.bonusDeck.serialize(),
       playedProjectCardNames: this.playedProjectCards.map(toName),
-      terraformRating: this.player.terraformRating,
-      globalParameterSteps: {...this.player.globalParameterSteps},
       corpSpecificState: Object.fromEntries(this.corpSpecificState),
-      hasSecondTradeFleet: this.player.colonies.getFleetSize() > 1,
       markerSpaceIds: [...this.markerSpaceIds],
       neuralInstanceSpaceId: this.neuralInstanceSpace?.id,
       shippingBoard: this.shippingBoard.serialize(),
@@ -583,11 +580,11 @@ export class MarsBot implements IMarsBot {
       firstTurnCheckedGeneration: this.firstTurnCheckedGeneration,
       corpId: this.corp?.name,
       triggeredCubePositions: Array.from(this.triggeredCubePositions),
-      vpByGeneration: [...this.player.victoryPointsByGeneration],
+      player: this.player.serialize(),
     };
   }
 
-  /** Loads the bot, and what its player holds: that player isn't serialized with the other players. */
+  /** Loads the bot. `game` already holds its player. */
   public static deserialize(d: SerializedMarsBot, game: IGame, boardData: ReadonlyArray<TrackDefinition>): MarsBot {
     const marsBot = new MarsBot(game, boardData, MarsBotBonusDeck.deserialize(d.bonusDeck, game.rng));
     marsBot.marsBotBoard.tracks.forEach((track, index) => {
@@ -598,22 +595,14 @@ export class MarsBot implements IMarsBot {
     marsBot.floaters = d.floaters;
     marsBot.actionDeck = MarsBotActionDeck.deserialize(d, marsBot);
     marsBot.playedProjectCards = cardsFromJSON(d.playedProjectCardNames);
-    marsBot.player.setTerraformRating(d.terraformRating);
-    Object.assign(marsBot.player.globalParameterSteps, d.globalParameterSteps);
     marsBot.corpSpecificState = new Map(Object.entries(d.corpSpecificState));
-    marsBot.player.colonies.setFleetSize(d.hasSecondTradeFleet ? 2 : 1);
     marsBot.markerSpaceIds = [...d.markerSpaceIds];
     marsBot.neuralInstanceSpace = game.board.spaces.find((space) => space.id === d.neuralInstanceSpaceId);
     marsBot.shippingBoard = MarsBotShippingBoard.deserialize(d.shippingBoard, marsBot);
     marsBot.temperatureRaises = d.temperatureRaises;
     marsBot.firstTurnCheckedGeneration = d.firstTurnCheckedGeneration;
     marsBot.corp = d.corpId === undefined ? undefined : MarsBotCorps.get(d.corpId);
-    // What the corp's setup put on the bot's player, which the setup doesn't run again to restore
-    if (marsBot.corp?.name === CardName.LAKEFRONT_RESORTS) {
-      marsBot.player.oceanBonus = LAKEFRONT_OCEAN_BONUS;
-    }
     marsBot.triggeredCubePositions = new Set(d.triggeredCubePositions);
-    marsBot.player.victoryPointsByGeneration = [...d.vpByGeneration];
     return marsBot;
   }
 }

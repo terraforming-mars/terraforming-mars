@@ -9,6 +9,7 @@ import {DEFAULT_EXPANSIONS, Expansions} from '../../common/cards/GameModule';
 import {AutomaOptions, EscapeVelocityOptions, ExperimentOptions} from '../../common/game/NewGameConfig';
 import {CustomMA} from '../../common/ma/CustomMA';
 import {ShowVP} from '../../common/game/ShowVP';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 export type GameOptions = {
   boardName: BoardName;
@@ -105,7 +106,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   startingCeos: constants.CEO_CARDS_DEALT_PER_PLAYER,
   startingCorporations: constants.CORPORATION_CARDS_DEALT_PER_PLAYER,
   startingPreludes: constants.PRELUDE_CARDS_DEALT_PER_PLAYER,
-  automa: {enabled: false},
+  automa: {enabled: false, difficulty: Difficulty.NORMAL},
   undoOption: false,
   twoCorpsVariant: false,
 };

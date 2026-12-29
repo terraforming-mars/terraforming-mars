@@ -41,7 +41,7 @@ import {SpaceBonus} from '../common/boards/SpaceBonus';
 import {TileType} from '../common/TileType';
 import {Turmoil} from './turmoil/Turmoil';
 import {AutomaGameSetup} from './automa/AutomaGameSetup';
-import {getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
+import {Difficulty, getAutomaMaxGeneration} from '@/common/automa/AutomaTypes';
 import {GameMode} from '@/common/game/GameMode';
 import {AutomaOptions} from '@/common/game/NewGameConfig';
 import {RandomMAOptionType} from '../common/ma/RandomMAOptionType';
@@ -1752,7 +1752,7 @@ export class Game implements IGame, Logger {
     // Older games store automa as a boolean, or lack it.
     const automa: AutomaOptions | boolean | undefined = gameOptions.automa;
     if (automa === undefined || typeof automa === 'boolean') {
-      gameOptions.automa = {enabled: automa === true};
+      gameOptions.automa = {enabled: automa === true, difficulty: Difficulty.NORMAL};
     }
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.

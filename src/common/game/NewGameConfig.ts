@@ -1,3 +1,4 @@
+import {Difficulty} from '../automa/AutomaTypes';
 import {BoardName} from '../boards/BoardName';
 import {CardName} from '../cards/CardName';
 import {ColonyName} from '../colonies/ColonyName';
@@ -42,6 +43,7 @@ export type ExperimentOptions = {
 export type AutomaOptions = {
   /** True when the game is played against MarsBot. */
   enabled: boolean;
+  difficulty: Difficulty;
 };
 
 /**

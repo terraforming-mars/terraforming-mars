@@ -44,6 +44,7 @@ import {Trader} from '@/server/milestones/modular/Trader';
 import {SpaceName} from '../src/common/boards/SpaceName';
 import {SpaceType} from '../src/common/boards/SpaceType';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
+import {Difficulty} from '@/common/automa/AutomaTypes';
 
 describe('Game', () => {
   it('should initialize with right defaults', () => {
@@ -1561,9 +1562,9 @@ describe('Game', () => {
   });
 
   for (const run of [
-    {automa: true, expected: {enabled: true}},
-    {automa: false, expected: {enabled: false}},
-    {automa: undefined, expected: {enabled: false}},
+    {automa: true, expected: {enabled: true, difficulty: Difficulty.NORMAL}},
+    {automa: false, expected: {enabled: false, difficulty: Difficulty.NORMAL}},
+    {automa: undefined, expected: {enabled: false, difficulty: Difficulty.NORMAL}},
   ] as const) {
     it('deserializing a game converts legacy automa ' + JSON.stringify(run), () => {
       const player = TestPlayer.BLUE.newPlayer();

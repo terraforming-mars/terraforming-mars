@@ -1,3 +1,4 @@
+import {Difficulty} from '@/common/automa/AutomaTypes';
 import {BonusCardName} from '@/common/automa/BonusCardName';
 import {CardName} from '@/common/cards/CardName';
 import {Tag} from '@/common/cards/Tag';
@@ -45,14 +46,18 @@ export class MarsBotActionDeck {
   constructor(private readonly marsBot: IMarsBot) {}
 
   /**
-   * Builds the first action deck: 3 project cards and 1 bonus card.
+   * Builds the first action deck: 3 project cards, 4 on Brutal, and 1 bonus card.
    *
    * With Prelude MarsBot gets 3 more project cards, in place of Prelude cards.
    */
   public buildInitialDeck(): void {
     const game = this.marsBot.game;
-    const numProjectCards = 3 + (game.gameOptions.expansions.prelude ? 3 : 0);
+    const numProjectCards = this.projectCardsPerGeneration() + (game.gameOptions.expansions.prelude ? 3 : 0);
     this.build(game.projectDeck.drawN(game, numProjectCards));
+  }
+
+  private projectCardsPerGeneration(): number {
+    return this.marsBot.difficulty === Difficulty.BRUTAL ? 4 : 3;
   }
 
   /**
@@ -87,7 +92,7 @@ export class MarsBotActionDeck {
   /** Builds the action deck for a new generation, without the draft. */
   public buildResearchDeck(): void {
     const game = this.marsBot.game;
-    this.build(game.projectDeck.drawN(game, 3));
+    this.build(game.projectDeck.drawN(game, this.projectCardsPerGeneration()));
     game.log('${0} builds action deck with ${1} cards', (b) => b.player(this.marsBot.player).number(this.cards.length));
   }
 

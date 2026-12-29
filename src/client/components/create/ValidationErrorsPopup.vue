@@ -23,7 +23,7 @@ import PopupPanel from '@/client/components/common/PopupPanel.vue';
 import {validationDetails, ValidationErrors} from '@/common/game/validateNewGameConfig';
 import {translateMessage, translateText} from '@/client/directives/i18n';
 import {WIKI_URLS} from '@/client/utils/WikiLinks';
-import {partition} from '@/common/utils/utils';
+import {objectKeys, partition} from '@/common/utils/utils';
 
 type Problem = {
   key: keyof ValidationErrors,
@@ -57,7 +57,7 @@ function isSet(value: ValidationErrors[keyof ValidationErrors]): boolean {
 
 const problems = computed((): Array<Problem> => {
   const result: Array<Problem> = [];
-  for (const key of Object.keys(validationDetails) as Array<keyof ValidationErrors>) {
+  for (const key of objectKeys(validationDetails)) {
     const value = props.errors[key];
     if (!isSet(value)) {
       continue;

@@ -111,6 +111,7 @@ import {defineComponent} from 'vue';
 
 import {getPreferences, PreferencesManager, Preference} from '@/client/utils/PreferencesManager';
 import BugReportDialog from '@/client/components/BugReportDialog.vue';
+import {objectKeys} from '@/common/utils/utils';
 
 
 type Refs = {
@@ -152,7 +153,7 @@ export default defineComponent({
       }
     },
     updatePreferences(): void {
-      for (const k of Object.keys(this.preferencesManager.values()) as Array<Preference>) {
+      for (const k of objectKeys(this.preferencesManager.values())) {
         const val = this.prefs[k];
         this.preferencesManager.set(k, val, /* setOnChange */ true);
       }
@@ -163,7 +164,7 @@ export default defineComponent({
         return;
       }
 
-      for (const k of Object.keys(this.prefs) as Array<Preference>) {
+      for (const k of objectKeys(this.prefs)) {
         if (k === 'lang') {
           continue;
         }

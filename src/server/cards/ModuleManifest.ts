@@ -10,13 +10,14 @@ import {IStandardActionCard} from './IStandardActionCard';
 import {IPreludeCard} from './prelude/IPreludeCard';
 import {ICeoCard} from './ceos/ICeoCard';
 import {IGlobalEvent} from '../turmoil/globalEvents/IGlobalEvent';
+import {objectKeys} from '@/common/utils/utils';
 
 export type CardManifest<T extends ICard> = Partial<Record<CardName, CardFactorySpec<T>>>;
 export type GlobalEventManifest = Partial<Record<GlobalEventName, CardFactorySpec<IGlobalEvent>>>;
 
 export const CardManifest = {
   keys<T extends ICard>(manifest: CardManifest<T>): Array<CardName> {
-    return Object.keys(manifest) as Array<CardName>;
+    return objectKeys(manifest);
   },
   values<T extends ICard>(manifest: CardManifest<T>): Array<CardFactorySpec<T>> {
     return Object.values(manifest) as Array<CardFactorySpec<T>>;
@@ -34,7 +35,7 @@ export const CardManifest = {
 
 export const GlobalEventManifest = {
   keys(manifest: GlobalEventManifest): Array<GlobalEventName> {
-    return Object.keys(manifest) as Array<GlobalEventName>;
+    return objectKeys(manifest);
   },
   values(manifest: GlobalEventManifest): Array<CardFactorySpec<IGlobalEvent>> {
     return Object.values(manifest) as Array<CardFactorySpec<IGlobalEvent>>;

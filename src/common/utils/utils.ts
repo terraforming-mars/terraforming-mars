@@ -236,6 +236,15 @@ export function getEnumStringEntries<T extends Record<string, string>>(enumObjec
   return Object.entries(enumObject) as Array<[string, T[keyof T]]>;
 }
 
+/**
+ * Returns the keys of `obj`, typed as the keys its type declares.
+ *
+ * At runtime `obj` may hold more keys than its type declares, and those are returned too.
+ */
+export function objectKeys<T extends object>(obj: T): Array<keyof T> {
+  return Object.keys(obj) as Array<keyof T>;
+}
+
 type ConstructorOf<T, A extends unknown[]> = new (...args: A) => T;
 
 /**

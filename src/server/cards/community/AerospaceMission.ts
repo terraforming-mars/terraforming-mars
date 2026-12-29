@@ -25,7 +25,7 @@ export class AerospaceMission extends PreludeCard {
   }
 
   public override bespokeCanPlay(player: IPlayer) {
-    return player.canAfford(14) && player.colonies.getPlayableColonies().length >= 2;
+    return player.canAfford(14) && player.colonies.getPlayableColonies(/* allowDuplicate= */ false, 14).length >= 2;
   }
 
   public override bespokePlay(player: IPlayer) {

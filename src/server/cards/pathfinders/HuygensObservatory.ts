@@ -1,7 +1,7 @@
 import {IProjectCard} from '../IProjectCard';
 import {Tag} from '../../../common/cards/Tag';
 import {CardType} from '../../../common/cards/CardType';
-import {IPlayer} from '../../IPlayer';
+import {CanAffordOptions, IPlayer} from '../../IPlayer';
 import {CardName} from '../../../common/cards/CardName';
 import {BuildColony} from '../../deferredActions/BuildColony';
 import {OrOptions} from '../../inputs/OrOptions';
@@ -93,12 +93,12 @@ export class HuygensObservatory extends Card implements IProjectCard {
       player.defer(orOptions);
     }
   }
-  public override bespokeCanPlay(player: IPlayer): boolean {
+  public override bespokeCanPlay(player: IPlayer, canAffordOptions: CanAffordOptions): boolean {
     // NOTE: Don't use canTrade.
     if (player.game.tradeEmbargo === true) {
       return false;
     }
-    if (player.colonies.getPlayableColonies(/** allowDuplicate = */true).length === 0) {
+    if (player.colonies.getPlayableColonies(/** allowDuplicate = */true, canAffordOptions).length === 0) {
       return false;
     }
     if (ColoniesHandler.tradeableColonies(player.game).length === 0) {

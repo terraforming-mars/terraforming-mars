@@ -211,7 +211,7 @@ export class Executor implements BehaviorExecutor {
     }
 
     if (behavior.colonies?.buildColony !== undefined) {
-      if (player.colonies.getPlayableColonies(behavior.colonies.buildColony.allowDuplicates).length === 0) {
+      if (player.colonies.getPlayableColonies(behavior.colonies.buildColony.allowDuplicates, canAffordOptions).length === 0) {
         return false;
       }
     }

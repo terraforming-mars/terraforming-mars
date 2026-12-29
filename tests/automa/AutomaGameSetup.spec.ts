@@ -85,7 +85,6 @@ describe('AutomaGameSetup', () => {
     expect(actual).deep.eq({tr: 31, fleets: 2, vp: [20, 24]});
   });
 
-
   it('leaves Mons Insurance out of the corporations, even when picked by hand', () => {
     const [game, human] = testGame(1, {
       automa: {enabled: true},

@@ -59,9 +59,10 @@ export class TerraCimmeriaBoard extends MarsBoard {
       // MarsBot can always place on the colony hexes, it just gets nothing when no colony is left.
       return spaces;
     }
+    const cost = (canAffordOptions?.cost ?? 0) + TERRA_CIMMERIA_COLONY_COST;
     return spaces.filter((space) => {
       if (space.bonus.includes(SpaceBonus.COLONY)) {
-        if (player.colonies.getPlayableColonies().length === 0) {
+        if (player.colonies.getPlayableColonies(/* allowDuplicate= */ false, {...canAffordOptions, cost}).length === 0) {
           return false;
         }
       }

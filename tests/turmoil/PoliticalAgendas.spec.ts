@@ -8,6 +8,7 @@ import {PoliticalAgendas} from '../../src/server/turmoil/PoliticalAgendas';
 import {OrOptions} from '../../src/server/inputs/OrOptions';
 import {cast} from '@/common/utils/utils';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
+import {SeededRandom} from '@/common/utils/Random';
 
 describe('PoliticalAgendas', () => {
   let player1: TestPlayer;
@@ -129,5 +130,14 @@ describe('PoliticalAgendas', () => {
 
     expect(PoliticalAgendas.currentAgenda(turmoil).bonusId).eq('mb01');
     expect(PoliticalAgendas.currentAgenda(turmoil).policyId).eq('mp01');
+  });
+
+  it('Random agendas are the same for the same seed', () => {
+    const newGame = () => Game.newInstance(
+      'gameid', [player1, player2], player1.id, 'spectatorid',
+      {expansions: {...DEFAULT_EXPANSIONS, turmoil: true}, politicalAgendasExtension: 'Random'},
+      new SeededRandom(0.5));
+
+    expect(newGame().turmoil?.politicalAgendasData).deep.eq(newGame().turmoil?.politicalAgendasData);
   });
 });

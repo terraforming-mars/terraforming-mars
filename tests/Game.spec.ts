@@ -927,6 +927,7 @@ describe('Game', () => {
       'inTurmoil',
       'marsBotPlayer',
       'playersPlusMarsBot',
+      'playersPlusMarsBotInGenerationOrder',
       'playersInGenerationOrder',
       'monsInsuranceOwner',
       'resettable',

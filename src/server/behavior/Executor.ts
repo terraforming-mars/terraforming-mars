@@ -579,7 +579,8 @@ export class Executor implements BehaviorExecutor {
         player.game.defer(new PlaceOceanTile(player, {title: 'Select space for first ocean'}));
         player.game.defer(new PlaceOceanTile(player, {title: 'Select space for second ocean'}));
       } else if (behavior.ocean.firstPlayerPlaces === true) {
-        player.game.defer(new PlaceOceanTile(player.game.first, {
+        // Not `first`, since that can be MarsBot. The human then decides (BGG 3340756).
+        player.game.defer(new PlaceOceanTile(player.game.playersInGenerationOrder[0], {
           creditedPlayer: player,
           title: message('Select space for ${0} to place an ocean', (b) => b.player(player)),
         }));

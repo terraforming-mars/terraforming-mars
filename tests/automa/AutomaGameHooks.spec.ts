@@ -9,8 +9,10 @@ import {Game} from '@/server/Game';
 import {IGame} from '@/server/IGame';
 import {MarsBot} from '@/server/automa/MarsBot';
 import {Thermalist} from '@/server/awards/Thermalist';
+import {IcyImpactors} from '@/server/cards/promo/IcyImpactors';
 import {Philares} from '@/server/cards/promo/Philares';
 import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectSpace} from '@/server/inputs/SelectSpace';
 import {SelectResources} from '@/server/inputs/SelectResources';
 import {Hoverlord} from '@/server/milestones/Hoverlord';
 import {Builder} from '@/server/milestones/Builder';
@@ -101,12 +103,12 @@ describe('AutomaGameHooks', () => {
     // MarsBot took the last turn of generation 1, so it is the active player of the save the research phase starts with.
     expect(saved.phase).eq(Phase.RESEARCH);
     expect(saved.activePlayer).eq(marsBot.player.id);
-    expect(marsBot.hooks.getFirstPlayerForActionPhase()).eq(marsBot.player);
+    expect(game.first).eq(marsBot.player);
 
     const loaded = Game.deserialize(saved).marsBot!;
 
     expect(loaded.playedProjectCards.map(toName)).deep.eq(marsBot.playedProjectCards.map(toName));
-    expect(loaded.hooks.getFirstPlayerForActionPhase()).eq(loaded.player);
+    expect(loaded.player.game.first).eq(loaded.player);
   });
 
   for (const run of [
@@ -223,6 +225,7 @@ describe('AutomaGameHooks', () => {
     it('places the final greeneries in turn order, once, ' + JSON.stringify(run), () => {
       finishTerraforming();
       game.generation = run.generation;
+      game.overrideFirstPlayer(run.generation === 1 ? human : marsBot.player);
       human.plants = human.plantsNeededForGreenery;
       skipResearch();
 
@@ -245,6 +248,7 @@ describe('AutomaGameHooks', () => {
     it("gives the human what MarsBot's final greenery earns them, " + JSON.stringify(run), () => {
       finishTerraforming();
       game.generation = run.generation;
+      game.overrideFirstPlayer(run.generation === 1 ? human : marsBot.player);
       human.playedCards.push(new Philares());
       const [space] = game.board.getAvailableSpacesOnLand(human);
       game.simpleAddTile(human, space, {tileType: TileType.CITY});
@@ -261,4 +265,25 @@ describe('AutomaGameHooks', () => {
       expect(human.getWaitingFor() instanceof OrOptions).eq(run.expected.canPlaceGreenery);
     });
   }
+
+  it('has the human choose for the World Government when MarsBot goes first', () => {
+    game.overrideFirstPlayer(marsBot.player);
+
+    game.worldGovernmentTerraforming();
+
+    cast(human.popWaitingFor(), OrOptions);
+  });
+
+  it("has the human place Icy Impactors' ocean when MarsBot goes first", () => {
+    const card = new IcyImpactors();
+    human.playedCards.push(card);
+    card.resourceCount = 1;
+    human.popWaitingFor();
+    game.overrideFirstPlayer(marsBot.player);
+
+    card.action(human);
+    runAllActions(game);
+
+    cast(human.popWaitingFor(), SelectSpace);
+  });
 });

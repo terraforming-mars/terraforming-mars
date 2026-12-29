@@ -112,17 +112,6 @@ describe('HellasBoard', () => {
     expect(availableSpacesOnLand.map(toID)).to.include(SpaceName.HELLAS_OCEAN_TILE);
   });
 
-  it('Hellas bonus ocean space costs M€ when all oceans are placed', () => {
-    maxOutOceans(player);
-    player.megaCredits = 6;
-
-    game.addCity(player, board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE));
-    runAllActions(game);
-
-    expect(player.megaCredits).to.eq(0);
-    expect(player.popWaitingFor()).is.undefined;
-  });
-
   it('Calculate costs for Hellas ocean space with other costs (e.g. ares)', () => {
     // Cannot afford
     const oceanSpace = board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE);
@@ -172,5 +161,16 @@ describe('HellasBoard', () => {
     const selectSpace = cast(player.popWaitingFor(), SelectSpace);
     // This is still a bug because this ought to be true.
     expect(selectSpace.spaces.map(toID)).to.not.include(SpaceName.HELLAS_OCEAN_TILE);
+  });
+
+  it('Hellas bonus ocean space costs M€ when all oceans are placed', () => {
+    maxOutOceans(player);
+    player.megaCredits = 6;
+
+    game.addCity(player, board.getSpaceOrThrow(SpaceName.HELLAS_OCEAN_TILE));
+    runAllActions(game);
+
+    expect(player.megaCredits).to.eq(0);
+    expect(player.popWaitingFor()).is.undefined;
   });
 });

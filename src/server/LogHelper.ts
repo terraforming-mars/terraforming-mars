@@ -7,6 +7,7 @@ import {IColony} from './colonies/IColony';
 import {CardResource} from '../common/CardResource';
 import {From} from './logs/From';
 import {SpaceType} from '@/common/boards/SpaceType';
+import {Phase} from '@/common/Phase';
 
 export class LogHelper {
   static logAddResource(player: IPlayer, card: ICard, qty: number = 1, from?: From): void {
@@ -27,8 +28,10 @@ export class LogHelper {
   static logTilePlacement(player: IPlayer, space: Space, tileType: TileType) {
     if (tileType === TileType.OCEAN) {
       if (this.shouldLogBoardTile(player, space)) {
-        player.game.log('${0} placed :g:ocean: at ${1}', (b) =>
-          b.player(player).space(space));
+        const message = player.game.phase === Phase.SOLAR ?
+          '${0} (as World Government) placed :g:ocean: at ${1}' :
+          '${0} placed :g:ocean: at ${1}';
+        player.game.log(message, (b) => b.player(player).space(space));
       }
       return;
     }

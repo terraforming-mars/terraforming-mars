@@ -986,8 +986,6 @@ export class Game implements IGame, Logger {
           .annotate(GlobalParameter.OCEANS)
           .andThen((space) => {
             this.addOcean(player, space);
-            // TODO(kberg): Merge with the tile placement log, so one ocean isn't logged twice.
-            this.log('${0} (as World Government) +1 :g:ocean:', (b) => b.player(player));
             return undefined;
           }),
       );

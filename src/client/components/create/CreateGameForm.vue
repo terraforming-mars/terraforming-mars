@@ -672,6 +672,9 @@ export default defineComponent({
     },
     'expansions.venus': function(value: boolean) {
       this.solarPhaseOption = value;
+      if (value === false) {
+        this.altVenusBoard = false;
+      }
     },
     'expansions.turmoil': function(value: boolean) {
       if (value === false) {
@@ -689,6 +692,9 @@ export default defineComponent({
     'expansions.prelude': function(value: boolean) {
       if (value === true && this.preludeDraftVariant === undefined) {
         this.preludeDraftVariant = true;
+      }
+      if (value === false) {
+        this.twoCorpsVariant = false;
       }
     },
     'expansions.prelude2': function(value: boolean) {

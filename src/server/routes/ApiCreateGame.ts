@@ -19,9 +19,10 @@ import {readBody} from './readBody';
 import {RouteError} from './RouteError';
 import {CEO_CARDS_DEALT_PER_PLAYER, MAX_PLAYER_NAME_LENGTH} from '../../common/constants';
 import {hasNegativeEscapeVelocityOption, sanitizeEscapeVelocityOptions} from '../../common/game/escapeVelocity';
-import {isObject} from '@/common/utils/utils';
+import {inplaceRemove, isObject} from '@/common/utils/utils';
 import {StrongRandom} from '@/common/utils/Random';
 import {BoardName} from '@/common/boards/BoardName';
+import {CardName} from '@/common/cards/CardName';
 import {Difficulty} from '@/common/automa/AutomaTypes';
 
 function parseQuotaConfig(struct: unknown): QuotaConfig {
@@ -79,12 +80,15 @@ function getQuotaConfigs(): Array<QuotaConfig> {
 function validateCustomLists(config: NewGameConfig): void {
   const playerCount = config.players.length;
 
-  function validateList(list: ReadonlyArray<unknown> | undefined, perPlayerCount: number, type: string): void {
-    if (list === undefined) {
+  function validateList(list: Array<CardName> | undefined, perPlayerCount: number, type: string): void {
+    if (list === undefined || list.length === 0) {
       return;
     }
     const required = playerCount * perPlayerCount;
-    if (list.length > 0 && list.length < required) {
+    if (config.automa?.enabled === true) {
+      inplaceRemove(list, CardName.MONS_INSURANCE);
+    }
+    if (list.length < required) {
       throw RouteError.badRequest(`Must select at least ${required} ${type}`);
     }
   }
@@ -101,6 +105,9 @@ function validate(config: NewGameConfig): void {
   }
   if (config.boards.length === 0) {
     throw RouteError.badRequest('Must select at least one board');
+  }
+  if (config.automa?.enabled === true && config.players.length > 1) {
+    throw RouteError.badRequest('MarsBot plays against one player only');
   }
   if (config.players.some((p) => typeof p.name === 'string' && p.name.length > MAX_PLAYER_NAME_LENGTH)) {
     throw RouteError.badRequest(`Player names can have at most ${MAX_PLAYER_NAME_LENGTH} characters`);
@@ -131,7 +138,10 @@ function toGameOptions(config: NewGameConfig, boardName: BoardName): GameOptions
     altVenusBoard: config.altVenusBoard,
     aresHazards: true, // Not a runtime option.
     aresExtremeVariant: config.aresExtremeVariant,
-    automa: {enabled: false, difficulty: Difficulty.NORMAL}, // No create-game UI yet.
+    automa: {
+      enabled: config.automa?.enabled === true,
+      difficulty: Difficulty.NORMAL,
+    },
     bannedCards: config.bannedCards,
     boardName: boardName,
     clonedGamedId: config.clonedGamedId,

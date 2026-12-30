@@ -2,6 +2,8 @@ import {expect} from 'chai';
 import {testGame} from '../TestGame';
 import {addCity} from '../TestingUtils';
 import {BoardName} from '@/common/boards/BoardName';
+import {CardName} from '@/common/cards/CardName';
+import {toName} from '@/common/utils/utils';
 import {Game} from '@/server/Game';
 import {HELLAS_MARSBOT_BOARD} from '@/server/automa/boards/HellasMarsBot';
 import {THARSIS_MARSBOT_BOARD} from '@/server/automa/boards/TharsisMarsBot';
@@ -22,6 +24,7 @@ describe('AutomaGameSetup', () => {
     const tiledSpaces = game.board.spaces.filter((space) => space.tile !== undefined);
     expect(tiledSpaces).is.empty;
   });
+
 
   it('keeps what MarsBot owns when the game is loaded', () => {
     const [game] = testGame(1, {automa: {enabled: true}, expansions: {turmoil: true}});
@@ -80,5 +83,15 @@ describe('AutomaGameSetup', () => {
 
     const actual = {tr: loadedBot.terraformRating, fleets: loadedBot.colonies.getFleetSize(), vp: loadedBot.victoryPointsByGeneration};
     expect(actual).deep.eq({tr: 31, fleets: 2, vp: [20, 24]});
+  });
+
+  it('leaves Mons Insurance out of the corporations, even when picked by hand', () => {
+    const [game, human] = testGame(1, {
+      automa: {enabled: true},
+      customCorporationsList: [CardName.MONS_INSURANCE, CardName.CREDICOR, CardName.ECOLINE],
+    });
+
+    const corporations = [...game.corporationDeck.drawPile, ...human.dealtCorporationCards].map(toName);
+    expect(corporations).to.have.members([CardName.CREDICOR, CardName.ECOLINE]);
   });
 });

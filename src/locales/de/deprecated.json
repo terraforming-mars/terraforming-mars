@@ -88,5 +88,8 @@
   "${0} raised the habitat rate ${1} step(s)": "${0} erhöhte die Habitatwertung um ${1} Schritt(e)",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} agierte als Weltregierung und erhöhte die Logistikwertung um ${1} Schritt(e)",
   "${0} raised the logistic rate ${1} step(s)": "${0} erhöhte die Logistikwertung um ${1} Schritt(e).",
-  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} erhielt ${1}:r:mc: von ${2} Ozean(e)"
+  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} erhielt ${1}:r:mc: von ${2} Ozean(e)",
+  "${0} raised the temperature ${1} step(s)": "${0} hat die Temperatur um ${1} Schritte(n) erhöht",
+  "${0} increased Venus scale ${1} step(s)": "${0} erhöhte die Venuswertung um ${1}",
+  "${0} raised the Venus scale ${1} step(s)": "${0} erhöhte die Venuswertung um ${1}"
 }

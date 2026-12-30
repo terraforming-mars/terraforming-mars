@@ -48,5 +48,8 @@
   "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} wykorzystuje akcję Działań Rządu Światowego i podnosi Współczynnik Kolonizacji Księżyca o ${1} poziom.",
   "${0} raised the habitat rate ${1} step(s)": "${0} podnosi WK Księżyca o ${1} poziom/y",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} wykorzystuje akcję Działań Rządu Światowego i podnosi Współczynnik Infrastruktury Księżyca o ${1} poziom.",
-  "${0} raised the logistic rate ${1} step(s)": "${0} podnosi WI Księżyca o ${1} poziom/y"
+  "${0} raised the logistic rate ${1} step(s)": "${0} podnosi WI Księżyca o ${1} poziom/y",
+  "${0} raised the Venus scale ${1} step(s)": "${0} podnosi Współczynnik Terraformacji Wenus o ${1} poziom/y",
+  "${0} raised the temperature ${1} step(s)": "${0} podnosi temperaturę o ${1} poziom/y",
+  "${0} increased Venus scale ${1} step(s)": "${0} podnosi Współczynnik Terraformacji Wenus o ${1} poziom/y/ów"
 }

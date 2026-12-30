@@ -248,7 +248,6 @@
   "${0} spent ${1} ${2} to gain 20 M€ and 1 corruption": "${0} gab ${1} ${2} aus, um 20 M€ und 1 Korruption zu erhalten",
   "${0} spent 8 energy to raise oxygen 1 step.": "${0} hat 8 Energie ausgegeben, um den Sauerstoffgehalt um 1% zu erhöhen.",
   "${0} spent 8 energy to raise Venus 1 step.": "${0} hat 8 Energie ausgegeben, um die Venuswertung um 2% zu erhöhen.",
-  "${0} raised the temperature ${1} step(s)": "${0} hat die Temperatur um ${1} Schritte(n) erhöht",
   "${0} decreased temperature 1 step": "${0} senkte die Temperatur um 2 °C",
   "${0} decreased oxygen level 1 step": "${0} senkte den Sauerstoffgehalt um 1%",
   "${0} decreased Venus scale level 1 step": "${0} senkte die Venuswertung um 2%",
@@ -326,8 +325,6 @@
   "${0} gained 1 Science tag": "${0} erhielt 1 Forschungs-Symbol",
   "${0} gained 1 influence": "${0} erhielt 1 Einfluss",
   "${0} gained ${1} VP": "${0} erhielt ${1} SP",
-  "${0} increased Venus scale ${1} step(s)": "${0} erhöhte die Venuswertung um ${1}",
-  "${0} raised the Venus scale ${1} step(s)": "${0} erhöhte die Venuswertung um ${1}",
 
   "${0} have upgraded to ${1}": "${0} wurde verstärkt zu ${1}",
   "${0}'s TR increases 1 step for eliminating dust storms.": "${0}s TW erhöht sich um 1 durch Eliminierung von Sandstürmen.",

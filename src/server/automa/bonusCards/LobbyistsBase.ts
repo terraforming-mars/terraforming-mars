@@ -26,7 +26,7 @@ export abstract class LobbyistsBase extends MarsBotBonusCard {
       // Pristar's cube cancels only the first of the 2 steps
       const steps = marsBot.interceptsParameterRaise(GlobalParameter.TEMPERATURE) ? 1 : 2;
       game.increaseTemperature(marsBot.player, steps);
-      game.log('MarsBot (${0}): raises the temperature ${1} step(s)', (b) => b.bonusCardName(this.name).number(steps));
+      game.log('MarsBot (${0}): raises the temperature', (b) => b.bonusCardName(this.name));
       return true;
     }
     return false;

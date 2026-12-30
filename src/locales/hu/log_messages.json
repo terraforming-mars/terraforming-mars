@@ -277,8 +277,6 @@
   "${0} gained 1 Science tag": "${0} szerzett 1 tudomány ikont.",
   "${0} gained 1 influence": "${0} szerzett 1 befolyást.",
   "${0} gained ${1} VP": "${0} szerzett ${1} GyP-t.",
-  "${0} increased Venus scale ${1} step(s)": "${0} növelte a Vénusz szintet ${1} értékkel.",
-  "${0} raised the Venus scale ${1} step(s)": "${0} növelte a Vénusz szintent ${1} értékkel.",
   "${0} have upgraded to ${1}": "${0} ${1} értékre frissített.",
   "${0}'s TR increases 1 step for eliminating dust storms.": "${0} TR-e növekedett 1 értékkel, mert eltávolított egy porhivart.",
   "${0} gains ${1} for placing next to ${2}": "${0} szerzett ${1}-t, mert lehelyezett ${2} mellé egy lapkát.",

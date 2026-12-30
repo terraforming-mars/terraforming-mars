@@ -11,7 +11,6 @@
     "${0} ended turn": "${0} 结束本轮操作",
     "${0} converted heat into temperature": "${0} 用热量提升火星温度",
     "${0} converted plants into a greenery": "${0} 用植物放置森林板块",
-    "${0} increased Venus scale ${1} step(s)" : "${0} 增加提升改造度 ${1} 级",
 
     "${0} spent ${1}:r:mc: to trade with ${2}": "${0} 花了 ${1}:r:mc:,在 ${2} 进行贸易",
     "${0} spent ${1}:r:energy: to trade with ${2}": "${0} 花了 ${1}:r:energy:,在 ${2} 进行贸易",

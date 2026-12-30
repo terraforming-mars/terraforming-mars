@@ -18,5 +18,6 @@
   "${0} acted as World Government and increased Venus scale": "${0} atuou como governo mundial e aumentou o valor de terraformação de Vênus",
   "${0} acted as World Government and placed an ocean": "${0} atuou como governo mundial e colocou um tile de oceano",
   "${0} acted as World Government and increased oxygen level": "${0} atuou como governo mundial e aumentou o nível de oxigênio",
-  "${0} acted as World Government and increased temperature": "${0} atuou como governo mundial e aumentou a temperatura"
+  "${0} acted as World Government and increased temperature": "${0} atuou como governo mundial e aumentou a temperatura",
+  "${0} increased Venus scale ${1} step(s)": "${0} aumentou nível de Vênus ${1} nível(is)"
 }

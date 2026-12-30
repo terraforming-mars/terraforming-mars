@@ -113,8 +113,6 @@
   "${0} has ${1}, which is played before any other Prelude and makes them first player.": "${0} ma kartę ${1}, którą zagrywa się przed innymi preludiami i która czyni tego gracza pierwszym graczem.",
   "Drew and discarded ${0}": "Dobrane i odrzucone: ${0}",
   "${0} added ${1}${2} to ${3} from ${4}": "${0} umieszcza ${1}${2} na karcie ${3} (źródło: ${4})",
-  "${0} raised the Venus scale ${1} step(s)": "${0} podnosi Współczynnik Terraformacji Wenus o ${1} poziom/y",
-  "${0} raised the temperature ${1} step(s)": "${0} podnosi temperaturę o ${1} poziom/y",
   "${0} stole ${1}${2} from the neutral player": "${0} kradnie ${1}${2} neutralnemu graczowi",
   "${0} moved 1 ${1} from ${2} to ${3}.": "${0} przenosi 1 ${1} z karty ${2} na kartę ${3}.",
   "${0} for ${1} is blocking 1:i:tr:": "Karta ${0} blokuje graczowi ${1} 1:i:tr:",
@@ -194,7 +192,6 @@
   "${0} gained 1 Science tag": "${0} otrzymuje 1 symbol Nauki",
   "${0} gained 1 influence": "${0} otrzymuje 1 punkt wpływów",
   "${0} gained ${1} VP": "${0} otrzymuje ${1} PZ",
-  "${0} increased Venus scale ${1} step(s)": "${0} podnosi Współczynnik Terraformacji Wenus o ${1} poziom/y/ów",
 
   "${0} have upgraded to ${1}": "${0} został ulepszony do ${1}",
   "${0}'s TR increases 1 step for eliminating dust storms.": "Gracz ${0} podnosi swój WT o 1 poziom dzięki usunięciu burzy pyłowej.",

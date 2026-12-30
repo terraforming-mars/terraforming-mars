@@ -66,5 +66,7 @@
   "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0}が世界政府として居住地レート+1段階",
   "${0} raised the habitat rate ${1} step(s)": "${0}が居住地レート+1段階",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0}が世界政府として物流レート+1段階",
-  "${0} raised the logistic rate ${1} step(s)": "${0}が物流レート+1段階"
+  "${0} raised the logistic rate ${1} step(s)": "${0}が物流レート+1段階",
+  "${0} increased Venus scale ${1} step(s)": "${0}は金星+${1}段階した.",
+  "${0} raised the Venus scale ${1} step(s)": "${0}は金星+${1}段階した."
 }

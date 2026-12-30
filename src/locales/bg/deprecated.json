@@ -12,5 +12,6 @@
   "${0} acted as World Government and increased Venus scale": "${0} действа като Всемирно правителство и увеличава скалата на Венера",
   "${0} acted as World Government and placed an ocean": "${0} действа като Всемирно правителство и слага океан",
   "${0} acted as World Government and increased oxygen level": "${0} действа като Всемирно правителство и увеличава нивото на кислорода",
-  "${0} acted as World Government and increased temperature": "${0} действа като Всемирно правителство и увеличава температурата"
+  "${0} acted as World Government and increased temperature": "${0} действа като Всемирно правителство и увеличава температурата",
+  "${0} raised the Venus scale ${1} step(s)": "${0} повишава скалата на Венера с ${1} стъпка(и)"
 }

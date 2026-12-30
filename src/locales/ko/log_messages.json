@@ -272,8 +272,6 @@
     "${0} gained 1 Science tag": "${0} 플레이어는 과학 태그 1개 획득",
     "${0} gained 1 influence": "${0} 플레이어는 영향력 1 획득",
     "${0} gained ${1} VP": "${0} 플레이어는 승점 ${1}점 획득",
-    "${0} increased Venus scale ${1} step(s)": "${0} 플레이어가 금성개척률을 ${1}단계 상승시켰습니다.",
-    "${0} raised the Venus scale ${1} step(s)": "${0} 플레이어가 금성개척률을 ${1}단계 상승시켰습니다.",
 
     "${0} have upgraded to ${1}": "",
     "${0}'s TR increases 1 step for eliminating dust storms.": "",

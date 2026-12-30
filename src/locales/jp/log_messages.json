@@ -261,8 +261,6 @@
     "${0} gained 1 Science tag": "${0}が1科学タグ獲得.",
     "${0} gained 1 influence": "${0}の影響力+1",
     "${0} gained ${1} VP": "${0}が${1}VP獲得",
-    "${0} increased Venus scale ${1} step(s)": "${0}は金星+${1}段階した.",
-    "${0} raised the Venus scale ${1} step(s)": "${0}は金星+${1}段階した.",
 
     "${0} have upgraded to ${1}": "${0}が${1}になった",
     "${0}'s TR increases 1 step for eliminating dust storms.": "${0}は砂塵嵐をなくしTR+1段階",

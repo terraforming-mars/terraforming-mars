@@ -64,5 +64,7 @@
   "${0} raised the habitat rate ${1} step(s)": "${0} økte habitatnivået ${1} trinn",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} handlet på vegne av Verdensregjeringen og økte logistikknivået ${1} trinn",
   "${0} raised the logistic rate ${1} step(s)": "${0} økte logistikknivået ${1} trinn",
-  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} fikk ${1}:r:mc: fra ${2} hav"
+  "${0} gained ${1}:r:mc: from ${2} ocean(s)": "${0} fikk ${1}:r:mc: fra ${2} hav",
+  "${0} increased Venus scale ${1} step(s)": "${0} økte Venus-skalaen med ${1} trinn",
+  "${0} raised the Venus scale ${1} step(s)": "${0} økte Venus-skalaen med ${1} trinn"
 }

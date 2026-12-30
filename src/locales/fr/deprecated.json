@@ -84,5 +84,7 @@
   "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} a agi en Conseiller du Gouvernement Mondial et a augmenté le niveau de peuplement de ${1}",
   "${0} raised the habitat rate ${1} step(s)": "${0} a augmenté le niveau de peuplement de ${1}",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} a agi en Conseiller du Gouvernement Mondial et a augmenté le niveau de logistique de ${1}",
-  "${0} raised the logistic rate ${1} step(s)": "${0} a augmenté le niveau de logistique de ${1}"
+  "${0} raised the logistic rate ${1} step(s)": "${0} a augmenté le niveau de logistique de ${1}",
+  "${0} increased Venus scale ${1} step(s)": "${0} a augmenté Vénus de ${1}",
+  "${0} raised the Venus scale ${1} step(s)": "${0} a augmenté Vénus de ${1}"
 }

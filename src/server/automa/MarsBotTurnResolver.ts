@@ -1,4 +1,3 @@
-import {LogHelper} from '@/server/LogHelper';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 import {ICard} from '@/server/cards/ICard';
 import {CardName} from '@/common/cards/CardName';
@@ -298,7 +297,6 @@ export class MarsBotTurnResolver {
       return;
     }
     this.marsBot.game.increaseVenusScaleLevel(this.marsBot.player, 1);
-    LogHelper.logVenusIncrease(this.marsBot.player, 1);
   }
 
   /** Gains `count` floaters with Venus Next. Without it the icon is ignored (BGG 3509922). */

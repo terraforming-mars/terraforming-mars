@@ -69,5 +69,7 @@
   "${0} acted as World Government and raised the habitat rate ${1} step(s)": "",
   "${0} raised the habitat rate ${1} step(s)": "",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "",
-  "${0} raised the logistic rate ${1} step(s)": ""
+  "${0} raised the logistic rate ${1} step(s)": "",
+  "${0} increased Venus scale ${1} step(s)": "${0} 플레이어가 금성개척률을 ${1}단계 상승시켰습니다.",
+  "${0} raised the Venus scale ${1} step(s)": "${0} 플레이어가 금성개척률을 ${1}단계 상승시켰습니다."
 }

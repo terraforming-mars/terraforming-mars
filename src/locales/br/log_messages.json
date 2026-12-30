@@ -116,7 +116,6 @@
 
   "removed": "removeu",
   "${0} removed an asteroid resource to increase Venus scale 1 step": "${0} removeu um recurso de asteroide para aumentar a escala de terraformação de Vênus 1 nível",
-  "${0} increased Venus scale ${1} step(s)": "${0} aumentou nível de Vênus ${1} nível(is)",
   "${0} gained ${1}${2}": "${0} ganhou ${1}${2}",
   "titanium": "titânio",
   "influence": "influência",

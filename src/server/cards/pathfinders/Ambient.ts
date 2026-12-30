@@ -19,7 +19,6 @@ export class Ambient extends CorporationCard implements ICorporationCard {
 
       firstAction: {
         text: 'Raise the Venus scale 2 steps.',
-        //     LogHelper.logVenusIncrease(player, actual);
         global: {venus: 2},
       },
 

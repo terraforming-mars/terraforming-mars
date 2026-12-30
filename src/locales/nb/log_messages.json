@@ -235,8 +235,6 @@
 	"${0} gained 1 Science tag": "${0} fikk 1 vitenskapsmerke",
 	"${0} gained 1 influence": "${0} fikk 1 innflytelse",
 	"${0} gained ${1} VP": "${0} fikk ${1} VP",
-	"${0} increased Venus scale ${1} step(s)": "${0} økte Venus-skalaen med ${1} trinn",
-	"${0} raised the Venus scale ${1} step(s)": "${0} økte Venus-skalaen med ${1} trinn",
 
 	"${0} have upgraded to ${1}": "${0} har oppgradert til ${1}",
 	"${0}'s TR increases 1 step for eliminating dust storms.": "${0}s TR øker med 1 trinn for å eliminere sandstormer.",

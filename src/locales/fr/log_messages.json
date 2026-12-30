@@ -272,8 +272,6 @@
   "${0} gained 1 Science tag": "${0} a gagné 1 badge Science",
   "${0} gained 1 influence": "${0} a gagné 1 influence",
   "${0} gained ${1} VP": "${0} a gagné ${1} PV",
-  "${0} increased Venus scale ${1} step(s)": "${0} a augmenté Vénus de ${1}",
-  "${0} raised the Venus scale ${1} step(s)": "${0} a augmenté Vénus de ${1}",
   "${0} have upgraded to ${1}": "${0} a été mis à niveau en ${1}",
   "${0}'s TR increases 1 step for eliminating dust storms.": "Le NT de ${0} augmente de 1 pour avoir éliminé les tempêtes de poussière.",
   "${0} gains ${1} for placing next to ${2}": "${0} gagne ${1} pour s'être placé à côté de ${2}",

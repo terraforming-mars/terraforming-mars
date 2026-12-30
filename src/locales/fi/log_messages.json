@@ -290,8 +290,6 @@
   "${0} gained 1 Science tag": "${0} sai 1 tiedeympyrän",
   "${0} gained 1 influence": "${0} sai 1 vaikutusvallan",
   "${0} gained ${1} VP": "${0} sai ${1} VP",
-  "${0} increased Venus scale ${1} step(s)": "${0} nosti Venus-rataa ${1} askelta",
-  "${0} raised the Venus scale ${1} step(s)": "${0} nosti Venus-rataa ${1} askelta",
 
   "${0} have upgraded to ${1}": "${0} on päivitetty kohteeksi ${1}",
   "${0}'s TR increases 1 step for eliminating dust storms.": "Pelaajan ${0} MKL nousee 1 askeleen pölymyrskyjen poistamisesta.",

@@ -44,5 +44,7 @@
   "${0} acted as World Government and raised the habitat rate ${1} step(s)": "${0} trad op als wereldregering en verhoogde de habitat-waarde met ${1} stap(pen)",
   "${0} raised the habitat rate ${1} step(s)": "${0} verhoogde de habitat-waarde ${1} stap(pen)",
   "${0} acted as World Government and raised the logistic rate ${1} step(s)": "${0} trad op als wereldregering en verhoogde de logistieke-waarde met ${1} stap(pen)",
-  "${0} raised the logistic rate ${1} step(s)": "${0} verhoogde de logistieke-waarde ${1} stap(pen)"
+  "${0} raised the logistic rate ${1} step(s)": "${0} verhoogde de logistieke-waarde ${1} stap(pen)",
+  "${0} increased Venus scale ${1} step(s)": "${0} verhoogde de Venus-waarde met ${1}",
+  "${0} raised the Venus scale ${1} step(s)": "${0} verhoogde de Venus-waarde met ${1}"
 }

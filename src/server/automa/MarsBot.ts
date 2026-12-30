@@ -409,9 +409,7 @@ export class MarsBot implements IMarsBot {
     }
     const before = this.game.getTemperature();
     this.game.increaseTemperature(this.player, taken as 1 | 2);
-    const raised = (this.game.getTemperature() - before) / 2;
-    this.temperatureRaises += raised;
-    this.game.log('${0} raises temperature ${1} step(s)', (b) => b.player(this.player).number(raised));
+    this.temperatureRaises += (this.game.getTemperature() - before) / 2;
   }
 
   public interceptsParameterRaise(parameter: GlobalParameter): boolean {

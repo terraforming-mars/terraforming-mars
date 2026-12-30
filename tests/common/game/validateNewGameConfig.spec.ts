@@ -167,6 +167,7 @@ describe('validateNewGameConfig', () => {
     expect(validate({players: players(1), expansions}).soloWithoutCorporateEra).is.true;
     expect(validate({players: players(2), expansions}).soloWithoutCorporateEra).is.false;
     expect(validate({players: players(1)}).soloWithoutCorporateEra).is.false;
+    expect(validate({players: players(1), expansions, automa: {enabled: true, difficulty: Difficulty.NORMAL}}).soloWithoutCorporateEra).is.false;
   });
 
   it('infinite energy bug', () => {

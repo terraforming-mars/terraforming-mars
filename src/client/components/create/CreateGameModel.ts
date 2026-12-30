@@ -63,4 +63,5 @@ export type CreateGameModel = {
   startingPreludes: number;
   twoCorpsVariant: boolean;
   undoOption: boolean;
+  automa: boolean;
 }

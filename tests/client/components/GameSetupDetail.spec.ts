@@ -16,4 +16,16 @@ describe('GameSetupDetail', () => {
     });
     expect(wrapper.exists()).to.be.true;
   });
+
+  it('shows a MarsBot game', () => {
+    const wrapper = shallowMount(GameSetupDetail, {
+      ...globalConfig,
+      props: {
+        gameMode: 'automa',
+        gameOptions: fakeGameOptionsModel({automa: {enabled: true}}),
+        lastSoloGeneration: 20,
+      },
+    });
+    expect(wrapper.text()).to.include('MarsBot (Automa)');
+  });
 });

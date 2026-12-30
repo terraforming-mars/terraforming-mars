@@ -354,5 +354,30 @@ describe('CreateGameForm', () => {
       expect(wrapper.vm.newGameConfig[run.option]).is.false;
     });
   }
+
+  it('creates a MarsBot game', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    await wrapper.find('#automa-checkbox').setValue(true);
+    expect(wrapper.vm.validationErrors.notPlayableByMarsBot).deep.eq(['Draft variant']);
+
+    await wrapper.find('#draft-checkbox').setValue(false);
+    expect(wrapper.vm.validationErrors.notPlayableByMarsBot).is.empty;
+    const config = await wrapper.vm.serializeSettings();
+    expect(config?.automa?.enabled).is.true;
+  });
+
+  it('creates no MarsBot game for two players', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    await wrapper.find('#automa-checkbox').setValue(true);
+    wrapper.vm.playersCount = 2;
+    await wrapper.vm.$nextTick();
+
+    expect(wrapper.find('#automa-checkbox').exists()).is.false;
+    expect(wrapper.vm.newGameConfig.automa?.enabled).is.false;
+  });
 });
 

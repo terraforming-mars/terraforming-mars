@@ -2,6 +2,10 @@
   <div class="login-home">
     <div class="login-home-panel">
       <div class="login-home-title">TERRAFORMING MARS</div>
+      <div class="login-home-warning">
+        <div class="login-home-warning-title">⚠ <span v-i18n>Experimental</span> ⚠</div>
+        <div v-i18n>Logging in is purely experimental. It may change or stop working at any time, and your account may be lost.</div>
+      </div>
       <template v-if="user !== undefined">
         <div class="login-home-user">You are <strong>{{ user.name }}</strong></div>
         <a v-if="user.hasAccount" class="login-home-button login-home-button--my-games" :href="myGamesURL">My games</a>
@@ -184,6 +188,25 @@ export default defineComponent({
 
 .login-home-button--logout {
   background: #444;
+}
+
+.login-home-warning {
+  padding: 16px;
+  border: 3px solid #ffb300;
+  border-radius: 8px;
+  background: rgba(255, 179, 0, 0.15);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.login-home-warning-title {
+  margin-bottom: 8px;
+  color: #ffb300;
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
 }
 
 .login-home-button--my-games {

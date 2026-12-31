@@ -13,7 +13,14 @@
     </LogGenerationList>
     <div class="panel log-panel">
       <div id="logpanel-scrollable" class="panel-body" @scroll="updateScrollState">
-        <LogMessageComponent v-for="(message, index) in messages" :key="index" :message="message" :viewModel="viewModel" @click="messageClicked(message)" @spaceClicked="$emit('spaceClicked', $event)" />
+        <LogMessageComponent
+          v-for="(message, index) in messages"
+          :key="index"
+          v-memo="[message]"
+          :message="message"
+          :viewModel="viewModel"
+          @click="messageClicked(message)"
+          @spaceClicked="$emit('spaceClicked', $event)" />
       </div>
       <button
         v-show="showScrollToBottomButton"

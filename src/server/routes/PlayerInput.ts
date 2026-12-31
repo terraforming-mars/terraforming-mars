@@ -11,10 +11,10 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {AppError} from '../server/AppError';
 import {InputError} from '../inputs/InputError';
-import {isIProjectCard} from '../cards/IProjectCard';
 import {INVALID_REQUEST_ID, RESPONDING_TOO_QUICKLY} from '../../common/app/AppErrorId';
 import {RouteError} from './RouteError';
 import {readBody} from './readBody';
+import {TfmBot} from '@/server/TfmBot';
 import {stringToNumber} from '../database/utils';
 
 export const playerInputMetrics = {
@@ -52,7 +52,8 @@ export class PlayerInput extends Handler {
       throw RouteError.forbidden();
     }
     ctx.ipTracker.addParticipant(playerId, ctx.ip);
-    return this.processInput(req, res, ctx, player);
+    await this.processInput(req, res, ctx, player);
+    TfmBot.INSTANCE.play(player.game, ctx.gameLoader);
   }
 
   private isWaitingForUndo(player: IPlayer, entity: InputResponse): boolean {
@@ -96,9 +97,6 @@ export class PlayerInput extends Handler {
       const entity = JSON.parse(body) as InputResponse;
       validateRequestId(player, entity);
 
-      // Placed here because it fits in a temporally cohesive sense.
-      this.resetTableauCardState(player);
-
       if (this.isWaitingForUndo(player, entity)) {
         await this.performUndo(req, res, ctx, player);
       } else {
@@ -110,16 +108,6 @@ export class PlayerInput extends Handler {
         console.warn('Error processing input from player', e);
       }
       responses.badInputRequest(req, res, e);
-    }
-  }
-
-  // TODO(kberg): Find a better place for this optimization.
-  private resetTableauCardState(player: IPlayer): void {
-    for (const card of player.tableau) {
-      card.clearWarnings();
-      if (isIProjectCard(card)) {
-        card.additionalProjectCosts = undefined;
-      }
     }
   }
 

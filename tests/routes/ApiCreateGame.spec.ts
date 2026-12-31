@@ -468,4 +468,22 @@ describe('ApiCreateGame', () => {
     expect(game!.players[0].name).eq('Blue');
     expect(game!.players[0].handicap).eq(0);
   });
+
+  it('marks a bot\'s seat, and keeps its id from the creator', async () => {
+    const [person, bot] = twoPlayerConfig.players;
+    await postConfig({...twoPlayerConfig, players: [person, {...bot, bot: true}], startingCorporations: 2, startingPreludes: 4});
+    const game = await createdGame();
+    const seats = game.players.map((player) => ({name: player.name, bot: player.bot}));
+    expect(seats).to.have.deep.members([{name: 'a', bot: false}, {name: 'b', bot: true}]);
+    for (const player of game.players) {
+      expect(res.content.includes(player.id)).eq(!player.bot);
+    }
+  });
+
+  it('refuses TFMBot in a game it cannot play', async () => {
+    const [person, bot] = twoPlayerConfig.players;
+    await postConfig({...twoPlayerConfig, players: [person, {...bot, bot: true}], boards: [BoardName.HOLLANDIA]});
+    expect(res.statusCode).eq(statusCode.badRequest);
+    expect(res.content).includes('Hollandia');
+  });
 });

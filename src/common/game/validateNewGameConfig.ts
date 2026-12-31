@@ -4,15 +4,16 @@ import {CardName} from '../cards/CardName';
 import {ColonyName} from '../colonies/ColonyName';
 import {hasNegativeEscapeVelocityOption} from './escapeVelocity';
 import {NewGameConfig} from './NewGameConfig';
-import {Expansion, EXPANSIONS, MODULE_NAMES} from '../cards/GameModule';
+import {Expansion} from '../cards/GameModule';
 import {Message} from '../logs/Message';
 import {LogMessageDataType} from '../logs/LogMessageDataType';
-import {BoardName, boardNameToString} from '../boards/BoardName';
+import {BoardName} from '../boards/BoardName';
 import {validateCustomMA} from '../ma/CustomMA';
 import {MilestoneName} from '../ma/MilestoneName';
 import {AwardName} from '../ma/AwardName';
-import {RandomMAOptionType} from '../ma/RandomMAOptionType';
-import {MARSBOT_BOARD_CHOICES, MARSBOT_EXPANSIONS} from '../automa/MarsBotLimits';
+import {MARSBOT_LIMITS} from '../automa/MarsBotLimits';
+import {settingsOutside} from './BotLimits';
+import {TFMBOT_LIMITS} from './TfmBotLimits';
 
 const REVISED_COUNT_ALGORITHM = false;
 
@@ -38,6 +39,8 @@ export type ValidationErrors = {
   awardsMissingExpansions: boolean;
   /** The names of the settings MarsBot can't play with. */
   notPlayableByMarsBot: Array<string>;
+  /** The names of the settings TFMBot can't play with. */
+  notPlayableByTfmBot: Array<string>;
 };
 
 function mustSelectAtLeast(message: string, required: number): Message {
@@ -124,6 +127,10 @@ export const validationDetails: Record<keyof ValidationErrors, {blocking: boolea
     blocking: true,
     message: 'MarsBot cannot play with some of the settings you selected.',
   },
+  notPlayableByTfmBot: {
+    blocking: true,
+    message: 'TFMBot cannot play with some of the settings you selected.',
+  },
 };
 
 export type Helpers = {
@@ -154,6 +161,7 @@ export function validateNewGameConfig(config: NewGameConfig, helpers: Helpers): 
     milestonesMissingExpansions: false,
     awardsMissingExpansions: false,
     notPlayableByMarsBot: settingsMarsBotCannotPlay(config),
+    notPlayableByTfmBot: settingsTfmBotCannotPlay(config),
   };
 
   if (config.escapeVelocity && hasNegativeEscapeVelocityOption(config.escapeVelocity)) {
@@ -320,36 +328,10 @@ function isInfiniteEnergyBug(config: NewGameConfig) {
 
 /** Returns the names of the settings in `config` that MarsBot can't play with, none in a game without MarsBot. */
 export function settingsMarsBotCannotPlay(config: NewGameConfig): Array<string> {
-  if (config.automa?.enabled !== true) {
-    return [];
-  }
-  const boards = config.boards.filter((board) => !MARSBOT_BOARD_CHOICES.includes(board));
-  const expansions = EXPANSIONS.filter((expansion) => config.expansions[expansion] && !MARSBOT_EXPANSIONS.includes(expansion));
-  const settings = [...boards.map(boardNameToString), ...expansions.map((expansion) => MODULE_NAMES[expansion])];
-  if (config.solarPhaseOption) { // The Government Intervention card replaces it.
-    settings.push('World Government Terraforming');
-  }
-  // The alternate Venus board's bonuses and the agendas would ask MarsBot to choose.
-  if (config.altVenusBoard) {
-    settings.push('Alt. Venus Board');
-  }
-  if (config.politicalAgendasExtension !== 'Standard') {
-    settings.push('Agendas');
-  }
-  if (config.draftVariant) {
-    settings.push('Draft variant');
-  }
-  if (config.initialDraft) {
-    settings.push('Initial Draft variant');
-  }
-  if (config.randomMA !== RandomMAOptionType.NONE || config.modularMA || config.customMA !== undefined) {
-    settings.push('Milestones and Awards');
-  }
-  if (config.twoCorpsVariant) {
-    settings.push('Merger');
-  }
-  if (config.soloTR) {
-    settings.push('63 TR solo mode');
-  }
-  return settings;
+  return config.automa?.enabled === true ? settingsOutside(MARSBOT_LIMITS, config) : [];
+}
+
+/** Returns the names of the settings in `config` that TFMBot can't play with, none in a game without it. */
+export function settingsTfmBotCannotPlay(config: NewGameConfig): Array<string> {
+  return config.players.some((player) => player.bot) ? settingsOutside(TFMBOT_LIMITS, config) : [];
 }

@@ -454,6 +454,12 @@
                           </div>
                         </template>
                       </div>
+                      <div v-if="playersCount > 1">
+                        <label class="form-switch form-inline create-game-bot-option-label">
+                          <input type="checkbox" v-model="newPlayer.bot">
+                          <i class="form-icon"></i> <span v-i18n>TFMBot</span>&nbsp;<a href="https://tfmbot.com" class="tooltip" v-i18n data-tooltip="Link opens in a new tab/window" target="_blank">&#9432;</a>
+                        </label>
+                      </div>
                       <div>
                         <!-- <template v-if="beginnerOption"> -->
                         <label v-if="isBeginnerToggleEnabled" class="form-switch form-inline create-game-beginner-option-label">
@@ -762,7 +768,7 @@ export default defineComponent({
     newGameConfig(): NewGameConfig {
       return {
         ...toGameOptions(this.goals),
-        players: this.players.slice(0, this.playersCount),
+        players: this.players.slice(0, this.playersCount).map((player) => ({...player, bot: this.isBot(player)})),
         expansions: this.expansions,
         draftVariant: this.draftVariant,
         showVP: this.showVP,
@@ -879,6 +885,10 @@ export default defineComponent({
     },
   },
   methods: {
+    // Loaded settings may have a bot in a game that can't have one.
+    isBot(player: NewPlayerModel): boolean {
+      return player.bot === true && this.playersCount > 1;
+    },
     restoreLastSettings() {
       if (!this.rememberSettings) {
         return;
@@ -1082,6 +1092,7 @@ export default defineComponent({
 
       players.map((player, index) => {
         player.first = (this.firstIndex === index + 1);
+        player.bot = this.isBot(player);
         return player;
       });
 

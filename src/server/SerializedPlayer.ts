@@ -18,6 +18,7 @@ export interface SerializedPlayer extends DeprecatedFields{
   actionsThisGeneration: Array<CardName>;
   alliedParty: AlliedParty | undefined;
   autoPass: boolean;
+  bot?: boolean;
   beginner: boolean;
   canUseHeatAsMegaCredits: boolean;
   canUseTitaniumAsMegacredits: boolean;

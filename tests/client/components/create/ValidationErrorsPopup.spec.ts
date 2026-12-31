@@ -25,6 +25,7 @@ const NO_ERRORS: ValidationErrors = {
   milestonesMissingExpansions: false,
   awardsMissingExpansions: false,
   notPlayableByMarsBot: [],
+  notPlayableByTfmBot: [],
 };
 
 describe('ValidationErrorsPopup', () => {

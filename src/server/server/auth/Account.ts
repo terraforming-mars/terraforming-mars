@@ -1,5 +1,6 @@
 import {randomUUID} from 'crypto';
 import {AuthUserId, toAuthUserId} from '@/server/server/auth/AuthUser';
+import {GameId, PlayerId} from '@/common/Types';
 
 const PREFIX = 'account:';
 
@@ -27,3 +28,21 @@ export type SeatOwner = AccountId | AuthUserId;
 export function toSeatOwner(value: string): SeatOwner {
   return isAccountId(value) ? value : toAuthUserId(value);
 }
+
+/** A person who plays on this server, created at their first login. */
+export type Account = {
+  id: AccountId;
+  /** The name shown for this account, at most 20 characters. */
+  displayName: string;
+  /** When a ban on this account ends, in milliseconds since the epoch. Unset when it isn't banned. */
+  bannedUntilMillis?: number;
+  createdTimeMillis: number;
+};
+
+/** A seat an account claimed. */
+export type AccountSeat = {
+  accountId: AccountId;
+  gameId: GameId;
+  playerId: PlayerId;
+  claimedTimeMillis: number;
+};

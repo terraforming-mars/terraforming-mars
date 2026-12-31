@@ -123,7 +123,7 @@ describe('Reds', () => {
     const botPlayer = game.marsBotPlayer!;
     setRulingParty(game, PartyName.REDS, 'rp01');
 
-    botPlayer.stock.megacredits = 3;
+    game.marsBot!.megacredits = 3;
     botPlayer.setTerraformRating(20);
     botPlayer.increaseTerraformRating();
     runAllActions(game);

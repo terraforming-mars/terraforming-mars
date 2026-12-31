@@ -101,8 +101,8 @@ export class Player implements IPlayer {
   public game: IGame;
   public tags: Tags;
   public colonies: Colonies;
-  public readonly production: Production;
-  public readonly stock: Stock;
+  public production: Production;
+  public stock: Stock;
   public readonly opponents: ReadonlyArray<IPlayer> = [];
   private _alliedParty: AlliedParty | undefined;
 
@@ -280,7 +280,7 @@ export class Player implements IPlayer {
 
   public setup(game: IGame) {
     this.game = game;
-    (this.opponents as Array<IPlayer>).push(...game.players.filter((p) => p !== this));
+    (this.opponents as Array<IPlayer>).push(...game.playersPlusMarsBot.filter((p) => p !== this));
   }
 
   /**
@@ -2019,5 +2019,13 @@ export class Player implements IPlayer {
     const cb = typeof(input) === 'function' ? input : () => input;
     const action = new SimpleDeferredAction(this, cb, priority);
     this.game.defer(action);
+  }
+
+  public setStock(stock: Stock): void {
+    this.stock = stock;
+  }
+
+  public setProduction(production: Production): void {
+    this.production = production;
   }
 }

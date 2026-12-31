@@ -42,8 +42,9 @@ export class Virus extends Card implements IProjectCard {
     }
 
     const orOptionsAnimals = new RemoveResourcesFromCard(player, CardResource.ANIMAL, 2, {mandatory: false}).execute() as OrOptions;
+    // Against MarsBot there is more than one way to remove animals.
     const removeAnimals = orOptionsAnimals !== undefined ?
-      orOptionsAnimals.options[0] :
+      orOptionsAnimals.options.filter((option) => option.title !== 'Do not remove') :
       undefined;
 
     const orOptionsPlants = new RemoveAnyPlants(player, 5).execute();
@@ -58,9 +59,14 @@ export class Virus extends Card implements IProjectCard {
       return undefined;
     }
 
+    // Removing MarsBot's plants takes more from it than removing animals, so that is the default.
+    if (game.marsBotPlayer !== undefined && removePlants !== undefined) {
+      removeAnimals?.forEach((option) => option.eligibleForDefault = false);
+    }
+
     const orOptions = new OrOptions();
     if (removeAnimals !== undefined) {
-      orOptions.options.push(removeAnimals);
+      orOptions.options.push(...removeAnimals);
     }
     if (removePlants !== undefined) {
       orOptions.options.push(...removePlants);

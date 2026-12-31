@@ -1,5 +1,6 @@
 import {ColonyName} from '@/common/colonies/ColonyName';
 import {Tag} from '@/common/cards/Tag';
+import {Resource} from '@/common/Resource';
 import type {IMarsBot} from '@/server/automa/IMarsBot';
 
 /**
@@ -20,6 +21,21 @@ export const COLONY_STORAGE_TAG: Partial<Record<ColonyName, Tag>> = {
   [ColonyName.MIRANDA]: Tag.ANIMAL,
   [ColonyName.TRITON]: Tag.SPACE,     // Titanium
   [ColonyName.PLUTO]: Tag.SCIENCE,    // Cards (rulebook C, p.5)
+};
+
+/**
+ * The storage area that holds each standard resource for the player's steal and remove effects (rulebook C, p.5).
+ *
+ * Mirrors the resource printed on each area: Ceres steel, Triton titanium, Io heat, Callisto energy,
+ * Ganymede plants, Luna M€.
+ */
+export const COLONY_STORAGE_FOR_RESOURCE: Record<Resource, ColonyName> = {
+  [Resource.MEGACREDITS]: ColonyName.LUNA,
+  [Resource.STEEL]: ColonyName.CERES,
+  [Resource.TITANIUM]: ColonyName.TRITON,
+  [Resource.PLANTS]: ColonyName.GANYMEDE,
+  [Resource.ENERGY]: ColonyName.CALLISTO,
+  [Resource.HEAT]: ColonyName.IO,
 };
 
 /**
@@ -67,6 +83,11 @@ export class MarsBotShippingBoard {
       // still resolves the player's Pharmacy Union or Splice (rulebook B, p.4 FAQ)
       this.marsBot.advanceTrackOfTag(tag);
     }
+  }
+
+  /** Removes resources from a storage area, stopping at zero. */
+  public spend(colonyName: ColonyName, amount: number): void {
+    this.storage.set(colonyName, Math.max(0, this.get(colonyName) - amount));
   }
 
   /** The resources in a colony tile's storage area. */

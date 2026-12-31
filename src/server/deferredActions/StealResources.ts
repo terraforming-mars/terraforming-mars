@@ -8,6 +8,7 @@ import {CardName} from '../../common/cards/CardName';
 import {Message} from '../../common/logs/Message';
 import {message} from '../logs/MessageBuilder';
 import {LogHelper} from '../LogHelper';
+import {MarsBotStock} from '@/server/automa/MarsBotStock';
 
 export class StealResources extends DeferredAction {
   constructor(
@@ -27,7 +28,10 @@ export class StealResources extends DeferredAction {
     mandatory: boolean = false): Array<IPlayer> {
     return player.opponents.filter((p) => {
       const minimum = mandatory ? count : 1;
-      const amt = p.stock.get(resource);
+      // Against MarsBot, one source has to cover all that a mandatory steal needs.
+      const amt = mandatory && p.stock instanceof MarsBotStock ?
+        p.stock.mostInOneSource(resource) :
+        p.stock.get(resource);
       if (amt < minimum) {
         return false;
       }
@@ -76,7 +80,11 @@ export class StealResources extends DeferredAction {
         message('Steal ${0} ${1} from ${2}', (b) => b.number(qtyToSteal).string(this.resource).player(target)),
         'Steal')
         .andThen(() => {
-          target.attack(this.player, this.resource, qtyToSteal, {log: true, stealing: true});
+          if (this.mandatory && target.stock instanceof MarsBotStock) {
+            target.stock.stealFromOneSource(this.resource, qtyToSteal, this.player);
+          } else {
+            target.attack(this.player, this.resource, qtyToSteal, {log: true, stealing: true});
+          }
           return undefined;
         });
     });

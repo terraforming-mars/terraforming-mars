@@ -16,6 +16,8 @@ export interface NewPlayerModel {
   beginner: boolean;
   handicap: number;
   first: boolean;
+  /** True when TFMBot plays this seat. */
+  bot?: boolean;
 }
 
 export type EscapeVelocityOptions = {

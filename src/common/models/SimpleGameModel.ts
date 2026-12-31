@@ -20,6 +20,7 @@ export type SimpleGameModel = {
 
 type SimplePlayerModel = {
     color: Color;
-    id: PlayerId;
+    /** The player's private id, or `undefined` for a bot's seat, which nobody opens. */
+    id: PlayerId | undefined;
     name: string;
 }

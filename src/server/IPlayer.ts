@@ -375,6 +375,8 @@ export interface IPlayer {
 
   /** Player has prestated they want to pass on their next turn */
   autopass: boolean;
+  /** True when TFMBot plays this seat. See `TfmBot`. */
+  bot: boolean;
   /** Player is done taking actions this generation. */
   pass(): void;
   takeActionForFinalGreenery(): void;

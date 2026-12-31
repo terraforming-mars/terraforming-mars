@@ -359,7 +359,7 @@ describe('CreateGameForm', () => {
     const wrapper = shallowMount(CreateGameForm, {
       ...globalConfig,
     });
-    await wrapper.find('#automa-checkbox').setValue(true);
+    await wrapper.find('#automa-radio').setValue(true);
     expect(wrapper.vm.validationErrors.notPlayableByMarsBot).deep.eq(['Draft variant']);
 
     await wrapper.find('#draft-checkbox').setValue(false);
@@ -368,16 +368,24 @@ describe('CreateGameForm', () => {
     expect(config?.automa?.enabled).is.true;
   });
 
-  it('creates no MarsBot game for two players', async () => {
-    const wrapper = shallowMount(CreateGameForm, {
-      ...globalConfig,
-    });
-    await wrapper.find('#automa-checkbox').setValue(true);
-    wrapper.vm.playersCount = 2;
-    await wrapper.vm.$nextTick();
+  for (const run of [
+    {choice: '1', expected: {players: 1, automa: false}},
+    {choice: 'automa', expected: {players: 1, automa: true}},
+    {choice: '2', expected: {players: 2, automa: false}},
+  ] as const) {
+    it('picks the number of players ' + JSON.stringify(run), async () => {
+      const wrapper = shallowMount(CreateGameForm, {
+        ...globalConfig,
+      });
+      // Starts from the other kind of game, so that MarsBot has to come or go.
+      wrapper.vm.automa = !run.expected.automa;
+      await wrapper.vm.$nextTick();
 
-    expect(wrapper.find('#automa-checkbox').exists()).is.false;
-    expect(wrapper.vm.newGameConfig.automa?.enabled).is.false;
-  });
+      await wrapper.find(`[id="${run.choice}-radio"]`).setValue(true);
+
+      expect(wrapper.vm.newGameConfig.players).has.length(run.expected.players);
+      expect(wrapper.vm.newGameConfig.automa?.enabled).eq(run.expected.automa);
+    });
+  }
 });
 

@@ -4,6 +4,9 @@ import {loginMetrics} from '@/server/routes/AuthCallback';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '@/common/http/statusCode';
+import {InMemoryAccountStore} from '../testing/InMemoryAccountStore';
+import {InMemoryDatabase} from '../testing/InMemoryDatabase';
+import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 
 describe('AuthDiscordCallback', () => {
   let scaffolding: RouteTestScaffolding;
@@ -110,7 +113,7 @@ describe('AuthDiscordCallback', () => {
 
     await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
 
-    expect(scaffolding.ctx.sessionManager.get('1234')).deep.eq({id: 'discord:111', provider: 'discord', name: 'Alice', avatar: 'hash'});
+    expect(scaffolding.ctx.sessionManager.get('1234')?.authUser).deep.eq({id: 'discord:111', provider: 'discord', name: 'Alice', avatar: 'hash'});
   });
 
   for (const run of [
@@ -135,4 +138,51 @@ describe('AuthDiscordCallback', () => {
       expect(count?.value).eq(1);
     });
   }
+
+  it('gives a first login an account', async () => {
+    const database = new InMemoryDatabase();
+    const accounts = new InMemoryAccountStore();
+    database.accounts = accounts;
+    setTestDatabase(database);
+    try {
+      scaffolding.req.headers.cookie = 'oauthState=abc';
+      scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+      await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+      const accountId = scaffolding.ctx.sessionManager.get('1234')?.accountId;
+      expect(accountId).matches(/^account:/);
+      expect(await accounts.getAccountIdForLogin('discord:111')).eq(accountId);
+      expect((await accounts.getAccount(accountId!))?.displayName).eq('Alice');
+    } finally {
+      restoreTestDatabase();
+    }
+  });
+
+  it('logs a returning login into its account', async () => {
+    const database = new InMemoryDatabase();
+    const accounts = new InMemoryAccountStore();
+    database.accounts = accounts;
+    await accounts.createAccount({id: 'account:abc', displayName: 'A', createdTimeMillis: 0}, 'discord:111');
+    setTestDatabase(database);
+    try {
+      scaffolding.req.headers.cookie = 'oauthState=abc';
+      scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+      await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+      expect(scaffolding.ctx.sessionManager.get('1234')?.accountId).eq('account:abc');
+    } finally {
+      restoreTestDatabase();
+    }
+  });
+
+  it('gives no account when the database does not support accounts', async () => {
+    scaffolding.req.headers.cookie = 'oauthState=abc';
+    scaffolding.url = '/auth/discord/callback?code=c&state=abc';
+
+    await scaffolding.get(AuthDiscordCallback.INSTANCE, res);
+
+    expect(scaffolding.ctx.sessionManager.get('1234')?.accountId).is.undefined;
+  });
 });

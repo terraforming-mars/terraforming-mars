@@ -115,7 +115,7 @@ export class MarsBotTurnResolver {
 
     // A cube's effect can move this track on again, so this keeps the space reached here
     const position = track.position;
-    this.marsBot.game.log('${0}: ${1} track to ${2}', (b) => b.player(this.marsBot.player).string(this.trackName(trackIndex)).number(position));
+    this.marsBot.game.log('${0} advances the ${1} track to ${2}', (b) => b.player(this.marsBot.player).string(this.trackName(trackIndex)).number(position));
 
     // A cube fires before the icon on its space resolves (corp, colony and trade fleet cubes)
     if (!this.marsBot.triggerTrackCube(trackIndex, position) && result.type === 'action') {

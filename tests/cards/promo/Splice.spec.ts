@@ -1,4 +1,6 @@
 import {expect} from 'chai';
+import {CardName} from '@/common/cards/CardName';
+import {newProjectCard} from '@/server/createCard';
 import {formatMessage, runAllActions} from '../../TestingUtils';
 import {Tardigrades} from '../../../src/server/cards/base/Tardigrades';
 import {PharmacyUnion} from '../../../src/server/cards/promo/PharmacyUnion';
@@ -93,5 +95,17 @@ describe('Splice', () => {
     orOptions.options[1].cb();
     runAllActions(game);
     expect(player2.megaCredits).to.eq(40);
+  });
+
+  it("pays MarsBot's supply for its microbe card", () => {
+    const [game, player] = testGame(1, {automa: {enabled: true}});
+    const marsBot = game.marsBot!;
+    player.playedCards.push(card);
+
+    marsBot.resolveProjectCard(newProjectCard(CardName.TARDIGRADES)!);
+    runAllActions(game);
+
+    expect(player.megaCredits).eq(2);
+    expect(marsBot.megacredits).eq(2);
   });
 });

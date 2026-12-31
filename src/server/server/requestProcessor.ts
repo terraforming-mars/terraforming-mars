@@ -39,9 +39,11 @@ import {serverId, statsId} from '../utils/server-ids';
 import {newIpBlocklist} from './IPBlocklist';
 import {newIpTracker} from './IPTracker';
 import {SessionManager} from './auth/SessionManager';
+import {Database} from '@/server/database/Database';
 import {AuthCookies} from '@/server/server/auth/authcookies';
 import {CookieName} from '@/server/server/auth/CookieName';
 import {AuthUser, configuredLoginProviders} from '@/server/server/auth/AuthUser';
+import {Account} from '@/server/server/auth/Account';
 import {getHerokuIpAddress} from './heroku';
 import * as responses from './responses';
 import {EndGameLog} from '../routes/EndGameLog';
@@ -184,19 +186,24 @@ export function metricsPathOf(pathname: string): string {
 const AUTH_ENABLED = stringToBoolean(process.env.AUTH_ENABLED, false);
 const LOGIN_PROVIDERS = configuredLoginProviders();
 
-function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessionid: SessionId | undefined } {
+async function getAuthenticatedUser(req: Request): Promise<{user: AuthUser | undefined, account: Account | undefined, sessionid: SessionId | undefined}> {
   const sessionManager = SessionManager.getInstance();
   let user: AuthUser | undefined = undefined;
+  let account: Account | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
   try {
     sessionid = AuthCookies.extract(req, CookieName.sessionId);
     if (sessionid !== undefined) {
-      user = sessionManager.get(sessionid);
+      const session = sessionManager.get(sessionid);
+      user = session?.authUser;
+      if (session?.accountId !== undefined) {
+        account = await Database.getInstance().accounts?.getAccount(session.accountId);
+      }
     }
   } catch (e) {
     console.error('While extracting cookies', e);
   }
-  return {user, sessionid};
+  return {user, account, sessionid};
 }
 
 export async function processRequest(req: Request, res: Response): Promise<void> {
@@ -226,7 +233,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
     const handler = getHandler(pathname);
     if (handler !== undefined) {
       metricsPathname = metricsPathOf(pathname);
-      const {user, sessionid} = getAuthenticatedUser(req);
+      const {user, account, sessionid} = await getAuthenticatedUser(req);
       loggedIn = user !== undefined;
       const ctx: Context = {
         url: url,
@@ -241,6 +248,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
         },
         sessionid: sessionid,
         user: user,
+        account: account,
         requireLoginEnabled: AUTH_ENABLED,
         loginProviders: LOGIN_PROVIDERS,
         urlParams: new UrlParams(url.searchParams),

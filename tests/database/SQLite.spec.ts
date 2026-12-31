@@ -45,6 +45,7 @@ describeDatabaseSuite({
   name: 'SQLite',
   constructor: () => new TestSQLite(),
   omit: {
+    accounts: true,
     markFinished: true,
   },
   stats: {

@@ -13,6 +13,8 @@ import {paths} from '../../common/app/paths';
 import {isDevelopment} from '@/server/utils/server';
 import {RouteError} from './RouteError';
 import {timingSafeEqual} from 'crypto';
+import {Database} from '@/server/database/Database';
+import {Account, AccountId, newAccountId, toDisplayName} from '@/server/server/auth/Account';
 
 const COOKIE_LIFETIME_SECONDS = 90 * 24 * 60 * 60;
 
@@ -60,20 +62,35 @@ export abstract class AuthCallback extends Handler {
     try {
       const code = ctx.urlParams.get('code');
       const authUser = await this.fetchAuthUser(code);
-      sessionId = await ctx.sessionManager.create(authUser);
+      const accountId = await AuthCallback.findOrCreateAccount(authUser);
+      sessionId = await ctx.sessionManager.create(authUser, accountId);
     } catch (e) {
       loginMetrics.logins.inc({provider: this.provider, result: 'failure'});
       throw e;
     }
     loginMetrics.logins.inc({provider: this.provider, result: 'success'});
 
-    // Find or create user in your database
-    // let user = await db.findUserByDiscordId(discordUser.id);
-    // if (!user) {
-    //   user = await db.createUser({discordId: discordUser.id, username: discordUser.username /* ...other data */});
-
     responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
     AuthCallback.sendTo(res, redirect ?? '/' + paths.LOGIN);
+  }
+
+  /*
+   * Finds the account `authUser` belongs to, creating one at their first login.
+   *
+   * Undefined when the database doesn't support accounts.
+   */
+  private static async findOrCreateAccount(authUser: AuthUser): Promise<AccountId | undefined> {
+    const accounts = Database.getInstance().accounts;
+    if (accounts === undefined) {
+      return undefined;
+    }
+    const accountId = await accounts.getAccountIdForLogin(authUser.id);
+    if (accountId !== undefined) {
+      return accountId;
+    }
+    const account: Account = {id: newAccountId(), displayName: toDisplayName(authUser.name), createdTimeMillis: Date.now()};
+    await accounts.createAccount(account, authUser.id);
+    return account.id;
   }
 
   // Redirects to `destination`, a path on this server.

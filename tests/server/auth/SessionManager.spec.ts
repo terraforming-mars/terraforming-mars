@@ -30,7 +30,7 @@ describe('SessionManager', () => {
     await sessionManager.initialize();
 
     const sessionId = await sessionManager.create(authUser);
-    const actual = sessionManager.get(sessionId);
+    const actual = sessionManager.get(sessionId)?.authUser;
 
     expect(actual).deep.eq(authUser);
   });
@@ -115,6 +115,27 @@ describe('SessionManager', () => {
     const sessionManager = new SessionManager(fakeClock, database, /* expiration_time_millis= */1_000);
     await sessionManager.initialize();
 
-    expect(sessionManager.get('session-id')).deep.eq({id: 'discord:theid', provider: 'discord', name: 'The Name', avatar: 'hash'});
+    expect(sessionManager.get('session-id')?.authUser).deep.eq({id: 'discord:theid', provider: 'discord', name: 'The Name', avatar: 'hash'});
+  });
+
+  it('stores the account id', async () => {
+    const sessionManager = new SessionManager(fakeClock, database, 1_000);
+    await sessionManager.initialize();
+
+    const withAccount = await sessionManager.create(authUser, 'account:abc');
+    const withoutAccount = await sessionManager.create(authUser);
+
+    expect(sessionManager.get(withAccount)?.accountId).eq('account:abc');
+    expect(sessionManager.get(withoutAccount)?.accountId).is.undefined;
+  });
+
+  it('forgets the account id when the session expires', async () => {
+    const sessionManager = new SessionManager(fakeClock, database, 1_000);
+    await sessionManager.initialize();
+    const sessionId = await sessionManager.create(authUser, 'account:abc');
+
+    fakeClock.millis += 1_000;
+
+    expect(sessionManager.get(sessionId)?.accountId).is.undefined;
   });
 });

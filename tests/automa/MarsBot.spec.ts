@@ -118,7 +118,8 @@ describe('MarsBot', () => {
 
     const marsBot = MarsBot.deserialize(saved, game, THARSIS_MARSBOT_BOARD);
 
-    expect(marsBot.serialize()).deep.eq(saved);
+    // The player reads its resources and production from MarsBot, so they follow the restored values.
+    expect(marsBot.serialize()).deep.eq({...saved, player: marsBot.player.serialize()});
     // A loaded game goes on with the random numbers it was saved with.
     expect(game.rng.serialize()).deep.eq(random);
   });

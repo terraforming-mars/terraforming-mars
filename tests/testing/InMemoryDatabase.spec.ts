@@ -1,5 +1,6 @@
 import {describeDatabaseSuite} from '../database/databaseSuite';
 import {ITestDatabase, Status} from '../database/ITestDatabase';
+import {InMemoryAccountStore} from './InMemoryAccountStore';
 import {InMemoryDatabase} from './InMemoryDatabase';
 import {IGame} from '../../src/server/IGame';
 import {GameId} from '../../src/common/Types';
@@ -9,6 +10,7 @@ class TestInMemoryDatabase extends InMemoryDatabase implements ITestDatabase {
 
   constructor() {
     super();
+    this.accounts = new InMemoryAccountStore();
   }
 
   public override saveGame(game: IGame): Promise<void> {

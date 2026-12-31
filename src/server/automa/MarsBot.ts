@@ -25,7 +25,9 @@ import {MarsBotBoard} from '@/server/automa/MarsBotBoard';
 import {MarsBotBonusDeck} from '@/server/automa/MarsBotBonusDeck';
 import {MarsBotCorp} from '@/server/automa/MarsBotCorp';
 import {MarsBotMilestoneAwardEval} from '@/server/automa/MarsBotMilestoneAwardEval';
+import {MarsBotProduction} from '@/server/automa/MarsBotProduction';
 import {MarsBotScoring} from '@/server/automa/MarsBotScoring';
+import {MarsBotStock} from '@/server/automa/MarsBotStock';
 import {MarsBotTilePlacer} from '@/server/automa/MarsBotTilePlacer';
 import {MarsBotTurnResolver} from '@/server/automa/MarsBotTurnResolver';
 import {MarsBotBonusCards} from '@/server/automa/bonusCards/MarsBotBonusCards';
@@ -89,6 +91,9 @@ export class MarsBot implements IMarsBot {
     this.humanPlayer = game.players[0];
     this.marsBotBoard = new MarsBotBoard(boardData);
     this.actionDeck = new MarsBotActionDeck(this);
+    // Cards that remove, steal or decrease then work on MarsBot's M€ and tracks.
+    this.player.setStock(new MarsBotStock(this));
+    this.player.setProduction(new MarsBotProduction(this));
   }
 
   public get difficulty(): Difficulty {
@@ -154,7 +159,7 @@ export class MarsBot implements IMarsBot {
       const name = track.definition.tags[0];
       const space = this.tilePlacer.findGreenerySpace();
       if (space === undefined) {
-        this.game.log('${0}: no space for a final greenery (${1} track)', (b) => b.player(this.player).string(name));
+        this.game.log('${0} has no space for a final greenery (${1} track)', (b) => b.player(this.player).string(name));
         this.turnResolver.failedAction();
         continue;
       }
@@ -249,7 +254,7 @@ export class MarsBot implements IMarsBot {
 
   public maybeAdvanceTrack(trackIndex: number): void {
     if (!this.marsBotBoard.tracks[trackIndex].canAdvance()) {
-      this.game.log('${0}: track ${1} at max, no effect', (b) => b.player(this.player).number(trackIndex + 1));
+      this.game.log('${0} is at the end of track ${1}, no effect', (b) => b.player(this.player).number(trackIndex + 1));
       return;
     }
     this.advanceTrack(trackIndex);

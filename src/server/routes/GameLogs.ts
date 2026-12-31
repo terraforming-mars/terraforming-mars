@@ -1,5 +1,6 @@
 import {LogMessage} from '../../common/logs/LogMessage';
 import {LogMessageType} from '../../common/logs/LogMessageType';
+import {LogCursor, LogUpdate} from '@/common/models/LogUpdate';
 import {ParticipantId} from '../../common/Types';
 import {IGame} from '../IGame';
 import {Phase} from '../../common/Phase';
@@ -27,8 +28,9 @@ export class GameLogs {
     return newMessages;
   }
 
-  public getLogsForGameView(playerId: ParticipantId, game: IGame, generation: number | undefined): Array<LogMessage> {
-    const messagesForPlayer = (message: LogMessage) => {
+  /* A filter that accepts the messages `playerId` may see. */
+  private messagesForPlayer(playerId: ParticipantId): (message: LogMessage) => boolean {
+    return (message: LogMessage) => {
       try {
         if (message === undefined || message === null) {
           return false;
@@ -39,6 +41,10 @@ export class GameLogs {
         return false;
       }
     };
+  }
+
+  public getLogsForGameView(playerId: ParticipantId, game: IGame, generation: number | undefined): Array<LogMessage> {
+    const messagesForPlayer = this.messagesForPlayer(playerId);
 
     // Default view keeps the payload small. An explicit generation request should
     // always return the full generation, including the current one.
@@ -46,6 +52,26 @@ export class GameLogs {
       return game.gameLog.filter(messagesForPlayer).slice(-50);
     }
     return this.getLogsForGeneration(game.gameLog, generation).filter(messagesForPlayer);
+  }
+
+  /**
+   * The lines missing from a copy of the log that ends at `cursor`.
+   *
+   * If the cursor's timestamp doesn't match the game's log, some of the copy's lines were undone,
+   * and the result is the whole log. An undefined `cursor` is an empty copy.
+   */
+  public getLogUpdate(playerId: ParticipantId, game: IGame, cursor: LogCursor | undefined): LogUpdate {
+    const {gameLog} = game;
+    // The caller expects the line at `cursor` to have the cursor's timestamp. If it doesn't, there was
+    // an undo, so send the entire log.
+    const isCurrent = cursor !== undefined && gameLog[cursor.lines - 1]?.timestamp === cursor.timestamp;
+    const start = isCurrent ? cursor.lines : 0;
+    const finalLine = gameLog.at(-1);
+    return {
+      from: start,
+      messages: gameLog.slice(start).filter(this.messagesForPlayer(playerId)),
+      cursor: finalLine === undefined ? undefined : {lines: gameLog.length, timestamp: finalLine.timestamp},
+    };
   }
 
   public getLogsForGameEnd(game: IGame): Array<string> {

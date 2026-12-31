@@ -211,4 +211,20 @@ describe('ServerModel', () => {
       }
     });
   }
+
+  it('sends MarsBot\'s milestone and award scores', () => {
+    [game, player] = testGame(1, {automa: {enabled: true}});
+    setTrack(game.marsBot!, Tag.BUILDING, 8);
+
+    const {milestones, awards} = Server.getPlayerModel(player).game;
+
+    expect(milestones.find((m) => m.name === 'Builder')!.scores).deep.eq([
+      {color: player.color, score: 0, claimable: false},
+      {color: 'bronze', score: 8, claimable: true},
+    ]);
+    expect(awards.find((a) => a.name === 'Banker')!.scores).deep.eq([
+      {color: player.color, score: 0},
+      {color: 'bronze', score: 8},
+    ]);
+  });
 });

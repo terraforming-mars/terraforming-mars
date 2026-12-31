@@ -13,6 +13,7 @@ import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {LogHelper} from '@/server/LogHelper';
 import {IAward} from '@/server/awards/IAward';
+import {IMilestone} from '@/server/milestones/IMilestone';
 import {Space} from '@/server/boards/Space';
 import {IProjectCard} from '@/server/cards/IProjectCard';
 import {cardsFromJSON} from '@/server/createCard';
@@ -396,6 +397,11 @@ export class MarsBot implements IMarsBot {
     const score = award.marsBotScore?.(this) ?? award.getScore(this.player);
     const handicap = this.difficulty === Difficulty.EASY ? -5 : 0;
     return score + handicap + (this.corp?.awardScoreBonus?.(this) ?? 0);
+  }
+
+  /** Whether MarsBot meets `milestone`. */
+  public canClaimMilestone(milestone: IMilestone): boolean {
+    return this.milestoneAwardEval.canClaimMilestone(milestone);
   }
 
   /** Raises the temperature `steps` times. Pristar's cube cancels only the first, as the steps resolve one at a time (BGG 3431297, 3432237). */

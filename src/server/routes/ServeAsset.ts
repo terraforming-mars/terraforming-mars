@@ -49,7 +49,8 @@ export class FileAPI {
 export class ServeAsset extends Handler {
   public static readonly INSTANCE: ServeAsset = new ServeAsset();
   private readonly cache = new BufferCache();
-  private readonly existsCache = new Map<string, boolean>();
+  // Only files that exist, so requests for made-up names can't grow it.
+  private readonly existingFiles = new Set<string>();
 
   // Public for tests
   public constructor(private cacheAgeSeconds: string | number = process.env.ASSET_CACHE_MAX_AGE || 0,
@@ -121,12 +122,13 @@ export class ServeAsset extends Handler {
   }
 
   private exists(file: string): boolean {
-    const cached = this.existsCache.get(file);
-    if (cached !== undefined) {
-      return cached;
+    if (this.existingFiles.has(file)) {
+      return true;
     }
     const exists = this.fileApi.existsSync(file);
-    this.existsCache.set(file, exists);
+    if (exists) {
+      this.existingFiles.add(file);
+    }
     return exists;
   }
 

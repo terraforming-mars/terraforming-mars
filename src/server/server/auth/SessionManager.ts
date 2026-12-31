@@ -77,18 +77,25 @@ export class SessionManager implements ISessionManager {
   }
 
   get(sessionid: SessionId): AuthUser | undefined {
-    const session = this.sessions.get(sessionid);
-
-    if (session !== undefined) {
-      if (this.clock.now() < session.expirationTimeMillis) {
-        const data = session.data;
-        return 'authUser' in data ? data.authUser : toDiscordAuthUser(data.discordUser);
-      } else {
-        // Not awaiting this since it doesn't need to be immediate.
-        this.expire(sessionid);
-      }
+    const data = this.liveSession(sessionid)?.data;
+    if (data === undefined) {
+      return undefined;
     }
-    return undefined;
+    return 'authUser' in data ? data.authUser : toDiscordAuthUser(data.discordUser);
+  }
+
+  /* Fetches the session `sessionid`, or undefined when there is none or it has expired. */
+  private liveSession(sessionid: SessionId): Session | undefined {
+    const session = this.sessions.get(sessionid);
+    if (session === undefined) {
+      return undefined;
+    }
+    if (this.clock.now() >= session.expirationTimeMillis) {
+      // Not awaiting this since it doesn't need to be immediate.
+      this.expire(sessionid);
+      return undefined;
+    }
+    return session;
   }
 
   async expire(sessionid: SessionId): Promise<void> {

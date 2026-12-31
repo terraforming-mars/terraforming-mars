@@ -404,6 +404,11 @@ export class MarsBot implements IMarsBot {
     return this.milestoneAwardEval.canClaimMilestone(milestone);
   }
 
+  /** MarsBot's progress in `milestone`. */
+  public milestoneScore(milestone: IMilestone): number {
+    return milestone.marsBotScore?.(this) ?? milestone.getScore(this.player);
+  }
+
   /** Raises the temperature `steps` times. Pristar's cube cancels only the first, as the steps resolve one at a time (BGG 3431297, 3432237). */
   public raiseTemperature(steps: 1 | 2): void {
     if (this.game.getTemperature() >= this.game.max.temperature) {

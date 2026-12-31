@@ -27,6 +27,10 @@ export class LandSpecialist extends BaseMilestone {
 
   /** MarsBot needs 3 destroyed bonus cards (rulebook C p.10, which calls it Specialist). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.destroyedBonusCards >= 3;
+    return this.marsBotScore(marsBot) >= 3;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.destroyedBonusCards;
   }
 }

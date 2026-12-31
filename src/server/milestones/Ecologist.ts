@@ -21,6 +21,10 @@ export class Ecologist extends BaseMilestone {
    * Counting bio tags would count that one track once for each of its three tags.
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 4;
+    return this.marsBotScore(marsBot) >= 4;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.trackPosition(Tag.PLANT);
   }
 }

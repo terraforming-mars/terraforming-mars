@@ -16,7 +16,11 @@ export class Forester extends BaseMilestone {
 
   /** MarsBot needs space 6 of its Bio track (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 6;
+    return this.marsBotScore(marsBot) >= 6;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.trackPosition(Tag.PLANT);
   }
 }
 
@@ -29,6 +33,6 @@ export class CForester extends Forester {
 
   /** MarsBot needs space 10 of its Bio track on Terra Cimmeria (rulebook C p.9). */
   public override marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 10;
+    return this.marsBotScore(marsBot) >= 10;
   }
 }

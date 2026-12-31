@@ -15,6 +15,10 @@ export class Briber implements IMilestone {
 
   /** MarsBot needs 20 M€ on hand, and claiming costs it 12 (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.megacredits >= 20;
+    return this.marsBotScore(marsBot) >= 20;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.megacredits;
   }
 }

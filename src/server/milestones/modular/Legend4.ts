@@ -17,6 +17,10 @@ export class Legend4 extends BaseMilestone {
 
   /** MarsBot needs 4 events in its own played pile (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.playedProjectCards.filter((card) => card.type === CardType.EVENT).length >= 4;
+    return this.marsBotScore(marsBot) >= 4;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.playedProjectCards.filter((card) => card.type === CardType.EVENT).length;
   }
 }

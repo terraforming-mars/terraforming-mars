@@ -21,6 +21,10 @@ export class Smith extends BaseMilestone {
    * Metallurgist).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.trackPosition(Tag.BUILDING) + marsBot.marsBotBoard.trackPosition(Tag.SPACE) >= 7;
+    return this.marsBotScore(marsBot) >= 7;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.trackPosition(Tag.BUILDING) + marsBot.marsBotBoard.trackPosition(Tag.SPACE);
   }
 }

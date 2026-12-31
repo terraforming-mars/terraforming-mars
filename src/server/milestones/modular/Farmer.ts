@@ -29,9 +29,14 @@ export class Farmer extends BaseMilestone {
    * space 7 of the bio track (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    if (MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS)) {
-      return marsBot.marsBotBoard.trackPosition(Tag.SCIENCE) >= 6 || marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 6;
-    }
-    return marsBot.marsBotBoard.trackPosition(Tag.PLANT) >= 7;
+    const threshold = MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS) ? 6 : 7;
+    return this.marsBotScore(marsBot) >= threshold;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    const bioPosition = marsBot.marsBotBoard.trackPosition(Tag.PLANT);
+    return MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS) ?
+      Math.max(marsBot.marsBotBoard.trackPosition(Tag.SCIENCE), bioPosition) :
+      bioPosition;
   }
 }

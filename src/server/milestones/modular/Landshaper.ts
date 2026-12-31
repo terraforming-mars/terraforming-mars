@@ -41,8 +41,14 @@ export class Landshaper extends BaseMilestone {
 
   /** MarsBot needs a city, a greenery and space 5 of its Building track (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.game.board.getCities(marsBot.player).length >= 1 &&
-      marsBot.game.board.getGreeneries(marsBot.player).length >= 1 &&
-      marsBot.marsBotBoard.trackPosition(Tag.BUILDING) >= 5;
+    return this.marsBotScore(marsBot) >= 3;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return [
+      marsBot.game.board.getCities(marsBot.player).length >= 1,
+      marsBot.game.board.getGreeneries(marsBot.player).length >= 1,
+      marsBot.marsBotBoard.trackPosition(Tag.BUILDING) >= 5,
+    ].filter(Boolean).length;
   }
 }

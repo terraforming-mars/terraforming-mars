@@ -18,6 +18,10 @@ export class Metallurgist extends BaseMilestone {
 
   /** MarsBot needs its Building and Space tracks to add up to 9 (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.trackPosition(Tag.BUILDING) + marsBot.marsBotBoard.trackPosition(Tag.SPACE) >= 9;
+    return this.marsBotScore(marsBot) >= 9;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.trackPosition(Tag.BUILDING) + marsBot.marsBotBoard.trackPosition(Tag.SPACE);
   }
 }

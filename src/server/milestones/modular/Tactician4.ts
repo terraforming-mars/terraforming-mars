@@ -26,6 +26,10 @@ export class Tactician4 extends BaseMilestone {
 
   /** MarsBot needs 30 M€ on hand, since its cards carry no requirements (rulebook C p.14). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.megacredits >= 30;
+    return this.marsBotScore(marsBot) >= 30;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.megacredits;
   }
 }

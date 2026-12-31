@@ -30,9 +30,13 @@ export class Trader extends BaseMilestone {
    * Energy for Bio (rulebook C p.14).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
+    return this.marsBotScore(marsBot) >= 2;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
     const usesEnergy = MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.UTOPIA_PLANITIA) ||
       MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.VASTITAS_BOREALIS_FAN);
     const firstTag = usesEnergy ? Tag.POWER : Tag.PLANT;
-    return [firstTag, Tag.EARTH, Tag.VENUS].every((tag) => marsBot.marsBotBoard.trackPosition(tag) >= 2);
+    return Math.min(...[firstTag, Tag.EARTH, Tag.VENUS].map((tag) => marsBot.marsBotBoard.trackPosition(tag)));
   }
 }

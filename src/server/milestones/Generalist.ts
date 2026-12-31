@@ -45,8 +45,12 @@ export class Generalist extends BaseMilestone {
    * which is also the Milestones & Awards expansion's rule (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.tracks
+    return this.marsBotScore(marsBot) >= 2;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return Math.min(...marsBot.marsBotBoard.tracks
       .filter((track) => !track.definition.tags.includes(Tag.VENUS))
-      .every((track) => track.position >= 2);
+      .map((track) => track.position));
   }
 }

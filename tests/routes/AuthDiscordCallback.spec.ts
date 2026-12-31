@@ -154,6 +154,7 @@ describe('AuthDiscordCallback', () => {
       expect(accountId).matches(/^account:/);
       expect(await accounts.getAccountIdForLogin('discord:111')).eq(accountId);
       expect((await accounts.getAccount(accountId!))?.displayName).eq('Alice');
+      expect(res.getHeader('Location')).eq('/me');
     } finally {
       restoreTestDatabase();
     }

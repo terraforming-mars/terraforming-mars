@@ -59,10 +59,11 @@ export abstract class AuthCallback extends Handler {
       return;
     }
     let sessionId: SessionId;
+    let accountId: AccountId | undefined;
     try {
       const code = ctx.urlParams.get('code');
       const authUser = await this.fetchAuthUser(code);
-      const accountId = await AuthCallback.findOrCreateAccount(authUser);
+      accountId = await AuthCallback.findOrCreateAccount(authUser);
       sessionId = await ctx.sessionManager.create(authUser, accountId);
     } catch (e) {
       loginMetrics.logins.inc({provider: this.provider, result: 'failure'});
@@ -71,7 +72,7 @@ export abstract class AuthCallback extends Handler {
     loginMetrics.logins.inc({provider: this.provider, result: 'success'});
 
     responses.setCookie(res, CookieName.sessionId, sessionId, {maxAge: COOKIE_LIFETIME_SECONDS});
-    AuthCallback.sendTo(res, redirect ?? '/' + paths.LOGIN);
+    AuthCallback.sendTo(res, redirect ?? '/' + (accountId === undefined ? paths.LOGIN : paths.ME));
   }
 
   /*

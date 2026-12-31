@@ -66,6 +66,10 @@ export default defineComponent({
         return resp.json();
       })
       .then((data: ProfileResponse | null) => {
+        if (data?.user?.hasAccount) {
+          window.location.replace('/' + paths.ME);
+          return;
+        }
         this.user = data?.user;
         this.loginProviders = data?.loginProviders ?? [];
       })

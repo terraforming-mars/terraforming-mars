@@ -184,7 +184,7 @@ export function metricsPathOf(pathname: string): string {
 const AUTH_ENABLED = stringToBoolean(process.env.AUTH_ENABLED, false);
 const LOGIN_PROVIDERS = configuredLoginProviders();
 
-function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessionid: SessionId | undefined } {
+function getAuthenticatedUser(req: Request): Promise<{user: AuthUser | undefined, sessionid: SessionId | undefined}> {
   const sessionManager = SessionManager.getInstance();
   let user: AuthUser | undefined = undefined;
   let sessionid: SessionId | undefined = undefined;
@@ -196,7 +196,7 @@ function getAuthenticatedUser(req: Request): { user: AuthUser | undefined; sessi
   } catch (e) {
     console.error('While extracting cookies', e);
   }
-  return {user, sessionid};
+  return Promise.resolve({user, sessionid});
 }
 
 export async function processRequest(req: Request, res: Response): Promise<void> {
@@ -226,7 +226,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
     const handler = getHandler(pathname);
     if (handler !== undefined) {
       metricsPathname = metricsPathOf(pathname);
-      const {user, sessionid} = getAuthenticatedUser(req);
+      const {user, sessionid} = await getAuthenticatedUser(req);
       loggedIn = user !== undefined;
       const ctx: Context = {
         url: url,

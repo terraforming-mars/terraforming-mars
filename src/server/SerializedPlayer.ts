@@ -54,6 +54,7 @@ export interface SerializedPlayer extends DeprecatedFields{
   name: string;
   needsToDraft: boolean | undefined;
   oceanBonus: number;
+  owner?: string;
   pendingInitialActions: Array<CardName> | undefined;
   pickedCorporationCard: CardName | undefined;
   plantProduction: number;
@@ -82,7 +83,6 @@ export interface SerializedPlayer extends DeprecatedFields{
   turmoilPolicyActionUsed: boolean;
   underworldData: UnderworldPlayerData;
   victoryPointsByGeneration: Array<number>;
-  user?: string;
   warmongerCards: number;
   withinDeflectionZone: boolean;
 }

@@ -203,7 +203,7 @@ export interface IPlayer {
    * If this is not set, anybody may act as this player, except in a game that requires login, where a logged-in user
    * must claim the seat first.
    */
-  user?: SeatOwner;
+  owner?: SeatOwner;
 
   /**
    * When this player was given their current input request. Used to throttle bots.

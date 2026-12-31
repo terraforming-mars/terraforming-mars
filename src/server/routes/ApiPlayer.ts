@@ -58,19 +58,19 @@ export class ApiPlayer extends Handler {
    */
   private async maybeClaimSeat(player: IPlayer, ctx: Context): Promise<void> {
     const user = ctx.user;
-    if (!this.requiresLogin(player.game, ctx) || player.user !== undefined || user === undefined) {
+    if (!this.requiresLogin(player.game, ctx) || player.owner !== undefined || user === undefined) {
       return;
     }
-    if (!this.allowMultipleSeats && player.game.players.some((p) => p.user === user.id)) {
+    if (!this.allowMultipleSeats && player.game.players.some((p) => p.owner === user.id)) {
       return;
     }
     const previousName = player.name;
-    player.user = user.id;
+    player.owner = user.id;
     player.name = user.name;
     try {
       await ctx.gameLoader.saveGame(player.game);
     } catch (e) {
-      player.user = undefined;
+      player.owner = undefined;
       player.name = previousName;
       throw e;
     }

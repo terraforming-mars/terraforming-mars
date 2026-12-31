@@ -445,7 +445,7 @@ describe('ApiCreateGame', () => {
     const model = JSON.parse(res.content) as SimpleGameModel;
     const game = await scaffolding.ctx.gameLoader.getGame(model.id);
     expect(game!.gameOptions.experiment).deep.eq({auth: true});
-    expect(game!.players[0].user).is.undefined;
+    expect(game!.players[0].owner).is.undefined;
   });
 
   it('login required, turned off for the server, creates a normal game', async () => {

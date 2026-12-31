@@ -98,9 +98,9 @@ export abstract class Handler implements IHandler {
       return true;
     }
     if (!this.requiresLogin(player.game, ctx)) {
-      return this.isUser(player.user, ctx);
+      return this.isUser(player.owner, ctx);
     }
-    const authorized = player.user !== undefined && this.isUser(player.user, ctx);
+    const authorized = player.owner !== undefined && this.isUser(player.owner, ctx);
     handlerMetrics.seatChecks.inc({result: authorized ? 'authorized' : 'unauthorized'});
     return authorized;
   }

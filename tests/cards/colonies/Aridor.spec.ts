@@ -16,7 +16,6 @@ import {ColonyName} from '../../../src/common/colonies/ColonyName';
 import {GHGProducingBacteria} from '../../../src/server/cards/base/GHGProducingBacteria';
 import {Leavitt} from '../../../src/server/cards/community/Leavitt';
 import {cast} from '../../../src/common/utils/utils';
-import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
 
 let card: Aridor;
 let game: IGame;
@@ -47,13 +46,6 @@ describe('Aridor', () => {
     // GHG Producing Bacteria has a Science tag and a Microbe tag.
     player.playCard(new GHGProducingBacteria());
     expect(player.production.megacredits).to.eq(5);
-  });
-
-  it('logs the new tag that increased production', () => {
-    card.onNonCardTagAdded(player, Tag.SCIENCE);
-
-    const entry = game.gameLog.find((message) => message.data.some((item) => item.value === card.name));
-    expect(entry?.data).to.deep.include({type: LogMessageDataType.TAG, value: Tag.SCIENCE});
   });
 
   // A test that directly calls initialAction is also good, but this

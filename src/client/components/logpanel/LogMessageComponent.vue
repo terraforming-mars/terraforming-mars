@@ -32,10 +32,6 @@
         <span v-else-if="data.type === LogMessageDataType.CARD_RESOURCE" v-html="inlineMarkdown(`:cr:${cardResourceName(data.value)}:`)"></span>
         <span v-else-if="data.type === LogMessageDataType.RAW_STRING">{{ data.value }}</span>
         <span v-else-if="data.type === LogMessageDataType.MARKDOWN" v-html="renderIcons(data.value)"></span>
-        <span v-else-if="data.type === LogMessageDataType.TAG"
-          class="log-tag mr-0" :class="'tag-' + data.value" role="img" :aria-label="$t(data.value)" :title="$t(data.value)">
-          <span class="text-assistive">{{ $t(data.value) }}</span>
-        </span>
         <span v-else-if="data.type === LogMessageDataType.STRING" v-html="inlineMarkdown($t(data.value))"></span>
         <span v-else v-i18n>{{ data.value }}</span>
       </span>

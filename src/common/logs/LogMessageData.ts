@@ -1,5 +1,4 @@
 import {BonusCardName} from '@/common/automa/BonusCardName';
-import {Tag} from '@/common/cards/Tag';
 import {CardResource} from '../CardResource';
 import {Color} from '../Color';
 import {Resource} from '../Resource';
@@ -84,9 +83,6 @@ type Types = {
 } | {
   type: LogMessageDataType.BONUS_CARD;
   value: BonusCardName;
-} | {
-  type: LogMessageDataType.TAG;
-  value: Tag;
 };
 
 export type LogMessageData = Types & {

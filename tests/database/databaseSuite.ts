@@ -12,6 +12,7 @@ import {statusCode} from '../../src/common/http/statusCode';
 import {cast} from '@/common/utils/utils';
 import {SelectInitialCards} from '../../src/server/inputs/SelectInitialCards';
 import {AuthUser} from '@/server/server/auth/AuthUser';
+import {Account} from '@/server/server/auth/Account';
 import {DEFAULT_EXPANSIONS} from '@/common/cards/GameModule';
 
 // Removes any fields that have undefined values, and filters undefined from arrays.
@@ -47,6 +48,7 @@ export type DatabaseTestDescriptor<T extends ITestDatabase> = {
     moreCleaning: boolean,
     sessions: boolean,
     storeParticipants: boolean,
+    accounts: boolean,
   }>,
   otherTests?(dbFactory: () => T): void,
 };
@@ -454,6 +456,52 @@ export function describeDatabaseSuite<T extends ITestDatabase>(dtor: DatabaseTes
         // The live session survives a second pass, which has nothing left to remove.
         expect(await db.deleteExpiredSessions()).eq(0);
         expect(await db.getSessions()).has.length(1);
+      });
+    }
+
+    if (dtor.omit?.accounts !== true) {
+      const account: Account = {id: 'account:abc', displayName: 'Alice', createdTimeMillis: 1000};
+
+      it('createAccount', async () => {
+        const accounts = db.accounts!;
+        await accounts.createAccount(account, 'discord:111');
+
+        expect(await accounts.getAccount('account:abc')).deep.eq(account);
+        expect(await accounts.getAccountIdForLogin('discord:111')).eq('account:abc');
+      });
+
+      it('finds no account for an unknown id or login', async () => {
+        const accounts = db.accounts!;
+        expect(await accounts.getAccount('account:none')).is.undefined;
+        expect(await accounts.getAccountIdForLogin('discord:222')).is.undefined;
+      });
+
+      it('createAccount refuses a login that already belongs to an account', async () => {
+        const accounts = db.accounts!;
+        await accounts.createAccount(account, 'discord:111');
+
+        await expect(accounts.createAccount({...account, id: 'account:def'}, 'discord:111')).to.be.rejected;
+        expect(await accounts.getAccountIdForLogin('discord:111')).eq('account:abc');
+      });
+
+      it('getAccountSeats returns the newest seats first, up to the limit', async () => {
+        const accounts = db.accounts!;
+        await accounts.addAccountSeat({accountId: 'account:abc', gameId: 'g1', playerId: 'p1', claimedTimeMillis: 1});
+        await accounts.addAccountSeat({accountId: 'account:abc', gameId: 'g3', playerId: 'p3', claimedTimeMillis: 3});
+        await accounts.addAccountSeat({accountId: 'account:abc', gameId: 'g2', playerId: 'p2', claimedTimeMillis: 2});
+        await accounts.addAccountSeat({accountId: 'account:def', gameId: 'g4', playerId: 'p4', claimedTimeMillis: 4});
+
+        const seats = await accounts.getAccountSeats('account:abc', 2);
+
+        expect(seats.map((s) => s.gameId)).deep.eq(['g3', 'g2']);
+      });
+
+      it('addAccountSeat ignores a seat it already has', async () => {
+        const accounts = db.accounts!;
+        await accounts.addAccountSeat({accountId: 'account:abc', gameId: 'g1', playerId: 'p1', claimedTimeMillis: 1});
+        await accounts.addAccountSeat({accountId: 'account:abc', gameId: 'g1', playerId: 'p1', claimedTimeMillis: 2});
+
+        expect(await accounts.getAccountSeats('account:abc', 10)).deep.eq([{accountId: 'account:abc', gameId: 'g1', playerId: 'p1', claimedTimeMillis: 1}]);
       });
     }
 

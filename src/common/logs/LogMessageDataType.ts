@@ -22,4 +22,5 @@ export enum LogMessageDataType {
   CARD_RESOURCE, // 17
   MARKDOWN, // 18 -- currently the icon-only markdown
   BONUS_CARD, // 19 -- a MarsBot bonus card
+  TAG, // 20
 }

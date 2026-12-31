@@ -21,6 +21,7 @@ import {toName} from '../../common/utils/utils';
 import {Resource} from '@/common/Resource';
 import {CardResource} from '@/common/CardResource';
 import {BonusCardName} from '@/common/automa/BonusCardName';
+import {Tag} from '@/common/cards/Tag';
 
 export class MessageBuilder {
   protected message: Message;
@@ -151,6 +152,11 @@ export class MessageBuilder {
 
   public spaceId(value: SpaceId): this {
     this.push({type: LogMessageDataType.SPACE, value: value});
+    return this;
+  }
+
+  public tag(value: Tag): this {
+    this.push({type: LogMessageDataType.TAG, value});
     return this;
   }
 

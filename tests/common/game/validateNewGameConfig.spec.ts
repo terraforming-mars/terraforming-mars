@@ -101,6 +101,7 @@ const NO_ERRORS: ValidationErrors = {
   milestonesMissingExpansions: false,
   awardsMissingExpansions: false,
   notPlayableByMarsBot: [],
+  notPlayableByTfmBot: [],
 };
 
 function helpers(
@@ -353,6 +354,25 @@ describe('validateNewGameConfig', () => {
 
       expect(validate({...config, automa: {enabled: true, difficulty: Difficulty.NORMAL}}).notPlayableByMarsBot).deep.eq(run.expected);
       expect(validate(config).notPlayableByMarsBot).is.empty;
+    });
+  }
+
+  for (const run of [
+    {setting: {}, expected: []},
+    {setting: {players: players(5), draftVariant: true}, expected: []},
+    {setting: {players: players(6)}, expected: ['More than 5 players']},
+    {setting: {boards: [BoardName.VASTITAS_BOREALIS, BoardName.HOLLANDIA]}, expected: ['Hollandia']},
+    {setting: {expansions: {...newGameConfig().expansions, venus: true, moon: true}, solarPhaseOption: true}, expected: ['The Moon']},
+    {setting: {solarPhaseOption: true}, expected: ['World Government Terraforming without Venus Next']},
+    {setting: {politicalAgendasExtension: 'Random', shuffleMapOption: true}, expected: ['Agendas', 'Randomize board tiles']},
+    {setting: {bannedCards: [CardName.ANTS]}, expected: ['Exclude some cards']},
+  ] as const) {
+    it('names what TFMBot cannot play, ' + JSON.stringify(run), () => {
+      const config = {players: players(2), boards: [BoardName.THARSIS], startingPreludes: 4, ...run.setting} as Partial<NewGameConfig>;
+      const withBot = {...config, players: config.players?.map((player, idx) => ({...player, bot: idx === 1}))};
+
+      expect(validate(withBot).notPlayableByTfmBot).deep.eq(run.expected);
+      expect(validate(config).notPlayableByTfmBot).is.empty;
     });
   }
 });

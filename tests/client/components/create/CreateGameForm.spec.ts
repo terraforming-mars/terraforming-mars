@@ -387,5 +387,27 @@ describe('CreateGameForm', () => {
       expect(wrapper.vm.newGameConfig.automa?.enabled).eq(run.expected.automa);
     });
   }
+
+  it('offers TFMBot to two or more players, and names what it can not play', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    wrapper.vm.playersCount = 1;
+    wrapper.vm.players[0].bot = true;
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('.create-game-bot-option-label').exists()).is.false;
+    expect((await wrapper.vm.serializeSettings())?.players.some((player) => player.bot)).is.false;
+
+    wrapper.vm.playersCount = 2;
+    wrapper.vm.players[1].bot = true;
+    await wrapper.vm.$nextTick();
+    expect(wrapper.findAll('.create-game-bot-option-label')).has.length(2);
+    expect(wrapper.vm.hasBlockingValidationErrors).is.false;
+
+    wrapper.vm.shuffleMapOption = true;
+    await wrapper.vm.$nextTick();
+    expect(wrapper.vm.validationErrors.notPlayableByTfmBot).deep.eq(['Randomize board tiles']);
+    expect(wrapper.vm.hasBlockingValidationErrors).is.true;
+  });
 });
 

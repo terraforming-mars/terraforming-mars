@@ -479,4 +479,11 @@ describe('ApiCreateGame', () => {
       expect(res.content.includes(player.id)).eq(!player.bot);
     }
   });
+
+  it('refuses TFMBot in a game it cannot play', async () => {
+    const [person, bot] = twoPlayerConfig.players;
+    await postConfig({...twoPlayerConfig, players: [person, {...bot, bot: true}], boards: [BoardName.HOLLANDIA]});
+    expect(res.statusCode).eq(statusCode.badRequest);
+    expect(res.content).includes('Hollandia');
+  });
 });

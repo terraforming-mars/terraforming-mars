@@ -24,7 +24,7 @@ import {StrongRandom} from '@/common/utils/Random';
 import {BoardName} from '@/common/boards/BoardName';
 import {CardName} from '@/common/cards/CardName';
 import {Difficulty} from '@/common/automa/AutomaTypes';
-import {settingsMarsBotCannotPlay} from '@/common/game/validateNewGameConfig';
+import {settingsMarsBotCannotPlay, settingsTfmBotCannotPlay} from '@/common/game/validateNewGameConfig';
 
 function parseQuotaConfig(struct: unknown): QuotaConfig {
   if (!isObject(struct)) {
@@ -113,6 +113,10 @@ function validate(config: NewGameConfig): void {
   const notPlayable = settingsMarsBotCannotPlay(config);
   if (notPlayable.length > 0) {
     throw RouteError.badRequest('MarsBot cannot play with: ' + notPlayable.join(', '));
+  }
+  const notPlayableByTfmBot = settingsTfmBotCannotPlay(config);
+  if (notPlayableByTfmBot.length > 0) {
+    throw RouteError.badRequest('TFMBot cannot play with: ' + notPlayableByTfmBot.join(', '));
   }
   if (config.players.some((p) => typeof p.name === 'string' && p.name.length > MAX_PLAYER_NAME_LENGTH)) {
     throw RouteError.badRequest(`Player names can have at most ${MAX_PLAYER_NAME_LENGTH} characters`);

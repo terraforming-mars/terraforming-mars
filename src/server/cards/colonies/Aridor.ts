@@ -64,7 +64,7 @@ export class Aridor extends CorporationCard implements ICorporationCard {
       this.allTags.add(tag);
       if (this.allTags.size > currentSize) {
         player.game.log('${0} gained 1:p:mc: from ${1} for the ${2} tag',
-          (b) => b.player(player).card(this).string(tag));
+          (b) => b.player(player).card(this).markdown(`:tag:${tag}:`));
         player.production.add(Resource.MEGACREDITS, 1);
       }
     }

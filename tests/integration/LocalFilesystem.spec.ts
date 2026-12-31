@@ -56,7 +56,6 @@ describeDatabaseSuite({
   name: 'LocalFilesystem',
   constructor: () => new TestLocalFilesystem(),
   omit: {
-    accounts: true,
     markFinished: true,
     purgeUnfinishedGames: true,
     storeParticipants: true,

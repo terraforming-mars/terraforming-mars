@@ -6,6 +6,7 @@ import {SerializedGame} from '../SerializedGame';
 import {Dirent, existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync} from 'fs';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
+import {LocalFilesystemAccountStore} from '@/server/database/LocalFilesystemAccountStore';
 
 const path = require('path');
 const defaultDbFolder = path.resolve(process.cwd(), './db/files');
@@ -15,6 +16,7 @@ export class LocalFilesystem implements IDatabase {
   private readonly historyFolder: string;
   private readonly completedFolder: string;
   private readonly sessionsFolder: string;
+  public readonly accounts: LocalFilesystemAccountStore;
   public static quiet: boolean = false;
 
   constructor(dbFolder: string = defaultDbFolder) {
@@ -22,6 +24,7 @@ export class LocalFilesystem implements IDatabase {
     this.historyFolder = path.resolve(dbFolder, 'history');
     this.completedFolder = path.resolve(dbFolder, 'completed');
     this.sessionsFolder = path.resolve(dbFolder, 'sessions');
+    this.accounts = new LocalFilesystemAccountStore(dbFolder);
   }
 
   public initialize(): Promise<void> {
@@ -32,6 +35,7 @@ export class LocalFilesystem implements IDatabase {
         mkdirSync(folder);
       }
     }
+    this.accounts.initialize();
     return Promise.resolve();
   }
 

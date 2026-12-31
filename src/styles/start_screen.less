@@ -116,6 +116,42 @@
   background-position: 0px -630px;
 }
 
+.start-screen-login {
+  display: block;
+  box-sizing: border-box;
+  width: 369px;
+  margin-top: 10px;
+  padding: 0 16px;
+  line-height: 44px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px #333;
+  background: url("assets/buttons-homepage/planets.jpg") 0 39% / 100% auto no-repeat;
+  font-family: Prototype, sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #eee;
+  text-align: center;
+  text-decoration: none;
+  text-shadow:
+    0 0 2px black,
+    0 2px 2px black;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover,
+  &:visited,
+  &:active,
+  &:focus {
+    color: #eee;
+    text-decoration: none;
+  }
+
+  &:hover {
+    filter: brightness(130%);
+  }
+}
+
 .start-screen-link--languages {
   padding-top: 10px;
   background-position: 0px -720px;
@@ -182,6 +218,10 @@
     box-sizing: border-box;
     width: calc(100% - 64px);
     max-width: 520px;
+  }
+
+  .start-screen-login {
+    width: 100%;
   }
 
   .start-screen-link,

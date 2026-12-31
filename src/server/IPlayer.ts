@@ -408,6 +408,10 @@ export interface IPlayer {
   /** Shorthand for deferring evaluating a PlayerInput */
   defer(input: PlayerInput | undefined | void | (() => PlayerInput | undefined | void), priority?: Priority): void;
   setAlliedParty(party: IParty): void;
+  /** Replaces this player's `Stock`, which must be built for this player. */
+  setStock(stock: Stock): void;
+  /** Replaces this player's `Production`, which must be built for this player. */
+  setProduction(production: Production): void;
 }
 
 export function isIPlayer(object: unknown): object is IPlayer {

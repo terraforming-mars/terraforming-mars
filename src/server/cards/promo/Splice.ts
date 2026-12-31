@@ -60,6 +60,14 @@ export class Splice extends CorporationCard implements ICorporationCard {
     // Splice owner gets 2M€ per microbe tag
     game.defer(new GainResourcesDeferred(player, Resource.MEGACREDITS, {count: gain, log: true, from: {card: this}}));
 
+    // MarsBot's M€ are its own supply, which gaining on its player leaves alone.
+    if (cardPlayer.isMarsBot) {
+      game.marsBot?.gainMc(gain);
+      game.log('${0} gained ${1} ${2} because of ${3}',
+        (b) => b.player(cardPlayer).number(gain).resource(Resource.MEGACREDITS).card(this));
+      return;
+    }
+
     const gainResource = new SelectOption('Add a microbe resource to this card', 'Add microbe').andThen(() => {
       cardPlayer.addResourceTo(card, {log: true});
       return undefined;

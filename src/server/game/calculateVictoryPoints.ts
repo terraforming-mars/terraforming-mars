@@ -19,7 +19,8 @@ export function calculateVictoryPoints(player: IPlayer, marsBot?: IMarsBot) {
   let playerOwnsVermin = false; // For Vermin
   let negativeVP = 0; // For Underworld.
   for (const playedCard of player.tableau) {
-    if (playedCard.victoryPoints !== undefined) {
+    // MarsBot loses no points from a card put in front of it, like Law Suit (rulebook A, p.11).
+    if (playedCard.victoryPoints !== undefined && !player.isMarsBot) {
       const vp = playedCard.getVictoryPoints(player);
       builder.setVictoryPoints('victoryPoints', vp, playedCard.name);
       if (vp < 0) {

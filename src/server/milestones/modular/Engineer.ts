@@ -22,10 +22,6 @@ export class Engineer extends BaseMilestone {
 
   /** Rulebook C p.10 and p.13. */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return this.marsBotScore(marsBot) >= 10;
-  }
-
-  public marsBotScore(marsBot: IMarsBot): number {
-    return marsBot.marsBotBoard.trackPosition(Tag.POWER) + marsBot.marsBotBoard.trackPosition(Tag.EARTH);
+    return marsBot.marsBotBoard.trackPosition(Tag.POWER) + marsBot.marsBotBoard.trackPosition(Tag.EARTH) >= 10;
   }
 }

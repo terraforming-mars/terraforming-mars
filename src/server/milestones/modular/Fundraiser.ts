@@ -28,10 +28,6 @@ export class Fundraiser extends BaseMilestone {
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
     const threshold = MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA) ? 10 : 8;
-    return this.marsBotScore(marsBot) >= threshold;
-  }
-
-  public marsBotScore(marsBot: IMarsBot): number {
-    return marsBot.marsBotBoard.trackPosition(Tag.EVENT);
+    return marsBot.marsBotBoard.trackPosition(Tag.EVENT) >= threshold;
   }
 }

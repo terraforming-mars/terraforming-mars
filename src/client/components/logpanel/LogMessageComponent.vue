@@ -32,6 +32,10 @@
         <span v-else-if="data.type === LogMessageDataType.CARD_RESOURCE" v-html="inlineMarkdown(`:cr:${cardResourceName(data.value)}:`)"></span>
         <span v-else-if="data.type === LogMessageDataType.RAW_STRING">{{ data.value }}</span>
         <span v-else-if="data.type === LogMessageDataType.MARKDOWN" v-html="renderIcons(data.value)"></span>
+        <span v-else-if="data.type === LogMessageDataType.STRING && isAridorTag(data)"
+          class="log-tag mr-0" :class="'tag-' + data.value" role="img" :aria-label="$t(data.value)" :title="$t(data.value)">
+          <span class="text-assistive">{{ $t(data.value) }}</span>
+        </span>
         <span v-else-if="data.type === LogMessageDataType.STRING" v-html="inlineMarkdown($t(data.value))"></span>
         <span v-else v-i18n>{{ data.value }}</span>
       </span>
@@ -45,6 +49,7 @@ import {defineComponent} from 'vue';
 import {Color} from '@/common/Color';
 import {CardName} from '@/common/cards/CardName';
 import {CardType} from '@/common/cards/CardType';
+import {ALL_TAGS} from '@/common/cards/Tag';
 import {LogMessage} from '@/common/logs/LogMessage';
 import {LogMessageType} from '@/common/logs/LogMessageType';
 import {LogMessageData, LogMessageDataAttrs} from '@/common/logs/LogMessageData';
@@ -151,6 +156,11 @@ export default defineComponent({
         costHTML = `<span>&nbsp;<div class="log-resource-megacredits">${card.cost}</div></span>`;
       }
       return '<span class="log-card '+ className + '">' + this.$t(suffixFreeCardName) + tagHTML + costHTML +'</span>';
+    },
+    isAridorTag(data: LogMessageData) {
+      const [, card, tag] = this.message.data;
+      return data === tag && card?.type === LogMessageDataType.CARD && card.value === CardName.ARIDOR &&
+        ALL_TAGS.some((value) => value === data.value);
     },
     getPlayerName(color: Color) {
       return getPlayerName(this.viewModel, color) ?? color;

@@ -7,6 +7,7 @@ import {LogMessage} from '@/common/logs/LogMessage';
 import {LogMessageType} from '@/common/logs/LogMessageType';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
 import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
 import {PreferencesManager} from '@/client/utils/PreferencesManager';
 import {Resource} from '@/common/Resource';
 import {CardResource} from '@/common/CardResource';
@@ -37,6 +38,32 @@ describe('LogMessageComponent', () => {
     await wrapper.find('li').trigger('click');
 
     expect(clicks).to.eq(1);
+  });
+
+  function mountAridorLog(tag: string) {
+    const message = new LogMessage(LogMessageType.DEFAULT, '${0} gained 1:p:mc: from ${1} for the ${2} tag', [
+      {type: LogMessageDataType.PLAYER, value: 'blue'},
+      {type: LogMessageDataType.CARD, value: CardName.ARIDOR},
+      {type: LogMessageDataType.STRING, value: tag},
+    ]);
+    return shallowMount(LogMessageComponent, {...globalConfig, props: {message, viewModel: fakeViewModel()}});
+  }
+
+  for (const tag of [Tag.ANIMAL, Tag.SCIENCE]) {
+    it(`shows the ${tag} icon for Aridor without changing the saved log`, () => {
+      const wrapper = mountAridorLog(tag);
+      const icon = wrapper.get(`.log-tag.tag-${tag}`);
+      expect(icon.attributes('role')).eq('img');
+      expect(icon.attributes('aria-label')).eq(tag);
+      expect(icon.attributes('title')).eq(tag);
+      expect(icon.get('.text-assistive').text()).eq(tag);
+      expect(wrapper.find('.markdown-production .resource-icon--megacredits').exists()).is.true;
+      expect(wrapper.props('message').data[2]).deep.eq({type: LogMessageDataType.STRING, value: tag});
+    });
+  }
+
+  it('keeps an unknown Aridor tag readable', () => {
+    expect(mountAridorLog('unknown').text()).contains('for the unknown tag');
   });
 
   it('renders CARD type as a single card span', () => {

@@ -14,6 +14,8 @@
       <a class="start-screen-link start-screen-link--chat" :href="DISCORD_INVITE" target="_blank" v-i18n>Join us on Discord</a>
       <div class="start-screen-header start-screen-link--languages">
         <LanguageSwitcher />
+        <a v-if="user !== undefined" class="start-screen-login" :href="'/' + (user.hasAccount ? paths.ME : paths.LOGIN)"><span v-i18n>Logged in as</span>&nbsp;<strong tm-has-i18n="true">{{ user.name }}</strong></a>
+        <a v-else-if="canLogIn" class="start-screen-login" :href="'/' + paths.LOGIN" v-i18n>Log in</a>
         <div class="start-screen-version-cont">
           <div class="nowrap start-screen-date"><span v-i18n>deployed</span>: {{ raw_settings.builtAt }}</div>
           <div class="nowrap start-screen-version"><span v-i18n>version</span>: {{ raw_settings.head }}</div>
@@ -41,8 +43,32 @@ import PreferencesIcon from '@/client/components/PreferencesIcon.vue';
 
 import raw_settings from '@/genfiles/settings.json';
 import * as constants from '@/common/constants';
+import { paths } from '@/common/app/paths';
+import { ProfileResponse, ProfileUser } from '@/common/app/ProfileResponse';
 
 const previousViewport = ref('');
+
+/* The logged-in user. Undefined when nobody is logged in, or this server has Require Login turned off. */
+const user = ref<ProfileUser | undefined>(undefined);
+/* True when this server has Require Login turned on and a way to log in. */
+const canLogIn = ref(false);
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/' + paths.API_PROFILE);
+    if (!response.ok) {
+      console.error('Unexpected server response: ' + response.statusText);
+      return;
+    }
+    const profile: ProfileResponse = await response.json();
+    if (profile.requireLoginEnabled) {
+      user.value = profile.user;
+      canLogIn.value = profile.loginProviders.length > 0;
+    }
+  } catch (err) {
+    console.error(err);
+  }
+});
 
 // Set the viewport width to width=device-width on the start screen so mobile browsers use their actual CSS viewport width.
 // The current global viewport is width=1260, which prevents the home page from using the device width on phones.

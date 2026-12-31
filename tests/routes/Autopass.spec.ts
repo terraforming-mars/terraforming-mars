@@ -78,7 +78,7 @@ describe('Autopass', () => {
     const player = TestPlayer.BLACK.newPlayer();
     const game = Game.newInstance('game-id', [player], player.id, 'spectatorid', {experiment: {auth: true}});
     await scaffolding.ctx.gameLoader.add(game);
-    player.user = 'discord:111';
+    player.owner = 'discord:111';
     scaffolding.ctx.requireLoginEnabled = true;
     scaffolding.ctx.user = {id: 'discord:222', provider: 'discord', name: 'bob'};
 

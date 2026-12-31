@@ -265,7 +265,7 @@ describe('PlayerInput', () => {
     const player = TestPlayer.BLUE.newPlayer();
     const game = Game.newInstance('gameid', [player], player.id, 'spectatorid', {experiment: {auth: true}});
     await scaffolding.ctx.gameLoader.add(game);
-    player.user = 'discord:111';
+    player.owner = 'discord:111';
     scaffolding.ctx.requireLoginEnabled = true;
     scaffolding.ctx.user = {id: 'discord:222', provider: 'discord', name: 'bob'};
     scaffolding.url = '/player/input?id=' + player.id;

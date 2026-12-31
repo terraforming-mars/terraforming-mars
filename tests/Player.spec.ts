@@ -745,11 +745,18 @@ describe('Player', () => {
     it('reads the seat owner ' + JSON.stringify(run), () => {
       const player = new Player('blue', 'blue', false, 0, 'p-blue');
       const json = player.serialize();
-      json.user = run.saved;
+      json.owner = run.saved;
 
-      expect(Player.deserialize(json).user).eq(run.expected);
+      expect(Player.deserialize(json).owner).eq(run.expected);
     });
   }
+
+  it('forgets the user of a game saved before seats had owners', () => {
+    const player = new Player('blue', 'blue', false, 0, 'p-blue');
+    const json = {...player.serialize(), user: 'discord:111'};
+
+    expect(Player.deserialize(json).owner).is.undefined;
+  });
 
   it('production does not take M€ below 0', () => {
     const [/* game */, player] = testGame(2);

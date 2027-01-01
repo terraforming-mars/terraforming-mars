@@ -13,7 +13,7 @@
     "console-stamp": "3.1.2",
     "cross-env": "^10.1.0",
     "dialog-polyfill": "^0.5.1",
-    "dotenv": "^17.3.1",
+    "dotenv": "^18.0.10",
     "html-escaper": "^3.0.3",
     "markdown-it": "^15.0.1",
     "mnemonist": "^0.40.4",

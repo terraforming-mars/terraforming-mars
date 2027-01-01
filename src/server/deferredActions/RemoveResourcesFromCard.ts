@@ -90,7 +90,7 @@ export class RemoveResourcesFromCard extends DeferredAction<Response> {
 
     const options: Array<PlayerInput> = [...marsBotOptions];
     if (selectCard !== undefined) {
-      // Default to MarsBot rather than to a card, which is usually the player's own.
+      // Preselect MarsBot, because the cards are usually the player's own.
       if (marsBotOptions.length > 0) {
         selectCard.eligibleForDefault = false;
       }
@@ -132,7 +132,7 @@ export class RemoveResourcesFromCard extends DeferredAction<Response> {
     target.maybeBlockAttack(this.player, msg, resolve);
   }
 
-  /** True when a card, or MarsBot's M€ supply or colony storage, can be removed from. */
+  /** True when a card or MarsBot has something to remove. */
   public static hasAvailableTargets(player: IPlayer, resourceType: CardResource | undefined, source: Source = 'all', min: number = 1): boolean {
     return player.game.marsBot?.hooks.hasRemoveResourceTarget(source, resourceType) === true ||
       RemoveResourcesFromCard.getAvailableTargetCards(player, resourceType, source, min).length > 0;

@@ -17,12 +17,11 @@ import {Stock} from '@/server/player/Stock';
 type LossOptions = {log?: boolean, from?: From, stealing?: boolean};
 
 /**
- * The stock of MarsBot's player, whose resources are MarsBot's M€ supply and what it stores.
+ * The stock of MarsBot's player, made of its M€ supply and what it stores.
  *
- * Every resource reads as that supply, so a card that removes or steals any of them takes M€ instead, and a thief
- * gains the resource it came for (rulebook A, p.4). Each also counts the colony storage area that holds it (rulebook C,
- * p.5), and plants count the ones on MarsBot's corporation card (rulebook B, p.4). MarsBot doesn't use resources, so a
- * gain does nothing.
+ * MarsBot can lose M€ in place of any resource, and a thief still gains the resource it came for (rulebook A, p.4). It
+ * can also lose the resource from its colony storage (rulebook C, p.5), or plants from its corporation card (rulebook B,
+ * p.4). Each resource reads as the total of these. MarsBot doesn't use resources, so a gain does nothing.
  */
 export class MarsBotStock extends Stock {
   constructor(private readonly marsBot: IMarsBot) {
@@ -54,21 +53,21 @@ export class MarsBotStock extends Stock {
     this.lose(resource, -amount, options);
   }
 
-  /** `thief` steals up to `qty` of `resource`, or as much as MarsBot has where the thief takes it from. */
+  /** Gives `thief` up to `qty` of `resource`, taken from MarsBot. */
   public override steal(resource: Resource, qty: number, thief: IPlayer, options?: {log?: boolean}): void {
     const theft = {log: options?.log ?? true, from: {player: thief}, stealing: true};
     this.lose(resource, qty, theft, (stolen) => thief.stock.add(resource, stolen));
   }
 
-  /** Gets the most of `resource` one source holds: the M€ supply, the corporation card or the colony storage area. */
+  /** Gets the most of `resource` that a thief can take from a single source. */
   public mostInOneSource(resource: Resource): number {
     return Math.max(this.marsBot.megacredits, this.plantsOnCard(resource), this.stored(resource));
   }
 
   /**
-   * `thief` steals `qty` of `resource` from a source that holds it all, never from several (Special Permit, Air Raid).
+   * Gives `thief` exactly `qty` of `resource`, all taken from a single source (Special Permit, Air Raid).
    *
-   * The human picks when more than one source does.
+   * The human picks when more than one source holds enough.
    */
   public stealFromOneSource(resource: Resource, qty: number, thief: IPlayer): void {
     const storage = COLONY_STORAGE_FOR_RESOURCE[resource];
@@ -161,7 +160,7 @@ export class MarsBotStock extends Stock {
   /**
    * Lets the human choose between the plants on the corporation card and the usual sources.
    *
-   * It is one or the other, never both, and what the card can't cover is lost (rulebook B, p.4; BGG 3341536).
+   * The two can't be combined, even when the one picked holds less than `wanted` (rulebook B, p.4; BGG 3341536).
    */
   private choosePlantSource(stealing: boolean, wanted: number, fromCard: () => void, fromSupplyAndStorage: () => void): void {
     const cardAmount = Math.min(wanted, this.plantsOnCard(Resource.PLANTS));
@@ -189,8 +188,8 @@ export class MarsBotStock extends Stock {
   }
 
   /**
-   * Takes up to `wanted` of `resource` from the M€ supply and the colony storage area that holds it, then calls
-   * `andThen` with the amount taken.
+   * Takes up to `wanted` of `resource` from the M€ supply and colony storage, then calls `andThen` with the amount
+   * taken.
    *
    * The human picks the split when there is one (BGG 3398852, 3599965).
    */
@@ -201,7 +200,7 @@ export class MarsBotStock extends Stock {
     const least = Math.max(0, total - this.marsBot.megacredits);
     const most = Math.min(total, stored);
     const take = (chosen: number) => {
-      // An earlier queued removal may have cut either source down
+      // Another removal may have taken some of it since the question was queued
       const fromStorage = Math.min(chosen, this.stored(resource));
       if (fromStorage > 0) {
         this.marsBot.shippingBoard.spend(colony, fromStorage);

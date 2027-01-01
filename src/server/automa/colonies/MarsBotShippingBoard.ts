@@ -23,12 +23,7 @@ export const COLONY_STORAGE_TAG: Partial<Record<ColonyName, Tag>> = {
   [ColonyName.PLUTO]: Tag.SCIENCE,    // Cards (rulebook C, p.5)
 };
 
-/**
- * The storage area that holds each standard resource for the player's steal and remove effects (rulebook C, p.5).
- *
- * Mirrors the resource printed on each area: Ceres steel, Triton titanium, Io heat, Callisto energy,
- * Ganymede plants, Luna M€.
- */
+/** The storage area that holds each standard resource (rulebook C, p.5). */
 export const COLONY_STORAGE_FOR_RESOURCE: Record<Resource, ColonyName> = {
   [Resource.MEGACREDITS]: ColonyName.LUNA,
   [Resource.STEEL]: ColonyName.CERES,

@@ -28,7 +28,7 @@ export class StealResources extends DeferredAction {
     mandatory: boolean = false): Array<IPlayer> {
     return player.opponents.filter((p) => {
       const minimum = mandatory ? count : 1;
-      // Against MarsBot, one source has to cover all that a mandatory steal needs.
+      // A mandatory steal takes everything from one of MarsBot's sources.
       const amt = mandatory && p.stock instanceof MarsBotStock ?
         p.stock.mostInOneSource(resource) :
         p.stock.get(resource);

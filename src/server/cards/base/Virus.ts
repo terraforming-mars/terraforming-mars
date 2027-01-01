@@ -42,7 +42,7 @@ export class Virus extends Card implements IProjectCard {
     }
 
     const orOptionsAnimals = new RemoveResourcesFromCard(player, CardResource.ANIMAL, 2, {mandatory: false}).execute() as OrOptions;
-    // MarsBot can lose M€ or stored animals instead of animals on a card, so there may be several options.
+    // Up to three options: animals on cards, MarsBot's M€ and the animals MarsBot stores.
     const removeAnimals = orOptionsAnimals !== undefined ?
       orOptionsAnimals.options.filter((option) => option.title !== 'Do not remove') :
       undefined;

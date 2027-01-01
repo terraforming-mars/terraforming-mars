@@ -76,7 +76,7 @@ export class AutomaGameHooks {
     const storage = this.storageHolding(resourceType);
     if (resourceType !== undefined && storage !== undefined && this.marsBot.shippingBoard.get(storage) > 0) {
       const amount = Math.min(count, this.marsBot.shippingBoard.get(storage));
-      options.push(new SelectOption(message('Remove ${0} ${1} from MarsBot\'s ${2} colony storage',
+      options.push(new SelectOption(message('Remove ${0} ${1} from MarsBot\'s ${2} storage',
         (b) => b.number(amount).string(resourceType).string(storage)))
         .andThen(() => {
           const removed = Math.min(count, this.marsBot.shippingBoard.get(storage));

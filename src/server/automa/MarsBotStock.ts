@@ -82,7 +82,7 @@ export class MarsBotStock extends Stock {
       },
       {
         held: this.stored(resource),
-        title: message('Steal ${0} ${1} from MarsBot\'s ${2} colony storage', (b) => b.number(qty).string(resource).string(storage)),
+        title: message('Steal ${0} ${1} from MarsBot\'s ${2} storage', (b) => b.number(qty).string(resource).string(storage)),
         take: () => this.marsBot.shippingBoard.spend(storage, qty),
       },
     ].filter((source) => source.held >= qty);
@@ -172,7 +172,7 @@ export class MarsBotStock extends Stock {
     const verb = stealing ? 'Steal ' : 'Remove ';
     const cardTitle = message(verb + '${0} plants from MarsBot\'s corporation card', (b) => b.number(cardAmount));
     const otherTitle = this.stored(Resource.PLANTS) > 0 ?
-      message(verb + '${0} plants from MarsBot\'s M€ supply or its ${1} colony storage', (b) => b.number(otherAmount).string(storage)) :
+      message(verb + '${0} plants from MarsBot\'s M€ supply or ${1} storage', (b) => b.number(otherAmount).string(storage)) :
       message(verb + '${0} plants from MarsBot\'s M€ supply', (b) => b.number(otherAmount));
     const title = message(verb + '${0} ${1} from ${2}', (b) => b.number(wanted).string(Resource.PLANTS).player(this.player));
 
@@ -213,8 +213,7 @@ export class MarsBotStock extends Stock {
       return;
     }
     this.marsBot.humanPlayer.defer(new SelectAmount(
-      message('Take ${0} ${1} from MarsBot: how many from its ${2} colony storage? The rest comes from its M€ supply',
-        (b) => b.number(total).string(resource).string(colony)),
+      message('Select how many of the ${0} ${1} to take from ${2} storage', (b) => b.number(total).string(resource).string(colony)),
       'Take', least, most, true)
       .andThen((chosen) => {
         take(chosen);

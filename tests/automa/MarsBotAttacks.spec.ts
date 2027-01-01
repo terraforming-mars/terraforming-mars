@@ -284,7 +284,7 @@ describe('Cards that attack MarsBot', () => {
     const titles = cast(player.popWaitingFor(), OrOptions).options.map((option) => formatMessage(option.title));
     expect(titles).includes.members([
       'Remove 1 M€ from bronze',
-      "Remove 1 Animal from MarsBot's Miranda colony storage",
+      "Remove 1 Animal from MarsBot's Miranda storage",
     ]);
   });
 

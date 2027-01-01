@@ -1,16 +1,27 @@
+import {Message} from '@/common/logs/Message';
 import {ALL_RESOURCES, Resource} from '@/common/Resource';
 import {Units} from '@/common/Units';
 import {sum} from '@/common/utils/utils';
 import {CrashSiteCleanup} from '@/server/cards/promo/CrashSiteCleanup';
 import {IMarsBot} from '@/server/automa/IMarsBot';
+import {COLONY_STORAGE_FOR_RESOURCE} from '@/server/automa/colonies/MarsBotShippingBoard';
+import {Priority} from '@/server/deferredActions/Priority';
+import {IPlayer} from '@/server/IPlayer';
+import {OrOptions} from '@/server/inputs/OrOptions';
+import {SelectAmount} from '@/server/inputs/SelectAmount';
+import {SelectOption} from '@/server/inputs/SelectOption';
 import {From, isFromPlayer} from '@/server/logs/From';
+import {message} from '@/server/logs/MessageBuilder';
 import {Stock} from '@/server/player/Stock';
 
+type LossOptions = {log?: boolean, from?: From, stealing?: boolean};
+
 /**
- * The stock of MarsBot's player, whose only resource is MarsBot's M€ supply.
+ * The stock of MarsBot's player, made of its M€ supply and what it stores.
  *
- * Every resource reads as that supply, so a card that removes or steals any of them takes M€ instead, and a thief
- * gains the resource it came for (rulebook A, p.4). MarsBot doesn't use resources, so a gain does nothing.
+ * MarsBot can lose M€ in place of any resource, and a thief still gains the resource it came for (rulebook A, p.4). It
+ * can also lose the resource from its colony storage (rulebook C, p.5), or plants from its corporation card (rulebook
+ * B, p.4). Each resource reads as the total of these. MarsBot doesn't use resources, so a gain does nothing.
  */
 export class MarsBotStock extends Stock {
   constructor(private readonly marsBot: IMarsBot) {
@@ -18,7 +29,7 @@ export class MarsBotStock extends Stock {
     // `BaseStock` declares the resources as fields, which a subclass can't override with getters.
     for (const resource of ALL_RESOURCES) {
       Object.defineProperty(this, resource, {
-        get: () => this.marsBot.megacredits,
+        get: () => this.marsBot.megacredits + this.stored(resource) + this.plantsOnCard(resource),
         set: () => {},
       });
     }
@@ -34,18 +45,178 @@ export class MarsBotStock extends Stock {
     return this.marsBot.megacredits >= sum(Units.values(units).map((amount) => Math.max(0, -amount)));
   }
 
-  /** Takes a loss of `resource` from the M€ supply, stopping at zero. */
-  public override add(resource: Resource, amount: number, options?: {log?: boolean, from?: From, stealing?: boolean}): void {
+  /** Takes a loss of `resource` from MarsBot, stopping at zero. */
+  public override add(resource: Resource, amount: number, options?: LossOptions): void {
     if (amount >= 0) {
       return;
     }
-    const lost = this.marsBot.loseMc(-amount);
-    if (options?.log === true) {
-      this.logUnitDelta(resource, -lost, /* production*/ false, options.from, options.stealing);
+    this.lose(resource, -amount, options);
+  }
+
+  /** Gives `thief` up to `qty` of `resource`, taken from MarsBot. */
+  public override steal(resource: Resource, qty: number, thief: IPlayer, options?: {log?: boolean}): void {
+    const theft = {log: options?.log ?? true, from: {player: thief}, stealing: true};
+    this.lose(resource, qty, theft, (stolen) => thief.stock.add(resource, stolen));
+  }
+
+  /** Gets the most of `resource` that a thief can take from a single source. */
+  public mostInOneSource(resource: Resource): number {
+    return Math.max(this.marsBot.megacredits, this.plantsOnCard(resource), this.stored(resource));
+  }
+
+  /**
+   * Gives `thief` exactly `qty` of `resource`, all taken from a single source (Special Permit, Air Raid).
+   *
+   * The human picks when more than one source holds enough.
+   */
+  public stealFromOneSource(resource: Resource, qty: number, thief: IPlayer): void {
+    const storage = COLONY_STORAGE_FOR_RESOURCE[resource];
+    const sources = [
+      {
+        held: this.plantsOnCard(resource),
+        title: message('Steal ${0} plants from MarsBot\'s corporation card', (b) => b.number(qty)),
+        take: () => this.takePlantsFromCard(qty),
+      },
+      {
+        held: this.marsBot.megacredits,
+        title: message('Steal ${0} ${1} from MarsBot\'s M€ supply', (b) => b.number(qty).string(resource)),
+        take: () => this.marsBot.loseMc(qty),
+      },
+      {
+        held: this.stored(resource),
+        title: message('Steal ${0} ${1} from MarsBot\'s ${2} storage', (b) => b.number(qty).string(resource).string(storage)),
+        take: () => this.marsBot.shippingBoard.spend(storage, qty),
+      },
+    ].filter((source) => source.held >= qty);
+    const steal = (take: () => void) => {
+      take();
+      this.report(resource, qty, {log: true, from: {player: thief}, stealing: true});
+      thief.stock.add(resource, qty);
+    };
+
+    if (sources.length === 1) {
+      steal(sources[0].take);
+      return;
     }
+    this.chooseSource(
+      message('Steal ${0} ${1} from ${2}', (b) => b.number(qty).string(resource).player(this.player)),
+      sources.map((source) => ({title: source.title, take: () => steal(source.take)})));
+  }
+
+  private stored(resource: Resource): number {
+    return this.marsBot.shippingBoard.get(COLONY_STORAGE_FOR_RESOURCE[resource]);
+  }
+
+  private plantsOnCard(resource: Resource): number {
+    return resource === Resource.PLANTS ? this.marsBot.getCorpState('plantResources') : 0;
+  }
+
+  /**
+   * Takes up to `wanted` of `resource` from MarsBot, then calls `andThen` with the amount taken.
+   *
+   * The human picks between the sources when more than one can pay, so `andThen` may run later.
+   */
+  private lose(
+    resource: Resource,
+    wanted: number,
+    options: LossOptions | undefined,
+    andThen?: (lost: number) => void,
+  ): void {
+    const report = (lost: number) => {
+      this.report(resource, lost, options);
+      andThen?.(lost);
+    };
+    const fromSupplyAndStorage = () => this.takeFromSupplyAndStorage(resource, wanted, report);
+    const fromCard = () => report(this.takePlantsFromCard(wanted));
+
+    if (this.plantsOnCard(resource) === 0) {
+      fromSupplyAndStorage();
+    } else if (this.marsBot.megacredits + this.stored(resource) > 0) {
+      this.choosePlantSource(options?.stealing === true, wanted, fromCard, fromSupplyAndStorage);
+    } else {
+      fromCard();
+    }
+  }
+
+  /** Logs a loss and tells Crash Site Cleanup who caused it. */
+  private report(resource: Resource, lost: number, options: LossOptions | undefined): void {
     const from = options?.from;
+    if (options?.log === true) {
+      this.logUnitDelta(resource, -lost, /* production*/ false, from, options.stealing);
+    }
     if (isFromPlayer(from)) {
       CrashSiteCleanup.resourceHook(this.player, resource, -lost, from.player);
     }
+  }
+
+  /** Takes up to `wanted` plants off the corporation card and returns how many it took. */
+  private takePlantsFromCard(wanted: number): number {
+    const plants = this.marsBot.getCorpState('plantResources');
+    const taken = Math.min(wanted, plants);
+    this.marsBot.setCorpState('plantResources', plants - taken);
+    return taken;
+  }
+
+  /**
+   * Lets the human choose between the plants on the corporation card and the usual sources.
+   *
+   * The two can't be combined, even when the one picked holds less than `wanted` (rulebook B, p.4; BGG 3341536).
+   */
+  private choosePlantSource(stealing: boolean, wanted: number, fromCard: () => void, fromSupplyAndStorage: () => void): void {
+    const cardAmount = Math.min(wanted, this.plantsOnCard(Resource.PLANTS));
+    const otherAmount = Math.min(wanted, this.marsBot.megacredits + this.stored(Resource.PLANTS));
+    const storage = COLONY_STORAGE_FOR_RESOURCE[Resource.PLANTS];
+
+    const verb = stealing ? 'Steal ' : 'Remove ';
+    const cardTitle = message(verb + '${0} plants from MarsBot\'s corporation card', (b) => b.number(cardAmount));
+    const otherTitle = this.stored(Resource.PLANTS) > 0 ?
+      message(verb + '${0} plants from MarsBot\'s M€ supply or ${1} storage', (b) => b.number(otherAmount).string(storage)) :
+      message(verb + '${0} plants from MarsBot\'s M€ supply', (b) => b.number(otherAmount));
+    const title = message(verb + '${0} ${1} from ${2}', (b) => b.number(wanted).string(Resource.PLANTS).player(this.player));
+
+    this.chooseSource(title, [{title: cardTitle, take: fromCard}, {title: otherTitle, take: fromSupplyAndStorage}]);
+  }
+
+  /** Asks the human which of `sources` MarsBot loses from. */
+  private chooseSource(title: Message, sources: ReadonlyArray<{title: Message, take: () => void}>): void {
+    this.marsBot.humanPlayer.defer(new OrOptions(
+      ...sources.map((source) => new SelectOption(source.title).andThen(() => {
+        source.take();
+        return undefined;
+      })),
+    ).setTitle(title), Priority.BEFORE_OPPONENT_TRIGGER);
+  }
+
+  /**
+   * Takes up to `wanted` of `resource` from the M€ supply and colony storage, then calls `andThen` with the amount
+   * taken.
+   *
+   * The human picks the split when there is one (BGG 3398852, 3599965).
+   */
+  private takeFromSupplyAndStorage(resource: Resource, wanted: number, andThen: (taken: number) => void): void {
+    const colony = COLONY_STORAGE_FOR_RESOURCE[resource];
+    const stored = this.stored(resource);
+    const total = Math.min(wanted, this.marsBot.megacredits + stored);
+    const least = Math.max(0, total - this.marsBot.megacredits);
+    const most = Math.min(total, stored);
+    const take = (chosen: number) => {
+      // Another removal may have taken some of it since the question was queued
+      const fromStorage = Math.min(chosen, this.stored(resource));
+      if (fromStorage > 0) {
+        this.marsBot.shippingBoard.spend(colony, fromStorage);
+      }
+      andThen(fromStorage + this.marsBot.loseMc(total - chosen));
+    };
+    if (least === most) {
+      take(least);
+      return;
+    }
+    this.marsBot.humanPlayer.defer(new SelectAmount(
+      message('Select how many of the ${0} ${1} to take from ${2} storage', (b) => b.number(total).string(resource).string(colony)),
+      'Take', least, most, true)
+      .andThen((chosen) => {
+        take(chosen);
+        return undefined;
+      }), Priority.BEFORE_OPPONENT_TRIGGER);
   }
 }

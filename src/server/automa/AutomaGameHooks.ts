@@ -1,7 +1,13 @@
+import {CardResource} from '@/common/CardResource';
+import {Resource} from '@/common/Resource';
+import {ColonyName} from '@/common/colonies/ColonyName';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {Space} from '@/server/boards/Space';
 import {MarsBot} from '@/server/automa/MarsBot';
+import {Source} from '@/server/deferredActions/RemoveResourcesFromCard';
+import {SelectOption} from '@/server/inputs/SelectOption';
+import {message} from '@/server/logs/MessageBuilder';
 
 /**
  * The hooks that let MarsBot into the `Game` lifecycle.
@@ -32,6 +38,68 @@ export class AutomaGameHooks {
   public handleResearchPhase(): void {
     this.marsBot.actionDeck.buildResearchDeck();
     this.handleFloaterExtraCard();
+  }
+
+  // ---- Card resource removal ----
+
+  /** True when a card resource can be taken from MarsBot's M€ supply or colony storage. */
+  public hasRemoveResourceTarget(source: Source, resourceType?: CardResource): boolean {
+    if (source === 'self') {
+      return false;
+    }
+    const storage = this.storageHolding(resourceType);
+    return this.marsBot.megacredits > 0 || (storage !== undefined && this.marsBot.shippingBoard.get(storage) > 0);
+  }
+
+  /**
+   * Gets the options for `player` to remove `count` card resources from MarsBot, which call `cb` when picked.
+   *
+   * One takes M€ and the other takes `resourceType` from colony storage. A single removal can't combine them (BGG
+   * 3599965). Empty when `hasRemoveResourceTarget` is false.
+   */
+  public getRemoveResourceOptions(player: IPlayer, count: number, source: Source, cb: () => void, resourceType?: CardResource): Array<SelectOption> {
+    const options: Array<SelectOption> = [];
+    if (!this.hasRemoveResourceTarget(source, resourceType)) {
+      return options;
+    }
+    if (this.marsBot.megacredits > 0) {
+      const amount = Math.min(count, this.marsBot.megacredits);
+      options.push(new SelectOption(message('Remove ${0} ${1} from ${2}', (b) => b.number(amount).string('M€').player(this.marsBot.player)))
+        .andThen(() => {
+          const lost = this.marsBot.loseMc(count);
+          this.marsBot.game.log('${0} lost ${1} ${2} because of ${3}',
+            (b) => b.player(this.marsBot.player).number(lost).resource(Resource.MEGACREDITS).player(player));
+          cb();
+          return undefined;
+        }));
+    }
+    const storage = this.storageHolding(resourceType);
+    if (resourceType !== undefined && storage !== undefined && this.marsBot.shippingBoard.get(storage) > 0) {
+      const amount = Math.min(count, this.marsBot.shippingBoard.get(storage));
+      options.push(new SelectOption(message('Remove ${0} ${1} from MarsBot\'s ${2} storage',
+        (b) => b.number(amount).string(resourceType).string(storage)))
+        .andThen(() => {
+          const removed = Math.min(count, this.marsBot.shippingBoard.get(storage));
+          this.marsBot.shippingBoard.spend(storage, removed);
+          this.marsBot.game.log('${0} lost ${1} ${2} from its ${3} colony storage because of ${4}',
+            (b) => b.player(this.marsBot.player).number(removed).cardResource(resourceType).string(storage).player(player));
+          cb();
+          return undefined;
+        }));
+    }
+    return options;
+  }
+
+  /** The colony storage area that holds `resourceType`: Enceladus microbes, Miranda animals (rulebook C, p.5). */
+  private storageHolding(resourceType: CardResource | undefined): ColonyName | undefined {
+    switch (resourceType) {
+    case CardResource.MICROBE:
+      return ColonyName.ENCELADUS;
+    case CardResource.ANIMAL:
+      return ColonyName.MIRANDA;
+    default:
+      return undefined;
+    }
   }
 
   /**

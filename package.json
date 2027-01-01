@@ -50,7 +50,7 @@
     "spectre.css": "^0.5.8",
     "stylelint": "^18.1.0",
     "stylelint-config-recommended-less": "^5.0.1",
-    "tsc-alias": "^1.9.1",
+    "tsc-alias": "^1.9.12",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3",
     "vite": "8.3.8",

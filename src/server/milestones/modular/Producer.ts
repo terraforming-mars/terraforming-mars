@@ -20,10 +20,14 @@ export class Producer extends BaseMilestone {
 
   /** MarsBot needs its top three tracks other than Venus at 16 or more (rulebook C p.14). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
+    return this.marsBotScore(marsBot) >= 16;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
     const [first, second, third] = marsBot.marsBotBoard.tracks
       .filter((track) => !track.definition.tags.includes(Tag.VENUS))
       .map((track) => track.position)
       .sort((a, b) => b - a);
-    return first + second + third >= 16;
+    return first + second + third;
   }
 }

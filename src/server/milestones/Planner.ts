@@ -17,8 +17,12 @@ export class Planner extends BaseMilestone {
 
   /** Requires space 4 on every track except Venus (rulebook A, p.8; rulebook C, p.2). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.tracks
+    return this.marsBotScore(marsBot) >= 4;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return Math.min(...marsBot.marsBotBoard.tracks
       .filter((track) => !track.definition.tags.includes(Tag.VENUS))
-      .every((track) => track.position >= 4);
+      .map((track) => track.position));
   }
 }

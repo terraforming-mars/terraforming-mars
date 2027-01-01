@@ -19,6 +19,10 @@ export class Sponsor extends BaseMilestone {
 
   /** MarsBot needs 3 cards costing 20 M€ or more in its played pile, events too (rulebook C p.14). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.playedProjectCards.filter((card) => card.cost >= 20).length >= 3;
+    return this.marsBotScore(marsBot) >= 3;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.playedProjectCards.filter((card) => card.cost >= 20).length;
   }
 }

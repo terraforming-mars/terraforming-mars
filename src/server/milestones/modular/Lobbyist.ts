@@ -28,11 +28,16 @@ export class Lobbyist extends BaseMilestone {
 
   /** MarsBot needs the Chairman and at least 2 Party Leaders (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
+    return this.marsBotScore(marsBot) >= 3;
+  }
+
+  /** Counts the Chairman and up to 2 Party Leaders. */
+  public marsBotScore(marsBot: IMarsBot): number {
     const turmoil = marsBot.game.turmoil;
     if (turmoil === undefined) {
-      return false;
+      return 0;
     }
-    return turmoil.chairman === marsBot.player &&
-      turmoil.parties.filter((party) => party.partyLeader === marsBot.player).length >= 2;
+    const partyLeaders = turmoil.parties.filter((party) => party.partyLeader === marsBot.player).length;
+    return (turmoil.chairman === marsBot.player ? 1 : 0) + Math.min(partyLeaders, 2);
   }
 }

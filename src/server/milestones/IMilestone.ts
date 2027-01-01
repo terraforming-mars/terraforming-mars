@@ -24,6 +24,12 @@ export interface IMilestone {
    * Left out when the steps can't be counted.
    */
   stepsToMeet?(player: IPlayer): number;
+  /**
+   * MarsBot's score.
+   *
+   * Only for milestones where the automa rules differ from `getScore` for MarsBot's player.
+   */
+  marsBotScore?(marsBot: IMarsBot): number;
 }
 
 export abstract class BaseMilestone implements IMilestone {

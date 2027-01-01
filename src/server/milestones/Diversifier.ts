@@ -21,6 +21,10 @@ export class Diversifier extends BaseMilestone {
    * (rulebook C p.2), which is also the Milestones & Awards expansion's rule (rulebook C p.13).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.tracks.filter((track) => track.position >= 3).length >= 7;
+    return this.marsBotScore(marsBot) >= 7;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.tracks.filter((track) => track.position >= 3).length;
   }
 }

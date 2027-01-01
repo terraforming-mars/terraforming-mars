@@ -38,8 +38,12 @@ export abstract class BaseMerchant implements IMilestone {
 
   /** MarsBot needs space `quantity` on every track except Venus (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.tracks
+    return this.marsBotScore(marsBot) >= this.quantity;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return Math.min(...marsBot.marsBotBoard.tracks
       .filter((track) => !track.definition.tags.includes(Tag.VENUS))
-      .every((track) => track.position >= this.quantity);
+      .map((track) => track.position));
   }
 }

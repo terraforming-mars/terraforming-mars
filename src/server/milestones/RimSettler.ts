@@ -27,9 +27,11 @@ export class RimSettler extends BaseMilestone {
    * The Milestones & Awards expansion asks for space 5 of the Energy track (rulebook C p.14).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    if (MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.HELLAS)) {
-      return marsBot.marsBotBoard.trackPosition(Tag.JOVIAN) >= 6;
-    }
-    return marsBot.marsBotBoard.trackPosition(Tag.POWER) >= 5;
+    const threshold = MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.HELLAS) ? 6 : 5;
+    return this.marsBotScore(marsBot) >= threshold;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.marsBotBoard.trackPosition(MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.HELLAS) ? Tag.JOVIAN : Tag.POWER);
   }
 }

@@ -12,7 +12,7 @@ import {Phase} from '../../src/common/Phase';
 import {ShowVP} from '../../src/common/game/ShowVP';
 import {Timer} from '../../src/common/Timer';
 import {FakeClock} from '../common/FakeClock';
-import {setTrack} from '../automa/FakeMarsBot';
+import {setAllTracks, setTrack} from '../automa/FakeMarsBot';
 import {Tag} from '@/common/cards/Tag';
 
 describe('ServerModel', () => {
@@ -211,4 +211,25 @@ describe('ServerModel', () => {
       }
     });
   }
+
+  it("sends MarsBot's milestone and award scores", () => {
+    [game, player] = testGame(1, {automa: {enabled: true}});
+    setAllTracks(game.marsBot!, 3);
+    setTrack(game.marsBot!, Tag.BUILDING, 8);
+
+    const {milestones, awards} = Server.getPlayerModel(player).game;
+
+    expect(milestones.find((m) => m.name === 'Builder')!.scores).deep.eq([
+      {color: player.color, score: 0, claimable: false},
+      {color: 'bronze', score: 8, claimable: true},
+    ]);
+    expect(milestones.find((m) => m.name === 'Planner')!.scores).deep.eq([
+      {color: player.color, score: 0, claimable: false},
+      {color: 'bronze', score: 3, claimable: false},
+    ]);
+    expect(awards.find((a) => a.name === 'Banker')!.scores).deep.eq([
+      {color: player.color, score: 0},
+      {color: 'bronze', score: 11},
+    ]);
+  });
 });

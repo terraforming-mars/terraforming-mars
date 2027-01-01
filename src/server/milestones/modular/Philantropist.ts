@@ -35,12 +35,16 @@ export class Philantropist extends BaseMilestone {
 
   /** MarsBot needs 5 such cards in its own played pile (rulebook C p.13). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
+    return this.marsBotScore(marsBot) >= 5;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
     return marsBot.playedProjectCards.filter((card) => {
       const victoryPoints = card.metadata.victoryPoints;
       if (card.type === CardType.EVENT || victoryPoints === undefined) {
         return false;
       }
       return typeof victoryPoints === 'number' ? victoryPoints > 0 : victoryPoints.points > 0;
-    }).length >= 5;
+    }).length;
   }
 }

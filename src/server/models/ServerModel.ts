@@ -173,10 +173,10 @@ export class Server {
       );
       let scores: Array<MilestoneScore> = [];
       if (claimed === undefined && claimedMilestones.length < MAX_MILESTONES) {
-        scores = game.players.map((player) => ({
+        scores = game.playersPlusMarsBot.map((player) => ({
           color: player.color,
-          score: milestone.getScore(player),
-          claimable: milestone.canClaim(player),
+          score: game.marsBot?.player === player ? game.marsBot.milestoneScore(milestone) : milestone.getScore(player),
+          claimable: game.marsBot?.player === player ? game.marsBot.canClaimMilestone(milestone) : milestone.canClaim(player),
         }));
       }
 
@@ -200,7 +200,7 @@ export class Server {
       const scorer = new AwardScorer(game, award);
       let scores: Array<AwardScore> = [];
       if (fundedAwards.length < MAX_AWARDS || funded !== undefined) {
-        scores = game.players.map((player) => ({
+        scores = game.playersPlusMarsBot.map((player) => ({
           color: player.color,
           score: scorer.get(player),
         }));

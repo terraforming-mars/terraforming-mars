@@ -21,6 +21,10 @@ export class Specialist extends BaseMilestone {
 
   /** MarsBot needs space 10 on any one of its tracks, Venus included (rulebook C p.9). */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.marsBotBoard.tracks.some((track) => track.position >= 10);
+    return this.marsBotScore(marsBot) >= 10;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return Math.max(...marsBot.marsBotBoard.tracks.map((track) => track.position));
   }
 }

@@ -36,10 +36,15 @@ export class Planetologist extends BaseMilestone {
    * tracks (rulebook C p.14).
    */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
+    const threshold = MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA) ? 5 : 2;
+    return this.marsBotScore(marsBot) >= threshold;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
     if (MarsBotMilestoneAwardEval.usesBoardGoals(marsBot, BoardName.TERRA_CIMMERIA)) {
-      return marsBot.marsBotBoard.trackPosition(Tag.EARTH) + marsBot.marsBotBoard.trackPosition(Tag.VENUS) >= 5;
+      return marsBot.marsBotBoard.trackPosition(Tag.EARTH) + marsBot.marsBotBoard.trackPosition(Tag.VENUS);
     }
     const positions = [Tag.POWER, Tag.EARTH, Tag.VENUS].map((tag) => marsBot.marsBotBoard.trackPosition(tag));
-    return positions.filter((position) => position >= 3).length >= 2;
+    return positions.filter((position) => position >= 3).length;
   }
 }

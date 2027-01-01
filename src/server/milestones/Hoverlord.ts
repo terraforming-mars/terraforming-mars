@@ -21,6 +21,10 @@ export class Hoverlord extends BaseMilestone {
 
   /** MarsBot stores its floaters on its Venus board. */
   public marsBotCanClaim(marsBot: IMarsBot): boolean {
-    return marsBot.floaters >= 7;
+    return this.marsBotScore(marsBot) >= 7;
+  }
+
+  public marsBotScore(marsBot: IMarsBot): number {
+    return marsBot.floaters;
   }
 }

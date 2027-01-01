@@ -41,7 +41,7 @@ export class Server {
       phase: game.phase,
       players: game.playersInGenerationOrder.map((player) => ({
         color: player.color,
-        id: player.id,
+        id: player.bot ? undefined : player.id,
         name: player.name,
       })),
       spectatorId: game.spectatorId,
@@ -284,6 +284,8 @@ export class Server {
       titaniumProduction: player.production.titanium,
       titaniumValue: player.getTitaniumValue(),
       tradesThisGeneration: player.colonies.usedTradeFleets,
+      tradeOffset: player.colonies.tradeOffset,
+      tradeDiscount: player.colonies.tradeDiscount,
       underworldData: player.underworldData,
       victoryPointsBreakdown: {
         terraformRating: 0,

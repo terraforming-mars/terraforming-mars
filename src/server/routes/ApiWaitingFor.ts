@@ -9,6 +9,7 @@ import {isSpectatorId} from '../../common/Types';
 import {Request} from '../Request';
 import {Response} from '../Response';
 import {RouteError} from './RouteError';
+import {TfmBot} from '@/server/TfmBot';
 
 export class ApiWaitingFor extends Handler {
   public static readonly INSTANCE = new ApiWaitingFor();
@@ -61,6 +62,8 @@ export class ApiWaitingFor extends Handler {
     if (game === undefined) {
       throw RouteError.notFound('cannot find game for that player');
     }
+    // Pages ask this every few seconds, which also repeats a request that failed.
+    TfmBot.INSTANCE.play(game, ctx.gameLoader);
 
     if (isSpectatorId(id)) {
       responses.writeJson(res, this.getSpectatorWaitingForModel(game, gameAge, undoCount));

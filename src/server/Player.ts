@@ -14,7 +14,7 @@ import {IAward} from './awards/IAward';
 import {ICard, isIActionCard, IActionCard} from './cards/ICard';
 import {IMilestone} from './milestones/IMilestone';
 import {BaseMerchant} from '@/server/milestones/BaseMerchant';
-import {IProjectCard} from './cards/IProjectCard';
+import {IProjectCard, isIProjectCard} from './cards/IProjectCard';
 import {OrOptions} from './inputs/OrOptions';
 import {PartyHooks} from './turmoil/parties/PartyHooks';
 import {PartyName} from '../common/turmoil/PartyName';
@@ -146,6 +146,7 @@ export class Player implements IPlayer {
 
   public timer: Timer = Timer.newInstance();
   public autopass = false;
+  public bot = false;
 
   // Turmoil
   public turmoilPolicyActionUsed: boolean = false;
@@ -1743,6 +1744,7 @@ export class Player implements IPlayer {
     const waitingFor = this.waitingFor;
     const waitingForCb = this.waitingForCb;
     const requestId = this.requestId;
+    this.resetTableauCardState();
     this.waitingFor = undefined;
     this.waitingForCb = undefined;
     this.requestId = undefined;
@@ -1757,6 +1759,15 @@ export class Player implements IPlayer {
       // The player is still answering the same request.
       this.requestId = requestId;
       throw err;
+    }
+  }
+
+  private resetTableauCardState(): void {
+    for (const card of this.tableau) {
+      card.clearWarnings();
+      if (isIProjectCard(card)) {
+        card.additionalProjectCosts = undefined;
+      }
     }
   }
 
@@ -1908,6 +1919,7 @@ export class Player implements IPlayer {
       alliedParty: this._alliedParty,
       draftHand: this.draftHand.map(toName),
       autoPass: this.autopass,
+      bot: this.bot || undefined,
       globalParameterSteps: this.globalParameterSteps,
     };
 
@@ -1989,6 +2001,7 @@ export class Player implements IPlayer {
     player.playedCards.deserialize(d.playedCards);
     player.draftedCards = cardsFromJSON(d.draftedCards);
     player.autopass = d.autoPass ?? false;
+    player.bot = d.bot ?? false;
     player.preservationProgram = d.preservationProgram ?? false;
     player.trThisGeneration = d.trThisGeneration;
 

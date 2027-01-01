@@ -127,13 +127,15 @@ function validate(config: NewGameConfig): void {
 function toPlayers(config: NewGameConfig): Array<Player> {
   const requireLogin = config.experiment?.auth === true;
   return config.players.map((p) => {
-    return new Player(
+    const player = new Player(
       requireLogin ? p.color.charAt(0).toUpperCase() + p.color.slice(1) : p.name,
       p.color,
       p.beginner,
       requireLogin ? 0 : Number(p.handicap), // For some reason handicap is coming up a string.
       safeCast(generateRandomId('p'), isPlayerId),
     );
+    player.bot = p.bot === true;
+    return player;
   });
 }
 

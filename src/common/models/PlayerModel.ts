@@ -80,6 +80,10 @@ export type PublicPlayerModel = {
   titaniumProduction: number;
   titaniumValue: number;
   tradesThisGeneration: number;
+  /** Steps a colony tile's track moves up before this player trades with it. */
+  tradeOffset: number;
+  /** How much less this player pays for a trade. */
+  tradeDiscount: number;
   underworldData: UnderworldPlayerData,
   victoryPointsBreakdown: VictoryPointsBreakdown;
   victoryPointsByGeneration: ReadonlyArray<number>;

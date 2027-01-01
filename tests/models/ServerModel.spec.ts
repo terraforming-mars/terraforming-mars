@@ -12,9 +12,8 @@ import {Phase} from '../../src/common/Phase';
 import {ShowVP} from '../../src/common/game/ShowVP';
 import {Timer} from '../../src/common/Timer';
 import {FakeClock} from '../common/FakeClock';
-import {setTrack} from '../automa/FakeMarsBot';
+import {setAllTracks, setTrack} from '../automa/FakeMarsBot';
 import {Tag} from '@/common/cards/Tag';
-import {BoardName} from '@/common/boards/BoardName';
 
 describe('ServerModel', () => {
   let player: TestPlayer;
@@ -213,8 +212,9 @@ describe('ServerModel', () => {
     });
   }
 
-  it('sends MarsBot\'s milestone and award scores', () => {
+  it("sends MarsBot's milestone and award scores", () => {
     [game, player] = testGame(1, {automa: {enabled: true}});
+    setAllTracks(game.marsBot!, 3);
     setTrack(game.marsBot!, Tag.BUILDING, 8);
 
     const {milestones, awards} = Server.getPlayerModel(player).game;
@@ -223,28 +223,13 @@ describe('ServerModel', () => {
       {color: player.color, score: 0, claimable: false},
       {color: 'bronze', score: 8, claimable: true},
     ]);
+    expect(milestones.find((m) => m.name === 'Planner')!.scores).deep.eq([
+      {color: player.color, score: 0, claimable: false},
+      {color: 'bronze', score: 3, claimable: false},
+    ]);
     expect(awards.find((a) => a.name === 'Banker')!.scores).deep.eq([
       {color: player.color, score: 0},
-      {color: 'bronze', score: 8},
+      {color: 'bronze', score: 11},
     ]);
   });
-
-  for (const run of [
-    {milestone: 'Planner', boardName: BoardName.THARSIS, expected: 3},
-    {milestone: 'Tactician', boardName: BoardName.HELLAS, expected: 20},
-    {milestone: 'Ecologist', boardName: BoardName.ELYSIUM, expected: 5},
-    {milestone: 'Farmer', boardName: BoardName.VASTITAS_BOREALIS, expected: 5},
-  ] as const) {
-    it('sends MarsBot\'s progress by its own rule ' + JSON.stringify(run), () => {
-      [game, player] = testGame(1, {automa: {enabled: true}, boardName: run.boardName});
-      const marsBot = game.marsBot!;
-      marsBot.megacredits = 20;
-      marsBot.marsBotBoard.tracks.forEach((track) => track.position = 3);
-      setTrack(marsBot, Tag.PLANT, 5);
-
-      const {milestones} = Server.getPlayerModel(player).game;
-
-      expect(milestones.find((m) => m.name === run.milestone)!.scores[1].score).eq(run.expected);
-    });
-  }
 });

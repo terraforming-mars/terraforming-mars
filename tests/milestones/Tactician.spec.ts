@@ -66,13 +66,14 @@ describe('Tactician', () => {
   });
 
   for (const run of [
-    {megacredits: 34, expected: false},
-    {megacredits: 35, expected: true},
+    {megacredits: 34, expected: {score: 34, canClaim: false}},
+    {megacredits: 35, expected: {score: 35, canClaim: true}},
   ] as const) {
     it('MarsBot needs 35 M€: ' + JSON.stringify(run), () => {
       const marsBot = fakeMarsBot({megacredits: run.megacredits});
 
-      expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected);
+      expect(milestone.marsBotScore(marsBot)).eq(run.expected.score);
+      expect(milestone.marsBotCanClaim(marsBot)).eq(run.expected.canClaim);
     });
   }
 });

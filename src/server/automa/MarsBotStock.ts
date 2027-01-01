@@ -20,8 +20,8 @@ type LossOptions = {log?: boolean, from?: From, stealing?: boolean};
  * The stock of MarsBot's player, made of its M€ supply and what it stores.
  *
  * MarsBot can lose M€ in place of any resource, and a thief still gains the resource it came for (rulebook A, p.4). It
- * can also lose the resource from its colony storage (rulebook C, p.5), or plants from its corporation card (rulebook B,
- * p.4). Each resource reads as the total of these. MarsBot doesn't use resources, so a gain does nothing.
+ * can also lose the resource from its colony storage (rulebook C, p.5), or plants from its corporation card (rulebook
+ * B, p.4). Each resource reads as the total of these. MarsBot doesn't use resources, so a gain does nothing.
  */
 export class MarsBotStock extends Stock {
   constructor(private readonly marsBot: IMarsBot) {

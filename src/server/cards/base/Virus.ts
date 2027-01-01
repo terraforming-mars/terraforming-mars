@@ -42,7 +42,7 @@ export class Virus extends Card implements IProjectCard {
     }
 
     const orOptionsAnimals = new RemoveResourcesFromCard(player, CardResource.ANIMAL, 2, {mandatory: false}).execute() as OrOptions;
-    // Against MarsBot there is more than one way to remove animals.
+    // MarsBot can lose M€ or stored animals instead of animals on a card, so there may be several options.
     const removeAnimals = orOptionsAnimals !== undefined ?
       orOptionsAnimals.options.filter((option) => option.title !== 'Do not remove') :
       undefined;
@@ -59,7 +59,7 @@ export class Virus extends Card implements IProjectCard {
       return undefined;
     }
 
-    // Removing MarsBot's plants takes more from it than removing animals, so that is the default.
+    // Preselect plants against MarsBot: it loses up to 5 of them, but only 2 animals.
     if (game.marsBotPlayer !== undefined && removePlants !== undefined) {
       removeAnimals?.forEach((option) => option.eligibleForDefault = false);
     }

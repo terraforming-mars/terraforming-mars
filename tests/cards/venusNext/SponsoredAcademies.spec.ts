@@ -90,4 +90,14 @@ describe('SponsoredAcademies', () => {
     expect(player.cardsInHand).does.not.contain(housePrinting);
     expect(player.cardsInHand).has.length(4);
   });
+
+  it('pays MarsBot 1 M€ instead of a card', () => {
+    const [game, player] = testGame(1, {automa: {enabled: true}});
+
+    card.play(player);
+    runAllActions(game);
+
+    expect(game.marsBot!.megacredits).eq(1);
+    expect(game.marsBotPlayer!.cardsInHand).is.empty;
+  });
 });

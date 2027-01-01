@@ -13,6 +13,8 @@ import {addCity, runAllActions} from '../../TestingUtils';
 import {cast} from '@/common/utils/utils';
 import {SelectOption} from '@/server/inputs/SelectOption';
 import {EmptyBoard} from '../../testing/EmptyBoard';
+import {setTrack} from '../../automa/FakeMarsBot';
+import {Tag} from '@/common/cards/Tag';
 
 describe('StJosephOfCupertinoMission', () => {
   let card: StJosephOfCupertinoMission;
@@ -188,4 +190,24 @@ describe('StJosephOfCupertinoMission', () => {
     expect(card.getVictoryPoints(player)).to.eq(3);
     expect(card.getVictoryPoints(player2)).to.eq(3);
   });
+
+  for (const run of [
+    // The Space track's first icon advances it once more.
+    {megacredits: 2, expected: {megacredits: 0, positions: [1, 2, 0, 0, 0, 0, 0]}},
+    {megacredits: 1, expected: {megacredits: 1, positions: [1, 0, 0, 0, 0, 0, 0]}},
+  ] as const) {
+    it('MarsBot pays to advance its least advanced track ' + JSON.stringify(run), () => {
+      [game, player] = testGame(1, {automa: {enabled: true}});
+      const marsBot = game.marsBot!;
+      setTrack(marsBot, Tag.BUILDING, 1);
+      marsBot.megacredits = run.megacredits;
+      player.megaCredits = 5;
+      player.popWaitingFor();
+
+      buildCathedralOn(player, addCity(marsBot.player));
+
+      expect(marsBot.megacredits).eq(run.expected.megacredits);
+      expect(marsBot.marsBotBoard.tracks.map((track) => track.position)).deep.eq(run.expected.positions);
+    });
+  }
 });

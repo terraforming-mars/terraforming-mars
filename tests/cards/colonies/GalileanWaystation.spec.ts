@@ -4,6 +4,8 @@ import {MethaneFromTitan} from '../../../src/server/cards/base/MethaneFromTitan'
 import {GalileanWaystation} from '../../../src/server/cards/colonies/GalileanWaystation';
 import {ResearchCoordination} from '../../../src/server/cards/prelude/ResearchCoordination';
 import {ResearchNetwork} from '../../../src/server/cards/prelude/ResearchNetwork';
+import {Tag} from '@/common/cards/Tag';
+import {setTrack} from '../../automa/FakeMarsBot';
 import {testGame} from '../../TestGame';
 import {TestPlayer} from '../../TestPlayer';
 
@@ -38,5 +40,14 @@ describe('GalileanWaystation', () => {
 
     card.play(player);
     expect(player.production.megacredits).to.eq(3);
+  });
+
+  it("counts half of MarsBot's Jovian track, rounded down", () => {
+    const [game, player] = testGame(1, {automa: {enabled: true}});
+    setTrack(game.marsBot!, Tag.JOVIAN, 5);
+
+    card.play(player);
+
+    expect(player.production.megacredits).eq(2);
   });
 });

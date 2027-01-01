@@ -1,3 +1,6 @@
+import {CardName} from '@/common/cards/CardName';
+import {Tag} from '@/common/cards/Tag';
+import {Resource} from '@/common/Resource';
 import {IGame} from '@/server/IGame';
 import {IPlayer} from '@/server/IPlayer';
 import {Space} from '@/server/boards/Space';
@@ -113,5 +116,34 @@ export class AutomaGameHooks {
   /** Records MarsBot's VP at the end of a generation, for the end-game chart. */
   public updateVPForGeneration(): void {
     this.marsBot.player.victoryPointsByGeneration.push(this.marsBot.getVictoryPoints().total);
+  }
+
+  // ---- Cards ----
+
+  /** Pays 2 M€ for a St. Joseph cathedral on MarsBot's city to advance its least advanced track, when it can. */
+  public handleCathedral(): void {
+    if (this.marsBot.megacredits < 2) {
+      this.game.log('${0} cannot afford 2:r:mc: (${1})', (b) => b.player(this.marsBot.player).cardName(CardName.ST_JOSEPH_OF_CUPERTINO_MISSION));
+      return;
+    }
+    this.marsBot.loseMc(2);
+    this.game.log('${0} pays 2:r:mc: and advances its least advanced track (${1})', (b) => b.player(this.marsBot.player).cardName(CardName.ST_JOSEPH_OF_CUPERTINO_MISSION));
+    this.marsBot.advanceTrack(this.marsBot.marsBotBoard.getLeastAdvancedTrackIndex());
+  }
+
+  /** Pays MarsBot 1 M€ instead of the card Sponsored Academies deals it. */
+  public handleSponsoredAcademies(): void {
+    this.marsBot.gainMc(1);
+    this.game.log('${0} gains 1:r:mc: (${1})', (b) => b.player(this.marsBot.player).cardName(CardName.SPONSORED_ACADEMIES));
+  }
+
+  /**
+   * Lowers `player`'s Galilean Waystation production to count half of MarsBot's Jovian track position, rounded down.
+   *
+   * The card itself counts the whole position, as it does an opponent's Jovian tags.
+   */
+  public adjustGalileanWaystation(player: IPlayer): void {
+    const excess = Math.ceil(this.marsBot.marsBotBoard.trackPosition(Tag.JOVIAN) / 2);
+    player.production.add(Resource.MEGACREDITS, -excess, {log: true});
   }
 }

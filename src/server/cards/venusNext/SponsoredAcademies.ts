@@ -38,7 +38,11 @@ export class SponsoredAcademies extends Card implements IProjectCard {
     player.game.defer(new DiscardCards(player), Priority.SPONSORED_ACADEMIES).andThen(() => {});
     player.game.defer(DrawCards.keepAll(player, 3), Priority.SPONSORED_ACADEMIES);
     for (const p of player.opponents) {
-      player.game.defer(DrawCards.keepAll(p));
+      if (p.isMarsBot) {
+        player.game.marsBot?.hooks.handleSponsoredAcademies();
+      } else {
+        player.game.defer(DrawCards.keepAll(p));
+      }
     }
     return undefined;
   }

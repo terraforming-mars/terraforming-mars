@@ -1,3 +1,4 @@
+import {Message} from '@/common/logs/Message';
 import {ALL_RESOURCES, Resource} from '@/common/Resource';
 import {Units} from '@/common/Units';
 import {sum} from '@/common/utils/utils';
@@ -12,6 +13,8 @@ import {SelectOption} from '@/server/inputs/SelectOption';
 import {From, isFromPlayer} from '@/server/logs/From';
 import {message} from '@/server/logs/MessageBuilder';
 import {Stock} from '@/server/player/Stock';
+
+type LossOptions = {log?: boolean, from?: From, stealing?: boolean};
 
 /**
  * The stock of MarsBot's player, whose resources are MarsBot's M€ supply and what it stores.
@@ -44,7 +47,7 @@ export class MarsBotStock extends Stock {
   }
 
   /** Takes a loss of `resource` from MarsBot, stopping at zero. */
-  public override add(resource: Resource, amount: number, options?: {log?: boolean, from?: From, stealing?: boolean}): void {
+  public override add(resource: Resource, amount: number, options?: LossOptions): void {
     if (amount >= 0) {
       return;
     }
@@ -96,13 +99,9 @@ export class MarsBotStock extends Stock {
       steal(sources[0].take);
       return;
     }
-    this.marsBot.humanPlayer.defer(new OrOptions(
-      ...sources.map((source) => new SelectOption(source.title).andThen(() => {
-        steal(source.take);
-        return undefined;
-      })),
-    ).setTitle(message('Steal ${0} ${1} from ${2}', (b) => b.number(qty).string(resource).player(this.player))),
-    Priority.BEFORE_OPPONENT_TRIGGER);
+    this.chooseSource(
+      message('Steal ${0} ${1} from ${2}', (b) => b.number(qty).string(resource).player(this.player)),
+      sources.map((source) => ({title: source.title, take: () => steal(source.take)})));
   }
 
   private stored(resource: Resource): number {
@@ -121,7 +120,7 @@ export class MarsBotStock extends Stock {
   private lose(
     resource: Resource,
     wanted: number,
-    options: {log?: boolean, from?: From, stealing?: boolean} | undefined,
+    options: LossOptions | undefined,
     andThen?: (lost: number) => void,
   ): void {
     const report = (lost: number) => {
@@ -141,7 +140,7 @@ export class MarsBotStock extends Stock {
   }
 
   /** Logs a loss and tells Crash Site Cleanup who caused it. */
-  private report(resource: Resource, lost: number, options: {log?: boolean, from?: From, stealing?: boolean} | undefined): void {
+  private report(resource: Resource, lost: number, options: LossOptions | undefined): void {
     const from = options?.from;
     if (options?.log === true) {
       this.logUnitDelta(resource, -lost, /* production*/ false, from, options.stealing);
@@ -176,15 +175,16 @@ export class MarsBotStock extends Stock {
       message(verb + '${0} plants from MarsBot\'s M€ supply', (b) => b.number(otherAmount));
     const title = message(verb + '${0} ${1} from ${2}', (b) => b.number(wanted).string(Resource.PLANTS).player(this.player));
 
+    this.chooseSource(title, [{title: cardTitle, take: fromCard}, {title: otherTitle, take: fromSupplyAndStorage}]);
+  }
+
+  /** Asks the human which of `sources` MarsBot loses from. */
+  private chooseSource(title: Message, sources: ReadonlyArray<{title: Message, take: () => void}>): void {
     this.marsBot.humanPlayer.defer(new OrOptions(
-      new SelectOption(cardTitle).andThen(() => {
-        fromCard();
+      ...sources.map((source) => new SelectOption(source.title).andThen(() => {
+        source.take();
         return undefined;
-      }),
-      new SelectOption(otherTitle).andThen(() => {
-        fromSupplyAndStorage();
-        return undefined;
-      }),
+      })),
     ).setTitle(title), Priority.BEFORE_OPPONENT_TRIGGER);
   }
 
